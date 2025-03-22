@@ -13,6 +13,7 @@ Repository for exploring data and experimenting with models and approaches. Feel
   
   ```sh
   poetry install
+  poetry run pre-commit install 
   ```
 - To add new packages, use:
   

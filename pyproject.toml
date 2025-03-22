@@ -6,10 +6,15 @@ authors = [
     {name = "Adrian Hagen",email = "adrian.hagen1@icloud.com"}
 ]
 readme = "README.md"
+
 requires-python = ">=3.12"
 dependencies = [
     "ipykernel (>=6.29.5,<7.0.0)",
-    "pandas (>=2.2.3,<3.0.0)"
+    "pandas (>=2.2.3,<3.0.0)",
+    "setuptools (>=77.0.3,<78.0.0)",
+    "emtp-anomaly-utils @ ./src",
+    "pre-commit (>=4.2.0,<5.0.0)",
+    "nbstripout (>=0.8.1,<0.9.0)",
 ]
 
 

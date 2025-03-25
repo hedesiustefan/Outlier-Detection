@@ -7,6 +7,19 @@ def group_data_by_application(
     input_dir="../data/customer_usage_data",
     output_dir="../data/grouped_customer_usage_data_by_application",
 ):
+    """
+    Groups the customer usage data by application and saves the grouped data in separate files.
+    The data is saved in a flattened format where each row consists of:
+    - CustomerID
+    - TimeRange
+    - Action
+    - CallCount
+    - ExecutionTime
+    - ObjectCount
+    - ObjectSize
+
+    The flattening is done to make it easier to analyze the data using pandas.
+    """
     if not os.path.exists(input_dir):
         raise FileNotFoundError(f"Input directory not found: {input_dir}")
 

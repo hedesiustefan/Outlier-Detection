@@ -13,7 +13,6 @@ Repository for exploring data and experimenting with models and approaches. Feel
   
   ```sh
   poetry install
-  poetry run pre-commit install 
   ```
 - To add new packages, use:
   
@@ -31,17 +30,3 @@ Repository for exploring data and experimenting with models and approaches. Feel
   ```
 
 ---
-
-## Contributing
-
-To contribute to this repository, please ensure the following:
-
-1. **Strip Jupyter Notebook Outputs**  
-   Before committing changes, strip the outputs of your Jupyter notebooks. You can do this by running the following command:
-
-   ```sh
-   make strip-notebooks
-   ```
-2. **Pre-Commit Hook**
-  If you accidentally commit notebooks with outputs, the pre-commit configuration will automatically strip the outputs for you.
-  After this, you will need to stage and commit the changes again.

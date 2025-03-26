@@ -71,8 +71,8 @@ def group_data_by_application(
     for application, rows in application_dict.items():
         if rows:
             df = pd.DataFrame(rows)
-            output_file = os.path.join(output_dir, f"{application}.jsonl")
-            df.to_json(output_file, orient="records", lines=True)
+            output_file = os.path.join(output_dir, f"{application}.csv")
+            df.to_csv(output_file, index=False)
 
     return output_dir
 

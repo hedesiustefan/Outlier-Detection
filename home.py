@@ -223,15 +223,43 @@ if not filtered_data.empty:
                     "CustomerName": "Customer"
                 }
             )
-                outlier_fig.update_layout(legend_title_text='Point Type')
+                outlier_fig.update_layout(
+                    legend_title_text='Point Type',
+                    legend=dict(
+                        itemsizing='constant',
+                        orientation="v",
+                        x=1.02,
+                        xanchor="left"
+                    )
+                )
                 st.plotly_chart(outlier_fig, use_container_width=True)
             else:
                 fig2, ax2 = plt.subplots(figsize=(10, 5))
-                sns.lineplot(data=time_metric_df, x="Date", y=selected_metric, ax=ax2)
+
+                # Plot line with CI
+                lineplot = sns.lineplot(
+                    data=time_metric_df,
+                    x="Date",
+                    y=selected_metric,
+                    ax=ax2,
+                    label="Metric Value or Mean",
+                    ci=95
+                )
+
+                # Create a dummy handle for the CI legend entry
+                from matplotlib.patches import Patch
+                ci_patch = Patch(facecolor='lightblue', edgecolor='none', label='95% Confidence Interval')
+                handles, labels = ax2.get_legend_handles_labels()
+                handles.append(ci_patch)
+                labels.append('95% Confidence Interval')
+
+                ax2.legend(handles=handles, labels=labels, loc='upper right')
+
                 ax2.set_title(f"{selected_metric} over Time")
                 ax2.set_xlabel("Date")
                 ax2.set_ylabel(selected_metric)
                 st.pyplot(fig2)
+
 
             if st.checkbox("Show raw data"):
                 st.write(filtered_data)

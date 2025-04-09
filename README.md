@@ -15,3 +15,12 @@ This repository uses Git LFS (Large File Storage) to manage large files. If you 
 ```bash
 git lfs clone <repository-url>
 ```
+
+### Set Up the Database
+
+To set up the database, run the `data_to_db.py` script by executing the following command in your terminal:
+
+```bash
+python data_to_db.py
+```
+After executing this command, a SQLite database will be created containing the necessary data.

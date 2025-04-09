@@ -12,53 +12,51 @@ DB_PATH = "db/app_data.db"
 conn = sqlite3.connect(DB_PATH)
 cursor = conn.cursor()
 
-# Create a table for file metadata
-cursor.execute("""
-CREATE TABLE IF NOT EXISTS uploads (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    file_name TEXT,
-    file_hash TEXT UNIQUE,
-    upload_date TEXT,
-    schema_signature TEXT
-)
-""")
-conn.commit()
-
-
 def hash_file(file_path):
     """Hash the full contents of the CSV file for duplicate detection."""
     with open(file_path, "rb") as f:
         return hashlib.sha256(f.read()).hexdigest()
-    
+
 def process_all_csvs():
     for filename in os.listdir(DATA_FOLDER):
         if filename.endswith(".csv"):
             file_path = os.path.join(DATA_FOLDER, filename)
 
-            # Hash the file
+            # Hash the file to detect duplicates
             file_hash = hash_file(file_path)
 
-            # Check for duplicates
-            cursor.execute("SELECT * FROM uploads WHERE file_hash = ?", (file_hash,))
+            # Check if a table already exists with the same name (without .csv extension)
+            table_name = filename.replace(".csv", "")
+            cursor.execute(f"SELECT name FROM sqlite_master WHERE type='table' AND name='{table_name}'")
             if cursor.fetchone():
-                print(f"🔁 Skipping duplicate: {filename}")
+                print(f"🔁 Skipping duplicate table: {table_name}")
                 continue
 
-            # Load data
+            # Load data from CSV
             df = pd.read_csv(file_path)
 
-            # Create schema signature
-            schema = ",".join(df.columns.astype(str).tolist())
-
-            # Store metadata in DB
-            cursor.execute("""
-            INSERT INTO uploads (file_name, file_hash, upload_date, schema_signature)
-            VALUES (?, ?, ?, ?)
-            """, (filename, file_hash, datetime.now().isoformat(), schema))
+            # Create the table with columns matching the CSV headers
+            columns = ", ".join([f'"{col}" TEXT' for col in df.columns])  # Treat all columns as TEXT for simplicity
+            cursor.execute(f"""
+            CREATE TABLE IF NOT EXISTS "{table_name}" (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                {columns}
+            )
+            """)
             conn.commit()
 
-            print(f"✅ Added: {filename}")
+            # Insert data into the newly created table
+            for _, row in df.iterrows():
+                values = tuple(row)
+                placeholders = ", ".join("?" for _ in range(len(values)))
+                cursor.execute(f"""
+                INSERT INTO "{table_name}" ({', '.join(df.columns)}) 
+                VALUES ({placeholders})
+                """, values)
+            conn.commit()
+
+            print(f"✅ Added data from: {filename}")
+
 if __name__ == "__main__":
     process_all_csvs()
     conn.close()
-

@@ -12,6 +12,7 @@ dependencies = [
     "ipykernel (>=6.29.5,<7.0.0)",
     "pandas (>=2.2.3,<3.0.0)",
     "emtp-anomaly-utils @ ./src",
+    "matplotlib (>=3.10.1,<4.0.0)",
 ]
 
 

@@ -4,7 +4,7 @@ import pandas as pd
 import altair as alt
 
 st.set_page_config(page_title="📊 Data Visualization", layout="wide")
-st.title("📊 Call Count by Customer, Time or Action")
+st.title("📊 Data Visualization")
 
 DB_PATH = "db/app_data.db"
 

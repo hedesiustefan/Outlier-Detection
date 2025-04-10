@@ -4,7 +4,6 @@ import sqlite3
 import json
 import os
 
-<<<<<<< HEAD
 app_list = [
     "supplier-os-client", "supplier-os-hub", "landing-page",
     "double-materiality-assessment", "corporate-sustainability-reporting-directive",
@@ -79,13 +78,9 @@ st.set_page_config(
     page_icon="📊",
     layout="wide"
 )
-=======
-st.set_page_config(page_title="EMTP Osapiens Dashboard", page_icon="📊", layout="wide")
->>>>>>> ff5d4044c8b05b01912c663fcb4987e0366b947d
 
 st.title("📊 EMTP Osapiens Outlier Detection ")
 st.header("Use The Sidebar To Navigate")
-<<<<<<< HEAD
 # Upload JSON file
 st.subheader("📥 Import Customer Usage JSON")
 uploaded_file = st.file_uploader("Upload JSON File", type="json")
@@ -130,5 +125,3 @@ if st.session_state.import_done:
         st.session_state["group_by"] = "TimeRange"
         st.switch_page("pages/1_Data_Visualization.py")
 
-=======
->>>>>>> ff5d4044c8b05b01912c663fcb4987e0366b947d

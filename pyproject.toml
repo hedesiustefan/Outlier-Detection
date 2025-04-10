@@ -13,6 +13,7 @@ dependencies = [
     "pandas (>=2.2.3,<3.0.0)",
     "emtp-anomaly-utils @ ./src",
     "matplotlib (>=3.10.1,<4.0.0)",
+    "pyyaml (>=6.0.2,<7.0.0)",
 ]
 
 

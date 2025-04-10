@@ -1,0 +1,136 @@
+{"Metric":"CallCount","Action":"Application Edit","Customers":[]}
+{"Metric":"CallCount","Action":"BO Create","Customers":["odes-sandbox-014","odes-sandbox-022","odes-sandbox-023","odes-sandbox-051","rhea-gefi","rollout-team","supplier-os-org-alpha","supplier-os-org-komatsu"]}
+{"Metric":"CallCount","Action":"BO Delete","Customers":["odes-sandbox-022","odes-sandbox-023","odes-sandbox-051","rhea-gefi","supplier-os-org-komatsu"]}
+{"Metric":"CallCount","Action":"Blob Create","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"CallCount","Action":"Email Create","Customers":["rhea-gefi"]}
+{"Metric":"CallCount","Action":"IntegrationIn","Customers":["buerkle","hama","macrometal","marinetech-edelstahlhandel","mouldart","oase-gmbh","odes-sandbox-014","odes-sandbox-022","odes-sandbox-023","odes-sandbox-030","odes-sandbox-038","odes-sandbox-039","odes-sandbox-049","odes-sandbox-051","odes-sandbox-066","odes-sandbox-072","odes-sandbox-073","odes-sandbox-093","rhea-gefi","rollout-team","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-hotfix","supplier-os-org-komatsu","supplier-os-org-main","supplier-os-org-titan"]}
+{"Metric":"CallCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"CallCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"CallCount","Action":"Monitoring","Customers":[]}
+{"Metric":"CallCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Create","Customers":["dbk-group","hanning-elektro-werke","macrometal","odes-sandbox-014","odes-sandbox-022","odes-sandbox-023","odes-sandbox-038","odes-sandbox-039","odes-sandbox-048","odes-sandbox-049","odes-sandbox-051","odes-sandbox-072","odes-sandbox-073","odes-sandbox-076","rhea-gefi","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-komatsu"]}
+{"Metric":"CallCount","Action":"Queue Load","Customers":[]}
+{"Metric":"CallCount","Action":"Script","Customers":["buerkle","hama","macrometal","marinetech-edelstahlhandel","mouldart","oase-gmbh","odes-sandbox-014","odes-sandbox-022","odes-sandbox-023","odes-sandbox-030","odes-sandbox-038","odes-sandbox-039","odes-sandbox-049","odes-sandbox-051","odes-sandbox-066","odes-sandbox-072","odes-sandbox-073","odes-sandbox-093","rhea-gefi","rollout-team","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-hotfix","supplier-os-org-komatsu","supplier-os-org-main","supplier-os-org-titan"]}
+{"Metric":"CallCount","Action":"User session","Customers":["odes-sandbox-022","supplier-os-org-komatsu"]}
+{"Metric":"CallCount","Action":"Worker","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Application Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Create","Customers":["buerkle","odes-sandbox-014","odes-sandbox-022","odes-sandbox-023","odes-sandbox-050","odes-sandbox-051","odes-sandbox-060","rhea-gefi","supplier-os-org-alpha","supplier-os-org-komatsu"]}
+{"Metric":"ExecutionTime","Action":"BO Delete","Customers":["odes-sandbox-007","odes-sandbox-014","odes-sandbox-022","odes-sandbox-023","odes-sandbox-049","odes-sandbox-051","odes-sandbox-060","rhea-gefi","supplier-os-org-komatsu"]}
+{"Metric":"ExecutionTime","Action":"Blob Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Customer Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Email Create","Customers":["rhea-gefi"]}
+{"Metric":"ExecutionTime","Action":"IntegrationIn","Customers":["buerkle","hama","macrometal","marinetech-edelstahlhandel","mouldart","odes-sandbox-007","odes-sandbox-014","odes-sandbox-022","odes-sandbox-023","odes-sandbox-030","odes-sandbox-038","odes-sandbox-039","odes-sandbox-049","odes-sandbox-051","odes-sandbox-060","odes-sandbox-072","odes-sandbox-073","odes-sandbox-076","odes-sandbox-093","rhea-gefi","rollout-team","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-hotfix","supplier-os-org-komatsu","supplier-os-org-main","supplier-os-org-titan"]}
+{"Metric":"ExecutionTime","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Monitoring","Customers":["cybex","mouldart","odes-sandbox-029","odes-sandbox-058","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-titan"]}
+{"Metric":"ExecutionTime","Action":"Portal Execution","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Load","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Script","Customers":["buerkle","hama","macrometal","marinetech-edelstahlhandel","mouldart","odes-sandbox-007","odes-sandbox-014","odes-sandbox-022","odes-sandbox-023","odes-sandbox-030","odes-sandbox-038","odes-sandbox-039","odes-sandbox-049","odes-sandbox-051","odes-sandbox-060","odes-sandbox-072","odes-sandbox-073","odes-sandbox-076","odes-sandbox-093","rhea-gefi","rollout-team","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-komatsu"]}
+{"Metric":"ExecutionTime","Action":"User session","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Worker","Customers":[]}
+{"Metric":"ObjectCount","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Create","Customers":["biat","buerkle","cbam-legacy","dbk-group","dula-werke-dustmann","guntram-end","macrometal","marinetech-edelstahlhandel","oase-gmbh","odes-sandbox-007","odes-sandbox-014","odes-sandbox-022","odes-sandbox-023","odes-sandbox-024","odes-sandbox-033","odes-sandbox-049","odes-sandbox-051","odes-sandbox-060","odes-sandbox-066","odes-sandbox-072","odes-sandbox-073","odes-sandbox-076","rhea-gefi","rollout-team","sglcarbon","supplier-os-org-alpha","supplier-os-org-komatsu","supplier-os-org-salzgitter","supplier-os-org-titan-mavo"]}
+{"Metric":"ObjectCount","Action":"BO Delete","Customers":["biat","buerkle","cbam-legacy","dbk-group","dula-werke-dustmann","guntram-end","macrometal","marinetech-edelstahlhandel","oase-gmbh","odes-sandbox-007","odes-sandbox-014","odes-sandbox-022","odes-sandbox-023","odes-sandbox-024","odes-sandbox-033","odes-sandbox-049","odes-sandbox-051","odes-sandbox-060","odes-sandbox-066","odes-sandbox-072","odes-sandbox-073","odes-sandbox-076","rhea-gefi","rollout-team","sglcarbon","supplier-os-org-alpha","supplier-os-org-komatsu","supplier-os-org-salzgitter","supplier-os-org-titan-mavo"]}
+{"Metric":"ObjectCount","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"Email Create","Customers":["rhea-gefi"]}
+{"Metric":"ObjectCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectCount","Action":"Monitoring","Customers":["mouldart","odes-sandbox-014","odes-sandbox-022","odes-sandbox-023","odes-sandbox-049","odes-sandbox-051","odes-sandbox-073","odes-sandbox-093","rhea-gefi","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-hotfix","supplier-os-org-komatsu","supplier-os-org-main","supplier-os-org-titan"]}
+{"Metric":"ObjectCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Create","Customers":["dbk-group","hanning-elektro-werke","macrometal","odes-sandbox-014","odes-sandbox-022","odes-sandbox-023","odes-sandbox-038","odes-sandbox-039","odes-sandbox-048","odes-sandbox-049","odes-sandbox-051","odes-sandbox-072","odes-sandbox-073","odes-sandbox-076","rhea-gefi","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-komatsu"]}
+{"Metric":"ObjectCount","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectCount","Action":"Script","Customers":["buerkle","macrometal","marinetech-edelstahlhandel","mouldart","oase-gmbh","odes-sandbox-014","odes-sandbox-022","odes-sandbox-023","odes-sandbox-024","odes-sandbox-030","odes-sandbox-038","odes-sandbox-049","odes-sandbox-051","odes-sandbox-066","odes-sandbox-073","odes-sandbox-076","rhea-gefi","rollout-team","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-caterpillar-es","supplier-os-org-hotfix","supplier-os-org-komatsu","supplier-os-org-main","supplier-os-org-titan"]}
+{"Metric":"ObjectCount","Action":"User session","Customers":[]}
+{"Metric":"ObjectCount","Action":"Worker","Customers":["cbam-legacy","dannemann","dbk-group","hanning-elektro-werke","macrometal","odes-sandbox-014","odes-sandbox-022","odes-sandbox-023","odes-sandbox-038","odes-sandbox-039","odes-sandbox-048","odes-sandbox-049","odes-sandbox-051","odes-sandbox-072","odes-sandbox-073","odes-sandbox-076","rhea-gefi","schum","sglcarbon","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-komatsu"]}
+{"Metric":"ObjectSize","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Create","Customers":["marinetech-edelstahlhandel","odes-sandbox-014","odes-sandbox-022","odes-sandbox-023","odes-sandbox-051","rhea-gefi","supplier-os-org-alpha","supplier-os-org-komatsu"]}
+{"Metric":"ObjectSize","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationIn","Customers":["buerkle","hama","macrometal","marinetech-edelstahlhandel","odes-sandbox-014","odes-sandbox-022","odes-sandbox-023","odes-sandbox-030","odes-sandbox-038","odes-sandbox-039","odes-sandbox-049","odes-sandbox-051","odes-sandbox-066","odes-sandbox-072","odes-sandbox-073","odes-sandbox-076","odes-sandbox-093","rhea-gefi","rollout-team","supplier-os-org-alpha","supplier-os-org-komatsu"]}
+{"Metric":"ObjectSize","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectSize","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectSize","Action":"Monitoring","Customers":["mouldart"]}
+{"Metric":"ObjectSize","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Create","Customers":["dbk-group","hanning-elektro-werke","macrometal","odes-sandbox-014","odes-sandbox-022","odes-sandbox-023","odes-sandbox-038","odes-sandbox-039","odes-sandbox-048","odes-sandbox-049","odes-sandbox-051","odes-sandbox-072","odes-sandbox-073","odes-sandbox-076","rhea-gefi","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-komatsu"]}
+{"Metric":"ObjectSize","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectSize","Action":"Script","Customers":["buerkle","costco","delta-sport","emco-group","hama","hanning-elektro-werke","marinetech-edelstahlhandel","mouldart","odes-sandbox-006","odes-sandbox-007","odes-sandbox-008","odes-sandbox-014","odes-sandbox-019","odes-sandbox-020","odes-sandbox-021","odes-sandbox-022","odes-sandbox-023","odes-sandbox-025","odes-sandbox-030","odes-sandbox-038","odes-sandbox-039","odes-sandbox-048","odes-sandbox-049","odes-sandbox-051","odes-sandbox-060","odes-sandbox-072","odes-sandbox-073","odes-sandbox-093","odes-sandbox-096","odes-sandbox-099","odes-sandbox-116","odes-sandbox-117","rhea-gefi","schum","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-caterpillar-es","supplier-os-org-hotfix","supplier-os-org-komatsu","supplier-os-org-main","supplier-os-org-salzgitter","trixie","woolworth"]}
+{"Metric":"ObjectSize","Action":"User session","Customers":[]}
+{"Metric":"ObjectSize","Action":"Worker","Customers":[]}
+{"Metric":"CallCount","Action":"Application Edit","Customers":["supplier-os-org-alpha","supplier-os-org-hotfix"]}
+{"Metric":"CallCount","Action":"BO Create","Customers":[]}
+{"Metric":"CallCount","Action":"BO Delete","Customers":["odes-sandbox-051"]}
+{"Metric":"CallCount","Action":"Blob Create","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"CallCount","Action":"Email Create","Customers":[]}
+{"Metric":"CallCount","Action":"IntegrationIn","Customers":["Toennies","abus","buerkle","caritasverband-fdd-speyer","engelmann-sensor","globus-handelshof","greenado","hephata-mg","hohenstein-laboratories","lohmann-gmbh","medical-park-se","odes-sandbox-002","odes-sandbox-005","odes-sandbox-009","odes-sandbox-019","odes-sandbox-020","odes-sandbox-022","odes-sandbox-029","odes-sandbox-030","odes-sandbox-032","odes-sandbox-036","odes-sandbox-038","odes-sandbox-048","odes-sandbox-049","odes-sandbox-051","odes-sandbox-055","odes-sandbox-056","odes-sandbox-068","odes-sandbox-070","odes-sandbox-072","odes-sandbox-073","odes-sandbox-093","odes-sandbox-108","papierfabrik-adolf-jass","rhea-gefi","schunk-group","sitex","supplier-os-org-alpha","supplier-os-org-augustinum","supplier-os-org-bayernland","supplier-os-org-beta","supplier-os-org-cts","supplier-os-org-einhell","supplier-os-org-hotfix","supplier-os-org-main","supplier-os-org-mueller","supplier-os-org-prospitalia","supplier-os-org-thalia"]}
+{"Metric":"CallCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"CallCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"CallCount","Action":"Monitoring","Customers":[]}
+{"Metric":"CallCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Create","Customers":["Hospitalverbund-Hellweg","Toennies","abus","black-boar","buerkle","bzn-online","caritasverband-fdd-speyer","cybex","dbk-group","diakonie-nordnordost","diakonie-st-martin","emco-group","emons-spedition","engelmann-sensor","gabor-shoes-ag","gema","gfo-mbH","globus-handelshof","greatstar-europe","greenado","head-sport","hephata-mg","hohenstein-laboratories","josefs-gesellschaft","klinikum-westmuensterland","krankenhaus-gronau","loewenstein-medical","lohmann-gmbh","medical-park-se","multiversum","odes-sandbox-002","odes-sandbox-004","odes-sandbox-005","odes-sandbox-008","odes-sandbox-009","odes-sandbox-019","odes-sandbox-020","odes-sandbox-021","odes-sandbox-025","odes-sandbox-029","odes-sandbox-030","odes-sandbox-032","odes-sandbox-033","odes-sandbox-035","odes-sandbox-036","odes-sandbox-038","odes-sandbox-045","odes-sandbox-048","odes-sandbox-049","odes-sandbox-051","odes-sandbox-055","odes-sandbox-056","odes-sandbox-058","odes-sandbox-059","odes-sandbox-068","odes-sandbox-070","odes-sandbox-072","odes-sandbox-073","odes-sandbox-074","odes-sandbox-078","odes-sandbox-093","odes-sandbox-108","odes-sandbox-127","oikos-group","papierfabrik-adolf-jass","schou","schumacher-online","schunk-group","sitex","stadtmission-hd","supplier-os-org-alb-fils","supplier-os-org-alpha","supplier-os-org-augustinum","supplier-os-org-bayernland","supplier-os-org-beta","supplier-os-org-chiron","supplier-os-org-cts","supplier-os-org-einhell","supplier-os-org-klheidenheim","supplier-os-org-mueller","supplier-os-org-porta","supplier-os-org-prospitalia","supplier-os-org-stifcellmaria","supplier-os-org-thalia","theegarten-pactec","wkk-hei","xcellence"]}
+{"Metric":"CallCount","Action":"Queue Load","Customers":["Toennies","bw-bekleidungsmanagement","odes-sandbox-029","supplier-os-org-alpha","supplier-os-org-einhell","supplier-os-org-main"]}
+{"Metric":"CallCount","Action":"Script","Customers":["odes-sandbox-051"]}
+{"Metric":"CallCount","Action":"User session","Customers":["odes-sandbox-051","supplier-os-org-alpha","supplier-os-org-hotfix"]}
+{"Metric":"CallCount","Action":"Worker","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Application Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Create","Customers":["supplier-os-org-alpha"]}
+{"Metric":"ExecutionTime","Action":"BO Delete","Customers":["odes-sandbox-051","supplier-os-org-alpha"]}
+{"Metric":"ExecutionTime","Action":"Blob Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Customer Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Email Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"IntegrationIn","Customers":["Toennies","abus","buerkle","caritasverband-fdd-speyer","engelmann-sensor","globus-handelshof","greenado","hephata-mg","hohenstein-laboratories","lohmann-gmbh","medical-park-se","odes-sandbox-002","odes-sandbox-005","odes-sandbox-009","odes-sandbox-018","odes-sandbox-019","odes-sandbox-020","odes-sandbox-022","odes-sandbox-029","odes-sandbox-030","odes-sandbox-032","odes-sandbox-036","odes-sandbox-038","odes-sandbox-048","odes-sandbox-049","odes-sandbox-051","odes-sandbox-055","odes-sandbox-056","odes-sandbox-058","odes-sandbox-068","odes-sandbox-070","odes-sandbox-072","odes-sandbox-073","odes-sandbox-093","odes-sandbox-108","papierfabrik-adolf-jass","rhea-gefi","schunk-group","sitex","supplier-os-org-alpha","supplier-os-org-augustinum","supplier-os-org-bayernland","supplier-os-org-beta","supplier-os-org-cts","supplier-os-org-einhell","supplier-os-org-hotfix","supplier-os-org-main","supplier-os-org-mueller","supplier-os-org-prospitalia","supplier-os-org-thalia"]}
+{"Metric":"ExecutionTime","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Monitoring","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Portal Execution","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Load","Customers":["Toennies","bw-bekleidungsmanagement","odes-sandbox-029","supplier-os-org-alpha","supplier-os-org-einhell"]}
+{"Metric":"ExecutionTime","Action":"Script","Customers":["Toennies","supplier-os-org-alpha"]}
+{"Metric":"ExecutionTime","Action":"User session","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Worker","Customers":["Toennies","supplier-os-org-alpha"]}
+{"Metric":"ObjectCount","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Create","Customers":["Toennies","abus","black-boar","buerkle","caritasverband-fdd-speyer","emons-spedition","engelmann-sensor","gema","gfo-mbH","greenado","head-sport","hephata-mg","hohenstein-laboratories","klinikum-westmuensterland","lohmann-gmbh","medical-park-se","odes-sandbox-002","odes-sandbox-005","odes-sandbox-020","odes-sandbox-029","odes-sandbox-032","odes-sandbox-038","odes-sandbox-051","odes-sandbox-058","odes-sandbox-070","odes-sandbox-072","odes-sandbox-073","odes-sandbox-074","odes-sandbox-093","odes-sandbox-108","schou","schumacher-online","schunk-group","sitex","supplier-os-org-alpha","supplier-os-org-augustinum","supplier-os-org-bayernland","supplier-os-org-beta","supplier-os-org-cts","supplier-os-org-einhell","supplier-os-org-main","supplier-os-org-mueller","supplier-os-org-prospitalia"]}
+{"Metric":"ObjectCount","Action":"BO Delete","Customers":["Toennies","abus","black-boar","buerkle","caritasverband-fdd-speyer","emons-spedition","engelmann-sensor","gema","gfo-mbH","greenado","head-sport","hephata-mg","hohenstein-laboratories","klinikum-westmuensterland","lohmann-gmbh","medical-park-se","odes-sandbox-002","odes-sandbox-005","odes-sandbox-020","odes-sandbox-029","odes-sandbox-032","odes-sandbox-038","odes-sandbox-051","odes-sandbox-058","odes-sandbox-070","odes-sandbox-072","odes-sandbox-073","odes-sandbox-074","odes-sandbox-093","odes-sandbox-108","schou","schumacher-online","schunk-group","sitex","supplier-os-org-alpha","supplier-os-org-augustinum","supplier-os-org-bayernland","supplier-os-org-beta","supplier-os-org-cts","supplier-os-org-einhell","supplier-os-org-main","supplier-os-org-mueller","supplier-os-org-prospitalia"]}
+{"Metric":"ObjectCount","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectCount","Action":"Monitoring","Customers":["supplier-os-org-alpha"]}
+{"Metric":"ObjectCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Create","Customers":["Hospitalverbund-Hellweg","Toennies","abus","black-boar","buerkle","bzn-online","caritasverband-fdd-speyer","cybex","dbk-group","diakonie-nordnordost","diakonie-st-martin","emco-group","emons-spedition","engelmann-sensor","gabor-shoes-ag","gema","gfo-mbH","globus-handelshof","greatstar-europe","greenado","head-sport","hephata-mg","hohenstein-laboratories","josefs-gesellschaft","klinikum-westmuensterland","krankenhaus-gronau","loewenstein-medical","lohmann-gmbh","medical-park-se","multiversum","odes-sandbox-002","odes-sandbox-004","odes-sandbox-005","odes-sandbox-008","odes-sandbox-009","odes-sandbox-019","odes-sandbox-020","odes-sandbox-021","odes-sandbox-025","odes-sandbox-029","odes-sandbox-030","odes-sandbox-032","odes-sandbox-033","odes-sandbox-035","odes-sandbox-036","odes-sandbox-038","odes-sandbox-045","odes-sandbox-048","odes-sandbox-049","odes-sandbox-051","odes-sandbox-055","odes-sandbox-056","odes-sandbox-058","odes-sandbox-059","odes-sandbox-068","odes-sandbox-070","odes-sandbox-072","odes-sandbox-073","odes-sandbox-074","odes-sandbox-078","odes-sandbox-093","odes-sandbox-108","odes-sandbox-127","oikos-group","papierfabrik-adolf-jass","schou","schumacher-online","schunk-group","sitex","stadtmission-hd","supplier-os-org-alb-fils","supplier-os-org-alpha","supplier-os-org-augustinum","supplier-os-org-bayernland","supplier-os-org-beta","supplier-os-org-chiron","supplier-os-org-cts","supplier-os-org-einhell","supplier-os-org-klheidenheim","supplier-os-org-mueller","supplier-os-org-porta","supplier-os-org-prospitalia","supplier-os-org-stifcellmaria","supplier-os-org-thalia","theegarten-pactec","wkk-hei","xcellence"]}
+{"Metric":"ObjectCount","Action":"Queue Load","Customers":["Toennies","bw-bekleidungsmanagement","odes-sandbox-029","supplier-os-org-alpha","supplier-os-org-einhell","supplier-os-org-main"]}
+{"Metric":"ObjectCount","Action":"Script","Customers":["supplier-os-org-alpha"]}
+{"Metric":"ObjectCount","Action":"User session","Customers":[]}
+{"Metric":"ObjectCount","Action":"Worker","Customers":["supplier-os-org-alpha"]}
+{"Metric":"ObjectSize","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Create","Customers":["supplier-os-org-alpha"]}
+{"Metric":"ObjectSize","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationIn","Customers":["Toennies","abus","buerkle","caritasverband-fdd-speyer","globus-handelshof","greenado","hohenstein-laboratories","lohmann-gmbh","odes-sandbox-002","odes-sandbox-005","odes-sandbox-009","odes-sandbox-019","odes-sandbox-020","odes-sandbox-022","odes-sandbox-029","odes-sandbox-030","odes-sandbox-032","odes-sandbox-036","odes-sandbox-038","odes-sandbox-039","odes-sandbox-048","odes-sandbox-049","odes-sandbox-051","odes-sandbox-055","odes-sandbox-056","odes-sandbox-068","odes-sandbox-070","odes-sandbox-072","odes-sandbox-073","odes-sandbox-074","odes-sandbox-093","odes-sandbox-108","rhea-gefi","schunk-group","sitex","supplier-os-org-alpha","supplier-os-org-augustinum","supplier-os-org-bayernland","supplier-os-org-beta","supplier-os-org-einhell","supplier-os-org-hotfix","supplier-os-org-main","supplier-os-org-mueller","supplier-os-org-prospitalia"]}
+{"Metric":"ObjectSize","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectSize","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectSize","Action":"Monitoring","Customers":[]}
+{"Metric":"ObjectSize","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Create","Customers":["Hospitalverbund-Hellweg","Toennies","abus","black-boar","buerkle","bzn-online","caritasverband-fdd-speyer","cybex","dbk-group","diakonie-nordnordost","diakonie-st-martin","emco-group","emons-spedition","engelmann-sensor","gabor-shoes-ag","gema","gfo-mbH","globus-handelshof","greatstar-europe","greenado","head-sport","hephata-mg","hohenstein-laboratories","josefs-gesellschaft","klinikum-westmuensterland","krankenhaus-gronau","loewenstein-medical","lohmann-gmbh","medical-park-se","multiversum","odes-sandbox-002","odes-sandbox-004","odes-sandbox-005","odes-sandbox-008","odes-sandbox-009","odes-sandbox-019","odes-sandbox-020","odes-sandbox-021","odes-sandbox-025","odes-sandbox-029","odes-sandbox-030","odes-sandbox-032","odes-sandbox-033","odes-sandbox-035","odes-sandbox-036","odes-sandbox-038","odes-sandbox-045","odes-sandbox-048","odes-sandbox-049","odes-sandbox-051","odes-sandbox-055","odes-sandbox-056","odes-sandbox-058","odes-sandbox-059","odes-sandbox-068","odes-sandbox-070","odes-sandbox-072","odes-sandbox-073","odes-sandbox-074","odes-sandbox-078","odes-sandbox-093","odes-sandbox-108","odes-sandbox-127","oikos-group","papierfabrik-adolf-jass","schou","schumacher-online","schunk-group","sitex","stadtmission-hd","supplier-os-org-alb-fils","supplier-os-org-alpha","supplier-os-org-augustinum","supplier-os-org-bayernland","supplier-os-org-beta","supplier-os-org-chiron","supplier-os-org-cts","supplier-os-org-einhell","supplier-os-org-klheidenheim","supplier-os-org-mueller","supplier-os-org-porta","supplier-os-org-prospitalia","supplier-os-org-stifcellmaria","supplier-os-org-thalia","theegarten-pactec","wkk-hei","xcellence"]}
+{"Metric":"ObjectSize","Action":"Queue Load","Customers":["Toennies","odes-sandbox-029","supplier-os-org-alpha"]}
+{"Metric":"ObjectSize","Action":"Script","Customers":["Toennies","odes-sandbox-051","supplier-os-org-alpha"]}
+{"Metric":"ObjectSize","Action":"User session","Customers":[]}
+{"Metric":"ObjectSize","Action":"Worker","Customers":[]}

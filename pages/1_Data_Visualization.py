@@ -1,6 +1,7 @@
 import streamlit as st
 import sqlite3
 import pandas as pd
+import altair as alt
 
 st.set_page_config(page_title="📊 Data Visualization", layout="wide")
 st.title("📊 Call Count by Customer, Time or Action")
@@ -100,6 +101,8 @@ if "metric" not in st.session_state:
     st.session_state.metric = "CallCount"
 if "group_by" not in st.session_state:
     st.session_state.group_by = "CustomerName"
+if "customer_to_highlight" not in st.session_state:
+    st.session_state.customer_to_highlight = ""
 
 apps = get_applications()
 app = st.selectbox(
@@ -150,7 +153,33 @@ if app:
         if group_by == "TimeRange":
             grouped["TimeRange"] = grouped["TimeRange"].apply(parse_date_range)
 
-        st.bar_chart(grouped.set_index(group_by)[metric], use_container_width=True)
+        # Add a column to indicate whether the customer should be highlighted
+        grouped["Highlight"] = grouped[group_by].apply(
+            lambda x: (
+                "Highlighted"
+                if x == st.session_state.customer_to_highlight
+                else "Normal"
+            )
+        )
+
+        # Create an Altair chart to highlight the selected customer
+        chart = (
+            alt.Chart(grouped)
+            .mark_bar()
+            .encode(
+                x=alt.X(group_by, title=group_by),
+                y=alt.Y(metric, title=metric),
+                color=alt.condition(
+                    alt.datum.Highlight == "Highlighted",
+                    alt.value("red"),  # Highlighted color
+                    alt.value("steelblue"),  # Default color
+                ),
+                tooltip=[group_by, metric],
+            )
+            .properties(width="container", height=400)
+        )
+
+        st.altair_chart(chart, use_container_width=True)
 
         if st.checkbox("🔍 Show raw grouped data"):
             st.dataframe(grouped)

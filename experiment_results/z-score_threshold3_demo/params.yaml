@@ -1,0 +1,4 @@
+data: demo
+hyperparameters:
+  threshold: 3
+method: z-score

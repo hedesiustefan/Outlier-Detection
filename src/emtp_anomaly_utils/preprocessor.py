@@ -52,7 +52,12 @@ def group_data_by_application(
             if application in filename:
                 file_path = os.path.join(dirpath, filename)
                 data = pd.read_json(file_path, convert_axes=False)
-                flattened_data = flatten_usage_data(data)
+                customer_name = (
+                    filename.split("CustomerId")[1]
+                    .split(application)[0]
+                    .rsplit("-", 1)[0]
+                )
+                flattened_data = flatten_usage_data(data, customer_name)
                 return application, flattened_data
         return None, None
 
@@ -77,7 +82,7 @@ def group_data_by_application(
     return output_dir
 
 
-def flatten_usage_data(usage_data):
+def flatten_usage_data(usage_data, customer_name):
     """
     Flattens the usage data into a table where each row consists of:
     - CustomerID
@@ -91,6 +96,7 @@ def flatten_usage_data(usage_data):
     rows = [
         {
             "CustomerID": customer_id,
+            "CustomerName": customer_name,
             "TimeRange": time_range,
             "Action": action,
             **metrics,

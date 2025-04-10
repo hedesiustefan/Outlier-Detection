@@ -1,75 +1,75 @@
-from abc import ABC, abstractmethod
-from typing import List, Tuple
 import numpy as np
 
 
-class OutlierDetection(ABC):
+def detect_outliers_zscore(data, threshold):
     """
-    Abstract base class for outlier detection methods.
+    Detects outliers in a dictionary of key-value pairs using Z-scores.
+    Args:
+        data (dict): A dictionary where keys are identifiers and values are numerical data.
+        threshold (float): The Z-score threshold to identify outliers (default is 3).
+    Returns:
+        dict: A dictionary containing the outliers with their corresponding keys, values, and explanations.
     """
+    if not data:
+        return {}
 
-    @abstractmethod
-    def detect_outliers(self, data: List[Tuple[str, float]]) -> List[Tuple[str, float]]:
-        """
-        Detects outliers in the given data.
+    # Extract values from the dictionary
+    values = list(data.values())
 
-        Args:
-            data (List[Tuple[str, float]]): A list of key-value pairs where the key is a string
-                                            and the value is a numeric value.
+    # Calculate mean and standard deviation
+    mean = np.mean(values)
+    std_dev = np.std(values)
 
-        Returns:
-            List[Tuple[str, float]]: A list of key-value pairs identified as outliers.
-        """
-        pass
+    if std_dev == 0:
+        return {}  # No outliers if all values are the same
+
+    # Calculate Z-scores and find outliers with explanations
+    outliers = {
+        key: (
+            value,
+            f"For a mean of {mean} and a standard deviation of {std_dev}, value {value} is an outlier because its Z-score is {abs((value - mean) / std_dev):.2f}, which exceeds the threshold of {threshold}.",
+        )
+        for key, value in data.items()
+        if abs((value - mean) / std_dev) > threshold
+    }
+
+    return outliers
 
 
-class IQRBasedOutlierDetection(OutlierDetection):
+def detect_outliers_iqr(data, multiplier):
     """
-    Outlier detection using the Interquartile Range (IQR) method.
+    Detects outliers in a dictionary of key-value pairs using the Interquartile Range (IQR) method.
+    Args:
+        data (dict): A dictionary where keys are identifiers and values are numerical data.
+        multiplier (float): The multiplier for the IQR to identify outliers (default is 1.5).
+    Returns:
+        dict: A dictionary containing the outliers with their corresponding keys, values, and explanations.
     """
+    if not data:
+        return {}
 
-    def __init__(self, multiplier: float = 1.5):
-        """
-        Initializes the IQR-based outlier detection method.
+    # Extract values from the dictionary
+    values = list(data.values())
 
-        Args:
-            multiplier (float): The multiplier for the IQR to define the outlier range (default is 1.5).
-        """
-        self.multiplier = multiplier
+    # Calculate Q1 (25th percentile) and Q3 (75th percentile)
+    q1 = np.percentile(values, 25)
+    q3 = np.percentile(values, 75)
 
-    def detect_outliers(self, data: List[Tuple[str, float]]) -> List[Tuple[str, float]]:
-        """
-        Detects outliers using the IQR method.
+    # Calculate IQR
+    iqr = q3 - q1
 
-        Args:
-            data (List[Tuple[str, float]]): A list of key-value pairs where the key is a string
-                                            and the value is a numeric value.
+    # Define lower and upper bounds
+    lower_bound = q1 - multiplier * iqr
+    upper_bound = q3 + multiplier * iqr
 
-        Returns:
-            List[Tuple[str, float]]: A list of key-value pairs identified as outliers.
-        """
-        if len(data) < 2:
-            return []  # Not enough data to determine outliers
+    # Find outliers with explanations
+    outliers = {
+        key: (
+            value,
+            f"For Q1 = {q1}, Q3 = {q3}, and IQR = {iqr}, value {value} is an outlier because it is {'below' if value < lower_bound else 'above'} the bounds [{lower_bound}, {upper_bound}].",
+        )
+        for key, value in data.items()
+        if value < lower_bound or value > upper_bound
+    }
 
-        # Extract values from the data
-        values = np.array([value for _, value in data])
-
-        # Calculate Q1 (25th percentile) and Q3 (75th percentile)
-        q1 = np.percentile(values, 25)
-        q3 = np.percentile(values, 75)
-
-        # Calculate the IQR
-        iqr = q3 - q1
-
-        # Define the lower and upper bounds for outliers
-        lower_bound = q1 - self.multiplier * iqr
-        upper_bound = q3 + self.multiplier * iqr
-
-        # Identify outliers
-        outliers = [
-            (str(int(key)), value)
-            for key, value in data
-            if value < lower_bound or value > upper_bound
-        ]
-
-        return outliers
+    return outliers

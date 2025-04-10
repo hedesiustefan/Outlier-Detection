@@ -3,18 +3,23 @@ import sqlite3
 import pandas as pd
 
 st.set_page_config(page_title="📊 Data Visualization", layout="wide")
-st.title("📊 Call Count by Customer, Time or Action")
+st.title("📊 Data Visualization")
 
 DB_PATH = "db/app_data.db"
 
 # ------------------ CACHED HELPERS ------------------
 
+
 @st.cache_data
 def get_applications():
     conn = sqlite3.connect(DB_PATH)
-    df = pd.read_sql("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%';", conn)
+    df = pd.read_sql(
+        "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%';",
+        conn,
+    )
     conn.close()
     return sorted(df["name"].tolist())
+
 
 @st.cache_data
 def get_customers(app):
@@ -23,15 +28,21 @@ def get_customers(app):
     conn.close()
     return sorted(df["CustomerName"].dropna().tolist())
 
+
 @st.cache_data
 def get_actions(app, customer=None):
     conn = sqlite3.connect(DB_PATH)
     if customer and customer != "All":
-        df = pd.read_sql(f"SELECT DISTINCT Action FROM `{app}` WHERE CustomerName = ?", conn, params=(customer,))
+        df = pd.read_sql(
+            f"SELECT DISTINCT Action FROM `{app}` WHERE CustomerName = ?",
+            conn,
+            params=(customer,),
+        )
     else:
         df = pd.read_sql(f"SELECT DISTINCT Action FROM `{app}`", conn)
     conn.close()
     return sorted(df["Action"].dropna().tolist())
+
 
 @st.cache_data
 def load_filtered_data(app, customer=None, action=None):
@@ -47,6 +58,7 @@ def load_filtered_data(app, customer=None, action=None):
     df = pd.read_sql(query, conn, params=params)
     conn.close()
     return df
+
 
 @st.cache_data
 def load_grouped_data(app, metric, group_by, customer=None, action=None):
@@ -64,6 +76,7 @@ def load_grouped_data(app, metric, group_by, customer=None, action=None):
     conn.close()
     return df.rename(columns={"metric_sum": metric})
 
+
 def parse_date_range(date_range):
     try:
         start_ms, end_ms = map(int, date_range.split("-"))
@@ -73,22 +86,58 @@ def parse_date_range(date_range):
     except:
         return date_range
 
+
 # ------------------ UI ------------------
 
+# Initialize session state for selectbox defaults
+if "application" not in st.session_state:
+    st.session_state.application = ""
+if "customer" not in st.session_state:
+    st.session_state.customer = "All"
+if "action" not in st.session_state:
+    st.session_state.action = "All"
+if "metric" not in st.session_state:
+    st.session_state.metric = "CallCount"
+if "group_by" not in st.session_state:
+    st.session_state.group_by = "CustomerName"
+
 apps = get_applications()
-app = st.selectbox("📦 Select Application", [""] + apps)
+app = st.selectbox(
+    "📦 Select Application",
+    [""] + apps,
+    index=([""] + apps).index(st.session_state.application),
+)
 
 if app:
+    st.session_state.application = app  # Update session state
     customers = get_customers(app)
-    customer = st.selectbox("👤 Select Customer", ["All"] + customers)
+    customer = st.selectbox(
+        "👤 Select Customer",
+        ["All"] + customers,
+        index=(["All"] + customers).index(st.session_state.customer),
+    )
+    st.session_state.customer = customer  # Update session state
 
     actions = get_actions(app, customer)
-    action = st.selectbox("⚙️ Select Action", ["All"] + actions)
+    action = st.selectbox(
+        "⚙️ Select Action",
+        ["All"] + actions,
+        index=(["All"] + actions).index(st.session_state.action),
+    )
+    st.session_state.action = action  # Update session state
 
     metrics = ["CallCount", "ExecutionTime", "ObjectCount", "ObjectSize"]
-    metric = st.selectbox("📐 Select Metric", metrics)
+    metric = st.selectbox(
+        "📐 Select Metric", metrics, index=metrics.index(st.session_state.metric)
+    )
+    st.session_state.metric = metric  # Update session state
 
-    group_by = st.selectbox("🧩 Group By", ["CustomerName", "TimeRange"])
+    group_by = st.selectbox(
+        "🧩 Group By",
+        ["CustomerName", "TimeRange"],
+        index=["CustomerName", "TimeRange"].index(st.session_state.group_by),
+    )
+    st.session_state.group_by = group_by  # Update session state
 
     with st.spinner("Loading data..."):
         if group_by in ["CustomerName", "TimeRange"]:

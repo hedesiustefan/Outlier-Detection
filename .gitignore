@@ -1,2 +1,3 @@
-# ignore db/app_data.db 
 db/*.db
+.env
+__pycache__/

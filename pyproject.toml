@@ -14,6 +14,7 @@ dependencies = [
     "emtp-anomaly-utils @ ./src",
     "matplotlib (>=3.10.1,<4.0.0)",
     "pyyaml (>=6.0.2,<7.0.0)",
+    "scikit-learn (>=1.6.1,<2.0.0)",
 ]
 
 

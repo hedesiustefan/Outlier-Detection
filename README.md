@@ -28,5 +28,8 @@ Repository for exploring data and experimenting with models and approaches. Feel
   ```
   /data/customer_usage_data/all_jsonfiles
   ```
-
+- To create the .csv file structure which makes it easier to work with pandas, run
+  ```sh
+  make run-preprocessor
+  ```
 ---

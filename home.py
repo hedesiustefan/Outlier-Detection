@@ -81,6 +81,7 @@ st.set_page_config(
 
 st.title("📊 EMTP Osapiens Outlier Detection ")
 st.header("Use The Sidebar To Navigate")
+
 # Upload JSON file
 st.subheader("📥 Import Customer Usage JSON")
 uploaded_file = st.file_uploader("Upload JSON File", type="json")

@@ -80,7 +80,23 @@ st.set_page_config(
 )
 
 st.title("🕵🍃 EMTP Osapiens Outlier Detection 🇷🇴🇩🇪")
-st.header("Use The Sidebar To Navigate")
+
+st.markdown("""
+### 📄 Page Overview
+
+- **📊 Data Visualization**  
+  Visualize the usage data, grouped either by **Customers** or by **Time Range**.
+
+- **🔎 Outlier Detection**  
+  Detect outliers using **Z-Score** or **IQR** methods.
+
+- **🔬 Deep Analysis**  
+  Dive deeper into the data with extended statistics and a more detailed view of outlier detection results.
+
+- **📖 Data Description**  
+  Find explanations for the technical terms used in the usage data.
+""")
+
 
 # Upload JSON file
 st.subheader("📥 Import Customer Usage JSON")

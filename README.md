@@ -1,5 +1,14 @@
-# emtp-streamlit
+# 🕵🍃 EMTP Osapiens Outlier Detection 🇷🇴🇩🇪
 This is the EMTP Streamlit App to visualize the outlier detection.
+
+## Project Setup
+
+After cloning the project install the dependencies with:
+
+```bash
+poetry install
+```
+
 
 ## Important Note: Working Without Git LFS
 
@@ -16,9 +25,9 @@ This repository uses Git LFS (Large File Storage) to manage large files. If you 
 git lfs clone <repository-url>
 ```
 
-### Set Up the Database
+## Set Up the Database
 
-To set up the database, run the `data_to_db.py` script by executing the following command in your terminal:
+To set up the database, create a folder `db` in the repository and run the `data_to_db.py` script by executing the following command in your terminal:
 
 ```bash
 python data_to_db.py

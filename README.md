@@ -33,3 +33,11 @@ To set up the database, create a folder `db` in the repository and run the `data
 python data_to_db.py
 ```
 After executing this command, a SQLite database will be created containing the necessary data.
+
+## Run the streamlit app
+
+After installing the dependencies, setting up Git LFS and the database run:
+
+```bash
+streamlit run Home.py
+```

@@ -104,44 +104,48 @@ if "group_by" not in st.session_state:
 if "customer_to_highlight" not in st.session_state:
     st.session_state.customer_to_highlight = ""
 
-apps = get_applications()
-app = st.selectbox(
-    "📦 Select Application",
-    [""] + apps,
-    index=([""] + apps).index(st.session_state.application),
-)
+with st.sidebar:
+    st.sidebar.header("Data Filters")
+    
+    apps = get_applications()
+    app = st.selectbox(
+        "📦 Select Application",
+        [""] + apps,
+        index=([""] + apps).index(st.session_state.application),
+    )
+
+    if app:
+        st.session_state.application = app  # Update session state
+        customers = get_customers(app)
+        customer = st.selectbox(
+            "👤 Select Customer",
+            ["All"] + customers,
+            index=(["All"] + customers).index(st.session_state.customer),
+        )
+        st.session_state.customer = customer  # Update session state
+
+        actions = get_actions(app, customer)
+        action = st.selectbox(
+            "⚙️ Select Action",
+            ["All"] + actions,
+            index=(["All"] + actions).index(st.session_state.action),
+        )
+        st.session_state.action = action  # Update session state
+
+        metrics = ["CallCount", "ExecutionTime", "ObjectCount", "ObjectSize"]
+        metric = st.selectbox(
+            "📐 Select Metric", metrics, index=metrics.index(st.session_state.metric)
+        )
+        st.session_state.metric = metric  # Update session state
+
+        group_by = st.selectbox(
+            "🧩 Group By",
+            ["CustomerName", "TimeRange"],
+            index=["CustomerName", "TimeRange"].index(st.session_state.group_by),
+        )
+        st.session_state.group_by = group_by  # Update session state
 
 if app:
-    st.session_state.application = app  # Update session state
-    customers = get_customers(app)
-    customer = st.selectbox(
-        "👤 Select Customer",
-        ["All"] + customers,
-        index=(["All"] + customers).index(st.session_state.customer),
-    )
-    st.session_state.customer = customer  # Update session state
-
-    actions = get_actions(app, customer)
-    action = st.selectbox(
-        "⚙️ Select Action",
-        ["All"] + actions,
-        index=(["All"] + actions).index(st.session_state.action),
-    )
-    st.session_state.action = action  # Update session state
-
-    metrics = ["CallCount", "ExecutionTime", "ObjectCount", "ObjectSize"]
-    metric = st.selectbox(
-        "📐 Select Metric", metrics, index=metrics.index(st.session_state.metric)
-    )
-    st.session_state.metric = metric  # Update session state
-
-    group_by = st.selectbox(
-        "🧩 Group By",
-        ["CustomerName", "TimeRange"],
-        index=["CustomerName", "TimeRange"].index(st.session_state.group_by),
-    )
-    st.session_state.group_by = group_by  # Update session state
-
     with st.spinner("Loading data..."):
         if group_by in ["CustomerName", "TimeRange"]:
             grouped = load_grouped_data(app, metric, group_by, customer, action)

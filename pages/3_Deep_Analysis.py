@@ -7,9 +7,9 @@ import seaborn as sns
 from scipy.stats import norm
 import plotly.express as px
 
+st.set_page_config(page_title="🔬 Deep Analysis", layout="wide")
 st.write("""
 # 🔬 Deep Analysis
-Visualize and analyze statistics about customer activity metrics and outliers.
 """)
 
 # Path to your SQLite database
@@ -68,6 +68,7 @@ def extract_start_time(time_range_str):
     except:
         return pd.NaT
 
+# ------------------ SIDEBAR FILTERS ------------------
 st.sidebar.header("Data Filters")
 
 applications = get_application_names()
@@ -114,59 +115,62 @@ if selected_app:
                     st.info(f"Outliers = values outside {mu:.2f} ± {z_score:.2f} × {sigma:.2f} ({confidence_percent}% CI)")
                     st.write(f"📌 Outliers detected: {outliers.sum()}")
 
-                # --- HISTOGRAM ---
-                fig, ax = plt.subplots(figsize=(10, 6))
-                sns.histplot(metric_data, kde=True, ax=ax, label="Data Distribution")
-                ax.set_yscale(scale_option)
-
-                x = np.linspace(metric_data.min(), metric_data.max(), 100)
-                y = (1 / (np.sqrt(2 * np.pi) * sigma)) * np.exp(-0.5 * ((x - mu) / sigma) ** 2)
-                y_scaled = y * len(metric_data) * (metric_data.max() - metric_data.min()) / 10
-                ax.plot(x, y_scaled, 'r--', linewidth=2, label="Normal Dist.")
-
-                if apply_outlier_detection:
-                    ax.axvline(lower_bound, color='red', linestyle='--', label='Lower Bound')
-                    ax.axvline(upper_bound, color='red', linestyle='--', label='Upper Bound')
-
-                ax.set_title(f"Distribution of {selected_metric}")
-                ax.set_xlabel(selected_metric)
-                ax.set_ylabel(f"Frequency ({scale_option} scale)")
-                ax.legend()
-                st.pyplot(fig)
-
-                # --- TIME SERIES ---
-                st.subheader("Metric Over Time")
                 df["Date"] = df["TimeRange"].apply(extract_start_time)
                 time_df = df.dropna(subset=["Date", selected_metric])
                 time_df = time_df.sort_values(by="Date")
 
-                if apply_outlier_detection:
-                    time_df["Outlier"] = (time_df[selected_metric] < lower_bound) | (time_df[selected_metric] > upper_bound)
-                    fig_outlier = px.scatter(
-                        time_df,
-                        x="Date",
-                        y=selected_metric,
-                        color="Outlier",
-                        symbol="Outlier",
-                        color_discrete_map={True: "red", False: "blue"},
-                        symbol_map={True: "x", False: "circle"},
-                        hover_data=["CustomerName", "Action"],
-                        title=f"{selected_metric} Over Time (Outliers Highlighted)",
-                        labels={"Outlier": "Is Outlier", selected_metric: selected_metric, "Date": "Date"}
-                    )
-                    fig_outlier.update_layout(
-                        legend_title_text="Legend",
-                        legend=dict(itemsizing='constant', orientation="v", x=1.02, xanchor="left")
-                    )
-                    st.plotly_chart(fig_outlier, use_container_width=True)
-                else:
-                    fig2, ax2 = plt.subplots(figsize=(10, 5))
-                    sns.lineplot(data=time_df, x="Date", y=selected_metric, ax=ax2, ci=95, label="Metric Value")
-                    ax2.set_title(f"{selected_metric} Over Time")
-                    ax2.set_xlabel("Date")
-                    ax2.set_ylabel(selected_metric)
-                    ax2.legend()
-                    st.pyplot(fig2)
+                col1, col2 = st.columns(2)
+
+                with col1:
+                    st.subheader("Distribution")
+                    fig, ax = plt.subplots(figsize=(6, 4))
+                    sns.histplot(metric_data, kde=True, ax=ax, label="Data Distribution")
+                    ax.set_yscale(scale_option)
+
+                    x = np.linspace(metric_data.min(), metric_data.max(), 100)
+                    y = (1 / (np.sqrt(2 * np.pi) * sigma)) * np.exp(-0.5 * ((x - mu) / sigma) ** 2)
+                    y_scaled = y * len(metric_data) * (metric_data.max() - metric_data.min()) / 10
+                    ax.plot(x, y_scaled, 'r--', linewidth=2, label="Normal Dist.")
+
+                    if apply_outlier_detection:
+                        ax.axvline(lower_bound, color='red', linestyle='--', label='Lower Bound')
+                        ax.axvline(upper_bound, color='red', linestyle='--', label='Upper Bound')
+
+                    ax.set_title(f"Distribution of {selected_metric}")
+                    ax.set_xlabel(selected_metric)
+                    ax.set_ylabel(f'Frequency ({scale_option} scale)')
+                    ax.legend()
+                    st.pyplot(fig)
+
+                with col2:
+                    st.subheader("Metric Over Time")
+                    if apply_outlier_detection:
+                        time_df["Outlier"] = (time_df[selected_metric] < lower_bound) | (time_df[selected_metric] > upper_bound)
+                        fig_outlier = px.scatter(
+                            time_df,
+                            x="Date",
+                            y=selected_metric,
+                            color="Outlier",
+                            symbol="Outlier",
+                            color_discrete_map={True: "red", False: "blue"},
+                            symbol_map={True: "x", False: "circle"},
+                            hover_data=["CustomerName", "Action"],
+                            title=f"{selected_metric} Over Time (Outliers Highlighted)",
+                            labels={"Outlier": "Is Outlier", selected_metric: selected_metric, "Date": "Date"}
+                        )
+                        fig_outlier.update_layout(
+                            legend_title_text="Legend",
+                            legend=dict(itemsizing='constant', orientation="v", x=1.02, xanchor="left")
+                        )
+                        st.plotly_chart(fig_outlier, use_container_width=True)
+                    else:
+                        fig2, ax2 = plt.subplots(figsize=(6, 4))
+                        sns.lineplot(data=time_df, x="Date", y=selected_metric, ax=ax2, ci=95, label="Metric Value")
+                        ax2.set_title(f"{selected_metric} Over Time")
+                        ax2.set_xlabel("Date")
+                        ax2.set_ylabel(selected_metric)
+                        ax2.legend()
+                        st.pyplot(fig2)
 
                 if st.checkbox("Show raw data"):
                     st.dataframe(df)

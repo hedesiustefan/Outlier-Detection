@@ -79,7 +79,7 @@ st.set_page_config(
     layout="wide"
 )
 
-st.title("📊 EMTP Osapiens Outlier Detection ")
+st.title("🕵🍃 EMTP Osapiens Outlier Detection 🇷🇴🇩🇪")
 st.header("Use The Sidebar To Navigate")
 
 # Upload JSON file

@@ -1,18 +1,18 @@
 import streamlit as st
 import sqlite3
-from src.openai_utils import query
-import os
 import pandas as pd
+import os
+from src.openai_utils import query
 from src.constants import ACTIONS_LIST, METRICS_LIST, APPLICATIONS_LIST
 from src.outlier_detection_methods import (
     detect_outliers_zscore,
     detect_outliers_iqr,
 )
 
-st.title("Outlier Detection")
+st.set_page_config(page_title="🔎 Outlier Detection")
+st.title("🔎 Outlier Detection")
 
 DB_PATH = "db/app_data.db"
-
 
 @st.cache_data
 def get_applications():
@@ -23,7 +23,6 @@ def get_applications():
     )
     conn.close()
     return sorted(df["name"].tolist())
-
 
 OUTLIER_DETECTION_METHODS = {
     "z-score": detect_outliers_zscore,
@@ -36,20 +35,24 @@ apps = get_applications()
 if "application" not in st.session_state:
     st.session_state.application = "carbon-border-adjustment-mechanism"
 
+# ------------------ SIDEBAR FILTERS ------------------
+st.sidebar.header("Data Filters")
+
+# Select application
 default_app = (
     st.session_state.application
     if st.session_state.application in apps
     else "carbon-border-adjustment-mechanism"
 )
 
-app = st.selectbox(
+app = st.sidebar.selectbox(
     "📦 Select Application",
     [""] + apps,
     index=([""] + apps).index(default_app),
 )
 
-# Add a selection field for the outlier detection method
-selected_method = st.selectbox(
+# Select method
+selected_method = st.sidebar.selectbox(
     "🔍 Select Outlier Detection Method",
     list(OUTLIER_DETECTION_METHODS.keys()),
     index=0,  # Default to the first method
@@ -58,12 +61,12 @@ selected_method = st.selectbox(
 # Dynamically display hyperparameter fields based on the selected method
 hyperparameters = {}
 if selected_method == "z-score":
-    threshold = st.number_input(
+    threshold = st.sidebar.number_input(
         "Threshold (z-score)", min_value=0.0, value=3.0, step=0.5
     )
     hyperparameters["threshold"] = threshold
 elif selected_method == "iqr":
-    multiplier = st.number_input(
+    multiplier = st.sidebar.number_input(
         "Multiplier (Interquartile Range)",
         min_value=0.0,
         value=3.0,
@@ -71,13 +74,13 @@ elif selected_method == "iqr":
     )
     hyperparameters["multiplier"] = multiplier
 
+# ------------------ OUTLIER DETECTION ------------------
 
 def detect_outliers(params):
     method = params["method"]
     hyperparameters = params["hyperparameters"]
 
     customer_outliers = []
-
     data_dir = "data/stats"
 
     stats = pd.read_csv(os.path.join(data_dir, f"{app}.csv"))
@@ -91,12 +94,10 @@ def detect_outliers(params):
                 "mean"
             ].to_dict()
 
-            # Select the appropriate outlier detection function
             detection_function = OUTLIER_DETECTION_METHODS.get(method)
             if not detection_function:
                 raise ValueError(f"Unsupported method: {method}")
 
-            # Call the selected function with the appropriate hyperparameters
             detected_outliers = detection_function(
                 customer_mean_dict, **hyperparameters
             )
@@ -113,8 +114,6 @@ def detect_outliers(params):
             )
 
     customer_outliers_df = pd.DataFrame(customer_outliers)
-
-    # Save grouped by customer
     exploded_df = customer_outliers_df.explode("Customers")
     exploded_df = exploded_df.rename(columns={"Customers": "CustomerName"})
     grouped_df = (
@@ -124,7 +123,6 @@ def detect_outliers(params):
     )
 
     return grouped_df
-
 
 params = {
     "method": selected_method,
@@ -138,26 +136,23 @@ grouped_outliers["Metric_Action_Count"] = grouped_outliers[
     "Metric and Action causing Outlier"
 ].apply(len)
 
-# Sort the customers by the number of metric_action pairs in descending order
 grouped_outliers = grouped_outliers.sort_values(
     by="Metric_Action_Count", ascending=False
 )
 
 st.subheader("Customer Outliers")
 
-# Display outliers with collapsible sections for each customer
 for _, row in grouped_outliers.iterrows():
     customer_name = row["CustomerName"]
     metrics_actions = row["Metric and Action causing Outlier"]
     metric_action_count = len(metrics_actions)
 
-    # Create a collapsible section for each customer, showing the count in brackets
     with st.expander(f"{customer_name} ({metric_action_count})"):
-        num_columns = 3  # Adjust the number of columns as needed
+        num_columns = 3
         columns = st.columns(num_columns)
 
         for idx, (metric, action) in enumerate(metrics_actions):
-            col = columns[idx % num_columns]  # Cycle through columns
+            col = columns[idx % num_columns]
             with col:
                 if st.button(
                     f"{metric} - {action}", key=f"{customer_name}_{metric}_{action}"

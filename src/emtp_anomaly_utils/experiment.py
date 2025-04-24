@@ -6,11 +6,13 @@ from emtp_anomaly_utils.constants import ACTIONS_LIST, METRICS_LIST, APPLICATION
 from emtp_anomaly_utils.outlier_detection_methods import (
     detect_outliers_zscore,
     detect_outliers_iqr,
+    detect_outliers_centroid_distance,
 )
 
 OUTLIER_DETECTION_METHODS = {
     "z-score": detect_outliers_zscore,
     "iqr": detect_outliers_iqr,
+    "centroid": detect_outliers_centroid_distance,
 }
 
 

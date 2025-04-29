@@ -2,6 +2,8 @@ import numpy as np
 from sklearn.cluster import KMeans
 from sklearn.discriminant_analysis import StandardScaler
 from scipy.spatial.distance import cdist
+from sklearn.ensemble import IsolationForest
+from sklearn.svm import OneClassSVM
 
 
 def detect_outliers_zscore(data, threshold):
@@ -136,3 +138,85 @@ def detect_outliers_centroid_distance(data, n_clusters=3):
             outlier_customers[customer_name] = (value, explanation)
 
     return outlier_customers
+
+
+def detect_outliers_isolation_forest(data, contamination=0.1, random_state=42):
+    """
+    Detects outliers in a dictionary of key-value pairs using the Isolation Forest method.
+    Args:
+        data (dict): A dictionary where keys are identifiers and values are numerical data.
+        contamination (float): The proportion of outliers in the data set (used by Isolation Forest).
+        random_state (int): Random seed for reproducibility.
+    Returns:
+        dict: A dictionary containing the outliers with their corresponding keys, values, and explanations.
+    """
+    if not data:
+        return {}
+
+    client_names = list(data.keys())
+    values = np.array(list(data.values())).reshape(-1, 1)
+
+    # Standardize the values
+    scaler = StandardScaler()
+    scaled_values = scaler.fit_transform(values)
+
+    # Fit the Isolation Forest
+    iso_forest = IsolationForest(contamination=contamination, random_state=random_state)
+    preds = iso_forest.fit_predict(scaled_values)
+    scores = iso_forest.decision_function(scaled_values)
+
+    # Collect outliers and create explanations
+    outliers = {}
+    for i, pred in enumerate(preds):
+        if pred == -1:  # -1 means outlier
+            customer = client_names[i]
+            value = values[i][0]
+            score = scores[i]
+            explanation = (
+                f"Customer '{customer}' with value {value} was flagged as an outlier by Isolation Forest "
+                f"(anomaly score: {score:.4f}, contamination: {contamination})."
+            )
+            outliers[customer] = (value, explanation)
+
+    return outliers
+
+def detect_outliers_svm(data, nu=0.1, kernel="rbf", gamma="scale"):
+    """
+    Detects outliers in a dictionary of key-value pairs using One-Class SVM.
+    Args:
+        data (dict): A dictionary where keys are identifiers and values are numerical data.
+        nu (float): An upper bound on the fraction of training errors and a lower bound of the fraction of support vectors.
+        kernel (str): Specifies the kernel type to be used in the algorithm.
+        gamma (str or float): Kernel coefficient.
+    Returns:
+        dict: A dictionary containing the outliers with their corresponding keys, values, and explanations.
+    """
+    if not data:
+        return {}
+
+    client_names = list(data.keys())
+    values = np.array(list(data.values())).reshape(-1, 1)
+
+    # Standardize the values
+    scaler = StandardScaler()
+    scaled_values = scaler.fit_transform(values)
+
+    # Fit One-Class SVM
+    svm = OneClassSVM(nu=nu, kernel=kernel, gamma=gamma)
+    preds = svm.fit_predict(scaled_values)
+    scores = svm.decision_function(scaled_values)
+
+    # Collect outliers and create explanations
+    outliers = {}
+    for i, pred in enumerate(preds):
+        if pred == -1:  # -1 indicates an outlier
+            customer = client_names[i]
+            value = values[i][0]
+            score = scores[i]
+            explanation = (
+                f"Customer '{customer}' with value {value} was detected as an outlier by One-Class SVM "
+                f"(anomaly score: {score:.4f}, nu: {nu}, kernel: '{kernel}', gamma: {gamma})."
+            )
+            outliers[customer] = (value, explanation)
+
+    return outliers

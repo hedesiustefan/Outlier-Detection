@@ -7,12 +7,16 @@ from emtp_anomaly_utils.outlier_detection_methods import (
     detect_outliers_zscore,
     detect_outliers_iqr,
     detect_outliers_centroid_distance,
+    detect_outliers_isolation_forest,
+    detect_outliers_svm,
 )
 
 OUTLIER_DETECTION_METHODS = {
     "z-score": detect_outliers_zscore,
     "iqr": detect_outliers_iqr,
     "centroid": detect_outliers_centroid_distance,
+    "isolation_forest": detect_outliers_isolation_forest,
+    "svm": detect_outliers_svm,
 }
 
 

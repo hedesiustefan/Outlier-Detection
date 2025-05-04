@@ -38,9 +38,6 @@ def run_experiment(
 
     Args:
         experiment_params (dict): Dictionary containing method, hyperparameters, and data type.
-        applications_list (list): List of applications to process.
-        metrics_list (list): List of metrics to process.
-        actions_list (list): List of actions to process.
         data_dir (str): Path to the directory containing input data.
         output_base_dir (str): Path to the base directory for saving results.
 

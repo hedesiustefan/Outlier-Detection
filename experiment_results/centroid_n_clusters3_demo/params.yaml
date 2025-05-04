@@ -1,0 +1,4 @@
+data: demo
+hyperparameters:
+  n_clusters: 3
+method: centroid

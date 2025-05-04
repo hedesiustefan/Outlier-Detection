@@ -180,6 +180,7 @@ def detect_outliers_isolation_forest(data, contamination=0.1, random_state=42):
 
     return outliers
 
+
 def detect_outliers_svm(data, nu=0.1, kernel="rbf", gamma="scale"):
     """
     Detects outliers in a dictionary of key-value pairs using One-Class SVM.

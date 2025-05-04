@@ -1,0 +1,6 @@
+data: demo
+hyperparameters:
+  gamma: scale
+  kernel: rbf
+  nu: 0.1
+method: svm

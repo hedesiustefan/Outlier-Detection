@@ -1,0 +1,1904 @@
+{"Metric":"CallCount","Action":"Application Edit","Customers":["buerkle","dbk-group","dcregensburg","de-rijke","duyvenvoorde","ebero-fab","einhell","emco-group","internaltesting","isolite","landewyck","mediclean","peek-und-cloppenburg","schunk-group","seg-automotive","sihl-gmbh","sitex","ukmannheim"]}
+{"Metric":"CallCount","Action":"BO Create","Customers":["apogepha","augustinum","bayernland","buerkle","bzn-online","cts","dcregensburg","diakoneo","einhell","engelmann-sensor","greatstar-europe","hephata-mg","internaltesting","josefs-gesellschaft","kayser-automotive","klinikheidenheim","lohmann-gmbh","papierfabrik-adolf-jass","peek-und-cloppenburg","schou","schunk-group","schwoererhaus","tecAlliance","wkk-hei"]}
+{"Metric":"CallCount","Action":"BO Delete","Customers":["apogepha","augustinum","bayernland","buerkle","bzn-online","caritasverband-fdd-speyer","cts","dbk-group","egger","einhell","engelmann-sensor","hagebau","hohenstein-laboratories","johanniter","klinikheidenheim","mobil-isc","peek-und-cloppenburg","sah-eschweiler","schou","schunk-group","schwoererhaus","sitex"]}
+{"Metric":"CallCount","Action":"Blob Create","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"CallCount","Action":"Email Create","Customers":[]}
+{"Metric":"CallCount","Action":"IntegrationIn","Customers":["apogepha","augustinum","buerkle","bzn-online","caritasverband-fdd-speyer","dbk-group","einhell","engelmann-sensor","hephata-mg","hohenstein-laboratories","internaltesting","johanniter","josefs-gesellschaft","kayser-automotive","klinikheidenheim","lohmann-gmbh","mobil-isc","mueller","peek-und-cloppenburg","schou","schunk-group","schwoererhaus","sitex","toennies"]}
+{"Metric":"CallCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"CallCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"CallCount","Action":"Monitoring","Customers":[]}
+{"Metric":"CallCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Create","Customers":["augustinum","buerkle","bzn-online","caritasverband-fdd-speyer","cts","dbk-group","einhell","elisabeth-vinzenz-verbund","engelmann-sensor","hagebau","hephata-mg","hohenstein-laboratories","johanniter","josefs-gesellschaft","klinikheidenheim","lohmann-gmbh","peek-und-cloppenburg","sah-eschweiler","schou","schunk-group","schwoererhaus","sitex","toennies"]}
+{"Metric":"CallCount","Action":"Queue Load","Customers":["dcregensburg","diakovere","einhell","schunk-group"]}
+{"Metric":"CallCount","Action":"Script","Customers":["bad-oeynhausen","boonfoodgroup","buzil","dlg","dvdb","einhell","elisabeth-vinzenz-verbund","fishbull","gabor-shoes-ag","globus-handelshof","internaltesting","jan-zandbergen","josefs-gesellschaft","meemaken","peek-und-cloppenburg","pflegebutler","sah-eschweiler","schumacher-online","schunk-group","sitex","slk-kliniken","stadtwerke-erfurt","toennies","wasgau"]}
+{"Metric":"CallCount","Action":"User session","Customers":["augustinum","buerkle","bzn-online","caritasverband-fdd-speyer","cts","dbk-group","de-rijke","diakonie-wmsn","duyvenvoorde","ebero-fab","einhell","globus-handelshof","internaltesting","josefs-gesellschaft","landewyck","mediclean","mueller","papierfabrik-adolf-jass","peek-und-cloppenburg","schunk-group","seg-automotive","sihl-gmbh","sitex","ukmannheim"]}
+{"Metric":"CallCount","Action":"Worker","Customers":["bad-oeynhausen","bettybarclaygroup","buzil","contilia-gmbh","cts","dlg","drk-kliniken-berlin","dvdb","fishbull","gabor-shoes-ag","guehring","hospitalverbund-hellweg","indcresa","internaltesting","jan-zandbergen","mediclin","mueller","peek-und-cloppenburg","rauch-moebelwerke","schunk-group","slk-kliniken","ugm","vinzenz","wasgau"]}
+{"Metric":"ExecutionTime","Action":"Application Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Create","Customers":["augustinum","autodoc","bayernland","buerkle","bzn-online","cts","dbk-group","einhell","elisabeth-vinzenz-verbund","engelmann-sensor","hephata-mg","hohenstein-laboratories","johanniter","josefs-gesellschaft","kayser-automotive","klinikheidenheim","mobil-isc","mueller","peek-und-cloppenburg","schou","schunk-group","sitex","toennies","wkk-hei"]}
+{"Metric":"ExecutionTime","Action":"BO Delete","Customers":["apogepha","augustinum","bayernland","buerkle","bzn-online","caritasverband-fdd-speyer","cts","dbk-group","egger","einhell","engelmann-sensor","hagebau","hohenstein-laboratories","johanniter","klinikheidenheim","mobil-isc","peek-und-cloppenburg","sah-eschweiler","schou","schunk-group","schwoererhaus","sitex"]}
+{"Metric":"ExecutionTime","Action":"Blob Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Customer Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Email Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"IntegrationIn","Customers":["augustinum","buerkle","bzn-online","caritasverband-fdd-speyer","cts","dbk-group","einhell","engelmann-sensor","globus-handelshof","hagebau","hephata-mg","hohenstein-laboratories","internaltesting","johanniter","josefs-gesellschaft","kayser-automotive","lohmann-gmbh","mobil-isc","peek-und-cloppenburg","schou","schunk-group","schwoererhaus","sitex","wkk-hei"]}
+{"Metric":"ExecutionTime","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Monitoring","Customers":["augustinum","autodoc","bayernland","buerkle","bw-bekleidungsmanagement","bzn-online","cts","dbk-group","einhell","engelmann-sensor","greatstar-europe","hephata-mg","hohenstein-laboratories","internaltesting","johanniter","josefs-gesellschaft","kayser-automotive","lohmann-gmbh","peek-und-cloppenburg","schou","schunk-group","schwoererhaus","sitex","tecAlliance"]}
+{"Metric":"ExecutionTime","Action":"Portal Execution","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Load","Customers":["diakovere","einhell","schunk-group"]}
+{"Metric":"ExecutionTime","Action":"Script","Customers":["augustinum","autodoc","bayernland","buerkle","bzn-online","cts","dbk-group","einhell","elisabeth-vinzenz-verbund","engelmann-sensor","hephata-mg","hohenstein-laboratories","internaltesting","johanniter","josefs-gesellschaft","kayser-automotive","mobil-isc","mueller","papierfabrik-adolf-jass","peek-und-cloppenburg","schou","schunk-group","sitex","toennies"]}
+{"Metric":"ExecutionTime","Action":"User session","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Worker","Customers":["augustinum","bayernland","buerkle","bzn-online","cts","dbk-group","einhell","elisabeth-vinzenz-verbund","engelmann-sensor","hephata-mg","hohenstein-laboratories","internaltesting","johanniter","josefs-gesellschaft","kayser-automotive","mediclin","mueller","peek-und-cloppenburg","schou","schunk-group","sitex","toennies","ugm","wasgau"]}
+{"Metric":"ObjectCount","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Create","Customers":["apogepha","augustinum","bayernland","buerkle","bzn-online","caritasverband-fdd-speyer","cts","dbk-group","egger","einhell","engelmann-sensor","hagebau","hohenstein-laboratories","johanniter","klinikheidenheim","mobil-isc","peek-und-cloppenburg","sah-eschweiler","schou","schunk-group","schwoererhaus","sitex"]}
+{"Metric":"ObjectCount","Action":"BO Delete","Customers":["apogepha","augustinum","bayernland","buerkle","bzn-online","caritasverband-fdd-speyer","cts","dbk-group","egger","einhell","engelmann-sensor","hagebau","hohenstein-laboratories","johanniter","klinikheidenheim","mobil-isc","peek-und-cloppenburg","sah-eschweiler","schou","schunk-group","schwoererhaus","sitex"]}
+{"Metric":"ObjectCount","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectCount","Action":"Monitoring","Customers":["apogepha","bayernland","buerkle","bzn-online","cts","dbk-group","dcregensburg","diakoneo","einhell","greatstar-europe","hephata-mg","internaltesting","josefs-gesellschaft","kayser-automotive","lohmann-gmbh","mobil-isc","papierfabrik-adolf-jass","peek-und-cloppenburg","schou","schunk-group","schwoererhaus","sitex","tecAlliance","toennies"]}
+{"Metric":"ObjectCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Create","Customers":["apogepha","augustinum","bayernland","buerkle","bzn-online","caritasverband-fdd-speyer","cts","dbk-group","einhell","engelmann-sensor","hagebau","hephata-mg","hohenstein-laboratories","johanniter","josefs-gesellschaft","kayser-automotive","lohmann-gmbh","mobil-isc","peek-und-cloppenburg","sah-eschweiler","schou","schunk-group","schwoererhaus","sitex"]}
+{"Metric":"ObjectCount","Action":"Queue Load","Customers":["diakovere","einhell","schunk-group"]}
+{"Metric":"ObjectCount","Action":"Script","Customers":["augustinum","brueder-schlau","bw-bekleidungsmanagement","bzn-online","caritasverband-fdd-speyer","dbk-group","einhell","elisabeth-vinzenz-verbund","emco-group","globus-handelshof","hohenstein-laboratories","hospitalverbund-hellweg","internaltesting","josefs-gesellschaft","kath-kliniken-mk","kayser-automotive","klinikverbund-suedwest","peek-und-cloppenburg","rottal-inn-kliniken","schunk-group","sitex","takko-fashion","toennies","wasgau"]}
+{"Metric":"ObjectCount","Action":"User session","Customers":[]}
+{"Metric":"ObjectCount","Action":"Worker","Customers":["apogepha","bayernland","buerkle","bzn-online","caritasverband-fdd-speyer","cts","dbk-group","dcregensburg","einhell","greatstar-europe","hephata-mg","hohenstein-laboratories","internaltesting","josefs-gesellschaft","kayser-automotive","klinikheidenheim","papierfabrik-adolf-jass","peek-und-cloppenburg","sah-eschweiler","schou","schunk-group","schwoererhaus","tecAlliance","toennies"]}
+{"Metric":"ObjectSize","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Create","Customers":["augustinum","autodoc","bayernland","buerkle","bzn-online","caritasverband-fdd-speyer","cts","dbk-group","dcregensburg","einhell","elisabeth-vinzenz-verbund","engelmann-sensor","hephata-mg","hohenstein-laboratories","johanniter","josefs-gesellschaft","kayser-automotive","mobil-isc","mueller","peek-und-cloppenburg","schou","schunk-group","sitex","toennies"]}
+{"Metric":"ObjectSize","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationIn","Customers":["apogepha","augustinum","bayernland","buerkle","caritasverband-fdd-speyer","cts","dbk-group","einhell","engelmann-sensor","globus-handelshof","hephata-mg","hohenstein-laboratories","johanniter","josefs-gesellschaft","kayser-automotive","lohmann-gmbh","mueller","papierfabrik-adolf-jass","peek-und-cloppenburg","schou","schunk-group","schwoererhaus","sitex","toennies"]}
+{"Metric":"ObjectSize","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectSize","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectSize","Action":"Monitoring","Customers":["apogepha","augustinum","bayernland","buerkle","bzn-online","cts","dbk-group","einhell","engelmann-sensor","hephata-mg","hohenstein-laboratories","internaltesting","johanniter","josefs-gesellschaft","kayser-automotive","klinikheidenheim","mobil-isc","mueller","papierfabrik-adolf-jass","peek-und-cloppenburg","schou","schunk-group","sitex","toennies"]}
+{"Metric":"ObjectSize","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Create","Customers":["apogepha","augustinum","bayernland","buerkle","bzn-online","caritasverband-fdd-speyer","cts","dbk-group","einhell","engelmann-sensor","hagebau","hephata-mg","hohenstein-laboratories","johanniter","josefs-gesellschaft","kayser-automotive","lohmann-gmbh","mobil-isc","peek-und-cloppenburg","sah-eschweiler","schou","schunk-group","schwoererhaus","sitex"]}
+{"Metric":"ObjectSize","Action":"Queue Load","Customers":["einhell"]}
+{"Metric":"ObjectSize","Action":"Script","Customers":["alb-fils-kliniken","ammerlandk","autodoc","bayernland","buerkle","buzil","conforama","egger","einhell","gfo-mbh","hagebau","internaltesting","isolite","johanniter","josefs-gesellschaft","lohmann-gmbh","nextra-consulting","peek-und-cloppenburg","schunk-group","sitex","st-vincenz-krankenhaus","stadtmission-hd","stadtwerke-bruehl","theo-mueller"]}
+{"Metric":"ObjectSize","Action":"User session","Customers":[]}
+{"Metric":"ObjectSize","Action":"Worker","Customers":[]}
+{"Metric":"CallCount","Action":"Application Edit","Customers":["Tor-Imports","august-schuster","bat","bat-uzbekistan","ctiec","decent-cigar","jcortes","kopp-tobaccos","mst_prod","my-and-mi","osapiens","oscar-tobacco","realtobacco","revoshi","stg","swedishmatch","villiger-soehne-gmbh"]}
+{"Metric":"CallCount","Action":"BO Create","Customers":["august-schuster","bat-uzbekistan","continental-cigar-kft","ctiec","davidoff","delfood","donstefano","ftm","gn-tobacco","jcortes","kleinlagel","kopp-tobaccos","la-aurora","meerapfel","mst_prod","my-and-mi","nameless","premium-cigars","realtobacco","smallbatchtraders","sps","stg","swedishmatch","tabac-benden","tmcc","twisttobacco","villiger-soehne-gmbh"]}
+{"Metric":"CallCount","Action":"BO Delete","Customers":["al-oufouk","august-schuster","batvansalesuk","comet","davidoff","delfood","emtrada-gmbh","gajane","gawith_hoggarth","hg68","jcortes","jfmaes","jti-cipro","jti-stagnetto","kleinlagel","kopp-tobaccos","lerida","mst_prod","musgrave","nicom","orbico","parfetts","premium-cigars","realtobacco","stg","trendy-foods","villiger-soehne-gmbh"]}
+{"Metric":"CallCount","Action":"Blob Create","Customers":["mst_prod","revoshi","sps","swedishmatch","twisttobacco"]}
+{"Metric":"CallCount","Action":"Blob Delete","Customers":["swedishmatch"]}
+{"Metric":"CallCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"CallCount","Action":"Email Create","Customers":["batvansalesuk","bela","bls-sigari","ctiec","davidoff","jcortes","luening","musgrave","nicom","osapiens","pt-djarum","stg","tmcc","van-dalen","wasgau"]}
+{"Metric":"CallCount","Action":"IntegrationIn","Customers":["2mm","bestway","comet","ctiec","davidoff","el-guajiro","ftm","gn-tobacco","jcortes","kleinlagel","kopp-tobaccos","la-aurora","lkbitronic","mksoehne","mst_prod","nameless","orbico","premium-cigars","realtobacco","sps","stg","swedishmatch","tmcc","trendy-foods","tugra-tobacco-gmbh","twisttobacco","villiger-soehne-gmbh"]}
+{"Metric":"CallCount","Action":"IntegrationOut","Customers":["2mm","adalya","cigarkings","davidoff","demo","dios-tobacco","donstefano","el-guajiro","flor-de-selva","gn-tobacco","ha-sewing","jcortes","jta-tobacco-ug","kopp-tobaccos","meerapfel","mst_prod","my-and-mi","oscar-tobacco","pasionpuro","premium-cigars","realtobacco","socab","stg","swedishmatch","twisttobacco","van-dalen","villiger-soehne-gmbh"]}
+{"Metric":"CallCount","Action":"Mobile Sync","Customers":["august-schuster","camelot","comet","ctiec","davidoff","delfood","emtrada-gmbh","flor-de-selva","gajane","gn-tobacco","hg68","jcortes","jfmaes","kleinlagel","kopp-tobaccos","meerapfel","mst_prod","musgrave","my-and-mi","orbico","parfetts","premium-cigars","realtobacco","shanti","smoke2u","stg","villiger-soehne-gmbh"]}
+{"Metric":"CallCount","Action":"Monitoring","Customers":[]}
+{"Metric":"CallCount","Action":"Portal Execution","Customers":["cigarkings","cigars-and-tobacco","comet","darkside","gajane-aps","hemmys-finest","hg68","hksl","jfmaes","jti-ultico","kleinlagel","mcchrystals","nameless","p13","pt-djarum","selecta","sellam","smoke2u","socab","spir-and-tob","srl-tobacco-global-corporation","stubbe-tobacco","trendy-foods","tugra-tobacco-gmbh","van-dalen","villiger-soehne-gmbh"]}
+{"Metric":"CallCount","Action":"Queue Create","Customers":["adalya","august-schuster","bat-uzbekistan","bela","comet","ctiec","davidoff","donstefano","ftm","gn-tobacco","hg68","jcortes","kleinlagel","kopp-tobaccos","lkbitronic","mst_prod","my-and-mi","orbico","parfetts","premium-cigars","realtobacco","sps","stg","swedishmatch","trendy-foods","twisttobacco","villiger-soehne-gmbh"]}
+{"Metric":"CallCount","Action":"Queue Load","Customers":["albana-tobacco","august-schuster","barkers-of-harrogate-ltd","casagranda-cigars","cigarkings","continental-tobacco-slovakia","davidoff","donstefano","flor-de-selva","jcortes","jfmaes","kleinlagel","kopp-tobaccos","lerida","meerapfel","monte-grappa","my-and-mi","oscar-tobacco","pasionpuro","paul-bugge","premium-cigars","socab","swedishmatch","tmcc","twisttobacco","van-dalen","villiger-soehne-gmbh"]}
+{"Metric":"CallCount","Action":"Script","Customers":["bat-uzbekistan","bela","bestway","comet","ctiec","davidoff","donstefano","el-guajiro","ftm","gn-tobacco","jcortes","kleinlagel","kopp-tobaccos","lkbitronic","mst_prod","nameless","orbico","premium-cigars","realtobacco","sps","stg","swedishmatch","tmcc","trendy-foods","tugra-tobacco-gmbh","twisttobacco","villiger-soehne-gmbh"]}
+{"Metric":"CallCount","Action":"User session","Customers":["bat","bestway","caesar-shisha-mougib","comet","davidoff","donstefano","el-guajiro","elbrookcc","ftm","gajane","gn-tobacco","jcortes","kaeldermester-is","kopp-tobaccos","lkbitronic","mst_prod","musgrave","orbico","osapiens","realtobacco","stg","swedishmatch","thth","tmcc","twisttobacco","villiger-soehne-gmbh","wasgau"]}
+{"Metric":"CallCount","Action":"Worker","Customers":["aficionados","ali-tobacco","alvaros-dist-cz-sro","e-smoke-ou","elbrookcc","epd-international","metco","monte-grappa","narghilea-de-top-srl","nordista","serbetli-tobacco","shisha-kleve","stg","timewise-systems","twisttobacco","villiger-soehne-gmbh"]}
+{"Metric":"ExecutionTime","Action":"Application Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Create","Customers":["another-snus-factory","august-schuster","ctiec","davidoff","donstefano","el-guajiro","ftm","gn-tobacco","hg68","jcortes","kleinlagel","kopp-tobaccos","la-aurora","meerapfel","mst_prod","my-and-mi","oscar-tobacco","pasionpuro","premium-cigars","realtobacco","socab","sps","stg","swedishmatch","tabac-benden","tmcc","villiger-soehne-gmbh"]}
+{"Metric":"ExecutionTime","Action":"BO Delete","Customers":["august-schuster","bk-shisha","bright-gain","comet","ctiec","davidoff","delfood","donstefano","gajane","gawith_hoggarth","hg68","jcortes","jti-cipro","kleinlagel","kopp-tobaccos","lerida","mst_prod","musgrave","nameless","orbico","parfetts","premium-cigars","realtobacco","stg","swedishmatch","trendy-foods","villiger-soehne-gmbh"]}
+{"Metric":"ExecutionTime","Action":"Blob Create","Customers":["mst_prod","revoshi","swedishmatch","twisttobacco"]}
+{"Metric":"ExecutionTime","Action":"Blob Delete","Customers":["swedishmatch"]}
+{"Metric":"ExecutionTime","Action":"Customer Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Email Create","Customers":["batvansalesuk","bela","bls-sigari","ctiec","davidoff","jcortes","luening","musgrave","nicom","osapiens","pt-djarum","stg","tmcc","van-dalen","wasgau"]}
+{"Metric":"ExecutionTime","Action":"IntegrationIn","Customers":["another-snus-factory","batvansalesuk","bela","bestway","comet","ctiec","davidoff","el-guajiro","ftm","gn-tobacco","jcortes","kleinlagel","kopp-tobaccos","la-aurora","lkbitronic","mst_prod","nameless","orbico","realtobacco","sps","stg","swedishmatch","tmcc","trendy-foods","tugra-tobacco-gmbh","twisttobacco","villiger-soehne-gmbh"]}
+{"Metric":"ExecutionTime","Action":"IntegrationOut","Customers":["2mm","adalya","another-snus-factory","august-schuster","ctiec","davidoff","dios-tobacco","donstefano","el-guajiro","ftm","gn-tobacco","jcortes","kleinlagel","kopp-tobaccos","lkbitronic","meerapfel","mst_prod","my-and-mi","orbico","oscar-tobacco","premium-cigars","realtobacco","stg","swedishmatch","tmcc","trendy-foods","villiger-soehne-gmbh"]}
+{"Metric":"ExecutionTime","Action":"Mobile Sync","Customers":["august-schuster","camelot","chtoura-gmbh","comet","delfood","el-guajiro","emtrada-gmbh","flor-de-selva","gn-tobacco","jcortes","jfmaes","kleinlagel","kopp-tobaccos","meerapfel","mst_prod","my-and-mi","orbico","oscar-tobacco","parfetts","premium-cigars","realtobacco","shanti","smoke2u","srl-tobacco-global-corporation","stg","tugra-tobacco-gmbh","villiger-soehne-gmbh"]}
+{"Metric":"ExecutionTime","Action":"Monitoring","Customers":["bestway","comet","ctiec","davidoff","donstefano","el-guajiro","ftm","gn-tobacco","jcortes","kleinlagel","kopp-tobaccos","la-aurora","lkbitronic","mst_prod","nameless","orbico","premium-cigars","realtobacco","revoshi","sps","stg","swedishmatch","tmcc","trendy-foods","tugra-tobacco-gmbh","twisttobacco","villiger-soehne-gmbh"]}
+{"Metric":"ExecutionTime","Action":"Portal Execution","Customers":["brinkmannfinest","cigarkings","cigars-and-tobacco","darkside","epd-international","gajane-aps","hemmys-finest","hksl","jti-ultico","kleinlagel","nameless","p13","pt-djarum","selecta","sellam","smoke2u","socab","spir-and-tob","srl-tobacco-global-corporation","stubbe-tobacco","trendy-foods","tugra-tobacco-gmbh","van-dalen","villiger-soehne-gmbh"]}
+{"Metric":"ExecutionTime","Action":"Queue Create","Customers":["august-schuster","bestway","comet","ctiec","davidoff","delfood","flor-de-selva","gajane","gawith_hoggarth","hg68","jcortes","jfmaes","jti-cipro","jti-stagnetto","kleinlagel","kopp-tobaccos","mst_prod","musgrave","orbico","parfetts","premium-cigars","pt-broadfar","realtobacco","stg","swedishmatch","trendy-foods","villiger-soehne-gmbh"]}
+{"Metric":"ExecutionTime","Action":"Queue Load","Customers":["2mm","adalya","bat","batvansalesuk","bestway","ctiec","davidoff","el-guajiro","flor-de-selva","ftm","gn-tobacco","jcortes","jti-cipro","kopp-tobaccos","meerapfel","mst_prod","my-and-mi","oscar-tobacco","paul-bugge","premium-cigars","realtobacco","soho","stg","swedishmatch","tmcc","twisttobacco","villiger-soehne-gmbh"]}
+{"Metric":"ExecutionTime","Action":"Script","Customers":["august-schuster","bela","bestway","comet","ctiec","davidoff","donstefano","el-guajiro","ftm","gn-tobacco","jcortes","kleinlagel","kopp-tobaccos","lkbitronic","mst_prod","my-and-mi","orbico","premium-cigars","realtobacco","sps","stg","swedishmatch","tmcc","trendy-foods","tugra-tobacco-gmbh","twisttobacco","villiger-soehne-gmbh"]}
+{"Metric":"ExecutionTime","Action":"User session","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Worker","Customers":["Tor-Imports","adalya","ali-tobacco","bat-uzbekistan","comet","ctiec","davidoff","ftm","gn-tobacco","hg68","jcortes","kleinlagel","kopp-tobaccos","metco","mst_prod","nordista-ou","paul-bugge","realtobacco","serbetli-tobacco","stg","swedishmatch","villiger-soehne-gmbh"]}
+{"Metric":"ObjectCount","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Create","Customers":["august-schuster","batvansalesuk","comet","ctiec","davidoff","delfood","flor-de-selva","gajane","gawith_hoggarth","hg68","jcortes","jfmaes","jti-cipro","jti-stagnetto","kleinlagel","kopp-tobaccos","mst_prod","musgrave","orbico","parfetts","premium-cigars","pt-broadfar","realtobacco","stg","stubbe-tobacco","trendy-foods","villiger-soehne-gmbh"]}
+{"Metric":"ObjectCount","Action":"BO Delete","Customers":["august-schuster","batvansalesuk","comet","ctiec","davidoff","delfood","flor-de-selva","gajane","gawith_hoggarth","hg68","jcortes","jfmaes","jti-cipro","jti-stagnetto","kleinlagel","kopp-tobaccos","mst_prod","musgrave","orbico","parfetts","premium-cigars","pt-broadfar","realtobacco","stg","stubbe-tobacco","trendy-foods","villiger-soehne-gmbh"]}
+{"Metric":"ObjectCount","Action":"Blob Create","Customers":["mst_prod","revoshi","sps","swedishmatch","twisttobacco"]}
+{"Metric":"ObjectCount","Action":"Blob Delete","Customers":["swedishmatch"]}
+{"Metric":"ObjectCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"Email Create","Customers":["batvansalesuk","bela","bls-sigari","ctiec","davidoff","jcortes","luening","musgrave","nicom","osapiens","pt-djarum","stg","tmcc","van-dalen","wasgau"]}
+{"Metric":"ObjectCount","Action":"IntegrationIn","Customers":["Tor-Imports","bat","bat-uzbekistan","bela","comet","continental-cigar-kft","darkside","davidoff","delfood","ftm","gn-tobacco","holland-bazaar","jcortes","lkbitronic","my-and-mi","notebaert","orbico","osapiens","parfetts","realtobacco","soho","swedishmatch","thames-cash-and-carry","tmcc","trendy-foods","tugra-tobacco-gmbh","villiger-soehne-gmbh"]}
+{"Metric":"ObjectCount","Action":"IntegrationOut","Customers":["adalya","august-schuster","bestway","ctiec","davidoff","donstefano","ftm","gn-tobacco","jcortes","kleinlagel","kopp-tobaccos","lkbitronic","melius","mst_prod","my-and-mi","orbico","pasionpuro","paul-bugge","premium-cigars","realtobacco","sps","stg","swedishmatch","tmcc","trendy-foods","twisttobacco","villiger-soehne-gmbh"]}
+{"Metric":"ObjectCount","Action":"Mobile Sync","Customers":["august-schuster","batvansalesuk","bestway","comet","ctiec","davidoff","delfood","emtrada-gmbh","flor-de-selva","gajane","hg68","jcortes","jfmaes","jti-cipro","kleinlagel","kopp-tobaccos","mst_prod","musgrave","my-and-mi","orbico","parfetts","premium-cigars","realtobacco","shanti","stg","swedishmatch","villiger-soehne-gmbh"]}
+{"Metric":"ObjectCount","Action":"Monitoring","Customers":["august-schuster","bestway","comet","ctiec","davidoff","donstefano","el-guajiro","ftm","gn-tobacco","jcortes","kleinlagel","kopp-tobaccos","la-aurora","lkbitronic","mst_prod","my-and-mi","nameless","orbico","premium-cigars","realtobacco","sps","stg","swedishmatch","tmcc","trendy-foods","twisttobacco","villiger-soehne-gmbh"]}
+{"Metric":"ObjectCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Create","Customers":["Tor-Imports","august-schuster","continental-cigar-kft","ctiec","davidoff","donstefano","ftm","gn-tobacco","jcortes","kleinlagel","kopp-tobaccos","lkbitronic","melius","mksoehne","mst_prod","my-and-mi","orbico","pasionpuro","paul-bugge","premium-cigars","realtobacco","stg","swedishmatch","tmcc","trendy-foods","van-dalen","villiger-soehne-gmbh"]}
+{"Metric":"ObjectCount","Action":"Queue Load","Customers":["albana-tobacco","august-schuster","casagranda-cigars","cigarkings","continental-tobacco-slovakia","davidoff","donstefano","ftm","jcortes","jfmaes","kleinlagel","kopp-tobaccos","lerida","meerapfel","monte-grappa","mst_prod","my-and-mi","oscar-tobacco","pasionpuro","paul-bugge","premium-cigars","realtobacco","socab","stg","swedishmatch","van-dalen","villiger-soehne-gmbh"]}
+{"Metric":"ObjectCount","Action":"Script","Customers":["bestway","comet","ctiec","davidoff","donstefano","ftm","gn-tobacco","jcortes","kleinlagel","kopp-tobaccos","lkbitronic","meerapfel","mst_prod","my-and-mi","orbico","oscar-tobacco","pasionpuro","paul-bugge","premium-cigars","realtobacco","sps","stg","swedishmatch","tmcc","trendy-foods","twisttobacco","villiger-soehne-gmbh"]}
+{"Metric":"ObjectCount","Action":"User session","Customers":[]}
+{"Metric":"ObjectCount","Action":"Worker","Customers":["Tor-Imports","adalya","another-snus-factory","august-schuster","bat-uzbekistan","comet","continental-cigar-kft","ctiec","davidoff","ftm","gn-tobacco","hg68","jcortes","kleinlagel","kopp-tobaccos","meerapfel","mksoehne","mst_prod","pasionpuro","paul-bugge","premium-cigars","realtobacco","stg","swedishmatch","van-dalen","vct","villiger-soehne-gmbh"]}
+{"Metric":"ObjectSize","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Create","Customers":["adalya","august-schuster","bat","comet","ctiec","davidoff","delfood","donstefano","ftm","gn-tobacco","hg68","jcortes","kopp-tobaccos","meerapfel","mst_prod","my-and-mi","oscar-tobacco","premium-cigars","realtobacco","socab","sps","stg","swedishmatch","tabac-benden","tmcc","twisttobacco","villiger-soehne-gmbh"]}
+{"Metric":"ObjectSize","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Create","Customers":["mst_prod","revoshi","sps","swedishmatch","twisttobacco"]}
+{"Metric":"ObjectSize","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationIn","Customers":["adalya","august-schuster","bestway","comet","continental-cigar-kft","ctiec","davidoff","donstefano","el-guajiro","ftm","gn-tobacco","jcortes","kleinlagel","kopp-tobaccos","lkbitronic","mksoehne","mst_prod","musgrave","orbico","premium-cigars","realtobacco","stg","swedishmatch","tmcc","twisttobacco","van-dalen","villiger-soehne-gmbh"]}
+{"Metric":"ObjectSize","Action":"IntegrationOut","Customers":["adalya","another-snus-factory","bat","bat-uzbekistan","ctiec","davidoff","ftm","gn-tobacco","hg68","jcortes","kopp-tobaccos","lkbitronic","meerapfel","mst_prod","my-and-mi","orbico","premium-cigars","realtobacco","sps","stg","swedishmatch","tmcc","trendy-foods","twisttobacco","van-dalen","villiger-soehne-gmbh","vinche_koopmans"]}
+{"Metric":"ObjectSize","Action":"Mobile Sync","Customers":["august-schuster","batvansalesuk","bestway","comet","ctiec","davidoff","delfood","el-guajiro","flor-de-selva","gn-tobacco","hg68","jcortes","jti-cipro","kleinlagel","kopp-tobaccos","mst_prod","musgrave","my-and-mi","nicom","orbico","parfetts","premium-cigars","realtobacco","shanti","stg","swedishmatch","villiger-soehne-gmbh"]}
+{"Metric":"ObjectSize","Action":"Monitoring","Customers":["adalya","august-schuster","bestway","comet","ctiec","davidoff","donstefano","el-guajiro","ftm","gn-tobacco","jcortes","kleinlagel","kopp-tobaccos","lkbitronic","mst_prod","my-and-mi","orbico","paul-bugge","premium-cigars","realtobacco","sps","stg","swedishmatch","tmcc","trendy-foods","twisttobacco","villiger-soehne-gmbh"]}
+{"Metric":"ObjectSize","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Create","Customers":["Tor-Imports","adalya","august-schuster","bat-uzbekistan","continental-cigar-kft","ctiec","davidoff","donstefano","ftm","gn-tobacco","hg68","jcortes","kleinlagel","kopp-tobaccos","melius","mst_prod","my-and-mi","pasionpuro","paul-bugge","premium-cigars","realtobacco","sps","stg","swedishmatch","tmcc","van-dalen","villiger-soehne-gmbh"]}
+{"Metric":"ObjectSize","Action":"Queue Load","Customers":["adalya","al-oufouk","bat","batvansalesuk","bestway","ctiec","davidoff","el-guajiro","gawith_hoggarth","gn-tobacco","jcortes","jti-cipro","kopp-tobaccos","meerapfel","melius","mst_prod","my-and-mi","paul-bugge","premium-cigars","realtobacco","socab","sps","stg","swedishmatch","twisttobacco","van-dalen","villiger-soehne-gmbh"]}
+{"Metric":"ObjectSize","Action":"Script","Customers":["another-snus-factory","bat-uzbekistan","comet","ctiec","davidoff","el-guajiro","ftm","gn-tobacco","jcortes","jfmaes","jl-tobacco","kleinlagel","kopp-tobaccos","lkbitronic","mst_prod","my-and-mi","nameless","orbico","premium-cigars","realtobacco","smallbatchtraders","sps","stg","swedishmatch","twisttobacco","van-dalen","villiger-soehne-gmbh"]}
+{"Metric":"ObjectSize","Action":"User session","Customers":[]}
+{"Metric":"ObjectSize","Action":"Worker","Customers":[]}
+{"Metric":"CallCount","Action":"Application Edit","Customers":[]}
+{"Metric":"CallCount","Action":"BO Create","Customers":[]}
+{"Metric":"CallCount","Action":"BO Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Create","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"CallCount","Action":"Email Create","Customers":[]}
+{"Metric":"CallCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"CallCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"CallCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"CallCount","Action":"Monitoring","Customers":[]}
+{"Metric":"CallCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Create","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Load","Customers":[]}
+{"Metric":"CallCount","Action":"Script","Customers":[]}
+{"Metric":"CallCount","Action":"User session","Customers":[]}
+{"Metric":"CallCount","Action":"Worker","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Application Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Customer Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Email Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ExecutionTime","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Monitoring","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Portal Execution","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Load","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Script","Customers":[]}
+{"Metric":"ExecutionTime","Action":"User session","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Worker","Customers":[]}
+{"Metric":"ObjectCount","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectCount","Action":"Monitoring","Customers":[]}
+{"Metric":"ObjectCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectCount","Action":"Script","Customers":[]}
+{"Metric":"ObjectCount","Action":"User session","Customers":[]}
+{"Metric":"ObjectCount","Action":"Worker","Customers":[]}
+{"Metric":"ObjectSize","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectSize","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectSize","Action":"Monitoring","Customers":[]}
+{"Metric":"ObjectSize","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectSize","Action":"Script","Customers":[]}
+{"Metric":"ObjectSize","Action":"User session","Customers":[]}
+{"Metric":"ObjectSize","Action":"Worker","Customers":[]}
+{"Metric":"CallCount","Action":"Application Edit","Customers":[]}
+{"Metric":"CallCount","Action":"BO Create","Customers":[]}
+{"Metric":"CallCount","Action":"BO Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Create","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"CallCount","Action":"Email Create","Customers":[]}
+{"Metric":"CallCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"CallCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"CallCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"CallCount","Action":"Monitoring","Customers":[]}
+{"Metric":"CallCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Create","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Load","Customers":[]}
+{"Metric":"CallCount","Action":"Script","Customers":[]}
+{"Metric":"CallCount","Action":"User session","Customers":[]}
+{"Metric":"CallCount","Action":"Worker","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Application Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Customer Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Email Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ExecutionTime","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Monitoring","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Portal Execution","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Load","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Script","Customers":[]}
+{"Metric":"ExecutionTime","Action":"User session","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Worker","Customers":[]}
+{"Metric":"ObjectCount","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectCount","Action":"Monitoring","Customers":[]}
+{"Metric":"ObjectCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectCount","Action":"Script","Customers":[]}
+{"Metric":"ObjectCount","Action":"User session","Customers":[]}
+{"Metric":"ObjectCount","Action":"Worker","Customers":[]}
+{"Metric":"ObjectSize","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectSize","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectSize","Action":"Monitoring","Customers":[]}
+{"Metric":"ObjectSize","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectSize","Action":"Script","Customers":[]}
+{"Metric":"ObjectSize","Action":"User session","Customers":[]}
+{"Metric":"ObjectSize","Action":"Worker","Customers":[]}
+{"Metric":"CallCount","Action":"Application Edit","Customers":[]}
+{"Metric":"CallCount","Action":"BO Create","Customers":[]}
+{"Metric":"CallCount","Action":"BO Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Create","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"CallCount","Action":"Email Create","Customers":[]}
+{"Metric":"CallCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"CallCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"CallCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"CallCount","Action":"Monitoring","Customers":[]}
+{"Metric":"CallCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Create","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Load","Customers":[]}
+{"Metric":"CallCount","Action":"Script","Customers":[]}
+{"Metric":"CallCount","Action":"User session","Customers":[]}
+{"Metric":"CallCount","Action":"Worker","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Application Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Customer Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Email Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ExecutionTime","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Monitoring","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Portal Execution","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Load","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Script","Customers":[]}
+{"Metric":"ExecutionTime","Action":"User session","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Worker","Customers":[]}
+{"Metric":"ObjectCount","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectCount","Action":"Monitoring","Customers":[]}
+{"Metric":"ObjectCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectCount","Action":"Script","Customers":[]}
+{"Metric":"ObjectCount","Action":"User session","Customers":[]}
+{"Metric":"ObjectCount","Action":"Worker","Customers":[]}
+{"Metric":"ObjectSize","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectSize","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectSize","Action":"Monitoring","Customers":[]}
+{"Metric":"ObjectSize","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectSize","Action":"Script","Customers":[]}
+{"Metric":"ObjectSize","Action":"User session","Customers":[]}
+{"Metric":"ObjectSize","Action":"Worker","Customers":[]}
+{"Metric":"CallCount","Action":"Application Edit","Customers":[]}
+{"Metric":"CallCount","Action":"BO Create","Customers":[]}
+{"Metric":"CallCount","Action":"BO Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Create","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"CallCount","Action":"Email Create","Customers":[]}
+{"Metric":"CallCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"CallCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"CallCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"CallCount","Action":"Monitoring","Customers":[]}
+{"Metric":"CallCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Create","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Load","Customers":[]}
+{"Metric":"CallCount","Action":"Script","Customers":[]}
+{"Metric":"CallCount","Action":"User session","Customers":[]}
+{"Metric":"CallCount","Action":"Worker","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Application Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Customer Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Email Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ExecutionTime","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Monitoring","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Portal Execution","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Load","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Script","Customers":[]}
+{"Metric":"ExecutionTime","Action":"User session","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Worker","Customers":[]}
+{"Metric":"ObjectCount","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectCount","Action":"Monitoring","Customers":[]}
+{"Metric":"ObjectCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectCount","Action":"Script","Customers":[]}
+{"Metric":"ObjectCount","Action":"User session","Customers":[]}
+{"Metric":"ObjectCount","Action":"Worker","Customers":[]}
+{"Metric":"ObjectSize","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectSize","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectSize","Action":"Monitoring","Customers":[]}
+{"Metric":"ObjectSize","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectSize","Action":"Script","Customers":[]}
+{"Metric":"ObjectSize","Action":"User session","Customers":[]}
+{"Metric":"ObjectSize","Action":"Worker","Customers":[]}
+{"Metric":"CallCount","Action":"Application Edit","Customers":[]}
+{"Metric":"CallCount","Action":"BO Create","Customers":[]}
+{"Metric":"CallCount","Action":"BO Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Create","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"CallCount","Action":"Email Create","Customers":[]}
+{"Metric":"CallCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"CallCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"CallCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"CallCount","Action":"Monitoring","Customers":[]}
+{"Metric":"CallCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Create","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Load","Customers":[]}
+{"Metric":"CallCount","Action":"Script","Customers":[]}
+{"Metric":"CallCount","Action":"User session","Customers":[]}
+{"Metric":"CallCount","Action":"Worker","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Application Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Customer Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Email Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ExecutionTime","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Monitoring","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Portal Execution","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Load","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Script","Customers":[]}
+{"Metric":"ExecutionTime","Action":"User session","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Worker","Customers":[]}
+{"Metric":"ObjectCount","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectCount","Action":"Monitoring","Customers":[]}
+{"Metric":"ObjectCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectCount","Action":"Script","Customers":[]}
+{"Metric":"ObjectCount","Action":"User session","Customers":[]}
+{"Metric":"ObjectCount","Action":"Worker","Customers":[]}
+{"Metric":"ObjectSize","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectSize","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectSize","Action":"Monitoring","Customers":[]}
+{"Metric":"ObjectSize","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectSize","Action":"Script","Customers":[]}
+{"Metric":"ObjectSize","Action":"User session","Customers":[]}
+{"Metric":"ObjectSize","Action":"Worker","Customers":[]}
+{"Metric":"CallCount","Action":"Application Edit","Customers":["arasco","conforama","dm","energieversorgung-offenbach","hama","hardeck-moebel","iconacafe","internaltesting","jmpl-san-portugal","komatsu","mueller","norma","rausch","reifenwerk-heidenau","rewe","schaffrath","schwarz-gruppe","segmueller","treetspiasten"]}
+{"Metric":"CallCount","Action":"BO Create","Customers":[]}
+{"Metric":"CallCount","Action":"BO Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Create","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"CallCount","Action":"Email Create","Customers":["bela"]}
+{"Metric":"CallCount","Action":"IntegrationIn","Customers":["3m","bijdendijk","coffeeteam","emmasleep","euro-disney","hela-tische","hela-tische-moebel-vertriebs","iconacafe","internaltesting","julius-meinl","kondjunge","laderach","melitta","migros","neumann-kaffee","niehoff-kaffee","rausch","schwarz-gruppe","tchibo","the-organic-corporation","yokohama-tws"]}
+{"Metric":"CallCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"CallCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"CallCount","Action":"Monitoring","Customers":[]}
+{"Metric":"CallCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Create","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Load","Customers":[]}
+{"Metric":"CallCount","Action":"Script","Customers":["3m","bijdendijk","coffeeteam","costco","emmasleep","erwin-hymer-group","euro-disney","hela-tische","hela-tische-moebel-vertriebs","iconacafe","internaltesting","julius-meinl","melitta","migros","neumann-kaffee","niehoff-kaffee","rausch","schwarz-gruppe","tchibo","the-organic-corporation","yokohama-tws"]}
+{"Metric":"CallCount","Action":"User session","Customers":["Bohnkaf","coffeeteam","dm","einrichtungshaus-ostermann","emmasleep","energieversorgung-offenbach","erwin-hymer-group","hagebau","hela-tische-moebel-vertriebs","holzkohlewerk","josef-manner","julius-meinl","kriegerhandelholding","mueller","neumann-kaffee","rausch","schwarz-gruppe","segmueller","yokohama-tws"]}
+{"Metric":"CallCount","Action":"Worker","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Application Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Customer Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Email Create","Customers":["bela"]}
+{"Metric":"ExecutionTime","Action":"IntegrationIn","Customers":["arasco","bijdendijk","coffeeteam","costco","emmasleep","hela-tische-moebel-vertriebs","iconacafe","internaltesting","julius-meinl","kondjunge","laderach","melitta","migros","neumann-kaffee","niehoff-kaffee","rausch","schwarz-gruppe","seashell-bidco","tchibo","the-organic-corporation","yokohama-tws"]}
+{"Metric":"ExecutionTime","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Monitoring","Customers":["basf","coffeeteam","contitech-dev","contitech-prod","cordenka","darboven","de-vau-ge","emmasleep","euro-disney","gabor-shoes-ag","hela-tische","holzkohlewerk","idexcorp","internaltesting","munksjo","neumann-kaffee","surteco","swarovski","tegut","vossko","wclassen"]}
+{"Metric":"ExecutionTime","Action":"Portal Execution","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Load","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Script","Customers":["arasco","bijdendijk","coffeeteam","costco","emmasleep","hela-tische-moebel-vertriebs","iconacafe","internaltesting","julius-meinl","kondjunge","laderach","melitta","migros","neumann-kaffee","niehoff-kaffee","rausch","schwarz-gruppe","seashell-bidco","tchibo","the-organic-corporation","yokohama-tws"]}
+{"Metric":"ExecutionTime","Action":"User session","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Worker","Customers":[]}
+{"Metric":"ObjectCount","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"Email Create","Customers":["bela"]}
+{"Metric":"ObjectCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectCount","Action":"Monitoring","Customers":["arasco","bijdendijk","coffeeteam","costco","dm","emmasleep","erwin-hymer-group","euro-disney","hela-tische-moebel-vertriebs","iconacafe","internaltesting","julius-meinl","kondjunge","migros","neumann-kaffee","rausch","schwarz-gruppe","schwoererhaus","tchibo","the-organic-corporation","yokohama-tws"]}
+{"Metric":"ObjectCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectCount","Action":"Script","Customers":["arasco","bijdendijk","coffeeteam","emmasleep","erwin-hymer-group","euro-disney","hagebau","hela-tische","hela-tische-moebel-vertriebs","iconacafe","internaltesting","julius-meinl","kondjunge","migros","neumann-kaffee","niehoff-kaffee","rausch","schwarz-gruppe","tchibo","the-organic-corporation","yokohama-tws"]}
+{"Metric":"ObjectCount","Action":"User session","Customers":[]}
+{"Metric":"ObjectCount","Action":"Worker","Customers":[]}
+{"Metric":"ObjectSize","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationIn","Customers":["arasco","bijdendijk","coffeeteam","costco","dm","emmasleep","euro-disney","hagebau","hela-tische","hela-tische-moebel-vertriebs","iconacafe","julius-meinl","kondjunge","migros","nederland-sa","neumann-kaffee","rausch","schwarz-gruppe","tchibo","the-organic-corporation","yokohama-tws"]}
+{"Metric":"ObjectSize","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectSize","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectSize","Action":"Monitoring","Customers":["bijdendijk","coffeeteam","dm","emmasleep","erwin-hymer-group","handelsmarken-gmbh","hela-tische-moebel-vertriebs","iconacafe","internaltesting","julius-meinl","kondjunge","neumann-kaffee","porta","progroup","rausch","schwarz-gruppe","schwoererhaus","the-organic-corporation","treetspiasten","triuso","yokohama-tws"]}
+{"Metric":"ObjectSize","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectSize","Action":"Script","Customers":["begros","bijdendijk","brueder-schlau","coffeeteam","costco","emmasleep","hela-tische-moebel-vertriebs","iconacafe","idun","internaltesting","kondjunge","melitta","migros","neumann-kaffee","rausch","sauerland-spanplatte","schwoererhaus","seashell-bidco","tchibo","volkswagen-ag","yokohama-tws"]}
+{"Metric":"ObjectSize","Action":"User session","Customers":[]}
+{"Metric":"ObjectSize","Action":"Worker","Customers":[]}
+{"Metric":"CallCount","Action":"Application Edit","Customers":[]}
+{"Metric":"CallCount","Action":"BO Create","Customers":[]}
+{"Metric":"CallCount","Action":"BO Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Create","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"CallCount","Action":"Email Create","Customers":[]}
+{"Metric":"CallCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"CallCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"CallCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"CallCount","Action":"Monitoring","Customers":[]}
+{"Metric":"CallCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Create","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Load","Customers":[]}
+{"Metric":"CallCount","Action":"Script","Customers":[]}
+{"Metric":"CallCount","Action":"User session","Customers":[]}
+{"Metric":"CallCount","Action":"Worker","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Application Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Customer Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Email Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ExecutionTime","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Monitoring","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Portal Execution","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Load","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Script","Customers":[]}
+{"Metric":"ExecutionTime","Action":"User session","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Worker","Customers":[]}
+{"Metric":"ObjectCount","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectCount","Action":"Monitoring","Customers":[]}
+{"Metric":"ObjectCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectCount","Action":"Script","Customers":[]}
+{"Metric":"ObjectCount","Action":"User session","Customers":[]}
+{"Metric":"ObjectCount","Action":"Worker","Customers":[]}
+{"Metric":"ObjectSize","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectSize","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectSize","Action":"Monitoring","Customers":[]}
+{"Metric":"ObjectSize","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectSize","Action":"Script","Customers":[]}
+{"Metric":"ObjectSize","Action":"User session","Customers":[]}
+{"Metric":"ObjectSize","Action":"Worker","Customers":[]}
+{"Metric":"CallCount","Action":"Application Edit","Customers":[]}
+{"Metric":"CallCount","Action":"BO Create","Customers":[]}
+{"Metric":"CallCount","Action":"BO Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Create","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"CallCount","Action":"Email Create","Customers":[]}
+{"Metric":"CallCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"CallCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"CallCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"CallCount","Action":"Monitoring","Customers":[]}
+{"Metric":"CallCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Create","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Load","Customers":[]}
+{"Metric":"CallCount","Action":"Script","Customers":[]}
+{"Metric":"CallCount","Action":"User session","Customers":[]}
+{"Metric":"CallCount","Action":"Worker","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Application Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Customer Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Email Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ExecutionTime","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Monitoring","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Portal Execution","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Load","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Script","Customers":[]}
+{"Metric":"ExecutionTime","Action":"User session","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Worker","Customers":[]}
+{"Metric":"ObjectCount","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectCount","Action":"Monitoring","Customers":[]}
+{"Metric":"ObjectCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectCount","Action":"Script","Customers":[]}
+{"Metric":"ObjectCount","Action":"User session","Customers":[]}
+{"Metric":"ObjectCount","Action":"Worker","Customers":[]}
+{"Metric":"ObjectSize","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectSize","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectSize","Action":"Monitoring","Customers":[]}
+{"Metric":"ObjectSize","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectSize","Action":"Script","Customers":[]}
+{"Metric":"ObjectSize","Action":"User session","Customers":[]}
+{"Metric":"ObjectSize","Action":"Worker","Customers":[]}
+{"Metric":"CallCount","Action":"Application Edit","Customers":["bkw-pm","nordex-pmcs"]}
+{"Metric":"CallCount","Action":"BO Create","Customers":["efaflex","nordex-pmcs"]}
+{"Metric":"CallCount","Action":"BO Delete","Customers":["nordex-pmcs","puratos-pmcs"]}
+{"Metric":"CallCount","Action":"Blob Create","Customers":["bkw-pm","swo-pm"]}
+{"Metric":"CallCount","Action":"Blob Delete","Customers":["lazaragozana","swo-pm"]}
+{"Metric":"CallCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"CallCount","Action":"Email Create","Customers":["nordex-pmcs","osapiens"]}
+{"Metric":"CallCount","Action":"IntegrationIn","Customers":["efaflex","nordex-pmcs"]}
+{"Metric":"CallCount","Action":"IntegrationOut","Customers":["efaflex","schaeffler-pm"]}
+{"Metric":"CallCount","Action":"Mobile Sync","Customers":["efaflex","nordex-pmcs"]}
+{"Metric":"CallCount","Action":"Monitoring","Customers":[]}
+{"Metric":"CallCount","Action":"Portal Execution","Customers":["bkw-pm","nordex-pmcs"]}
+{"Metric":"CallCount","Action":"Queue Create","Customers":["efaflex","nordex-pmcs"]}
+{"Metric":"CallCount","Action":"Queue Load","Customers":["behringer","efaflex"]}
+{"Metric":"CallCount","Action":"Script","Customers":["nordex-pmcs","schaeffler-pm"]}
+{"Metric":"CallCount","Action":"User session","Customers":["bkw-pm","nordex-pmcs"]}
+{"Metric":"CallCount","Action":"Worker","Customers":["efaflex","nordex-pmcs"]}
+{"Metric":"ExecutionTime","Action":"Application Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Create","Customers":["efaflex","nordex-pmcs"]}
+{"Metric":"ExecutionTime","Action":"BO Delete","Customers":["puratos-pmcs","schaeffler-pm"]}
+{"Metric":"ExecutionTime","Action":"Blob Create","Customers":["bkw-pm","swo-pm"]}
+{"Metric":"ExecutionTime","Action":"Blob Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Customer Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Email Create","Customers":["nordex-pmcs","osapiens"]}
+{"Metric":"ExecutionTime","Action":"IntegrationIn","Customers":["bkw-pm","nordex-pmcs"]}
+{"Metric":"ExecutionTime","Action":"IntegrationOut","Customers":["efaflex","schaeffler-pm"]}
+{"Metric":"ExecutionTime","Action":"Mobile Sync","Customers":["efaflex","nordex-pmcs"]}
+{"Metric":"ExecutionTime","Action":"Monitoring","Customers":["efaflex","nordex-pmcs"]}
+{"Metric":"ExecutionTime","Action":"Portal Execution","Customers":["bkw-pm","nordex-pmcs"]}
+{"Metric":"ExecutionTime","Action":"Queue Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Load","Customers":["behringer","bkw-pm"]}
+{"Metric":"ExecutionTime","Action":"Script","Customers":["efaflex","lazaragozana"]}
+{"Metric":"ExecutionTime","Action":"User session","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Worker","Customers":["lazaragozana","schaeffler-pm"]}
+{"Metric":"ObjectCount","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Create","Customers":["nordex-pmcs","puratos-pmcs"]}
+{"Metric":"ObjectCount","Action":"BO Delete","Customers":["nordex-pmcs","puratos-pmcs"]}
+{"Metric":"ObjectCount","Action":"Blob Create","Customers":["bkw-pm","swo-pm"]}
+{"Metric":"ObjectCount","Action":"Blob Delete","Customers":["lazaragozana","swo-pm"]}
+{"Metric":"ObjectCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"Email Create","Customers":["nordex-pmcs","osapiens"]}
+{"Metric":"ObjectCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationOut","Customers":["nordex-pmcs","schaeffler-pm"]}
+{"Metric":"ObjectCount","Action":"Mobile Sync","Customers":["efaflex","nordex-pmcs"]}
+{"Metric":"ObjectCount","Action":"Monitoring","Customers":["efaflex","nordex-pmcs"]}
+{"Metric":"ObjectCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Create","Customers":["efaflex","nordex-pmcs"]}
+{"Metric":"ObjectCount","Action":"Queue Load","Customers":["efaflex","nordex-pmcs"]}
+{"Metric":"ObjectCount","Action":"Script","Customers":["lazaragozana","nordex-pmcs"]}
+{"Metric":"ObjectCount","Action":"User session","Customers":[]}
+{"Metric":"ObjectCount","Action":"Worker","Customers":["behringer","nordex-pmcs"]}
+{"Metric":"ObjectSize","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Create","Customers":["efaflex","nordex-pmcs"]}
+{"Metric":"ObjectSize","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Create","Customers":["bkw-pm","swo-pm"]}
+{"Metric":"ObjectSize","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationIn","Customers":["efaflex","nordex-pmcs"]}
+{"Metric":"ObjectSize","Action":"IntegrationOut","Customers":["nordex-pmcs","schaeffler-pm"]}
+{"Metric":"ObjectSize","Action":"Mobile Sync","Customers":["efaflex","nordex-pmcs"]}
+{"Metric":"ObjectSize","Action":"Monitoring","Customers":["efaflex","nordex-pmcs"]}
+{"Metric":"ObjectSize","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Create","Customers":["efaflex","schaeffler-pm"]}
+{"Metric":"ObjectSize","Action":"Queue Load","Customers":["efaflex","nordex-pmcs"]}
+{"Metric":"ObjectSize","Action":"Script","Customers":["bkw-pm","osapiens"]}
+{"Metric":"ObjectSize","Action":"User session","Customers":[]}
+{"Metric":"ObjectSize","Action":"Worker","Customers":[]}
+{"Metric":"CallCount","Action":"Application Edit","Customers":["internaltesting"]}
+{"Metric":"CallCount","Action":"BO Create","Customers":[]}
+{"Metric":"CallCount","Action":"BO Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Create","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"CallCount","Action":"Email Create","Customers":[]}
+{"Metric":"CallCount","Action":"IntegrationIn","Customers":["abus","internaltesting"]}
+{"Metric":"CallCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"CallCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"CallCount","Action":"Monitoring","Customers":[]}
+{"Metric":"CallCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Create","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Load","Customers":[]}
+{"Metric":"CallCount","Action":"Script","Customers":["abus","internaltesting"]}
+{"Metric":"CallCount","Action":"User session","Customers":["abus","internaltesting"]}
+{"Metric":"CallCount","Action":"Worker","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Application Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Customer Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Email Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"IntegrationIn","Customers":["abus","internaltesting"]}
+{"Metric":"ExecutionTime","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Monitoring","Customers":["internaltesting","weinert-industries"]}
+{"Metric":"ExecutionTime","Action":"Portal Execution","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Load","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Script","Customers":["abus","internaltesting"]}
+{"Metric":"ExecutionTime","Action":"User session","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Worker","Customers":[]}
+{"Metric":"ObjectCount","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectCount","Action":"Monitoring","Customers":["abus","internaltesting"]}
+{"Metric":"ObjectCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectCount","Action":"Script","Customers":["abus","internaltesting"]}
+{"Metric":"ObjectCount","Action":"User session","Customers":[]}
+{"Metric":"ObjectCount","Action":"Worker","Customers":[]}
+{"Metric":"ObjectSize","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationIn","Customers":["abus","internaltesting"]}
+{"Metric":"ObjectSize","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectSize","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectSize","Action":"Monitoring","Customers":["euchner","internaltesting"]}
+{"Metric":"ObjectSize","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectSize","Action":"Script","Customers":["emco-group","internaltesting"]}
+{"Metric":"ObjectSize","Action":"User session","Customers":[]}
+{"Metric":"ObjectSize","Action":"Worker","Customers":[]}
+{"Metric":"CallCount","Action":"Application Edit","Customers":[]}
+{"Metric":"CallCount","Action":"BO Create","Customers":[]}
+{"Metric":"CallCount","Action":"BO Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Create","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"CallCount","Action":"Email Create","Customers":[]}
+{"Metric":"CallCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"CallCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"CallCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"CallCount","Action":"Monitoring","Customers":[]}
+{"Metric":"CallCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Create","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Load","Customers":[]}
+{"Metric":"CallCount","Action":"Script","Customers":[]}
+{"Metric":"CallCount","Action":"User session","Customers":[]}
+{"Metric":"CallCount","Action":"Worker","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Application Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Customer Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Email Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ExecutionTime","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Monitoring","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Portal Execution","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Load","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Script","Customers":[]}
+{"Metric":"ExecutionTime","Action":"User session","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Worker","Customers":[]}
+{"Metric":"ObjectCount","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectCount","Action":"Monitoring","Customers":[]}
+{"Metric":"ObjectCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectCount","Action":"Script","Customers":[]}
+{"Metric":"ObjectCount","Action":"User session","Customers":[]}
+{"Metric":"ObjectCount","Action":"Worker","Customers":[]}
+{"Metric":"ObjectSize","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectSize","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectSize","Action":"Monitoring","Customers":[]}
+{"Metric":"ObjectSize","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectSize","Action":"Script","Customers":[]}
+{"Metric":"ObjectSize","Action":"User session","Customers":[]}
+{"Metric":"ObjectSize","Action":"Worker","Customers":[]}
+{"Metric":"CallCount","Action":"Application Edit","Customers":[]}
+{"Metric":"CallCount","Action":"BO Create","Customers":[]}
+{"Metric":"CallCount","Action":"BO Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Create","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"CallCount","Action":"Email Create","Customers":[]}
+{"Metric":"CallCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"CallCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"CallCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"CallCount","Action":"Monitoring","Customers":[]}
+{"Metric":"CallCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Create","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Load","Customers":[]}
+{"Metric":"CallCount","Action":"Script","Customers":[]}
+{"Metric":"CallCount","Action":"User session","Customers":[]}
+{"Metric":"CallCount","Action":"Worker","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Application Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Customer Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Email Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ExecutionTime","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Monitoring","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Portal Execution","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Load","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Script","Customers":[]}
+{"Metric":"ExecutionTime","Action":"User session","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Worker","Customers":[]}
+{"Metric":"ObjectCount","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectCount","Action":"Monitoring","Customers":[]}
+{"Metric":"ObjectCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectCount","Action":"Script","Customers":[]}
+{"Metric":"ObjectCount","Action":"User session","Customers":[]}
+{"Metric":"ObjectCount","Action":"Worker","Customers":[]}
+{"Metric":"ObjectSize","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectSize","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectSize","Action":"Monitoring","Customers":[]}
+{"Metric":"ObjectSize","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectSize","Action":"Script","Customers":[]}
+{"Metric":"ObjectSize","Action":"User session","Customers":[]}
+{"Metric":"ObjectSize","Action":"Worker","Customers":[]}
+{"Metric":"CallCount","Action":"Application Edit","Customers":[]}
+{"Metric":"CallCount","Action":"BO Create","Customers":[]}
+{"Metric":"CallCount","Action":"BO Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Create","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"CallCount","Action":"Email Create","Customers":[]}
+{"Metric":"CallCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"CallCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"CallCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"CallCount","Action":"Monitoring","Customers":[]}
+{"Metric":"CallCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Create","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Load","Customers":[]}
+{"Metric":"CallCount","Action":"Script","Customers":[]}
+{"Metric":"CallCount","Action":"User session","Customers":[]}
+{"Metric":"CallCount","Action":"Worker","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Application Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Customer Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Email Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ExecutionTime","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Monitoring","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Portal Execution","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Load","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Script","Customers":[]}
+{"Metric":"ExecutionTime","Action":"User session","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Worker","Customers":[]}
+{"Metric":"ObjectCount","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectCount","Action":"Monitoring","Customers":[]}
+{"Metric":"ObjectCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectCount","Action":"Script","Customers":[]}
+{"Metric":"ObjectCount","Action":"User session","Customers":[]}
+{"Metric":"ObjectCount","Action":"Worker","Customers":[]}
+{"Metric":"ObjectSize","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectSize","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectSize","Action":"Monitoring","Customers":[]}
+{"Metric":"ObjectSize","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectSize","Action":"Script","Customers":[]}
+{"Metric":"ObjectSize","Action":"User session","Customers":[]}
+{"Metric":"ObjectSize","Action":"Worker","Customers":[]}
+{"Metric":"CallCount","Action":"Application Edit","Customers":[]}
+{"Metric":"CallCount","Action":"BO Create","Customers":[]}
+{"Metric":"CallCount","Action":"BO Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Create","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"CallCount","Action":"Email Create","Customers":[]}
+{"Metric":"CallCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"CallCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"CallCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"CallCount","Action":"Monitoring","Customers":[]}
+{"Metric":"CallCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Create","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Load","Customers":[]}
+{"Metric":"CallCount","Action":"Script","Customers":[]}
+{"Metric":"CallCount","Action":"User session","Customers":[]}
+{"Metric":"CallCount","Action":"Worker","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Application Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Customer Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Email Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ExecutionTime","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Monitoring","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Portal Execution","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Load","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Script","Customers":[]}
+{"Metric":"ExecutionTime","Action":"User session","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Worker","Customers":[]}
+{"Metric":"ObjectCount","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectCount","Action":"Monitoring","Customers":[]}
+{"Metric":"ObjectCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectCount","Action":"Script","Customers":[]}
+{"Metric":"ObjectCount","Action":"User session","Customers":[]}
+{"Metric":"ObjectCount","Action":"Worker","Customers":[]}
+{"Metric":"ObjectSize","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectSize","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectSize","Action":"Monitoring","Customers":[]}
+{"Metric":"ObjectSize","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectSize","Action":"Script","Customers":[]}
+{"Metric":"ObjectSize","Action":"User session","Customers":[]}
+{"Metric":"ObjectSize","Action":"Worker","Customers":[]}
+{"Metric":"CallCount","Action":"Application Edit","Customers":[]}
+{"Metric":"CallCount","Action":"BO Create","Customers":[]}
+{"Metric":"CallCount","Action":"BO Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Create","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"CallCount","Action":"Email Create","Customers":[]}
+{"Metric":"CallCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"CallCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"CallCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"CallCount","Action":"Monitoring","Customers":[]}
+{"Metric":"CallCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Create","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Load","Customers":[]}
+{"Metric":"CallCount","Action":"Script","Customers":[]}
+{"Metric":"CallCount","Action":"User session","Customers":[]}
+{"Metric":"CallCount","Action":"Worker","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Application Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Customer Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Email Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ExecutionTime","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Monitoring","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Portal Execution","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Load","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Script","Customers":[]}
+{"Metric":"ExecutionTime","Action":"User session","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Worker","Customers":[]}
+{"Metric":"ObjectCount","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectCount","Action":"Monitoring","Customers":[]}
+{"Metric":"ObjectCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectCount","Action":"Script","Customers":[]}
+{"Metric":"ObjectCount","Action":"User session","Customers":[]}
+{"Metric":"ObjectCount","Action":"Worker","Customers":[]}
+{"Metric":"ObjectSize","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectSize","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectSize","Action":"Monitoring","Customers":[]}
+{"Metric":"ObjectSize","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectSize","Action":"Script","Customers":[]}
+{"Metric":"ObjectSize","Action":"User session","Customers":[]}
+{"Metric":"ObjectSize","Action":"Worker","Customers":[]}
+{"Metric":"CallCount","Action":"Application Edit","Customers":["arasco","asb-hessen","bzn-online","caritasmuenchen","conforama","dcregensburg","dk-stuttgart","elisabeth-vinzenz-verbund","energieversorgung-offenbach","erwin-hymer-group","fkr-gruppe","funk-gruppe","getec","hama","hanning-elektro-werke","hardeck-moebel","heimbach","hephata-mg","hkm","hospitalverbund-hellweg","hpi-gmbh","iconacafe","internaltesting","jmpl-san-portugal","kath-kliniken-mk","komatsu","kps","loewenstein-medical","mueller","nvl","ottogroup","peek-und-cloppenburg","reifenwerk-heidenau","rewe","rottal-inn-kliniken","salling-group","schaffrath","schunk-group","segmueller","shg","sitex","st-marienkrankenhaus","treetspiasten","ubis"]}
+{"Metric":"CallCount","Action":"BO Create","Customers":[]}
+{"Metric":"CallCount","Action":"BO Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Create","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"CallCount","Action":"Email Create","Customers":["bela"]}
+{"Metric":"CallCount","Action":"IntegrationIn","Customers":["3m","apogepha","arnold-andre","asb-hessen","augustinum","autodoc","bayernland","bijdendijk","bsw-kehl","buerkle","bzn-online","chiron","coffeeteam","cordesgroup","costco","cts","cybex","dbk-group","dcregensburg","dermapharm","dhg-vertrieb","diakovere","drk-kliniken-berlin","einhell","elisabeth-vinzenz-verbund","emmasleep","engelmann-sensor","euro-disney","funk-gruppe","gema","globus-handelshof","gnh","grn-gesundheitszentren","hagebau","hama","haus-cramer-kg","hephata-mg","hirschvogel","hkm","hohenstein-laboratories","internaltesting","johanniter","josefs-gesellschaft","julius-meinl","kayser-automotive","kjf-augsburg","klinikum-hef-rof","komatsu","kondjunge","kriegerhandelholding","macrometal","melitta","miles-mobility","mobil-isc","mueller","neumann-kaffee","nvl","optima","papierfabrik-adolf-jass","paul-lange","peek-und-cloppenburg","porta","proselis","ritter-sport","schou","schunk-group","schwarz-gruppe","schwoererhaus","sglcarbon","sitex","stifcellmaria","takko-fashion","toennies","triuso","trolli","ukregensburg","uksh","unite","wkk-hei","woolworth","yokohama-tws"]}
+{"Metric":"CallCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"CallCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"CallCount","Action":"Monitoring","Customers":[]}
+{"Metric":"CallCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Create","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Load","Customers":[]}
+{"Metric":"CallCount","Action":"Script","Customers":["3m","apogepha","arnold-andre","asb-hessen","augustinum","autodoc","bayernland","bijdendijk","bsw-kehl","buerkle","bzn-online","chiron","coffeeteam","cordesgroup","costco","cts","cybex","dbk-group","dcregensburg","dermapharm","dhg-vertrieb","diakovere","drk-kliniken-berlin","einhell","elisabeth-vinzenz-verbund","emmasleep","engelmann-sensor","euro-disney","funk-gruppe","gema","globus-handelshof","gnh","grn-gesundheitszentren","hagebau","hama","haus-cramer-kg","hephata-mg","hirschvogel","hkm","hohenstein-laboratories","internaltesting","johanniter","josefs-gesellschaft","julius-meinl","kayser-automotive","kjf-augsburg","klinikum-hef-rof","komatsu","kondjunge","kriegerhandelholding","macrometal","melitta","miles-mobility","mobil-isc","mueller","neumann-kaffee","nvl","optima","papierfabrik-adolf-jass","paul-lange","peek-und-cloppenburg","porta","proselis","ritter-sport","schou","schunk-group","schwarz-gruppe","schwoererhaus","sglcarbon","sitex","stifcellmaria","takko-fashion","toennies","triuso","trolli","ukregensburg","uksh","unite","wkk-hei","woolworth","yokohama-tws"]}
+{"Metric":"CallCount","Action":"User session","Customers":["arasco","arnold-andre","augustinum","basf","bayernland","begros","bettybarclaygroup","coffeeteam","cordesgroup","cotta","dbk-group","dcregensburg","delfortgroup","dermapharm","diakonie-nordnordost","diakonie-st-martin","diakovere","dm","drk-baden-wuerttemberg","drk-kliniken-berlin","dvdb","egger","einrichtungshaus-ostermann","euro-caps","eva-stuttgart","gema","getec","globus-handelshof","hagebau","hama","harbecke-hagebau","heinzmann","hela-tische-moebel-vertriebs","hephata-mg","hkm","hpi-gmbh","internaltesting","johanniter","julius-meinl","kath-kliniken-mk","khagatharied","klinikum-hef-rof","klinikumforchheim","komatsu","mediclin","melitta","miles-mobility","mueller","neumann-kaffee","niehoff-sitzmoebel","nuernbergmesse","oase-gmbh","optima","papierfabrik-adolf-jass","peek-und-cloppenburg","progroup","rausch","recura-kliniken","ritter-sport","rkh-gesundheit","schaffrath","schneider-gmbh","schwoererhaus","sglcarbon","toennies","trixie","wasgau","weinrich-schokolade"]}
+{"Metric":"CallCount","Action":"Worker","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Application Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Customer Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Email Create","Customers":["bela"]}
+{"Metric":"ExecutionTime","Action":"IntegrationIn","Customers":["apogepha","arnold-andre","asb-hessen","augustinum","autodoc","bayernland","bijdendijk","bsw-kehl","buerkle","bzn-online","chiron","coffeeteam","cordesgroup","costco","cts","cybex","dbk-group","dcregensburg","dermapharm","diakoneo","diakovere","dk-stuttgart","drk-kliniken-berlin","einhell","elisabeth-vinzenz-verbund","emmasleep","engelmann-sensor","euro-disney","funk-gruppe","gema","globus-handelshof","gnh","grn-gesundheitszentren","hagebau","hama","haus-cramer-kg","hephata-mg","hirschvogel","hkm","hohenstein-laboratories","internaltesting","johanniter","josefs-gesellschaft","julius-meinl","kayser-automotive","kjf-augsburg","klinikum-hef-rof","komatsu","kondjunge","kriegerhandelholding","macrometal","miles-mobility","mobil-isc","mueller","neumann-kaffee","nvl","optima","papierfabrik-adolf-jass","paul-lange","peek-und-cloppenburg","porta","proselis","ritter-sport","schou","schunk-group","schwarz-gruppe","schwoererhaus","sglcarbon","sitex","stifcellmaria","takko-fashion","toennies","triuso","trolli","ukregensburg","uksh","unite","wkk-hei","woolworth","yokohama-tws"]}
+{"Metric":"ExecutionTime","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Monitoring","Customers":["Bosch","amadeus-fire","asklepios","baader-global","baugruppe","bhs-corrugated","bkm","brunel","bsdwest","cemex","charleston-holding","ckq-gmbh","coffeeteam","conforama","cts","develey","diakonie-wmsn","dlr","dm","dr-becker-kliniken","drk-baden-wuerttemberg","erwin-hymer-group","euchner","franziskanerbrueder","freudenstadt","gkherdecke","goertz-gmbh","goldbeck","greenado","h-hotels","hanning-elektro-werke","hellweg","herkules","hipp","hoermann","hornbach","huepeden","hufgroup","indus","internaltesting","jako-ag","julius-blum","kbo","klebl","klinikenbm","klinikum-friedrichshafen","klinikumamf","kls-lev","klumpp-gmbh","leonhard-kurz","lmu-klinikum","lsh-ag","malteser-deutschland","manz","medi","medical-park-se","mercereurope","muc-kliniken","mvb","neukirchener","paragon-germany","primepulsese","purelei-gmbh","schubertgroup","slk-kliniken","sozialstiftung-bamberg","st-josef-stift","stadtwerke-augsburg","stadtwerke-halle","theo-foerch","totalenergies","trabocca","uk-erlangen","uk-mainz","ukmannheim","unite","universitaetsklinikum-halle","vcm-morgenthaler","vitos-gemeinnuetzige","vivantes","wclassen"]}
+{"Metric":"ExecutionTime","Action":"Portal Execution","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Load","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Script","Customers":["apogepha","arnold-andre","asb-hessen","augustinum","autodoc","bayernland","bsw-kehl","buerkle","bzn-online","caterpillar-energy-solutions","chiron","coffeeteam","cordesgroup","costco","cts","cybex","dbk-group","dcregensburg","dermapharm","diakoneo","diakovere","dk-stuttgart","drk-kliniken-berlin","einhell","elisabeth-vinzenz-verbund","emco-group","emmasleep","engelmann-sensor","evangelischer-verbund-augusta","funk-gruppe","gema","globus-handelshof","gnh","grn-gesundheitszentren","hagebau","hama","haus-cramer-kg","hephata-mg","hirschvogel","hkm","hohenstein-laboratories","internaltesting","intrakoop","johanniter","josefs-gesellschaft","kayser-automotive","kjf-augsburg","klinikum-hef-rof","komatsu","kondjunge","macrometal","miles-mobility","mobil-isc","mueller","neumann-kaffee","nuernbergmesse","nvl","optima","papierfabrik-adolf-jass","paul-lange","peek-und-cloppenburg","porta","proselis","ritter-sport","salzgitter-ag","schou","schunk-group","schwoererhaus","sglcarbon","sitex","slk-kliniken","stifcellmaria","takko-fashion","toennies","trolli","ukregensburg","uksh","unite","wkk-hei","woolworth","yokohama-tws"]}
+{"Metric":"ExecutionTime","Action":"User session","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Worker","Customers":[]}
+{"Metric":"ObjectCount","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"Email Create","Customers":["bela"]}
+{"Metric":"ObjectCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectCount","Action":"Monitoring","Customers":["arnold-andre","asb-hessen","augustinum","autodoc","bayernland","bijdendijk","bsw-kehl","buerkle","bzn-online","caterpillar-energy-solutions","chiron","coffeeteam","contitech-dev","contitech-qual","cordesgroup","costco","dbk-group","dcregensburg","dermapharm","diakovere","dirck-iii","dm","drk-kliniken-berlin","dula-werke-dustmann","einhell","elisabeth-vinzenz-verbund","emmasleep","euro-disney","eva-stuttgart","funk-gruppe","gema","globus-handelshof","gnh","grn-gesundheitszentren","hagebau","hama","heimbach","hela-tische-moebel-vertriebs","hephata-mg","hirschvogel","hkm","hohenstein-laboratories","internaltesting","johanniter","josefs-gesellschaft","kayser-automotive","klinikum-esslingen","komatsu","kondjunge","kriegerhandelholding","macrometal","miles-mobility","mobil-isc","mueller","neumann-kaffee","nvl","oase-gmbh","optima","papierfabrik-adolf-jass","peek-und-cloppenburg","porta","rausch","ritter-sport","schou","schunk-group","schwarz-gruppe","schwoererhaus","seg-automotive","segmueller","sglcarbon","sitex","takko-fashion","toennies","triuso","trolli","ukregensburg","uksh","unite","wasgau","wkk-hei","yokohama-tws"]}
+{"Metric":"ObjectCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectCount","Action":"Script","Customers":["apogepha","arasco","arnold-andre","asb-hessen","augustinum","autodoc","bayernland","bijdendijk","bsw-kehl","buerkle","bzn-online","caterpillar-energy-solutions","chiron","coffeeteam","cordesgroup","costco","cybex","dbk-group","dcregensburg","dermapharm","diakovere","drk-kliniken-berlin","einhell","elisabeth-vinzenz-verbund","emmasleep","engelmann-sensor","euro-disney","eva-stuttgart","funk-gruppe","gema","globus-handelshof","gnh","grn-gesundheitszentren","hagebau","hama","haus-cramer-kg","hephata-mg","hirschvogel","hkm","hohenstein-laboratories","internaltesting","johanniter","josefs-gesellschaft","julius-meinl","kayser-automotive","komatsu","kondjunge","macrometal","miles-mobility","mobil-isc","mueller","neumann-kaffee","nvl","oase-gmbh","optima","papierfabrik-adolf-jass","paul-lange","peek-und-cloppenburg","porta","proselis","rausch","ritter-sport","sauerland-spanplatte","schou","schunk-group","schwarz-gruppe","schwoererhaus","sglcarbon","sitex","stifcellmaria","takko-fashion","toennies","triuso","trolli","ukregensburg","uksh","unite","wkk-hei","woolworth","yokohama-tws"]}
+{"Metric":"ObjectCount","Action":"User session","Customers":[]}
+{"Metric":"ObjectCount","Action":"Worker","Customers":[]}
+{"Metric":"ObjectSize","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationIn","Customers":["apogepha","arnold-andre","asb-hessen","augustinum","autodoc","bayernland","bsw-kehl","buerkle","bzn-online","chiron","coffeeteam","cordesgroup","costco","cts","cybex","dbk-group","dcregensburg","dermapharm","dhg-vertrieb","diakoneo","diakovere","dk-stuttgart","drk-kliniken-berlin","einhell","elisabeth-vinzenz-verbund","emmasleep","engelmann-sensor","evangelischer-verbund-augusta","funk-gruppe","gema","globus-handelshof","gnh","greatstar-europe","grn-gesundheitszentren","guehring","hagebau","hama","haus-cramer-kg","hephata-mg","hirschvogel","hkm","hohenstein-laboratories","internaltesting","johanniter","josefs-gesellschaft","kayser-automotive","kjf-augsburg","klinikum-hef-rof","komatsu","kondjunge","kriegerhandelholding","macrometal","mbs-baumarkt","miles-mobility","mobil-isc","mueller","neumann-kaffee","nvl","optima","papierfabrik-adolf-jass","paul-lange","peek-und-cloppenburg","porta","proselis","ritter-sport","schou","schunk-group","schwoererhaus","sglcarbon","sitex","slk-kliniken","stifcellmaria","takko-fashion","toennies","trolli","ukregensburg","uksh","unite","wkk-hei","woolworth","yokohama-tws"]}
+{"Metric":"ObjectSize","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectSize","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectSize","Action":"Monitoring","Customers":["arasco","arnold-andre","asb-hessen","augustinum","autodoc","bayernland","bijdendijk","bsw-kehl","buerkle","bzn-online","caterpillar-energy-solutions","chiron","christophsbad","coffeeteam","conforama","cordesgroup","dbk-group","dcregensburg","delfortgroup","dermapharm","diakovere","dm","drk-kliniken-berlin","egger","einhell","einrichtungshaus-ostermann","elisabeth-vinzenz-verbund","emmasleep","fkr-gruppe","funk-gruppe","gema","getec","globus-handelshof","gnh","grn-gesundheitszentren","hagebau","hama","hanning-elektro-werke","heimbach","hephata-mg","hirschvogel","hkm","iconacafe","internaltesting","johanniter","josefs-gesellschaft","kayser-automotive","komatsu","kondjunge","marinetech-edelstahlhandel","mobil-isc","mueller","neumann-kaffee","nvl","oase-gmbh","optima","ottogroup","papierfabrik-adolf-jass","peek-und-cloppenburg","porta","rausch","reifenwerk-heidenau","rewe","ritter-sport","schunk-group","schwarz-gruppe","schwoererhaus","sglcarbon","st-marienkrankenhaus","st-paulus-gesellschaft","toennies","treetspiasten","triuso","trixie","trolli","ugm","ukregensburg","uksh","unite","yokohama-tws"]}
+{"Metric":"ObjectSize","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectSize","Action":"Script","Customers":["apogepha","arnold-andre","artus-beteiligungs","asb-hessen","augustinum","autodoc","bayernland","biat","bijdendijk","bike24","bkf-gmbh","brueder-schlau","bsw-kehl","buerkle","caterpillar-energy-solutions","chiron","coffeeteam","cordesgroup","costco","cts","dbk-group","dcregensburg","drk-kliniken-berlin","dula-werke-dustmann","einhell","emco-group","emmasleep","euro-caps","funk-gruppe","gema","globus-handelshof","gnh","grn-gesundheitszentren","guntram-end","hagebau","hephata-mg","hkm","hohenstein-laboratories","iconacafe","internaltesting","johanniter","josefs-gesellschaft","kayser-automotive","klinikheidenheim","klinikum-hef-rof","klinikum-westmuensterland","komatsu","kondjunge","macrometal","marien-hospital","melitta","mobil-isc","mueller","neumann-kaffee","nvl","oikos-group","optima","papierfabrik-adolf-jass","paul-lange","peek-und-cloppenburg","porta","pro-homine","proselis","ritter-sport","sauerland-spanplatte","schunk-group","schwoererhaus","sglcarbon","shg","stifcellmaria","takko-fashion","tchibo","triuso","trixie","trolli","ukmagdeburg","ukregensburg","uksh","unite","volkswagen-ag","yokohama-tws"]}
+{"Metric":"ObjectSize","Action":"User session","Customers":[]}
+{"Metric":"ObjectSize","Action":"Worker","Customers":[]}
+{"Metric":"CallCount","Action":"Application Edit","Customers":[]}
+{"Metric":"CallCount","Action":"BO Create","Customers":[]}
+{"Metric":"CallCount","Action":"BO Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Create","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"CallCount","Action":"Email Create","Customers":[]}
+{"Metric":"CallCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"CallCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"CallCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"CallCount","Action":"Monitoring","Customers":[]}
+{"Metric":"CallCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Create","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Load","Customers":[]}
+{"Metric":"CallCount","Action":"Script","Customers":[]}
+{"Metric":"CallCount","Action":"User session","Customers":[]}
+{"Metric":"CallCount","Action":"Worker","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Application Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Customer Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Email Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ExecutionTime","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Monitoring","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Portal Execution","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Load","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Script","Customers":[]}
+{"Metric":"ExecutionTime","Action":"User session","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Worker","Customers":[]}
+{"Metric":"ObjectCount","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectCount","Action":"Monitoring","Customers":[]}
+{"Metric":"ObjectCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectCount","Action":"Script","Customers":[]}
+{"Metric":"ObjectCount","Action":"User session","Customers":[]}
+{"Metric":"ObjectCount","Action":"Worker","Customers":[]}
+{"Metric":"ObjectSize","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectSize","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectSize","Action":"Monitoring","Customers":[]}
+{"Metric":"ObjectSize","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectSize","Action":"Script","Customers":[]}
+{"Metric":"ObjectSize","Action":"User session","Customers":[]}
+{"Metric":"ObjectSize","Action":"Worker","Customers":[]}
+{"Metric":"CallCount","Action":"Application Edit","Customers":["delta-sport","internaltesting","oase-gmbh","schou"]}
+{"Metric":"CallCount","Action":"BO Create","Customers":["biat","dbk-group","komatsu","macrometal","marinetech-edelstahlhandel"]}
+{"Metric":"CallCount","Action":"BO Delete","Customers":["avez-sa","buerkle","dannemann","dula-werke-dustmann","komatsu"]}
+{"Metric":"CallCount","Action":"Blob Create","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"CallCount","Action":"Email Create","Customers":[]}
+{"Metric":"CallCount","Action":"IntegrationIn","Customers":["biat","dbk-group","internaltesting","komatsu","macrometal"]}
+{"Metric":"CallCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"CallCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"CallCount","Action":"Monitoring","Customers":[]}
+{"Metric":"CallCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Create","Customers":["biat","guntram-end","macrometal","woolworth"]}
+{"Metric":"CallCount","Action":"Queue Load","Customers":["biat"]}
+{"Metric":"CallCount","Action":"Script","Customers":["biat","dbk-group","internaltesting","komatsu","macrometal"]}
+{"Metric":"CallCount","Action":"User session","Customers":["biat","caterpillar-energy-solutions","hanning-elektro-werke","indus","seg-automotive"]}
+{"Metric":"CallCount","Action":"Worker","Customers":["cybex","indus","nelisse-bv","optima","seg-automotive"]}
+{"Metric":"ExecutionTime","Action":"Application Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Create","Customers":["biat","buerkle","dannemann","komatsu","marinetech-edelstahlhandel"]}
+{"Metric":"ExecutionTime","Action":"BO Delete","Customers":["avez-sa","buerkle","caterpillar-energy-solutions","komatsu","nelisse-bv"]}
+{"Metric":"ExecutionTime","Action":"Blob Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Customer Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Email Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"IntegrationIn","Customers":["biat","dbk-group","internaltesting","komatsu","macrometal"]}
+{"Metric":"ExecutionTime","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Monitoring","Customers":["indus","internaltesting","komatsu","seg-automotive","woolworth"]}
+{"Metric":"ExecutionTime","Action":"Portal Execution","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Load","Customers":["biat"]}
+{"Metric":"ExecutionTime","Action":"Script","Customers":["biat","dbk-group","komatsu","macrometal","woolworth"]}
+{"Metric":"ExecutionTime","Action":"User session","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Worker","Customers":["dannemann","guntram-end","indus","optima","seg-automotive"]}
+{"Metric":"ObjectCount","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Create","Customers":["avez-sa","buerkle","komatsu","nelisse-bv","woolworth"]}
+{"Metric":"ObjectCount","Action":"BO Delete","Customers":["avez-sa","buerkle","komatsu","nelisse-bv","woolworth"]}
+{"Metric":"ObjectCount","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectCount","Action":"Monitoring","Customers":["biat","dbk-group","internaltesting","komatsu","macrometal"]}
+{"Metric":"ObjectCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Create","Customers":["biat","dula-werke-dustmann","guntram-end","macrometal","woolworth"]}
+{"Metric":"ObjectCount","Action":"Queue Load","Customers":["biat"]}
+{"Metric":"ObjectCount","Action":"Script","Customers":["biat","buerkle","internaltesting","komatsu","macrometal"]}
+{"Metric":"ObjectCount","Action":"User session","Customers":[]}
+{"Metric":"ObjectCount","Action":"Worker","Customers":["biat","dula-werke-dustmann","macrometal","woolworth"]}
+{"Metric":"ObjectSize","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Create","Customers":["biat","buerkle","komatsu","marinetech-edelstahlhandel","mouldart"]}
+{"Metric":"ObjectSize","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationIn","Customers":["biat","buerkle","komatsu","macrometal","marinetech-edelstahlhandel"]}
+{"Metric":"ObjectSize","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectSize","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectSize","Action":"Monitoring","Customers":["delta-sport","internaltesting","marinetech-edelstahlhandel","oase-gmbh","schou"]}
+{"Metric":"ObjectSize","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Create","Customers":["biat","dula-werke-dustmann","guntram-end","macrometal","woolworth"]}
+{"Metric":"ObjectSize","Action":"Queue Load","Customers":["biat"]}
+{"Metric":"ObjectSize","Action":"Script","Customers":["biat","dbk-group","internaltesting","komatsu","macrometal"]}
+{"Metric":"ObjectSize","Action":"User session","Customers":[]}
+{"Metric":"ObjectSize","Action":"Worker","Customers":[]}
+{"Metric":"CallCount","Action":"Application Edit","Customers":[]}
+{"Metric":"CallCount","Action":"BO Create","Customers":[]}
+{"Metric":"CallCount","Action":"BO Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Create","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"CallCount","Action":"Email Create","Customers":[]}
+{"Metric":"CallCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"CallCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"CallCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"CallCount","Action":"Monitoring","Customers":[]}
+{"Metric":"CallCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Create","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Load","Customers":[]}
+{"Metric":"CallCount","Action":"Script","Customers":[]}
+{"Metric":"CallCount","Action":"User session","Customers":[]}
+{"Metric":"CallCount","Action":"Worker","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Application Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Customer Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Email Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ExecutionTime","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Monitoring","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Portal Execution","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Load","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Script","Customers":[]}
+{"Metric":"ExecutionTime","Action":"User session","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Worker","Customers":[]}
+{"Metric":"ObjectCount","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectCount","Action":"Monitoring","Customers":[]}
+{"Metric":"ObjectCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectCount","Action":"Script","Customers":[]}
+{"Metric":"ObjectCount","Action":"User session","Customers":[]}
+{"Metric":"ObjectCount","Action":"Worker","Customers":[]}
+{"Metric":"ObjectSize","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectSize","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectSize","Action":"Monitoring","Customers":[]}
+{"Metric":"ObjectSize","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectSize","Action":"Script","Customers":[]}
+{"Metric":"ObjectSize","Action":"User session","Customers":[]}
+{"Metric":"ObjectSize","Action":"Worker","Customers":[]}
+{"Metric":"CallCount","Action":"Application Edit","Customers":[]}
+{"Metric":"CallCount","Action":"BO Create","Customers":[]}
+{"Metric":"CallCount","Action":"BO Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Create","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"CallCount","Action":"Email Create","Customers":[]}
+{"Metric":"CallCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"CallCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"CallCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"CallCount","Action":"Monitoring","Customers":[]}
+{"Metric":"CallCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Create","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Load","Customers":[]}
+{"Metric":"CallCount","Action":"Script","Customers":[]}
+{"Metric":"CallCount","Action":"User session","Customers":[]}
+{"Metric":"CallCount","Action":"Worker","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Application Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Customer Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Email Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ExecutionTime","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Monitoring","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Portal Execution","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Load","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Script","Customers":[]}
+{"Metric":"ExecutionTime","Action":"User session","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Worker","Customers":[]}
+{"Metric":"ObjectCount","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectCount","Action":"Monitoring","Customers":[]}
+{"Metric":"ObjectCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectCount","Action":"Script","Customers":[]}
+{"Metric":"ObjectCount","Action":"User session","Customers":[]}
+{"Metric":"ObjectCount","Action":"Worker","Customers":[]}
+{"Metric":"ObjectSize","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectSize","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectSize","Action":"Monitoring","Customers":[]}
+{"Metric":"ObjectSize","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectSize","Action":"Script","Customers":[]}
+{"Metric":"ObjectSize","Action":"User session","Customers":[]}
+{"Metric":"ObjectSize","Action":"Worker","Customers":[]}
+{"Metric":"CallCount","Action":"Application Edit","Customers":["cmms-000001","cmms-000010","cmms-actemium","cmms-alles-spitze-reinigung","cmms-amanduskahl","cmms-bitter-kg","cmms-bora","cmms-gfr-rohrtechnik","cmms-gh-holzverbinder","cmms-graeser-eschbach","cmms-m-plus-d","cmms-movicoders","cmms-tesla","cmms-wasa-tec","cmms-westerstetten"]}
+{"Metric":"CallCount","Action":"BO Create","Customers":["cmms-000001","cmms-actemium","cmms-alles-spitze-reinigung","cmms-amanduskahl","cmms-bitter-kg","cmms-bora","cmms-gfr-rohrtechnik","cmms-gh-holzverbinder","cmms-graeser-eschbach","cmms-m-plus-d","cmms-movicoders","cmms-tesla","cmms-wasa-tec","cmms-westerstetten"]}
+{"Metric":"CallCount","Action":"BO Delete","Customers":["cmms-actemium","cmms-alles-spitze-reinigung","cmms-amanduskahl","cmms-bitter-kg","cmms-bora","cmms-gfr-rohrtechnik","cmms-graeser-eschbach","cmms-m-plus-d","cmms-movicoders","cmms-westerstetten"]}
+{"Metric":"CallCount","Action":"Blob Create","Customers":["cmms-actemium","cmms-gfr-rohrtechnik","cmms-wasa-tec","cmms-westerstetten"]}
+{"Metric":"CallCount","Action":"Blob Delete","Customers":["cmms-actemium","cmms-movicoders"]}
+{"Metric":"CallCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"CallCount","Action":"Email Create","Customers":[]}
+{"Metric":"CallCount","Action":"IntegrationIn","Customers":["cmms-000001","cmms-actemium","cmms-alles-spitze-reinigung","cmms-amanduskahl","cmms-bitter-kg","cmms-bora","cmms-gfr-rohrtechnik","cmms-gh-holzverbinder","cmms-graeser-eschbach","cmms-m-plus-d","cmms-movicoders","cmms-tesla","cmms-wasa-tec","cmms-westerstetten"]}
+{"Metric":"CallCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"CallCount","Action":"Mobile Sync","Customers":["cmms-actemium","cmms-amanduskahl","cmms-bitter-kg","cmms-gfr-rohrtechnik","cmms-graeser-eschbach","cmms-m-plus-d","cmms-movicoders","cmms-wasa-tec","cmms-westerstetten"]}
+{"Metric":"CallCount","Action":"Monitoring","Customers":[]}
+{"Metric":"CallCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Create","Customers":["cmms-000001","cmms-actemium","cmms-alles-spitze-reinigung","cmms-amanduskahl","cmms-bitter-kg","cmms-bora","cmms-gfr-rohrtechnik","cmms-gh-holzverbinder","cmms-graeser-eschbach","cmms-m-plus-d","cmms-movicoders","cmms-tesla","cmms-wasa-tec","cmms-westerstetten"]}
+{"Metric":"CallCount","Action":"Queue Load","Customers":["cmms-gfr-rohrtechnik"]}
+{"Metric":"CallCount","Action":"Script","Customers":["cmms-000001","cmms-actemium","cmms-alles-spitze-reinigung","cmms-amanduskahl","cmms-bitter-kg","cmms-bora","cmms-gfr-rohrtechnik","cmms-gh-holzverbinder","cmms-graeser-eschbach","cmms-m-plus-d","cmms-movicoders","cmms-tesla","cmms-wasa-tec","cmms-westerstetten"]}
+{"Metric":"CallCount","Action":"User session","Customers":["cmms-000001","cmms-actemium","cmms-alles-spitze-reinigung","cmms-amanduskahl","cmms-bitter-kg","cmms-bora","cmms-gfr-rohrtechnik","cmms-gh-holzverbinder","cmms-graeser-eschbach","cmms-m-plus-d","cmms-movicoders","cmms-tesla","cmms-wasa-tec","cmms-westerstetten"]}
+{"Metric":"CallCount","Action":"Worker","Customers":["cmms-000001","cmms-actemium","cmms-alles-spitze-reinigung","cmms-amanduskahl","cmms-bitter-kg","cmms-bora","cmms-gfr-rohrtechnik","cmms-gh-holzverbinder","cmms-graeser-eschbach","cmms-m-plus-d","cmms-movicoders","cmms-tesla","cmms-wasa-tec","cmms-westerstetten"]}
+{"Metric":"ExecutionTime","Action":"Application Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Create","Customers":["cmms-000001","cmms-actemium","cmms-alles-spitze-reinigung","cmms-amanduskahl","cmms-bitter-kg","cmms-bora","cmms-gfr-rohrtechnik","cmms-gh-holzverbinder","cmms-graeser-eschbach","cmms-m-plus-d","cmms-movicoders","cmms-tesla","cmms-wasa-tec","cmms-westerstetten"]}
+{"Metric":"ExecutionTime","Action":"BO Delete","Customers":["cmms-actemium","cmms-alles-spitze-reinigung","cmms-amanduskahl","cmms-bitter-kg","cmms-bora","cmms-gfr-rohrtechnik","cmms-graeser-eschbach","cmms-m-plus-d","cmms-movicoders","cmms-westerstetten"]}
+{"Metric":"ExecutionTime","Action":"Blob Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Customer Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Email Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"IntegrationIn","Customers":["cmms-000001","cmms-actemium","cmms-alles-spitze-reinigung","cmms-amanduskahl","cmms-bitter-kg","cmms-bora","cmms-gfr-rohrtechnik","cmms-gh-holzverbinder","cmms-graeser-eschbach","cmms-m-plus-d","cmms-movicoders","cmms-tesla","cmms-wasa-tec","cmms-westerstetten"]}
+{"Metric":"ExecutionTime","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Mobile Sync","Customers":["cmms-actemium","cmms-amanduskahl","cmms-bitter-kg","cmms-gfr-rohrtechnik","cmms-graeser-eschbach","cmms-m-plus-d","cmms-movicoders","cmms-wasa-tec","cmms-westerstetten"]}
+{"Metric":"ExecutionTime","Action":"Monitoring","Customers":["cmms-000001","cmms-000019","cmms-actemium","cmms-alles-spitze-reinigung","cmms-amanduskahl","cmms-bitter-kg","cmms-bora","cmms-gfr-rohrtechnik","cmms-gh-holzverbinder","cmms-graeser-eschbach","cmms-m-plus-d","cmms-movicoders","cmms-tesla","cmms-wasa-tec","cmms-westerstetten"]}
+{"Metric":"ExecutionTime","Action":"Portal Execution","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Load","Customers":["cmms-gfr-rohrtechnik"]}
+{"Metric":"ExecutionTime","Action":"Script","Customers":["cmms-000001","cmms-actemium","cmms-alles-spitze-reinigung","cmms-amanduskahl","cmms-bitter-kg","cmms-bora","cmms-gfr-rohrtechnik","cmms-gh-holzverbinder","cmms-graeser-eschbach","cmms-m-plus-d","cmms-movicoders","cmms-tesla","cmms-wasa-tec","cmms-westerstetten"]}
+{"Metric":"ExecutionTime","Action":"User session","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Worker","Customers":["cmms-000001","cmms-actemium","cmms-alles-spitze-reinigung","cmms-amanduskahl","cmms-bitter-kg","cmms-bora","cmms-gfr-rohrtechnik","cmms-gh-holzverbinder","cmms-graeser-eschbach","cmms-m-plus-d","cmms-movicoders","cmms-tesla","cmms-wasa-tec","cmms-westerstetten"]}
+{"Metric":"ObjectCount","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Create","Customers":["cmms-actemium","cmms-alles-spitze-reinigung","cmms-amanduskahl","cmms-bitter-kg","cmms-bora","cmms-gfr-rohrtechnik","cmms-graeser-eschbach","cmms-m-plus-d","cmms-movicoders","cmms-westerstetten"]}
+{"Metric":"ObjectCount","Action":"BO Delete","Customers":["cmms-actemium","cmms-alles-spitze-reinigung","cmms-amanduskahl","cmms-bitter-kg","cmms-bora","cmms-gfr-rohrtechnik","cmms-graeser-eschbach","cmms-m-plus-d","cmms-movicoders","cmms-westerstetten"]}
+{"Metric":"ObjectCount","Action":"Blob Create","Customers":["cmms-actemium","cmms-gfr-rohrtechnik","cmms-wasa-tec","cmms-westerstetten"]}
+{"Metric":"ObjectCount","Action":"Blob Delete","Customers":["cmms-actemium","cmms-movicoders"]}
+{"Metric":"ObjectCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectCount","Action":"Mobile Sync","Customers":["cmms-actemium","cmms-amanduskahl","cmms-bitter-kg","cmms-gfr-rohrtechnik","cmms-graeser-eschbach","cmms-m-plus-d","cmms-movicoders","cmms-wasa-tec","cmms-westerstetten"]}
+{"Metric":"ObjectCount","Action":"Monitoring","Customers":["cmms-000001","cmms-000010","cmms-actemium","cmms-alles-spitze-reinigung","cmms-amanduskahl","cmms-bitter-kg","cmms-bora","cmms-gfr-rohrtechnik","cmms-gh-holzverbinder","cmms-graeser-eschbach","cmms-m-plus-d","cmms-movicoders","cmms-tesla","cmms-wasa-tec","cmms-westerstetten"]}
+{"Metric":"ObjectCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Create","Customers":["cmms-000001","cmms-actemium","cmms-alles-spitze-reinigung","cmms-amanduskahl","cmms-bitter-kg","cmms-bora","cmms-gfr-rohrtechnik","cmms-gh-holzverbinder","cmms-graeser-eschbach","cmms-m-plus-d","cmms-movicoders","cmms-tesla","cmms-wasa-tec","cmms-westerstetten"]}
+{"Metric":"ObjectCount","Action":"Queue Load","Customers":["cmms-gfr-rohrtechnik"]}
+{"Metric":"ObjectCount","Action":"Script","Customers":["cmms-000001","cmms-actemium","cmms-alles-spitze-reinigung","cmms-amanduskahl","cmms-bitter-kg","cmms-bora","cmms-gfr-rohrtechnik","cmms-gh-holzverbinder","cmms-graeser-eschbach","cmms-m-plus-d","cmms-movicoders","cmms-tesla","cmms-wasa-tec","cmms-westerstetten"]}
+{"Metric":"ObjectCount","Action":"User session","Customers":[]}
+{"Metric":"ObjectCount","Action":"Worker","Customers":["cmms-000001","cmms-actemium","cmms-alles-spitze-reinigung","cmms-amanduskahl","cmms-bitter-kg","cmms-bora","cmms-gfr-rohrtechnik","cmms-gh-holzverbinder","cmms-graeser-eschbach","cmms-m-plus-d","cmms-movicoders","cmms-tesla","cmms-wasa-tec","cmms-westerstetten"]}
+{"Metric":"ObjectSize","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Create","Customers":["cmms-000001","cmms-actemium","cmms-alles-spitze-reinigung","cmms-amanduskahl","cmms-bitter-kg","cmms-bora","cmms-gfr-rohrtechnik","cmms-gh-holzverbinder","cmms-graeser-eschbach","cmms-m-plus-d","cmms-movicoders","cmms-tesla","cmms-wasa-tec","cmms-westerstetten"]}
+{"Metric":"ObjectSize","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Create","Customers":["cmms-actemium","cmms-gfr-rohrtechnik","cmms-wasa-tec","cmms-westerstetten"]}
+{"Metric":"ObjectSize","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationIn","Customers":["cmms-000001","cmms-actemium","cmms-alles-spitze-reinigung","cmms-amanduskahl","cmms-bitter-kg","cmms-bora","cmms-gfr-rohrtechnik","cmms-gh-holzverbinder","cmms-graeser-eschbach","cmms-m-plus-d","cmms-movicoders","cmms-tesla","cmms-wasa-tec","cmms-westerstetten"]}
+{"Metric":"ObjectSize","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectSize","Action":"Mobile Sync","Customers":["cmms-actemium","cmms-amanduskahl","cmms-bitter-kg","cmms-gfr-rohrtechnik","cmms-graeser-eschbach","cmms-m-plus-d","cmms-movicoders","cmms-wasa-tec","cmms-westerstetten"]}
+{"Metric":"ObjectSize","Action":"Monitoring","Customers":["cmms-000001","cmms-000010","cmms-actemium","cmms-alles-spitze-reinigung","cmms-amanduskahl","cmms-bitter-kg","cmms-bora","cmms-gfr-rohrtechnik","cmms-gh-holzverbinder","cmms-graeser-eschbach","cmms-m-plus-d","cmms-movicoders","cmms-tesla","cmms-wasa-tec","cmms-westerstetten"]}
+{"Metric":"ObjectSize","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Create","Customers":["cmms-000001","cmms-actemium","cmms-alles-spitze-reinigung","cmms-amanduskahl","cmms-bitter-kg","cmms-bora","cmms-gfr-rohrtechnik","cmms-gh-holzverbinder","cmms-graeser-eschbach","cmms-m-plus-d","cmms-movicoders","cmms-tesla","cmms-wasa-tec","cmms-westerstetten"]}
+{"Metric":"ObjectSize","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectSize","Action":"Script","Customers":["cmms-000001","cmms-actemium","cmms-alles-spitze-reinigung","cmms-amanduskahl","cmms-bitter-kg","cmms-bora","cmms-gfr-rohrtechnik","cmms-gh-holzverbinder","cmms-graeser-eschbach","cmms-m-plus-d","cmms-movicoders","cmms-tesla","cmms-wasa-tec","cmms-westerstetten"]}
+{"Metric":"ObjectSize","Action":"User session","Customers":[]}
+{"Metric":"ObjectSize","Action":"Worker","Customers":[]}
+{"Metric":"CallCount","Action":"Application Edit","Customers":[]}
+{"Metric":"CallCount","Action":"BO Create","Customers":[]}
+{"Metric":"CallCount","Action":"BO Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Create","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"CallCount","Action":"Email Create","Customers":[]}
+{"Metric":"CallCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"CallCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"CallCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"CallCount","Action":"Monitoring","Customers":[]}
+{"Metric":"CallCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Create","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Load","Customers":[]}
+{"Metric":"CallCount","Action":"Script","Customers":[]}
+{"Metric":"CallCount","Action":"User session","Customers":[]}
+{"Metric":"CallCount","Action":"Worker","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Application Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Customer Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Email Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ExecutionTime","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Monitoring","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Portal Execution","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Load","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Script","Customers":[]}
+{"Metric":"ExecutionTime","Action":"User session","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Worker","Customers":[]}
+{"Metric":"ObjectCount","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectCount","Action":"Monitoring","Customers":[]}
+{"Metric":"ObjectCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectCount","Action":"Script","Customers":[]}
+{"Metric":"ObjectCount","Action":"User session","Customers":[]}
+{"Metric":"ObjectCount","Action":"Worker","Customers":[]}
+{"Metric":"ObjectSize","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectSize","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectSize","Action":"Monitoring","Customers":[]}
+{"Metric":"ObjectSize","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectSize","Action":"Script","Customers":[]}
+{"Metric":"ObjectSize","Action":"User session","Customers":[]}
+{"Metric":"ObjectSize","Action":"Worker","Customers":[]}
+{"Metric":"CallCount","Action":"Application Edit","Customers":[]}
+{"Metric":"CallCount","Action":"BO Create","Customers":[]}
+{"Metric":"CallCount","Action":"BO Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Create","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"CallCount","Action":"Email Create","Customers":[]}
+{"Metric":"CallCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"CallCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"CallCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"CallCount","Action":"Monitoring","Customers":[]}
+{"Metric":"CallCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Create","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Load","Customers":[]}
+{"Metric":"CallCount","Action":"Script","Customers":[]}
+{"Metric":"CallCount","Action":"User session","Customers":[]}
+{"Metric":"CallCount","Action":"Worker","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Application Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Customer Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Email Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ExecutionTime","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Monitoring","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Portal Execution","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Load","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Script","Customers":[]}
+{"Metric":"ExecutionTime","Action":"User session","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Worker","Customers":[]}
+{"Metric":"ObjectCount","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectCount","Action":"Monitoring","Customers":[]}
+{"Metric":"ObjectCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectCount","Action":"Script","Customers":[]}
+{"Metric":"ObjectCount","Action":"User session","Customers":[]}
+{"Metric":"ObjectCount","Action":"Worker","Customers":[]}
+{"Metric":"ObjectSize","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectSize","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectSize","Action":"Monitoring","Customers":[]}
+{"Metric":"ObjectSize","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectSize","Action":"Script","Customers":[]}
+{"Metric":"ObjectSize","Action":"User session","Customers":[]}
+{"Metric":"ObjectSize","Action":"Worker","Customers":[]}
+{"Metric":"CallCount","Action":"Application Edit","Customers":[]}
+{"Metric":"CallCount","Action":"BO Create","Customers":[]}
+{"Metric":"CallCount","Action":"BO Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Create","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"CallCount","Action":"Email Create","Customers":[]}
+{"Metric":"CallCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"CallCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"CallCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"CallCount","Action":"Monitoring","Customers":[]}
+{"Metric":"CallCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Create","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Load","Customers":[]}
+{"Metric":"CallCount","Action":"Script","Customers":[]}
+{"Metric":"CallCount","Action":"User session","Customers":[]}
+{"Metric":"CallCount","Action":"Worker","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Application Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Customer Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Email Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ExecutionTime","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Monitoring","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Portal Execution","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Load","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Script","Customers":[]}
+{"Metric":"ExecutionTime","Action":"User session","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Worker","Customers":[]}
+{"Metric":"ObjectCount","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectCount","Action":"Monitoring","Customers":[]}
+{"Metric":"ObjectCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectCount","Action":"Script","Customers":[]}
+{"Metric":"ObjectCount","Action":"User session","Customers":[]}
+{"Metric":"ObjectCount","Action":"Worker","Customers":[]}
+{"Metric":"ObjectSize","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectSize","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectSize","Action":"Monitoring","Customers":[]}
+{"Metric":"ObjectSize","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectSize","Action":"Script","Customers":[]}
+{"Metric":"ObjectSize","Action":"User session","Customers":[]}
+{"Metric":"ObjectSize","Action":"Worker","Customers":[]}
+{"Metric":"CallCount","Action":"Application Edit","Customers":[]}
+{"Metric":"CallCount","Action":"BO Create","Customers":[]}
+{"Metric":"CallCount","Action":"BO Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Create","Customers":[]}
+{"Metric":"CallCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"CallCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"CallCount","Action":"Email Create","Customers":[]}
+{"Metric":"CallCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"CallCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"CallCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"CallCount","Action":"Monitoring","Customers":[]}
+{"Metric":"CallCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Create","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Load","Customers":[]}
+{"Metric":"CallCount","Action":"Script","Customers":[]}
+{"Metric":"CallCount","Action":"User session","Customers":[]}
+{"Metric":"CallCount","Action":"Worker","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Application Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Blob Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Customer Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Email Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ExecutionTime","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Monitoring","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Portal Execution","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Load","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Script","Customers":[]}
+{"Metric":"ExecutionTime","Action":"User session","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Worker","Customers":[]}
+{"Metric":"ObjectCount","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectCount","Action":"Monitoring","Customers":[]}
+{"Metric":"ObjectCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectCount","Action":"Script","Customers":[]}
+{"Metric":"ObjectCount","Action":"User session","Customers":[]}
+{"Metric":"ObjectCount","Action":"Worker","Customers":[]}
+{"Metric":"ObjectSize","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectSize","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectSize","Action":"Monitoring","Customers":[]}
+{"Metric":"ObjectSize","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectSize","Action":"Script","Customers":[]}
+{"Metric":"ObjectSize","Action":"User session","Customers":[]}
+{"Metric":"ObjectSize","Action":"Worker","Customers":[]}
+{"Metric":"CallCount","Action":"Application Edit","Customers":["bad-oeynhausen","baronie","bike24","boonfoodgroup","cts","de-mandemakers","diakonie-michaelshoven","diakonie-wmsn","diakovere","dirck-iii","ebero-fab","edeka-minden","elisabeth-verein","eva-stuttgart","globus-gruppe","greatstar-europe","indcresa","internaltesting","johanniter","khagatharied","kjf-augsburg","klinikum-esslingen","krankenhaus-agatharied","marienhaus","mediclean","peek-und-cloppenburg","pflegebutler","sbk-vs","schulte-co","seg-automotive","st-paulus-gesellschaft","theegarten-pactec","trolli","ukmannheim","uksh","vinzenz"]}
+{"Metric":"CallCount","Action":"BO Create","Customers":["asb-hessen","augustinum","bad-oeynhausen","bike24","chiron","cordesgroup","dermapharm","diakoneo","dmk-deutsches-milchkontor","edeka-hessenring","edeka-nordbayern-sachsen-thueringen","einhell","elisabeth-vinzenz-verbund","engelmann-sensor","eva-stuttgart","funk-gruppe","gema","hagebau","hkm","johanniter","kayser-automotive","kjf-augsburg","kkhm","kondjunge","nuernbergmesse","nvl","optima","papierfabrik-adolf-jass","paul-lange","schou","schunk-group","schwoererhaus","sglcarbon","takko-fashion","theo-mueller","wkk-hei"]}
+{"Metric":"CallCount","Action":"BO Delete","Customers":["asb-hessen","cordesgroup","edeka-hessenring","engelmann-sensor","hagebau","hkm","johanniter","kayser-automotive","paul-lange"]}
+{"Metric":"CallCount","Action":"Blob Create","Customers":["asb-hessen","dvdb","engelmann-sensor","gema","hkm","johanniter","optima","schou","schunk-group","sglcarbon","theo-mueller"]}
+{"Metric":"CallCount","Action":"Blob Delete","Customers":["asb-hessen","hkm","schunk-group","sglcarbon"]}
+{"Metric":"CallCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"CallCount","Action":"Email Create","Customers":["asb-hessen","augustinum","bike24","chiron","cordesgroup","dermapharm","diakoneo","diakonie-michaelshoven","dmk-deutsches-milchkontor","ebero-fab","edeka-hessenring","einhell","elisabeth-vinzenz-verbund","engelmann-sensor","funk-gruppe","gema","hagebau","hkm","johanniter","kayser-automotive","khagatharied","kkhm","kondjunge","krankenhaus-agatharied","nuernbergmesse","nvl","optima","papierfabrik-adolf-jass","paul-lange","schou","schunk-group","schwoererhaus","sglcarbon","takko-fashion","theo-mueller"]}
+{"Metric":"CallCount","Action":"IntegrationIn","Customers":["asb-hessen","augustinum","chiron","cordesgroup","dermapharm","diakoneo","dk-stuttgart","dmk-deutsches-milchkontor","edeka-hessenring","einhell","elisabeth-vinzenz-verbund","engelmann-sensor","eva-stuttgart","funk-gruppe","gema","grn-gesundheitszentren","hagebau","hkm","internaltesting","johanniter","kayser-automotive","kkhm","kondjunge","mobil-isc","nuernbergmesse","nvl","optima","papierfabrik-adolf-jass","paul-lange","sauerland-spanplatte","schou","schunk-group","sglcarbon","takko-fashion","theo-mueller","unite","wkk-hei"]}
+{"Metric":"CallCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"CallCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"CallCount","Action":"Monitoring","Customers":[]}
+{"Metric":"CallCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Create","Customers":[]}
+{"Metric":"CallCount","Action":"Queue Load","Customers":["greatstar-europe","kjf-augsburg"]}
+{"Metric":"CallCount","Action":"Script","Customers":["asb-hessen","augustinum","bike24","chiron","cordesgroup","dermapharm","diakoneo","dk-stuttgart","dmk-deutsches-milchkontor","edeka-hessenring","einhell","elisabeth-vinzenz-verbund","engelmann-sensor","eva-stuttgart","funk-gruppe","gema","hagebau","hkm","internaltesting","johanniter","kayser-automotive","kkhm","kondjunge","nuernbergmesse","nvl","optima","papierfabrik-adolf-jass","paul-lange","schou","schunk-group","schwoererhaus","sglcarbon","takko-fashion","theo-mueller","unite","vhc-jongens","wkk-hei"]}
+{"Metric":"CallCount","Action":"User session","Customers":["abus","asb-hessen","bad-oeynhausen","bettybarclaygroup","bike24","boonfoodgroup","diakonie-michaelshoven","dirck-iii","ebero-fab","edeka-foodservice","edeka-hessenring","edeka-minden","edeka-rhein-ruhr","einhell","gema","hagebau","hkm","khagatharied","kjf-augsburg","klinikum-esslingen","klinikum-hanau","klinikum-wolfenbuettel","krankenhaus-agatharied","mid-ocean","mueller","oikos-group","optima","papierfabrik-adolf-jass","pflegebutler","sbk-vs","schroeder-bauzentrum","seg-automotive","sglcarbon","stadtwerke-erfurt","toennies","ukmannheim"]}
+{"Metric":"CallCount","Action":"Worker","Customers":["brueder-schlau","caritasverband-fdd-speyer","chiron","dhg-vertrieb","diakonie-michaelshoven","diakonie-wmsn","dirck-iii","ebero-fab","emco-group","grn-gesundheitszentren","hama","hospitalverbund-hellweg","internaltesting","kath-kliniken-mk","klinikum-bad-hersfeld","klinikum-esslingen","klinikverbund-suedwest","krankenhaus-agatharied","marien-hospital","maritim-hotelgesellschaft","mediclean","nuernbergmesse","odyssey-hotel-group","osapiens-bpt","peek-und-cloppenburg","proselis","rhoen-klinikum","schulte-co","seg-automotive","st-marienkrankenhaus","ukaugsburg","ukmannheim","ukmuenster","voehringer","w-renner","weinrich-schokolade"]}
+{"Metric":"ExecutionTime","Action":"Application Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"BO Create","Customers":["asb-hessen","augustinum","baugruppe","bike24","cev-handelsimmobilien","chiron","cordesgroup","dbk-group","dermapharm","diakoneo","edeka-hessenring","edeka-nordbayern-sachsen-thueringen","einhell","elisabeth-vinzenz-verbund","emco-group","engelmann-sensor","eswe","gebeco","gema","hagebau","hkm","hohenstein-laboratories","hospitalverbund-hellweg","johanniter","kayser-automotive","kjf-augsburg","klinikheidenheim","krankenhaus-agatharied","lohmann-gmbh","nuernbergmesse","optima","papierfabrik-adolf-jass","paul-lange","schunk-group","schwoererhaus","sglcarbon","takko-fashion"]}
+{"Metric":"ExecutionTime","Action":"BO Delete","Customers":["asb-hessen","cordesgroup","edeka-hessenring","engelmann-sensor","hagebau","hkm","johanniter","kayser-automotive","paul-lange"]}
+{"Metric":"ExecutionTime","Action":"Blob Create","Customers":["engelmann-sensor"]}
+{"Metric":"ExecutionTime","Action":"Blob Delete","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Customer Edit","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Email Create","Customers":["asb-hessen","bike24","bsw-kehl","bw-bekleidungsmanagement","chiron","dekamarkt","dermapharm","diakovere","dk-stuttgart","dm","dvdb","ebero-fab","einhell","gema","hagebau","hama","hkm","internaltesting","johanniter","kath-kliniken-mk","kondjunge","krankenhaus-agatharied","kriegerhandelholding","landewyck","nuernbergmesse","oikos-group","optima","papierfabrik-adolf-jass","schou","sglcarbon","stadtmission-hd","stadtwerke-bruehl","thalia","theo-mueller","ugm","ukmagdeburg","winkler"]}
+{"Metric":"ExecutionTime","Action":"IntegrationIn","Customers":["asb-hessen","augustinum","bike24","chiron","cordesgroup","dermapharm","diakoneo","dk-stuttgart","dmk-deutsches-milchkontor","edeka-hessenring","einhell","elisabeth-vinzenz-verbund","engelmann-sensor","eva-stuttgart","funk-gruppe","gema","globus-handelshof","grn-gesundheitszentren","hagebau","hkm","internaltesting","johanniter","kayser-automotive","kondjunge","nuernbergmesse","nvl","optima","papierfabrik-adolf-jass","paul-lange","schou","schunk-group","schwoererhaus","sglcarbon","takko-fashion","theo-mueller","unite","vhc-jongens"]}
+{"Metric":"ExecutionTime","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Monitoring","Customers":["abus","arnold-andre","asb-hessen","augustinum","baugruppe","buerkle","bw-bekleidungsmanagement","cordesgroup","cybex","dbk-group","dekamarkt","diakonie-michaelshoven","dula-werke-dustmann","emco-group","engelmann-sensor","funk-gruppe","gema","guehring","hagebau","heinzmann","hkm","internaltesting","klinikum-esslingen","marienhaus","nagel-gruppe","nextra-consulting","nvl","oase-gmbh","osapiens-bpt","paul-lange","rottal-inn-kliniken","schunk-group","seg-automotive","st-paulus-gesellschaft","tank-rast","uk-erlangen","ukmannheim"]}
+{"Metric":"ExecutionTime","Action":"Portal Execution","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Create","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Queue Load","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Script","Customers":["asb-hessen","augustinum","bike24","bsw-kehl","chiron","cordesgroup","dermapharm","diakoneo","dk-stuttgart","dmk-deutsches-milchkontor","einhell","elisabeth-vinzenz-verbund","engelmann-sensor","funk-gruppe","gema","globus-handelshof","hagebau","hama","hkm","internaltesting","johanniter","kath-kliniken-mk","kayser-automotive","kkhm","kondjunge","kriegerhandelholding","nuernbergmesse","nvl","optima","papierfabrik-adolf-jass","paul-lange","schou","schunk-group","schwoererhaus","sglcarbon","takko-fashion","theo-mueller"]}
+{"Metric":"ExecutionTime","Action":"User session","Customers":[]}
+{"Metric":"ExecutionTime","Action":"Worker","Customers":["asb-hessen","bike24","buerkle","bzn-online","caritasverband-fdd-speyer","chiron","dermapharm","diakonie-michaelshoven","diakonie-wmsn","dirck-iii","edeka-handelsgesellschaft-nord","edeka-minden","einhell","greatstar-europe","hbs","heimbach","hkm","johanniter","kayser-automotive","klinikum-esslingen","kps","krankenhaus-agatharied","kriegerhandelholding","landkreis-passau","maritim-hotelgesellschaft","meemaken","miles-mobility","nagel-gruppe","optima","peek-und-cloppenburg","schneider-gmbh","schulte-co","schunk-group","seg-automotive","sitex","takko-fashion","ukmuenster"]}
+{"Metric":"ObjectCount","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"BO Create","Customers":["asb-hessen","cordesgroup","engelmann-sensor","hagebau","hkm","johanniter","kayser-automotive","paul-lange"]}
+{"Metric":"ObjectCount","Action":"BO Delete","Customers":["asb-hessen","cordesgroup","engelmann-sensor","hagebau","hkm","johanniter","kayser-automotive","paul-lange"]}
+{"Metric":"ObjectCount","Action":"Blob Create","Customers":["asb-hessen","dvdb","engelmann-sensor","gema","hkm","johanniter","optima","schou","schunk-group","sglcarbon","theo-mueller"]}
+{"Metric":"ObjectCount","Action":"Blob Delete","Customers":["asb-hessen","hkm","schunk-group","sglcarbon"]}
+{"Metric":"ObjectCount","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectCount","Action":"Email Create","Customers":["asb-hessen","augustinum","bike24","chiron","cordesgroup","dermapharm","diakoneo","diakonie-michaelshoven","dmk-deutsches-milchkontor","ebero-fab","edeka-hessenring","einhell","elisabeth-vinzenz-verbund","engelmann-sensor","funk-gruppe","gema","hagebau","hkm","johanniter","kayser-automotive","khagatharied","kkhm","kondjunge","krankenhaus-agatharied","nuernbergmesse","nvl","optima","papierfabrik-adolf-jass","paul-lange","schou","schunk-group","schwoererhaus","sglcarbon","takko-fashion","theo-mueller"]}
+{"Metric":"ObjectCount","Action":"IntegrationIn","Customers":[]}
+{"Metric":"ObjectCount","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectCount","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectCount","Action":"Monitoring","Customers":["asb-hessen","augustinum","bike24","chiron","cordesgroup","dermapharm","diakoneo","dk-stuttgart","edeka-hessenring","einhell","elisabeth-vinzenz-verbund","engelmann-sensor","eva-stuttgart","funk-gruppe","gema","globus-gruppe","grn-gesundheitszentren","hagebau","hkm","internaltesting","johanniter","kayser-automotive","klinikum-esslingen","kondjunge","nuernbergmesse","nvl","optima","papierfabrik-adolf-jass","paul-lange","sauerland-spanplatte","schou","schunk-group","sglcarbon","takko-fashion","theo-mueller","unite","wkk-hei"]}
+{"Metric":"ObjectCount","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectCount","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectCount","Action":"Script","Customers":["asb-hessen","augustinum","chiron","cordesgroup","dermapharm","diakoneo","dk-stuttgart","dmk-deutsches-milchkontor","einhell","elisabeth-vinzenz-verbund","engelmann-sensor","eva-stuttgart","funk-gruppe","gema","grn-gesundheitszentren","hagebau","hkm","internaltesting","johanniter","kayser-automotive","kondjunge","nuernbergmesse","nvl","optima","papierfabrik-adolf-jass","paul-lange","peek-und-cloppenburg","ritter-sport","sauerland-spanplatte","schou","schunk-group","schwoererhaus","sglcarbon","takko-fashion","theo-mueller","unite","wkk-hei"]}
+{"Metric":"ObjectCount","Action":"User session","Customers":[]}
+{"Metric":"ObjectCount","Action":"Worker","Customers":["asb-hessen","chiron","diakonie-michaelshoven","diakonie-wmsn","dirck-iii","ebero-fab","eswe","hkm","hospitalverbund-hellweg","internaltesting","khagatharied","klinikum-esslingen","krankenhaus-agatharied","mediclean","nagel-gruppe","optima","peek-und-cloppenburg","rhoen-klinikum","schulte-co","seg-automotive","uk-erlangen","ukmannheim","ukmuenster","vinzenz","winkler"]}
+{"Metric":"ObjectSize","Action":"Application Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"BO Create","Customers":["asb-hessen","augustinum","bad-oeynhausen","bike24","cev-handelsimmobilien","chiron","dermapharm","diakoneo","dmk-deutsches-milchkontor","dvdb","edeka-hessenring","edeka-nordbayern-sachsen-thueringen","edeka-suedwest","einhell","elisabeth-vinzenz-verbund","engelmann-sensor","funk-gruppe","gabor-shoes-ag","gema","hagebau","hkm","johanniter","kayser-automotive","kjf-augsburg","kkhm","landewyck","nuernbergmesse","nvl","optima","papierfabrik-adolf-jass","schou","schunk-group","schwoererhaus","sglcarbon","takko-fashion","theo-mueller","vhc-jongens"]}
+{"Metric":"ObjectSize","Action":"BO Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Blob Create","Customers":["asb-hessen","dvdb","engelmann-sensor","gema","hkm","johanniter","optima","schou","schunk-group","sglcarbon","theo-mueller"]}
+{"Metric":"ObjectSize","Action":"Blob Delete","Customers":[]}
+{"Metric":"ObjectSize","Action":"Customer Edit","Customers":[]}
+{"Metric":"ObjectSize","Action":"Email Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"IntegrationIn","Customers":["asb-hessen","augustinum","bike24","chiron","cordesgroup","dermapharm","diakoneo","dmk-deutsches-milchkontor","einhell","elisabeth-vinzenz-verbund","engelmann-sensor","funk-gruppe","gema","globus-handelshof","hagebau","hephata-mg","hkm","internaltesting","johanniter","kayser-automotive","kondjunge","mueller","nuernbergmesse","nvl","optima","papierfabrik-adolf-jass","paul-lange","peek-und-cloppenburg","schou","schunk-group","schwoererhaus","sglcarbon","takko-fashion","theo-mueller","toennies","unite","vhc-jongens"]}
+{"Metric":"ObjectSize","Action":"IntegrationOut","Customers":[]}
+{"Metric":"ObjectSize","Action":"Mobile Sync","Customers":[]}
+{"Metric":"ObjectSize","Action":"Monitoring","Customers":["asb-hessen","augustinum","bike24","chiron","cordesgroup","dermapharm","diakoneo","dmk-deutsches-milchkontor","dvdb","einhell","elisabeth-vinzenz-verbund","engelmann-sensor","funk-gruppe","gema","globus-handelshof","hagebau","head-sport","hkm","internaltesting","johanniter","kayser-automotive","kkhm","nuernbergmesse","nvl","optima","papierfabrik-adolf-jass","paul-lange","proselis","schou","schunk-group","schwoererhaus","sglcarbon","slk-kliniken","st-paulus-gesellschaft","takko-fashion","theegarten-pactec","theo-mueller"]}
+{"Metric":"ObjectSize","Action":"Portal Execution","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Create","Customers":[]}
+{"Metric":"ObjectSize","Action":"Queue Load","Customers":[]}
+{"Metric":"ObjectSize","Action":"Script","Customers":["alb-fils-kliniken","ammerlandk","arnold-andre","asb-hessen","augustinum","autodoc","buerkle","dermapharm","diakoneo","egger","einhell","evangelischer-verbund-augusta","gema","hagebau","heinzmann","hkm","internaltesting","intrakoop","isolite","johanniter","jokey","kayser-automotive","krankenhaus-korbach","mafi-transport-systeme","nextra-consulting","optima","papierfabrik-adolf-jass","rkh-gesundheit","schneider-gmbh","schou","sglcarbon","skbs","st-vincenz-krankenhaus","stadtmission-hd","stadtwerke-bruehl","takko-fashion","theo-mueller"]}
+{"Metric":"ObjectSize","Action":"User session","Customers":[]}
+{"Metric":"ObjectSize","Action":"Worker","Customers":[]}

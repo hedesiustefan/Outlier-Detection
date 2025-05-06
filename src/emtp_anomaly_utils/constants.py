@@ -1,17 +1,3 @@
-APPLICATIONS_LIST = [
-    "carbon-border-adjustment-mechanism",
-    "corporate-carbon-footprint",
-    "corporate-sustainability-reporting-directive",
-    "cross-application",
-    "double-materiality-assessment",
-    "eu-deforestation-regulation",
-    "eu-taxonomy",
-    "field-service-os",
-    "landing-page",
-    "supplier-os-client",
-    "supplier-os-hub",
-]
-
 METRICS_LIST = [
     "CallCount",
     "ExecutionTime",

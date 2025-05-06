@@ -1,3 +1,0 @@
-{"CustomerName":"mouldart","Metric_Action":[["ObjectSize","Monitoring"]]}
-{"CustomerName":"rhea-gefi","Metric_Action":[["CallCount","Email Create"],["ExecutionTime","Email Create"],["ObjectCount","Email Create"],["ObjectCount","Worker"]]}
-{"CustomerName":"supplier-os-org-komatsu","Metric_Action":[["ExecutionTime","BO Create"],["ExecutionTime","BO Delete"],["ExecutionTime","IntegrationIn"],["ExecutionTime","Script"],["ObjectCount","BO Create"],["ObjectCount","BO Delete"],["ObjectSize","BO Create"]]}

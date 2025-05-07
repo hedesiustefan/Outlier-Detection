@@ -100,11 +100,10 @@ def run_experiment_elbow(experiment_params):
             for (action, metric), customer_mean_dict in data_by_action_metric.items():
                 values = list(customer_mean_dict.values())
 
+                optimal_k = find_optimal_k_elbow(values, max_k=hyperparameters.get("max_k", 10))
+                detection_function = detect_outliers_centroid_distance
+                detected_outliers = detection_function(customer_mean_dict, n_clusters=optimal_k)
                 
-                detection_function = OUTLIER_DETECTION_METHODS.get(method)
-                if not detection_function:
-                    raise ValueError(f"Unsupported method: {method}")
-                detected_outliers = detection_function(customer_mean_dict, **hyperparameters)
 
                 if detected_outliers:
                     outlier_customers = list(detected_outliers.keys())

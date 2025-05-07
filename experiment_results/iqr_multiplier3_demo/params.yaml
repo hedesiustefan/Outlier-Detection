@@ -1,4 +1,0 @@
-data: demo
-hyperparameters:
-  multiplier: 3
-method: iqr

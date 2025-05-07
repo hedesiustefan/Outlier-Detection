@@ -1,7 +1,0 @@
-{"CustomerName":"Toennies","Metric_Action":[["ObjectCount","BO Create"],["ObjectCount","BO Delete"],["ObjectCount","Queue Create"],["ObjectSize","Queue Create"],["ObjectSize","Script"]]}
-{"CustomerName":"mouldart","Metric_Action":[["ObjectSize","Monitoring"]]}
-{"CustomerName":"odes-sandbox-029","Metric_Action":[["CallCount","Queue Load"],["ExecutionTime","Queue Load"],["ObjectCount","Queue Load"],["ObjectSize","Queue Load"]]}
-{"CustomerName":"odes-sandbox-051","Metric_Action":[["CallCount","BO Delete"],["CallCount","Queue Create"],["ExecutionTime","BO Delete"],["ObjectSize","Script"]]}
-{"CustomerName":"rhea-gefi","Metric_Action":[["CallCount","Email Create"],["ExecutionTime","Email Create"],["ObjectCount","Email Create"],["ObjectCount","Worker"]]}
-{"CustomerName":"supplier-os-org-alpha","Metric_Action":[["CallCount","IntegrationIn"],["CallCount","Queue Load"],["CallCount","User session"],["ExecutionTime","BO Create"],["ExecutionTime","IntegrationIn"],["ExecutionTime","Queue Load"],["ExecutionTime","Script"],["ExecutionTime","Worker"],["ObjectCount","BO Create"],["ObjectCount","BO Delete"],["ObjectCount","Queue Create"],["ObjectCount","Script"],["ObjectCount","Worker"],["ObjectSize","IntegrationIn"],["ObjectSize","Queue Create"]]}
-{"CustomerName":"supplier-os-org-komatsu","Metric_Action":[["ExecutionTime","BO Create"],["ExecutionTime","BO Delete"],["ExecutionTime","IntegrationIn"],["ExecutionTime","Script"],["ObjectCount","BO Create"],["ObjectCount","BO Delete"],["ObjectSize","BO Create"]]}

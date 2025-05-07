@@ -1,2 +1,2 @@
 run-preprocessor:
-	poetry run src/emtp_anomaly_utils/run_preprocessor.py
+	poetry run python src/emtp_anomaly_utils/run_preprocessor.py --data_type $(DATA_TYPE)

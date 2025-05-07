@@ -1,0 +1,13 @@
+{"Application":"corporate-carbon-footprint","TotalOutliers":9}
+{"Application":"tpd","TotalOutliers":25}
+{"Application":"eu-deforestation-regulation","TotalOutliers":31}
+{"Application":"field-service-os","TotalOutliers":37}
+{"Application":"landing-page","TotalOutliers":49}
+{"Application":"carbon-border-adjustment-mechanism","TotalOutliers":53}
+{"Application":"supplier-os-hub","TotalOutliers":53}
+{"Application":"corporate-sustainability-reporting-directive","TotalOutliers":73}
+{"Application":"eu-taxonomy","TotalOutliers":76}
+{"Application":"traceability","TotalOutliers":77}
+{"Application":"cross-application","TotalOutliers":82}
+{"Application":"double-materiality-assessment","TotalOutliers":111}
+{"Application":"supplier-os-client","TotalOutliers":133}

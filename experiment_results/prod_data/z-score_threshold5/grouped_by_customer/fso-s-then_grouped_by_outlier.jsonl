@@ -1,0 +1,47 @@
+{"CustomerName":"2mm","Metric_Action":[["ExecutionTime","IntegrationOut"]]}
+{"CustomerName":"bela","Metric_Action":[["CallCount","Email Create"],["ExecutionTime","Email Create"],["ObjectCount","Email Create"],["CallCount","Email Create"],["ExecutionTime","Email Create"],["ObjectCount","Email Create"]]}
+{"CustomerName":"biat","Metric_Action":[["CallCount","Queue Create"],["CallCount","Queue Load"],["ExecutionTime","Queue Load"],["ObjectCount","Queue Create"],["ObjectCount","Queue Load"],["ObjectCount","Worker"],["ObjectSize","Queue Create"],["ObjectSize","Queue Load"]]}
+{"CustomerName":"caritasverband-fdd-speyer","Metric_Action":[["CallCount","BO Delete"]]}
+{"CustomerName":"coffeeteam","Metric_Action":[["CallCount","IntegrationIn"],["CallCount","Script"],["CallCount","User session"],["ExecutionTime","IntegrationIn"],["ExecutionTime","Script"],["ObjectCount","Monitoring"],["ObjectSize","IntegrationIn"]]}
+{"CustomerName":"comet","Metric_Action":[["CallCount","BO Delete"],["CallCount","Mobile Sync"],["ExecutionTime","BO Delete"],["ExecutionTime","Queue Create"],["ExecutionTime","Worker"],["ObjectCount","BO Create"],["ObjectCount","BO Delete"]]}
+{"CustomerName":"davidoff","Metric_Action":[["ExecutionTime","Monitoring"],["ObjectCount","IntegrationOut"],["ObjectSize","BO Create"],["ObjectSize","IntegrationOut"],["ObjectSize","Queue Create"],["ObjectSize","Script"]]}
+{"CustomerName":"dbk-group","Metric_Action":[["CallCount","BO Delete"]]}
+{"CustomerName":"delfood","Metric_Action":[["CallCount","BO Delete"]]}
+{"CustomerName":"dios-tobacco","Metric_Action":[["CallCount","IntegrationOut"]]}
+{"CustomerName":"donstefano","Metric_Action":[["CallCount","Queue Load"],["ObjectCount","Queue Load"]]}
+{"CustomerName":"drk-baden-wuerttemberg","Metric_Action":[["CallCount","User session"]]}
+{"CustomerName":"einhell","Metric_Action":[["CallCount","Queue Create"],["CallCount","Queue Load"],["ExecutionTime","IntegrationIn"],["ExecutionTime","Monitoring"],["ExecutionTime","Queue Load"],["ExecutionTime","Script"],["ExecutionTime","Worker"],["ObjectCount","Monitoring"],["ObjectCount","Queue Load"],["ObjectSize","IntegrationIn"],["ObjectSize","Monitoring"],["ObjectSize","Queue Load"]]}
+{"CustomerName":"engelmann-sensor","Metric_Action":[["CallCount","Queue Create"]]}
+{"CustomerName":"erwin-hymer-group","Metric_Action":[["ObjectSize","Monitoring"]]}
+{"CustomerName":"ftm","Metric_Action":[["ObjectSize","IntegrationIn"]]}
+{"CustomerName":"gn-tobacco","Metric_Action":[["ObjectSize","Script"]]}
+{"CustomerName":"ha-sewing","Metric_Action":[["CallCount","IntegrationOut"]]}
+{"CustomerName":"hela-tische-moebel-vertriebs","Metric_Action":[["ObjectSize","Monitoring"]]}
+{"CustomerName":"hg68","Metric_Action":[["ExecutionTime","BO Delete"],["ObjectCount","BO Create"],["ObjectCount","BO Delete"]]}
+{"CustomerName":"internaltesting","Metric_Action":[["CallCount","BO Create"],["CallCount","IntegrationIn"],["ObjectCount","Monitoring"],["ObjectCount","Script"],["CallCount","IntegrationIn"],["CallCount","Script"],["ExecutionTime","Monitoring"],["ObjectCount","Monitoring"],["ObjectCount","Script"],["ObjectSize","Script"],["CallCount","Application Edit"],["CallCount","IntegrationIn"],["CallCount","Script"],["ExecutionTime","IntegrationIn"],["ExecutionTime","Script"],["ObjectCount","Monitoring"],["ObjectCount","Script"],["ObjectSize","IntegrationIn"],["ObjectSize","Monitoring"],["ObjectSize","Script"],["CallCount","IntegrationIn"],["CallCount","Script"],["ExecutionTime","Monitoring"],["ObjectCount","Monitoring"],["ObjectCount","Script"],["ObjectSize","Script"]]}
+{"CustomerName":"jcortes","Metric_Action":[["CallCount","Email Create"],["CallCount","Mobile Sync"],["CallCount","Queue Load"],["ExecutionTime","Email Create"],["ObjectCount","Email Create"],["ObjectCount","Mobile Sync"],["ObjectCount","Queue Load"],["ObjectSize","IntegrationIn"],["ObjectSize","Mobile Sync"],["ObjectSize","Monitoring"]]}
+{"CustomerName":"jti-cipro","Metric_Action":[["ObjectSize","Queue Load"]]}
+{"CustomerName":"komatsu","Metric_Action":[["CallCount","BO Create"],["CallCount","BO Delete"],["ExecutionTime","BO Create"],["ExecutionTime","BO Delete"],["ExecutionTime","IntegrationIn"],["ExecutionTime","Script"],["ObjectCount","BO Create"],["ObjectCount","BO Delete"],["ObjectSize","BO Create"],["ObjectSize","IntegrationIn"]]}
+{"CustomerName":"kopp-tobaccos","Metric_Action":[["CallCount","Mobile Sync"],["CallCount","Queue Load"],["CallCount","User session"],["ExecutionTime","BO Create"],["ExecutionTime","Mobile Sync"],["ObjectCount","Queue Create"],["ObjectCount","Worker"],["ObjectSize","BO Create"],["ObjectSize","Queue Create"],["ObjectSize","Script"]]}
+{"CustomerName":"lkbitronic","Metric_Action":[["ObjectCount","IntegrationIn"]]}
+{"CustomerName":"mst_prod","Metric_Action":[["CallCount","Blob Create"],["ExecutionTime","Blob Create"],["ObjectSize","Queue Load"]]}
+{"CustomerName":"mueller","Metric_Action":[["CallCount","Application Edit"]]}
+{"CustomerName":"musgrave","Metric_Action":[["CallCount","BO Delete"],["ExecutionTime","Email Create"]]}
+{"CustomerName":"neumann-kaffee","Metric_Action":[["ExecutionTime","IntegrationIn"],["ExecutionTime","Script"]]}
+{"CustomerName":"orbico","Metric_Action":[["ObjectCount","IntegrationIn"]]}
+{"CustomerName":"osapiens","Metric_Action":[["CallCount","Application Edit"],["CallCount","Email Create"],["ObjectCount","Email Create"]]}
+{"CustomerName":"parfetts","Metric_Action":[["CallCount","BO Delete"]]}
+{"CustomerName":"peek-und-cloppenburg","Metric_Action":[["ExecutionTime","Monitoring"],["ObjectCount","BO Create"],["ObjectCount","BO Delete"]]}
+{"CustomerName":"premium-cigars","Metric_Action":[["CallCount","Queue Load"],["ObjectCount","Queue Load"]]}
+{"CustomerName":"realtobacco","Metric_Action":[["CallCount","BO Delete"],["CallCount","Queue Create"],["ExecutionTime","Mobile Sync"],["ExecutionTime","Monitoring"],["ExecutionTime","Script"],["ExecutionTime","Worker"],["ObjectSize","IntegrationOut"],["ObjectSize","Mobile Sync"]]}
+{"CustomerName":"schunk-group","Metric_Action":[["CallCount","Queue Create"],["ExecutionTime","BO Create"],["ExecutionTime","BO Delete"],["ExecutionTime","IntegrationIn"],["ExecutionTime","Monitoring"],["ExecutionTime","Script"],["ExecutionTime","Worker"],["ObjectCount","Queue Create"],["ObjectCount","Worker"],["ObjectSize","BO Create"],["ObjectSize","IntegrationIn"],["ObjectSize","Monitoring"],["ObjectSize","Queue Create"],["ObjectSize","Script"]]}
+{"CustomerName":"segmueller","Metric_Action":[["CallCount","Application Edit"]]}
+{"CustomerName":"sitex","Metric_Action":[["CallCount","Application Edit"],["CallCount","BO Delete"],["CallCount","User session"]]}
+{"CustomerName":"stg","Metric_Action":[["CallCount","BO Create"],["CallCount","BO Delete"],["CallCount","IntegrationIn"],["CallCount","IntegrationOut"],["CallCount","Mobile Sync"],["CallCount","Script"],["CallCount","User session"],["ExecutionTime","BO Create"],["ExecutionTime","IntegrationIn"],["ExecutionTime","Monitoring"],["ExecutionTime","Script"],["ExecutionTime","Worker"],["ObjectCount","Mobile Sync"],["ObjectCount","Monitoring"],["ObjectCount","Script"],["ObjectSize","BO Create"],["ObjectSize","Mobile Sync"],["ObjectSize","Queue Load"]]}
+{"CustomerName":"stubbe-tobacco","Metric_Action":[["CallCount","Portal Execution"]]}
+{"CustomerName":"swedishmatch","Metric_Action":[["CallCount","BO Create"],["CallCount","Blob Create"],["CallCount","Blob Delete"],["CallCount","IntegrationIn"],["CallCount","Queue Create"],["CallCount","Script"],["ExecutionTime","BO Create"],["ExecutionTime","Blob Create"],["ExecutionTime","Blob Delete"],["ExecutionTime","IntegrationIn"],["ExecutionTime","Monitoring"],["ExecutionTime","Queue Load"],["ExecutionTime","Script"],["ObjectCount","Blob Create"],["ObjectCount","Blob Delete"],["ObjectCount","IntegrationOut"],["ObjectCount","Monitoring"],["ObjectCount","Script"],["ObjectSize","Blob Create"],["ObjectSize","IntegrationOut"]]}
+{"CustomerName":"trendy-foods","Metric_Action":[["ObjectCount","IntegrationIn"]]}
+{"CustomerName":"tugra-tobacco-gmbh","Metric_Action":[["CallCount","Portal Execution"],["ExecutionTime","Portal Execution"]]}
+{"CustomerName":"twisttobacco","Metric_Action":[["CallCount","Blob Create"],["ExecutionTime","Blob Create"]]}
+{"CustomerName":"villiger-soehne-gmbh","Metric_Action":[["CallCount","User session"],["ObjectCount","Queue Create"],["ObjectCount","Worker"],["ObjectSize","Queue Create"],["ObjectSize","Script"]]}
+{"CustomerName":"yokohama-tws","Metric_Action":[["ExecutionTime","IntegrationIn"],["ExecutionTime","Script"]]}

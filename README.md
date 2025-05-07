@@ -21,15 +21,22 @@ Repository for exploring data and experimenting with models and approaches. Feel
   ```
 
 ### Data
-- The data can be obtained by following this [link](https://osapiens1-my.sharepoint.com/personal/felix_koehler_osapiens_com/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Ffelix%5Fkoehler%5Fosapiens%5Fcom%2FDocuments%2FData%2DScience%2FUniProject%2FSS25&ga=1)
-- Download the Data folder from the link, place it inside the local `/data` directory, and rename it to `/customer_usage_data`
-- The structure of the project with respect to the data folder should now look like:
-  
-  ```
-  /data/customer_usage_data/all_jsonfiles
-  ```
-- To create the .csv file structure which makes it easier to work with pandas, run
+- The demo data (`data/Data.zip`) and the prod data (`data/2024_prod_usage_data.zip`) can be obtained by using the following links:
+  - [Demo-Data](https://osapiens1-my.sharepoint.com/personal/felix_koehler_osapiens_com/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Ffelix%5Fkoehler%5Fosapiens%5Fcom%2FDocuments%2FData%2DScience%2FUniProject%2FSS25&ga=1)
+  - [Prod-Data](https://osapiens1-my.sharepoint.com/:f:/g/personal/felix_koehler_osapiens_com/ElylXyEgutxJpoqEbBapJB0BrvQ63ZqyKtJfvv7ycFGQCw?xsdata=MDV8MDJ8YWRyaWFuLmhhZ2VuQHNhcC5jb218MTAwYjVhOTdlYzI0NDM0OGU4NGQwOGRkODMzYWFkMWF8NDJmNzY3NmNmNDU1NDIzYzgyZjZkYzJkOTk3OTFhZjd8MHwwfDYzODgxMTAxMDI0NTU1ODQzMnxVbmtub3dufFRXRnBiR1pzYjNkOGV5SkZiWEIwZVUxaGNHa2lPblJ5ZFdVc0lsWWlPaUl3TGpBdU1EQXdNQ0lzSWxBaU9pSlhhVzR6TWlJc0lrRk9Jam9pVFdGcGJDSXNJbGRVSWpveWZRPT18MHx8fA%3d%3d&sdata=Wmp3MjBSRGtmajJobllYUTlsVXI1eDgrWHhzVng5OFRQTFg0Q0ppSVRJZz0%3d)
+  - Download the Data folders from the links and place them inside the local `/data` directory
+- To now preprocess the data for further usage, first unzip the zip files, then run
   ```sh
-  make run-preprocessor
+  make run-preprocessor DATA_TYPE=demo # for demo data
+  make run-preprocessor DATA_TYPE=prod # for prod data
+  ```
+- Your data folder should now contain the following files:
+  ```
+  /data/demo_customer_usage_data/all_demo_json_files
+  /data/demo_data_grouped_by_app/all_demo_apps_as_csv_files
+  /data/demo_data_stats/all_demo_apps_as_csv_files
+  /data/prod_customer_usage_data/all_prod_json_files
+  /data/prod_data_grouped_by_app/all_prod_apps_as_csv_files
+  /data/prod_data_stats/all_prod_apps_as_csv_files
   ```
 ---

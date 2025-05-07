@@ -1,0 +1,5 @@
+data: prod
+hyperparameters:
+  kernel: rbf
+  nu: 0.1
+method: svm

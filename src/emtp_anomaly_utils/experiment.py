@@ -27,6 +27,157 @@ def directory_name_from_config(config):
     dir_name = f"{method}_{'_'.join([f'{k}{v}' for k, v in hyperparameters.items()])}_{data_type}"
     return dir_name
 
+def run_experiment_elbow(experiment_params, data_dir, output_base_dir):
+    """
+    Runs the experiment based on the provided parameters, a new version made for running 
+    the centroid method with the elbow method implemented.
+
+    Args:
+        experiment_params (dict): Dictionary containing method, hyperparameters, and data type.
+        applications_list (list): List of applications to process.
+        metrics_list (list): List of metrics to process.
+        actions_list (list): List of actions to process.
+        data_dir (str): Path to the directory containing input data.
+        output_base_dir (str): Path to the base directory for saving results.
+
+    Raises:
+        Exception: If an error occurs during the experiment, cleans up created files and raises the exception.
+    """
+
+    method = experiment_params["method"]
+    hyperparameters = experiment_params["hyperparameters"]
+    output_dir_name = directory_name_from_config(experiment_params)
+    print(f"Method: {method}")
+    print(f"Hyperparameters: {hyperparameters}")
+    print(f"Running experiment, output dir: {output_dir_name}")
+
+    base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+    full_data_dir = os.path.join(base_dir, data_dir)
+    full_output_dir = os.path.join(base_dir, output_base_dir, output_dir_name)
+
+    def find_optimal_k_elbow(values, max_k=10):
+        values_array = np.array(values).reshape(-1, 1)
+        unique_vals = np.unique(values_array)
+        if len(unique_vals) < 2:
+            return 1
+        scores = []
+        for k in range(2, min(max_k, len(values)) + 1):
+            try:
+                kmeans = KMeans(n_clusters=k, random_state=42)
+                labels = kmeans.fit_predict(values_array)
+                score = silhouette_score(values_array, labels)
+                scores.append((k, score))
+            except:
+                continue
+        if scores:
+            return max(scores, key=lambda x: x[1])[0]
+        return 1
+
+    try:
+        os.makedirs(full_output_dir, exist_ok=True)
+        application_outlier_summary = []
+
+        # Step 1: Aggregate all values
+        data_by_app_action_metric = {}
+
+        for app in APPLICATIONS_LIST:
+            app_file_path = os.path.join(full_data_dir, f"{app}.csv")
+            print(app_file_path)
+            if not os.path.isfile(app_file_path):
+                print(f"⚠️ Warning: {app_file_path} not found. Skipping.")
+                continue
+
+            stats = pd.read_csv(app_file_path)
+
+            for action in ACTIONS_LIST:
+                filtered_df = stats[stats["Action"].str.strip() == action]
+                if filtered_df.empty:
+                    continue
+
+                for metric in METRICS_LIST:
+                    if metric not in filtered_df.columns:
+                        continue
+
+                    customer_metric_df = filtered_df[["CustomerName", metric]].dropna()
+                    customer_metric_dict = customer_metric_df.set_index("CustomerName")[metric].to_dict()
+
+                    if not customer_metric_dict:
+                        continue
+
+                    key = (app, action, metric)
+                    data_by_app_action_metric[key] = customer_metric_dict
+
+        # Step 2: Run detection using elbow method
+        for (app, action, metric), customer_metric_dict in data_by_app_action_metric.items():
+            values = list(customer_metric_dict.values())
+
+            if method == "kmeans_auto":
+                optimal_k = find_optimal_k_elbow(values, max_k=hyperparameters.get("max_k", 10))
+                detection_function = detect_outliers_centroid_distance
+                detected_outliers = detection_function(customer_metric_dict, n_clusters=optimal_k)
+            else:
+                detection_function = OUTLIER_DETECTION_METHODS.get(method)
+                if detection_function is None:
+                    raise ValueError(f"Unsupported method: {method}")
+                detected_outliers = detection_function(customer_metric_dict, **hyperparameters)
+
+            # Save output per application
+            if detected_outliers:
+                outlier_customers = list(detected_outliers.keys())
+                customer_outliers_df = pd.DataFrame([{
+                    "Metric": metric,
+                    "Action": action,
+                    "Customers": outlier_customers,
+                }])
+
+                # Grouped by metric/action
+                grouped_by_metric_action_dir = os.path.join(full_output_dir, "grouped_by_metric_action")
+                os.makedirs(grouped_by_metric_action_dir, exist_ok=True)
+                grouped_by_metric_action_file = os.path.join(
+                    grouped_by_metric_action_dir, f"{app}_outliers.jsonl"
+                )
+                mode = 'a' if os.path.exists(grouped_by_metric_action_file) else 'w'
+                customer_outliers_df.to_json(grouped_by_metric_action_file, orient="records", lines=True, mode=mode)
+
+                # Grouped by customer
+                exploded_df = customer_outliers_df.explode("Customers").rename(columns={"Customers": "CustomerName"})
+                grouped_df = (
+                    exploded_df.groupby("CustomerName")
+                    .apply(lambda x: list(zip(x["Metric"], x["Action"])))
+                    .reset_index(name="Metric_Action")
+                )
+
+                grouped_by_customer_dir = os.path.join(full_output_dir, "grouped_by_customer")
+                os.makedirs(grouped_by_customer_dir, exist_ok=True)
+                grouped_by_customer_path = os.path.join(
+                    grouped_by_customer_dir, f"{app}_grouped_by_outlier.jsonl"
+                )
+                mode = 'a' if os.path.exists(grouped_by_customer_path) else 'w'
+                grouped_df.to_json(grouped_by_customer_path, orient="records", lines=True, mode=mode)
+
+                # Update app-level summary
+                application_outlier_summary.append({
+                    "Application": app,
+                    "TotalOutliers": len(outlier_customers)
+                })
+
+        # Write summary
+        if application_outlier_summary:
+            summary_file = os.path.join(full_output_dir, "summary.jsonl")
+            summary_df = pd.DataFrame(application_outlier_summary)
+            summary_df.to_json(summary_file, orient="records", lines=True)
+
+        # Save config
+        with open(os.path.join(full_output_dir, "params.yaml"), "w") as f:
+            yaml.dump(experiment_params, f)
+
+        return full_output_dir
+
+    except Exception as e:
+        if os.path.exists(full_output_dir):
+            shutil.rmtree(full_output_dir)
+        raise e
+    
 
 def run_experiment(
     experiment_params,

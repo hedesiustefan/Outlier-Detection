@@ -12,7 +12,7 @@ Repository for exploring data and experimenting with models and approaches. Feel
 - After installing Poetry, set up the local environment by running:
   
   ```sh
-  poetry install
+  poetry install --no-root
   ```
 - To add new packages, use:
   

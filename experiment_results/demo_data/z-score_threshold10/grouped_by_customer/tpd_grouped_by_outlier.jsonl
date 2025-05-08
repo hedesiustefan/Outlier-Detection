@@ -1,0 +1,14 @@
+{"CustomerName":"Toennies","Metric_Action":[["ObjectCount","BO Create"],["ObjectCount","BO Delete"],["ObjectCount","Queue Create"],["ObjectSize","Queue Create"],["ObjectSize","Script"]]}
+{"CustomerName":"bat","Metric_Action":[["CallCount","User session"],["ObjectCount","IntegrationIn"]]}
+{"CustomerName":"bat-sam","Metric_Action":[["ObjectSize","IntegrationOut"],["ObjectSize","Queue Create"]]}
+{"CustomerName":"davidoff","Metric_Action":[["ObjectSize","Script"]]}
+{"CustomerName":"demotd","Metric_Action":[["ObjectCount","IntegrationOut"],["ObjectSize","BO Create"]]}
+{"CustomerName":"leridainternationalsrl","Metric_Action":[["ExecutionTime","IntegrationOut"]]}
+{"CustomerName":"logista","Metric_Action":[["CallCount","Blob Create"],["ObjectCount","Blob Create"],["ObjectSize","Blob Create"]]}
+{"CustomerName":"odes-sandbox-029","Metric_Action":[["CallCount","Queue Load"],["ExecutionTime","Queue Load"],["ObjectCount","Queue Load"],["ObjectSize","Queue Load"]]}
+{"CustomerName":"odes-sandbox-051","Metric_Action":[["CallCount","BO Delete"],["CallCount","Queue Create"],["ExecutionTime","BO Delete"],["ObjectSize","Script"]]}
+{"CustomerName":"odes-sandbox-059","Metric_Action":[["CallCount","Email Create"],["ExecutionTime","Email Create"],["ObjectCount","Email Create"]]}
+{"CustomerName":"premiumcigars","Metric_Action":[["ObjectSize","IntegrationIn"],["ObjectSize","Monitoring"]]}
+{"CustomerName":"stubbe-tobacco","Metric_Action":[["CallCount","Portal Execution"]]}
+{"CustomerName":"supplier-os-org-alpha","Metric_Action":[["CallCount","IntegrationIn"],["CallCount","Queue Load"],["CallCount","User session"],["ExecutionTime","BO Create"],["ExecutionTime","IntegrationIn"],["ExecutionTime","Queue Load"],["ExecutionTime","Script"],["ExecutionTime","Worker"],["ObjectCount","BO Create"],["ObjectCount","BO Delete"],["ObjectCount","Queue Create"],["ObjectCount","Script"],["ObjectCount","Worker"],["ObjectSize","IntegrationIn"],["ObjectSize","Queue Create"]]}
+{"CustomerName":"villiger-soehne-gmbh","Metric_Action":[["ObjectCount","BO Create"],["ObjectCount","BO Delete"]]}

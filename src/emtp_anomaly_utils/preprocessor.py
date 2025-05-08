@@ -336,8 +336,8 @@ def create_data_stats(data_type, application_dict):
 def format_demo_data(input_dir, formatted_dir):
     """
     Renames files in the given directory by replacing 'supplier-os-hub' with the text
-    between 'supplier-os-hub' and '.json' in the filename, and writes the renamed files
-    and all other files to the formatted directory.
+    between 'supplier-os-hub' and '.json' in the filename to match naming convention of other files,
+    and writes the renamed files and all other files to the formatted directory.
     """
     for root, _, files in os.walk(input_dir):
         for file in files:

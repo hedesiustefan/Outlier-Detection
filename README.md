@@ -8,7 +8,7 @@ Repository for exploring data and experimenting with models and approaches. Feel
 - This repository uses [Poetry](https://python-poetry.org/) for dependency management.
 - To install Poetry:
   - Using Homebrew: `brew install poetry`
-  - Otherwise, follow the installation guide [here](https://python-poetry.org/)
+  - Otherwise, follow the installation guide [here](https://python-poetry.org/docs/#installation)
 - After installing Poetry, set up the local environment by running:
   
   ```sh
@@ -22,10 +22,10 @@ Repository for exploring data and experimenting with models and approaches. Feel
 
 ### Data
 - The demo data (`data/Data.zip`) and the prod data (`data/2024_prod_usage_data.zip`) can be obtained by using the following links:
-  - [Demo-Data](https://osapiens1-my.sharepoint.com/personal/felix_koehler_osapiens_com/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Ffelix%5Fkoehler%5Fosapiens%5Fcom%2FDocuments%2FData%2DScience%2FUniProject%2FSS25&ga=1)
+  - [Demo-Data](https://osapiens1-my.sharepoint.com/:f:/g/personal/felix_koehler_osapiens_com/Ei5rFWOHreJIpsb04p9X6mUBEisjvp5e7lgVGsATWOFUoQ?e=5%3aJWfGpf&at=9)
   - [Prod-Data](https://osapiens1-my.sharepoint.com/:f:/g/personal/felix_koehler_osapiens_com/ElylXyEgutxJpoqEbBapJB0BrvQ63ZqyKtJfvv7ycFGQCw?xsdata=MDV8MDJ8YWRyaWFuLmhhZ2VuQHNhcC5jb218MTAwYjVhOTdlYzI0NDM0OGU4NGQwOGRkODMzYWFkMWF8NDJmNzY3NmNmNDU1NDIzYzgyZjZkYzJkOTk3OTFhZjd8MHwwfDYzODgxMTAxMDI0NTU1ODQzMnxVbmtub3dufFRXRnBiR1pzYjNkOGV5SkZiWEIwZVUxaGNHa2lPblJ5ZFdVc0lsWWlPaUl3TGpBdU1EQXdNQ0lzSWxBaU9pSlhhVzR6TWlJc0lrRk9Jam9pVFdGcGJDSXNJbGRVSWpveWZRPT18MHx8fA%3d%3d&sdata=Wmp3MjBSRGtmajJobllYUTlsVXI1eDgrWHhzVng5OFRQTFg0Q0ppSVRJZz0%3d)
-  - Download the Data folders from the links and place them inside the local `/data` directory
-- To now preprocess the data for further usage, first unzip the zip files, then run
+  - Download the Data folders from the links and place them inside the `/data` directory
+- To now preprocess the data for further usage, first unzip the zip files, then run (this may take a while)
   ```sh
   make run-preprocessor DATA_TYPE=demo # for demo data
   make run-preprocessor DATA_TYPE=prod # for prod data

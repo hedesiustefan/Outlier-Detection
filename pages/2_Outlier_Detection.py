@@ -7,6 +7,9 @@ from src.constants import ACTIONS_LIST, METRICS_LIST, APPLICATIONS_LIST
 from src.outlier_detection_methods import (
     detect_outliers_zscore,
     detect_outliers_iqr,
+    detect_outliers_centroid_distance,
+    detect_outliers_isolation_forest,
+    detect_outliers_svm,
 )
 
 st.set_page_config(page_title="🔎 Outlier Detection")
@@ -27,6 +30,9 @@ def get_applications():
 OUTLIER_DETECTION_METHODS = {
     "z-score": detect_outliers_zscore,
     "iqr": detect_outliers_iqr,
+    "centroid_distance": detect_outliers_centroid_distance,
+    "isolation_forest": detect_outliers_isolation_forest,
+    "svm": detect_outliers_svm,
 }
 
 apps = get_applications()
@@ -73,6 +79,43 @@ elif selected_method == "iqr":
         step=0.5,
     )
     hyperparameters["multiplier"] = multiplier
+elif selected_method == "centroid_distance":
+    threshold = st.sidebar.number_input(
+        "Threshold (Centroid Distance)",
+        min_value=0.0,
+        value=3.0,
+        step=0.5,
+    )
+    hyperparameters["threshold"] = threshold
+elif selected_method == "isolation_forest":
+    n_estimators = st.sidebar.number_input(
+        "Number of Estimators",
+        min_value=1,
+        value=100,
+        step=1,
+    )
+    max_samples = st.sidebar.number_input(
+        "Max Samples",
+        min_value=1,
+        value=256,
+        step=1,
+    )
+    hyperparameters["n_estimators"] = n_estimators
+    hyperparameters["max_samples"] = max_samples
+elif selected_method == "svm":
+    kernel = st.sidebar.selectbox(
+        "Kernel",
+        ["linear", "poly", "rbf", "sigmoid"],
+        index=2,
+    )
+    gamma = st.sidebar.number_input(
+        "Gamma",
+        min_value=0.0,
+        value=0.1,
+        step=0.1,
+    )
+    hyperparameters["kernel"] = kernel
+    hyperparameters["gamma"] = gamma
 
 # ------------------ OUTLIER DETECTION ------------------
 

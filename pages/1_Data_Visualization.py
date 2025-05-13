@@ -6,13 +6,21 @@ import altair as alt
 st.set_page_config(page_title="📊 Data Visualization", layout="wide")
 st.title("📊 Data Visualization")
 
-DB_PATH = "db/app_data.db"
+# ------------------ UI: Data Type Selection ------------------
+
+with st.sidebar:
+    st.sidebar.header("Data Filters")
+    data_type = st.selectbox("💾 Select Data Type", ["prod", "demo"], index=0)
+    if data_type == "prod":
+        DB_PATH = "db/prod_data.db"
+    else:
+        DB_PATH = "db/demo_data.db"
 
 # ------------------ CACHED HELPERS ------------------
 
 
 @st.cache_data
-def get_applications():
+def get_applications(DB_PATH):
     conn = sqlite3.connect(DB_PATH)
     df = pd.read_sql(
         "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%';",
@@ -23,7 +31,7 @@ def get_applications():
 
 
 @st.cache_data
-def get_customers(app):
+def get_customers(app, DB_PATH):
     conn = sqlite3.connect(DB_PATH)
     df = pd.read_sql(f"SELECT DISTINCT CustomerName FROM `{app}`", conn)
     conn.close()
@@ -31,7 +39,7 @@ def get_customers(app):
 
 
 @st.cache_data
-def get_actions(app, customer=None):
+def get_actions(app, DB_PATH, customer=None):
     conn = sqlite3.connect(DB_PATH)
     if customer and customer != "All":
         df = pd.read_sql(
@@ -46,7 +54,7 @@ def get_actions(app, customer=None):
 
 
 @st.cache_data
-def load_filtered_data(app, customer=None, action=None):
+def load_filtered_data(app, DB_PATH, customer=None, action=None):
     conn = sqlite3.connect(DB_PATH)
     query = f"SELECT * FROM `{app}` WHERE 1=1"
     params = []
@@ -62,7 +70,7 @@ def load_filtered_data(app, customer=None, action=None):
 
 
 @st.cache_data
-def load_grouped_data(app, metric, group_by, customer=None, action=None):
+def load_grouped_data(app, metric, group_by, DB_PATH, customer=None, action=None):
     conn = sqlite3.connect(DB_PATH)
     query = f"SELECT {group_by}, SUM(CAST({metric} AS REAL)) AS metric_sum FROM `{app}` WHERE 1=1"
     params = []
@@ -105,30 +113,40 @@ if "customer_to_highlight" not in st.session_state:
     st.session_state.customer_to_highlight = ""
 
 with st.sidebar:
-    st.sidebar.header("Data Filters")
-    
-    apps = get_applications()
+    apps = get_applications(DB_PATH)
     app = st.selectbox(
         "📦 Select Application",
         [""] + apps,
-        index=([""] + apps).index(st.session_state.application),
+        index=(
+            ([""] + apps).index(st.session_state.application)
+            if st.session_state.application in ([""] + apps)
+            else 0
+        ),
     )
 
     if app:
         st.session_state.application = app  # Update session state
-        customers = get_customers(app)
+        customers = get_customers(app, DB_PATH)
         customer = st.selectbox(
             "👤 Select Customer",
             ["All"] + customers,
-            index=(["All"] + customers).index(st.session_state.customer),
+            index=(
+                (["All"] + customers).index(st.session_state.customer)
+                if st.session_state.customer in (["All"] + customers)
+                else 0
+            ),
         )
         st.session_state.customer = customer  # Update session state
 
-        actions = get_actions(app, customer)
+        actions = get_actions(app, DB_PATH, customer)
         action = st.selectbox(
             "⚙️ Select Action",
             ["All"] + actions,
-            index=(["All"] + actions).index(st.session_state.action),
+            index=(
+                (["All"] + actions).index(st.session_state.action)
+                if st.session_state.action in (["All"] + actions)
+                else 0
+            ),
         )
         st.session_state.action = action  # Update session state
 
@@ -148,7 +166,9 @@ with st.sidebar:
 if app:
     with st.spinner("Loading data..."):
         if group_by in ["CustomerName", "TimeRange"]:
-            grouped = load_grouped_data(app, metric, group_by, customer, action)
+            grouped = load_grouped_data(
+                app, metric, group_by, DB_PATH, customer, action
+            )
         else:
             grouped = pd.DataFrame()
 

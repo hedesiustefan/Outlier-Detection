@@ -2,8 +2,7 @@ import streamlit as st
 import sqlite3
 import pandas as pd
 import os
-from src.openai_utils import query
-from src.constants import ACTIONS_LIST, METRICS_LIST, APPLICATIONS_LIST
+from src.constants import ACTIONS_LIST, METRICS_LIST
 from src.outlier_detection_methods import (
     detect_outliers_zscore,
     detect_outliers_iqr,
@@ -12,10 +11,21 @@ from src.outlier_detection_methods import (
 st.set_page_config(page_title="🔎 Outlier Detection")
 st.title("🔎 Outlier Detection")
 
-DB_PATH = "db/app_data.db"
+# ------------------ SIDEBAR FILTERS ------------------
+st.sidebar.header("Data Filters")
+
+# Select data type
+data_type = st.sidebar.selectbox("💾 Select Data Type", ["prod", "demo"], index=0)
+if data_type == "prod":
+    DB_PATH = "db/prod_data.db"
+    data_dir = "prod_data/stats"
+else:
+    DB_PATH = "db/demo_data.db"
+    data_dir = "demo_data/stats"
+
 
 @st.cache_data
-def get_applications():
+def get_applications(DB_PATH):
     conn = sqlite3.connect(DB_PATH)
     df = pd.read_sql(
         "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%';",
@@ -24,19 +34,17 @@ def get_applications():
     conn.close()
     return sorted(df["name"].tolist())
 
+
 OUTLIER_DETECTION_METHODS = {
     "z-score": detect_outliers_zscore,
     "iqr": detect_outliers_iqr,
 }
 
-apps = get_applications()
+apps = get_applications(DB_PATH)
 
 # Initialize st.session_state.application if it doesn't exist
 if "application" not in st.session_state:
     st.session_state.application = "carbon-border-adjustment-mechanism"
-
-# ------------------ SIDEBAR FILTERS ------------------
-st.sidebar.header("Data Filters")
 
 # Select application
 default_app = (
@@ -76,12 +84,12 @@ elif selected_method == "iqr":
 
 # ------------------ OUTLIER DETECTION ------------------
 
+
 def detect_outliers(params):
     method = params["method"]
     hyperparameters = params["hyperparameters"]
 
     customer_outliers = []
-    data_dir = "data/stats"
 
     stats = pd.read_csv(os.path.join(data_dir, f"{app}.csv"))
     for metric in METRICS_LIST:
@@ -123,6 +131,7 @@ def detect_outliers(params):
     )
 
     return grouped_df
+
 
 params = {
     "method": selected_method,

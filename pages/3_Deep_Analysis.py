@@ -24,6 +24,10 @@ if data_type == "prod":
 else:
     db_path = "./db/demo_data.db"
 
+# Initialize session state for group if not exists
+if "group" not in st.session_state:
+    st.session_state.group = "All"
+
 @st.cache_data
 def get_application_names(db_path):
     conn = sqlite3.connect(db_path)
@@ -120,10 +124,6 @@ def extract_start_time(time_range_str):
         return pd.NaT
 
 
-# Initialize session state
-if "group" not in st.session_state:
-    st.session_state.group = "All"
-
 applications = get_application_names(db_path)
 selected_app = st.sidebar.selectbox("📦 Select Application", [""] + applications)
 
@@ -144,7 +144,7 @@ if selected_app:
 
     with st.spinner("Loading data..."):
         df = load_filtered_data(
-            selected_app, db_path, selected_customer, selected_activity, selected_group
+            selected_app, db_path, selected_customer, selected_activity, group
         )
 
     if not df.empty:

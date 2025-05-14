@@ -18,78 +18,72 @@ else:
 
 @st.cache_data
 def get_applications(DB_PATH):
-    conn = sqlite3.connect(DB_PATH)
-    df = pd.read_sql(
-        "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%';",
-        conn,
-    )
-    conn.close()
+    with sqlite3.connect(DB_PATH) as conn:
+        df = pd.read_sql(
+            "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%';",
+            conn,
+        )
     return sorted(df["name"].tolist())
 
 @st.cache_data
 def get_customers(app, DB_PATH):
-    conn = sqlite3.connect(DB_PATH)
-    df = pd.read_sql(f"SELECT DISTINCT CustomerName FROM `{app}`", conn)
-    conn.close()
+    with sqlite3.connect(DB_PATH) as conn:
+        df = pd.read_sql(f"SELECT DISTINCT CustomerName FROM `{app}`", conn)
     return sorted(df["CustomerName"].dropna().tolist())
 
 @st.cache_data
 def get_actions(app, DB_PATH, customer=None):
-    conn = sqlite3.connect(DB_PATH)
-    if customer and customer != "All":
-        df = pd.read_sql(
-            f"SELECT DISTINCT Action FROM `{app}` WHERE CustomerName = ?",
-            conn,
-            params=(customer,),
-        )
-    else:
-        df = pd.read_sql(f"SELECT DISTINCT Action FROM `{app}`", conn)
-    conn.close()
+    with sqlite3.connect(DB_PATH) as conn:
+        if customer and customer != "All":
+            df = pd.read_sql(
+                f"SELECT DISTINCT Action FROM `{app}` WHERE CustomerName = ?",
+                conn,
+                params=(customer,),
+            )
+        else:
+            df = pd.read_sql(f"SELECT DISTINCT Action FROM `{app}`", conn)
     return sorted(df["Action"].dropna().tolist())
 
 @st.cache_data
 def load_filtered_data(app, DB_PATH, customer=None, action=None):
-    conn = sqlite3.connect(DB_PATH)
-    query = f"SELECT * FROM `{app}` WHERE 1=1"
-    params = []
-    if customer and customer != "All":
-        query += " AND CustomerName = ?"
-        params.append(customer)
-    if action and action != "All":
-        query += " AND Action = ?"
-        params.append(action)
-    df = pd.read_sql(query, conn, params=params)
-    conn.close()
+    with sqlite3.connect(DB_PATH) as conn:
+        query = f"SELECT * FROM `{app}` WHERE 1=1"
+        params = []
+        if customer and customer != "All":
+            query += " AND CustomerName = ?"
+            params.append(customer)
+        if action and action != "All":
+            query += " AND Action = ?"
+            params.append(action)
+        df = pd.read_sql(query, conn, params=params)
     return df
 
 def update_group(app, DB_PATH, row_id, new_group):
     try:
-        conn = sqlite3.connect(DB_PATH)
-        cursor = conn.cursor()
-        # First verify the row exists
-        cursor.execute(f"SELECT id FROM `{app}` WHERE id = ?", (row_id,))
-        if cursor.fetchone():
-            cursor.execute(f"UPDATE `{app}` SET `Group` = ? WHERE id = ?", (int(new_group), row_id))
-            conn.commit()
-        conn.close()
+        with sqlite3.connect(DB_PATH) as conn:
+            cursor = conn.cursor()
+            # First verify the row exists
+            cursor.execute(f"SELECT id FROM `{app}` WHERE id = ?", (row_id,))
+            if cursor.fetchone():
+                cursor.execute(f"UPDATE `{app}` SET `Group` = ? WHERE id = ?", (int(new_group), row_id))
+                conn.commit()
     except Exception as e:
         raise Exception(f"Error updating group for row {row_id}: {str(e)}")
 
 def update_multiple_groups(app, DB_PATH, row_ids, new_group):
     try:
-        conn = sqlite3.connect(DB_PATH)
-        cursor = conn.cursor()
-        # First verify the rows exist
-        placeholders = ','.join('?' * len(row_ids))
-        cursor.execute(f"SELECT id FROM `{app}` WHERE id IN ({placeholders})", row_ids)
-        existing_ids = [row[0] for row in cursor.fetchall()]
-        if existing_ids:
-            cursor.execute(
-                f"UPDATE `{app}` SET `Group` = ? WHERE id IN ({placeholders})",
-                [int(new_group)] + existing_ids
-            )
-            conn.commit()
-        conn.close()
+        with sqlite3.connect(DB_PATH) as conn:
+            cursor = conn.cursor()
+            # First verify the rows exist
+            placeholders = ','.join('?' * len(row_ids))
+            cursor.execute(f"SELECT id FROM `{app}` WHERE id IN ({placeholders})", row_ids)
+            existing_ids = [row[0] for row in cursor.fetchall()]
+            if existing_ids:
+                cursor.execute(
+                    f"UPDATE `{app}` SET `Group` = ? WHERE id IN ({placeholders})",
+                    [int(new_group)] + existing_ids
+                )
+                conn.commit()
     except Exception as e:
         raise Exception(f"Error updating groups for multiple rows: {str(e)}")
 

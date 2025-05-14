@@ -127,7 +127,8 @@ def detect_outliers(params):
     grouped_df = (
         exploded_df.groupby("CustomerName")
         .apply(lambda x: list(zip(x["Metric"], x["Action"])))
-        .reset_index(name="Metric and Action causing Outlier")
+        .to_frame("Metric and Action causing Outlier")
+        .reset_index()
     )
 
     return grouped_df

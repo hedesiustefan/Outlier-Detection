@@ -126,6 +126,8 @@ if "group_by" not in st.session_state:
     st.session_state.group_by = "CustomerName"
 if "customer_to_highlight" not in st.session_state:
     st.session_state.customer_to_highlight = ""
+if "sort_order" not in st.session_state:
+    st.session_state.sort_order = "Alphabetical"
 
 with st.sidebar:
     # Get all groups from all applications
@@ -198,6 +200,20 @@ with st.sidebar:
         )
         st.session_state.group_by = group_by
 
+        # Update sort order options based on group_by
+        sort_options = ["Alphabetical", "Ascending Values", "Descending Values"]
+        if group_by == "TimeRange":
+            sort_options = ["Time Order", "Ascending Values", "Descending Values"]
+            if st.session_state.sort_order not in sort_options:
+                st.session_state.sort_order = "Time Order"
+
+        sort_order = st.selectbox(
+            "📊 Sort Order",
+            sort_options,
+            index=sort_options.index(st.session_state.sort_order)
+        )
+        st.session_state.sort_order = sort_order
+
 if app:
     with st.spinner("Loading data..."):
         if group_by in ["CustomerName", "TimeRange"]:
@@ -211,6 +227,19 @@ if app:
         # Optional: Format time range for x-axis
         if group_by == "TimeRange":
             grouped["TimeRange"] = grouped["TimeRange"].apply(parse_date_range)
+
+        # Sort the data based on the selected sort order
+        if group_by == "TimeRange" and st.session_state.sort_order == "Time Order":
+            # For TimeRange, extract the start date and sort by it
+            grouped["sort_key"] = grouped["TimeRange"].apply(lambda x: x.split(" to ")[0])
+            grouped = grouped.sort_values(by="sort_key")
+            grouped = grouped.drop(columns=["sort_key"])
+        elif st.session_state.sort_order == "Alphabetical":
+            grouped = grouped.sort_values(by=group_by)
+        elif st.session_state.sort_order == "Ascending Values":
+            grouped = grouped.sort_values(by=metric)
+        else:  # Descending Values
+            grouped = grouped.sort_values(by=metric, ascending=False)
 
         # Add a column to indicate whether the customer should be highlighted
         grouped["Highlight"] = grouped[group_by].apply(
@@ -226,7 +255,7 @@ if app:
             alt.Chart(grouped)
             .mark_bar()
             .encode(
-                x=alt.X(group_by, title=group_by),
+                x=alt.X(group_by, title=group_by, sort=None),  # Disable Altair's default sorting
                 y=alt.Y(metric, title=metric),
                 color=alt.condition(
                     alt.datum.Highlight == "Highlighted",

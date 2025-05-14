@@ -88,34 +88,28 @@ elif selected_method == "centroid_distance":
     )
     hyperparameters["threshold"] = threshold
 elif selected_method == "isolation_forest":
-    n_estimators = st.sidebar.number_input(
-        "Number of Estimators",
-        min_value=1,
-        value=100,
-        step=1,
+    contamination = st.sidebar.number_input(
+        "Contamination",
+        min_value=0.0,
+        value=0.1,
+        step=0.01,
     )
-    max_samples = st.sidebar.number_input(
-        "Max Samples",
-        min_value=1,
-        value=256,
-        step=1,
-    )
-    hyperparameters["n_estimators"] = n_estimators
-    hyperparameters["max_samples"] = max_samples
+    hyperparameters["contamination"] = contamination
 elif selected_method == "svm":
+    nu = st.sidebar.number_input(
+        "Nu (SVM)",
+        min_value=0.0,
+        value=0.5,
+        step=0.01,  
+    )
     kernel = st.sidebar.selectbox(
         "Kernel",
         ["linear", "poly", "rbf", "sigmoid"],
         index=2,
     )
-    gamma = st.sidebar.number_input(
-        "Gamma",
-        min_value=0.0,
-        value=0.1,
-        step=0.1,
-    )
+    hyperparameters["nu"] = nu  
     hyperparameters["kernel"] = kernel
-    hyperparameters["gamma"] = gamma
+
 
 # ------------------ OUTLIER DETECTION ------------------
 

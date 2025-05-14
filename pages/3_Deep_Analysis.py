@@ -34,10 +34,6 @@ def get_application_names(db_path):
     conn.close()
     return sorted(df["name"].tolist())
 
-# Initialize session state for group if not exists
-if "group" not in st.session_state:
-    st.session_state.group = "All"
-
 # Get all groups from all applications
 conn = sqlite3.connect(db_path)
 all_groups = set()

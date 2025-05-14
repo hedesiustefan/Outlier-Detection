@@ -24,7 +24,6 @@ if data_type == "prod":
 else:
     db_path = "./db/demo_data.db"
 
-
 @st.cache_data
 def get_application_names(db_path):
     conn = sqlite3.connect(db_path)
@@ -35,6 +34,29 @@ def get_application_names(db_path):
     conn.close()
     return sorted(df["name"].tolist())
 
+# Initialize session state for group if not exists
+if "group" not in st.session_state:
+    st.session_state.group = "All"
+
+# Get all groups from all applications
+conn = sqlite3.connect(db_path)
+all_groups = set()
+for app in get_application_names(db_path):
+    df = pd.read_sql(f"SELECT DISTINCT `Group` FROM `{app}` ORDER BY `Group`", conn)
+    all_groups.update(df["Group"].tolist())
+conn.close()
+groups = sorted(list(all_groups))
+
+group = st.sidebar.selectbox(
+    "🏷️ Select Group",
+    ["All"] + [str(g) for g in groups],
+    index=(
+        (["All"] + [str(g) for g in groups]).index(st.session_state.group)
+        if st.session_state.group in (["All"] + [str(g) for g in groups])
+        else 0
+    ),
+)
+st.session_state.group = group
 
 @st.cache_data
 def get_customers_for_application(application, db_path):
@@ -57,7 +79,15 @@ def get_activities(application, db_path, customer=None):
 
 
 @st.cache_data
-def load_filtered_data(application, db_path, customer="All", activity="All"):
+def get_groups(application, db_path):
+    conn = sqlite3.connect(db_path)
+    df = pd.read_sql(f"SELECT DISTINCT `Group` FROM `{application}` ORDER BY `Group`", conn)
+    conn.close()
+    return sorted(df["Group"].tolist())
+
+
+@st.cache_data
+def load_filtered_data(application, db_path, customer="All", activity="All", group="All"):
     conn = sqlite3.connect(db_path)
     query = f"SELECT * FROM `{application}` WHERE 1=1"
     params = []
@@ -68,6 +98,9 @@ def load_filtered_data(application, db_path, customer="All", activity="All"):
     if activity != "All":
         query += " AND Action = ?"
         params.append(activity)
+    if group != "All":
+        query += " AND `Group` = ?"
+        params.append(group)
 
     df = pd.read_sql(query, conn, params=params)
     conn.close()
@@ -91,6 +124,10 @@ def extract_start_time(time_range_str):
         return pd.NaT
 
 
+# Initialize session state
+if "group" not in st.session_state:
+    st.session_state.group = "All"
+
 applications = get_application_names(db_path)
 selected_app = st.sidebar.selectbox("📦 Select Application", [""] + applications)
 
@@ -111,7 +148,7 @@ if selected_app:
 
     with st.spinner("Loading data..."):
         df = load_filtered_data(
-            selected_app, db_path, selected_customer, selected_activity
+            selected_app, db_path, selected_customer, selected_activity, selected_group
         )
 
     if not df.empty:

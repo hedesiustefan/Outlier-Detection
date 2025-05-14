@@ -52,13 +52,14 @@ def parse_prod_data(content):
         st.code(content)
         raise
 
-def flatten_usage_data(usage_data, customer_name):
+def flatten_usage_data(usage_data, customer_name, group=0):
     rows = [
         {
             "CustomerID": customer_id,
             "CustomerName": customer_name,
             "TimeRange": time_range,
             "Action": action,
+            "Group": group,
             **metrics,
         }
         for customer_id, stats in usage_data.items()
@@ -194,6 +195,9 @@ if uploaded_file is not None:
         application = extract_application_name(filename, data_type)
         st.info(f"📦 Detected application: {application}")
 
+        # Add group selection
+        group = st.number_input("Select Group (default: 0)", min_value=0, value=0, step=1)
+
         if st.button("Process and Import"):
             try:
                 customer_name = extract_customer_name(filename, data_type)
@@ -207,10 +211,10 @@ if uploaded_file is not None:
                 else:
                     usage_data = json.loads(content)
                 
-                df = flatten_usage_data(usage_data, customer_name)
+                df = flatten_usage_data(usage_data, customer_name, group)
                 imported = append_to_database(df, application, data_type)
                 if imported:
-                    st.success(f"✅ Successfully imported data into '{application}' table for customer '{customer_name}'.")
+                    st.success(f"✅ Successfully imported data into '{application}' table for customer '{customer_name}' with group {group}.")
                 st.dataframe(df.head())
 
                 # Store parameters for visualization

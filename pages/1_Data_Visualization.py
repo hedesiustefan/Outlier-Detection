@@ -18,7 +18,6 @@ with st.sidebar:
 
 # ------------------ CACHED HELPERS ------------------
 
-
 @st.cache_data
 def get_applications(DB_PATH):
     conn = sqlite3.connect(DB_PATH)
@@ -54,7 +53,15 @@ def get_actions(app, DB_PATH, customer=None):
 
 
 @st.cache_data
-def load_filtered_data(app, DB_PATH, customer=None, action=None):
+def get_groups(app, DB_PATH):
+    conn = sqlite3.connect(DB_PATH)
+    df = pd.read_sql(f"SELECT DISTINCT `Group` FROM `{app}` ORDER BY `Group`", conn)
+    conn.close()
+    return sorted(df["Group"].tolist())
+
+
+@st.cache_data
+def load_filtered_data(app, DB_PATH, customer=None, action=None, group=None):
     conn = sqlite3.connect(DB_PATH)
     query = f"SELECT * FROM `{app}` WHERE 1=1"
     params = []
@@ -64,13 +71,16 @@ def load_filtered_data(app, DB_PATH, customer=None, action=None):
     if action and action != "All":
         query += " AND Action = ?"
         params.append(action)
+    if group is not None and group != "All":
+        query += " AND `Group` = ?"
+        params.append(group)
     df = pd.read_sql(query, conn, params=params)
     conn.close()
     return df
 
 
 @st.cache_data
-def load_grouped_data(app, metric, group_by, DB_PATH, customer=None, action=None):
+def load_grouped_data(app, metric, group_by, DB_PATH, customer=None, action=None, group=None):
     conn = sqlite3.connect(DB_PATH)
     query = f"SELECT {group_by}, SUM(CAST({metric} AS REAL)) AS metric_sum FROM `{app}` WHERE 1=1"
     params = []
@@ -80,6 +90,9 @@ def load_grouped_data(app, metric, group_by, DB_PATH, customer=None, action=None
     if action and action != "All":
         query += " AND Action = ?"
         params.append(action)
+    if group is not None and group != "All":
+        query += " AND `Group` = ?"
+        params.append(group)
     query += f" GROUP BY {group_by} ORDER BY {group_by}"
     df = pd.read_sql(query, conn, params=params)
     conn.close()
@@ -105,6 +118,8 @@ if "customer" not in st.session_state:
     st.session_state.customer = "All"
 if "action" not in st.session_state:
     st.session_state.action = "All"
+if "group" not in st.session_state:
+    st.session_state.group = "All"
 if "metric" not in st.session_state:
     st.session_state.metric = "CallCount"
 if "group_by" not in st.session_state:
@@ -113,6 +128,26 @@ if "customer_to_highlight" not in st.session_state:
     st.session_state.customer_to_highlight = ""
 
 with st.sidebar:
+    # Get all groups from all applications
+    conn = sqlite3.connect(DB_PATH)
+    all_groups = set()
+    for app in get_applications(DB_PATH):
+        df = pd.read_sql(f"SELECT DISTINCT `Group` FROM `{app}` ORDER BY `Group`", conn)
+        all_groups.update(df["Group"].tolist())
+    conn.close()
+    groups = sorted(list(all_groups))
+
+    group = st.selectbox(
+        "🏷️ Select Group",
+        ["All"] + [str(g) for g in groups],
+        index=(
+            (["All"] + [str(g) for g in groups]).index(st.session_state.group)
+            if st.session_state.group in (["All"] + [str(g) for g in groups])
+            else 0
+        ),
+    )
+    st.session_state.group = group
+
     apps = get_applications(DB_PATH)
     app = st.selectbox(
         "📦 Select Application",
@@ -125,7 +160,7 @@ with st.sidebar:
     )
 
     if app:
-        st.session_state.application = app  # Update session state
+        st.session_state.application = app
         customers = get_customers(app, DB_PATH)
         customer = st.selectbox(
             "👤 Select Customer",
@@ -136,7 +171,7 @@ with st.sidebar:
                 else 0
             ),
         )
-        st.session_state.customer = customer  # Update session state
+        st.session_state.customer = customer
 
         actions = get_actions(app, DB_PATH, customer)
         action = st.selectbox(
@@ -148,26 +183,26 @@ with st.sidebar:
                 else 0
             ),
         )
-        st.session_state.action = action  # Update session state
+        st.session_state.action = action
 
         metrics = ["CallCount", "ExecutionTime", "ObjectCount", "ObjectSize"]
         metric = st.selectbox(
             "📐 Select Metric", metrics, index=metrics.index(st.session_state.metric)
         )
-        st.session_state.metric = metric  # Update session state
+        st.session_state.metric = metric
 
         group_by = st.selectbox(
             "🧩 Group By",
             ["CustomerName", "TimeRange"],
             index=["CustomerName", "TimeRange"].index(st.session_state.group_by),
         )
-        st.session_state.group_by = group_by  # Update session state
+        st.session_state.group_by = group_by
 
 if app:
     with st.spinner("Loading data..."):
         if group_by in ["CustomerName", "TimeRange"]:
             grouped = load_grouped_data(
-                app, metric, group_by, DB_PATH, customer, action
+                app, metric, group_by, DB_PATH, customer, action, group
             )
         else:
             grouped = pd.DataFrame()

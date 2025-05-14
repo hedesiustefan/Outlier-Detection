@@ -23,7 +23,6 @@ else:
     DB_PATH = "db/demo_data.db"
     data_dir = "demo_data/stats"
 
-
 @st.cache_data
 def get_applications(DB_PATH):
     conn = sqlite3.connect(DB_PATH)
@@ -33,6 +32,55 @@ def get_applications(DB_PATH):
     )
     conn.close()
     return sorted(df["name"].tolist())
+
+# Initialize session state for group if not exists
+if "group" not in st.session_state:
+    st.session_state.group = "All"
+
+# Get all groups from all applications
+conn = sqlite3.connect(DB_PATH)
+all_groups = set()
+for app in get_applications(DB_PATH):
+    df = pd.read_sql(f"SELECT DISTINCT `Group` FROM `{app}` ORDER BY `Group`", conn)
+    all_groups.update(df["Group"].tolist())
+conn.close()
+groups = sorted(list(all_groups))
+
+group = st.sidebar.selectbox(
+    "🏷️ Select Group",
+    ["All"] + [str(g) for g in groups],
+    index=(
+        (["All"] + [str(g) for g in groups]).index(st.session_state.group)
+        if st.session_state.group in (["All"] + [str(g) for g in groups])
+        else 0
+    ),
+)
+st.session_state.group = group
+
+@st.cache_data
+def get_groups(app, DB_PATH):
+    conn = sqlite3.connect(DB_PATH)
+    df = pd.read_sql(f"SELECT DISTINCT `Group` FROM `{app}` ORDER BY `Group`", conn)
+    conn.close()
+    return sorted(df["Group"].tolist())
+
+@st.cache_data
+def load_filtered_data(app, DB_PATH, customer=None, action=None, group=None):
+    conn = sqlite3.connect(DB_PATH)
+    query = f"SELECT * FROM `{app}` WHERE 1=1"
+    params = []
+    if customer and customer != "All":
+        query += " AND CustomerName = ?"
+        params.append(customer)
+    if action and action != "All":
+        query += " AND Action = ?"
+        params.append(action)
+    if group is not None and group != "All":
+        query += " AND `Group` = ?"
+        params.append(group)
+    df = pd.read_sql(query, conn, params=params)
+    conn.close()
+    return df
 
 
 OUTLIER_DETECTION_METHODS = {
@@ -58,6 +106,10 @@ app = st.sidebar.selectbox(
     [""] + apps,
     index=([""] + apps).index(default_app),
 )
+
+if app:
+    # Remove the group selection from here since it's now at the top
+    pass
 
 # Select method
 selected_method = st.sidebar.selectbox(

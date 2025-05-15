@@ -171,6 +171,9 @@ st.markdown("""
 - **🔬 Deep Analysis**  
   Dive deeper into the data with extended statistics and a more detailed view of outlier detection results.
 
+- **👥 Group Management**  
+  Manage and organize data entries into groups, with options for both individual and bulk group assignments.
+
 - **📖 Data Description**  
   Find explanations for the technical terms used in the usage data.
 """)

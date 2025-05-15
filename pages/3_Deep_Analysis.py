@@ -4,7 +4,7 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
-from scipy.stats import norm
+from scipy.stats import norm, poisson, lognorm, binom
 import plotly.express as px
 
 st.set_page_config(page_title="🔬 Deep Analysis", layout="wide")
@@ -135,6 +135,7 @@ if selected_app:
     selected_activity = st.sidebar.selectbox("⚙️ Select Activity", ["All"] + activities)
 
     scale_option = st.sidebar.radio("Y-axis Scale", ["linear", "log"], index=0)
+    dist_choice = st.sidebar.selectbox("📊 Distribution Type", ["Normal", "Exponential", "Poisson", "Log-Normal", "Binomial"])
     apply_outlier_detection = st.sidebar.checkbox("Detect Outliers", value=False)
     confidence_percent = None
     z_score = None
@@ -183,40 +184,55 @@ if selected_app:
                 with col1:
                     st.subheader("Distribution")
                     fig, ax = plt.subplots(figsize=(6, 4))
-                    sns.histplot(
-                        metric_data, kde=True, ax=ax, label="Data Distribution"
-                    )
+                    sns.histplot(metric_data, kde=False, ax=ax, bins=20, color="skyblue", stat="density", label="Histogram")
                     ax.set_yscale(scale_option)
 
-                    x = np.linspace(metric_data.min(), metric_data.max(), 100)
-                    y = (1 / (np.sqrt(2 * np.pi) * sigma)) * np.exp(
-                        -0.5 * ((x - mu) / sigma) ** 2
-                    )
-                    y_scaled = (
-                        y
-                        * len(metric_data)
-                        * (metric_data.max() - metric_data.min())
-                        / 10
-                    )
-                    ax.plot(x, y_scaled, "r--", linewidth=2, label="Normal Dist.")
+                    if dist_choice == "Normal":
+                        x = np.linspace(metric_data.min(), metric_data.max(), 200)
+                        y = norm.pdf(x, mu, sigma)
+                        ax.plot(x, y, color="red", linewidth=2, label=f"Normal (μ={mu:.2f}, σ={sigma:.2f})")
 
-                    if apply_outlier_detection:
-                        ax.axvline(
-                            lower_bound,
-                            color="red",
-                            linestyle="--",
-                            label="Lower Bound",
-                        )
-                        ax.axvline(
-                            upper_bound,
-                            color="red",
-                            linestyle="--",
-                            label="Upper Bound",
-                        )
+                    elif dist_choice == "Exponential":
+                        x = np.linspace(metric_data.min(), metric_data.max(), 200)
+                        loc = metric_data.min()
+                        scale = max(mu - loc, 1e-6)
+                        y = (1 / scale) * np.exp(-(x - loc) / scale)
+                        y[x < loc] = 0
+                        ax.plot(x, y, color="green", linewidth=2, label=f"Exponential (λ={1/scale:.2f})")
+
+                    elif dist_choice == "Poisson":
+                        metric_data_int = metric_data[metric_data >= 0].round().astype(int)
+                        lambda_poisson = metric_data_int.mean()
+                        x = np.arange(0, int(metric_data_int.max()) + 1)
+                        y = poisson.pmf(x, mu=lambda_poisson)
+                        ax.vlines(x, 0, y, colors="purple", lw=2, label=f"Poisson (λ={lambda_poisson:.2f})")
+
+                    elif dist_choice == "Log-Normal":
+                        positive_data = metric_data[metric_data > 0]
+                        if len(positive_data) > 0:
+                            shape, loc, scale = lognorm.fit(positive_data, floc=0)
+                            x = np.linspace(positive_data.min(), positive_data.max(), 200)
+                            y = lognorm.pdf(x, shape, loc=loc, scale=scale)
+                            ax.plot(x, y, color="orange", linewidth=2, label=f"Log-Normal (σ={shape:.2f})")
+                        else:
+                            st.warning("Log-Normal distribution requires strictly positive values.")
+
+                    elif dist_choice == "Binomial":
+                        metric_data_int = metric_data[metric_data >= 0].round().astype(int)
+                        n_trials = int(metric_data_int.max())
+                        mean = metric_data_int.mean()
+                        p = min(mean / n_trials, 1.0) if n_trials > 0 else 0
+                        x = np.arange(0, n_trials + 1)
+                        y = binom.pmf(x, n_trials, p)
+                        ax.vlines(x, 0, y, colors="blue", lw=2, label=f"Binomial (n={n_trials}, p={p:.2f})")
+
+                    if apply_outlier_detection and dist_choice == "Normal":
+                        ax.axvline(lower_bound, color='red', linestyle='--', label='Lower Bound')
+                        ax.axvline(upper_bound, color='red', linestyle='--', label='Upper Bound')
 
                     ax.set_title(f"Distribution of {selected_metric}")
                     ax.set_xlabel(selected_metric)
-                    ax.set_ylabel(f"Frequency ({scale_option} scale)")
+                    ax.set_ylabel(f"Density ({scale_option} scale)")
                     ax.legend()
                     st.pyplot(fig)
 

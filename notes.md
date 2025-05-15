@@ -1,6 +1,0 @@
-- Data import button
-- Select to which kind of collection the file should be added
-- Merge UIs
-- Non-technical, user-friendly UIs (toggle for presentation)
-- Map CustomerIDs to Customer names
-- Evaluation of different methods

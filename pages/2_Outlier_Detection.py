@@ -87,11 +87,11 @@ def load_filtered_data(app, DB_PATH, customer=None, action=None, group=None):
 
 
 OUTLIER_DETECTION_METHODS = {
-    "z-score": detect_outliers_zscore,
-    "iqr": detect_outliers_iqr,
-    "centroid_distance": detect_outliers_centroid_distance,
-    "isolation_forest": detect_outliers_isolation_forest,
-    "svm": detect_outliers_svm,
+    "Z-Score": detect_outliers_zscore,
+    "IQR": detect_outliers_iqr,
+    "Centroid Distance": detect_outliers_centroid_distance,
+    "Isolation Forest": detect_outliers_isolation_forest,
+    "SVM": detect_outliers_svm,
 }
 
 apps = get_applications(DB_PATH)
@@ -126,12 +126,12 @@ selected_method = st.sidebar.selectbox(
 
 # Dynamically display hyperparameter fields based on the selected method
 hyperparameters = {}
-if selected_method == "z-score":
+if selected_method == "Z-Score":
     threshold = st.sidebar.number_input(
         "Threshold (z-score)", min_value=0.0, value=3.0, step=0.5
     )
     hyperparameters["threshold"] = threshold
-elif selected_method == "iqr":
+elif selected_method == "IQR":
     multiplier = st.sidebar.number_input(
         "Multiplier (Interquartile Range)",
         min_value=0.0,
@@ -139,7 +139,7 @@ elif selected_method == "iqr":
         step=0.5,
     )
     hyperparameters["multiplier"] = multiplier
-elif selected_method == "centroid_distance":
+elif selected_method == "Centroid Distance":
     n_clusters = int(
         st.sidebar.number_input(
             "N_Clusters (Centroid Distance)",
@@ -149,7 +149,7 @@ elif selected_method == "centroid_distance":
         )
     )
     hyperparameters["n_clusters"] = n_clusters
-elif selected_method == "isolation_forest":
+elif selected_method == "Isolation Forest":
     contamination = st.sidebar.number_input(
         "Contamination",
         min_value=0.0,
@@ -157,7 +157,7 @@ elif selected_method == "isolation_forest":
         step=0.01,
     )
     hyperparameters["contamination"] = contamination
-elif selected_method == "svm":
+elif selected_method == "SVM":
     nu = st.sidebar.number_input(
         "Nu (SVM)",
         min_value=0.0,
@@ -214,14 +214,20 @@ def detect_outliers(params):
 
     customer_outliers_df = pd.DataFrame(customer_outliers)
     exploded_df = customer_outliers_df.explode("Customers")
+    
+    # Check if there are any outliers
+    if exploded_df.empty:
+        return pd.DataFrame(columns=["CustomerName", "Metric and Action causing Outlier"])
+        
     exploded_df = exploded_df.rename(columns={"Customers": "CustomerName"})
-    grouped_df = (
-        exploded_df.groupby("CustomerName")
-        .apply(lambda x: list(zip(x["Metric"], x["Action"])))
-        .to_frame("Metric and Action causing Outlier")
-        .reset_index()
+    
+    # Create the Metric and Action pairs directly during grouping
+    grouped_df = exploded_df.groupby("CustomerName", as_index=False).apply(
+        lambda x: pd.Series({
+            "Metric and Action causing Outlier": list(zip(x["Metric"], x["Action"]))
+        })
     )
-
+    
     return grouped_df
 
 
@@ -232,36 +238,40 @@ params = {
 
 grouped_outliers = detect_outliers(params)
 
-# Add a column to count the number of metric_action pairs for each customer
-grouped_outliers["Metric_Action_Count"] = grouped_outliers[
-    "Metric and Action causing Outlier"
-].apply(len)
+# Check if there are any outliers
+if grouped_outliers.empty:
+    st.info("No outliers detected with the current parameters. Try adjusting the detection method or its parameters.")
+else:
+    # Add a column to count the number of metric_action pairs for each customer
+    grouped_outliers["Metric_Action_Count"] = grouped_outliers[
+        "Metric and Action causing Outlier"
+    ].apply(len)
 
-grouped_outliers = grouped_outliers.sort_values(
-    by="Metric_Action_Count", ascending=False
-)
+    grouped_outliers = grouped_outliers.sort_values(
+        by="Metric_Action_Count", ascending=False
+    )
 
-st.subheader("Customer Outliers")
+    st.subheader("Customer Outliers")
 
-for _, row in grouped_outliers.iterrows():
-    customer_name = row["CustomerName"]
-    metrics_actions = row["Metric and Action causing Outlier"]
-    metric_action_count = len(metrics_actions)
+    for _, row in grouped_outliers.iterrows():
+        customer_name = row["CustomerName"]
+        metrics_actions = row["Metric and Action causing Outlier"]
+        metric_action_count = len(metrics_actions)
 
-    with st.expander(f"{customer_name} ({metric_action_count})"):
-        num_columns = 3
-        columns = st.columns(num_columns)
+        with st.expander(f"{customer_name} ({metric_action_count})"):
+            num_columns = 3
+            columns = st.columns(num_columns)
 
-        for idx, (metric, action) in enumerate(metrics_actions):
-            col = columns[idx % num_columns]
-            with col:
-                if st.button(
-                    f"{metric} - {action}", key=f"{customer_name}_{metric}_{action}"
-                ):
-                    st.session_state.application = app
-                    st.session_state.customer = "All"
-                    st.session_state.metric = metric
-                    st.session_state.action = action
-                    st.session_state.group_by = "CustomerName"
-                    st.session_state.customer_to_highlight = customer_name
-                    st.switch_page("pages/1_Data_Visualization.py")
+            for idx, (metric, action) in enumerate(metrics_actions):
+                col = columns[idx % num_columns]
+                with col:
+                    if st.button(
+                        f"{metric} - {action}", key=f"{customer_name}_{metric}_{action}"
+                    ):
+                        st.session_state.application = app
+                        st.session_state.customer = "All"
+                        st.session_state.metric = metric
+                        st.session_state.action = action
+                        st.session_state.group_by = "CustomerName"
+                        st.session_state.customer_to_highlight = customer_name
+                        st.switch_page("pages/1_Data_Visualization.py")

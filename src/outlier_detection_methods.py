@@ -1,6 +1,6 @@
 import numpy as np
 from sklearn.cluster import KMeans
-from sklearn.discriminant_analysis import StandardScaler
+from sklearn.preprocessing import StandardScaler
 from scipy.spatial.distance import cdist
 from sklearn.ensemble import IsolationForest
 from sklearn.svm import OneClassSVM

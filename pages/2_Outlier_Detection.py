@@ -80,11 +80,13 @@ elif selected_method == "iqr":
     )
     hyperparameters["multiplier"] = multiplier
 elif selected_method == "centroid_distance":
-    n_clusters = st.sidebar.number_input(
-        "N_Clusters (Centroid Distance)",
-        min_value=1.0,
-        value=3.0,
-        step=1.0,
+    n_clusters = int(
+        st.sidebar.number_input(
+            "N_Clusters (Centroid Distance)",
+            min_value=1.0,
+            value=3.0,
+            step=1.0,
+        )
     )
     hyperparameters["n_clusters"] = n_clusters
 elif selected_method == "isolation_forest":

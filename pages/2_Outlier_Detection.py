@@ -81,7 +81,7 @@ elif selected_method == "iqr":
     hyperparameters["multiplier"] = multiplier
 elif selected_method == "centroid_distance":
     n_clusters = st.sidebar.number_input(
-        "N_Custers (Centroid Distance)",
+        "N_Clusters (Centroid Distance)",
         min_value=1.0,
         value=3.0,
         step=1.0,

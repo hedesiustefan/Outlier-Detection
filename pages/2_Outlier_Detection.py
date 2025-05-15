@@ -6,6 +6,9 @@ from src.constants import ACTIONS_LIST, METRICS_LIST
 from src.outlier_detection_methods import (
     detect_outliers_zscore,
     detect_outliers_iqr,
+    detect_outliers_centroid_distance,
+    detect_outliers_isolation_forest,
+    detect_outliers_svm,
 )
 
 st.set_page_config(page_title="🔎 Outlier Detection")
@@ -86,6 +89,9 @@ def load_filtered_data(app, DB_PATH, customer=None, action=None, group=None):
 OUTLIER_DETECTION_METHODS = {
     "z-score": detect_outliers_zscore,
     "iqr": detect_outliers_iqr,
+    "centroid_distance": detect_outliers_centroid_distance,
+    "isolation_forest": detect_outliers_isolation_forest,
+    "svm": detect_outliers_svm,
 }
 
 apps = get_applications(DB_PATH)
@@ -133,6 +139,39 @@ elif selected_method == "iqr":
         step=0.5,
     )
     hyperparameters["multiplier"] = multiplier
+elif selected_method == "centroid_distance":
+    n_clusters = int(
+        st.sidebar.number_input(
+            "N_Clusters (Centroid Distance)",
+            min_value=1.0,
+            value=3.0,
+            step=1.0,
+        )
+    )
+    hyperparameters["n_clusters"] = n_clusters
+elif selected_method == "isolation_forest":
+    contamination = st.sidebar.number_input(
+        "Contamination",
+        min_value=0.0,
+        value=0.1,
+        step=0.01,
+    )
+    hyperparameters["contamination"] = contamination
+elif selected_method == "svm":
+    nu = st.sidebar.number_input(
+        "Nu (SVM)",
+        min_value=0.0,
+        value=0.5,
+        step=0.01,  
+    )
+    kernel = st.sidebar.selectbox(
+        "Kernel",
+        ["linear", "poly", "rbf", "sigmoid"],
+        index=2,
+    )
+    hyperparameters["nu"] = nu  
+    hyperparameters["kernel"] = kernel
+
 
 # ------------------ OUTLIER DETECTION ------------------
 

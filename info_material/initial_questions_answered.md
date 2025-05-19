@@ -146,4 +146,4 @@ For application `carbon-border-adjustment-mechanism` the
 - counters for **call-counts** likely changed here:
     - 2024-10-27 23:00:00, 2024-10-28 23:00:00
 
-For reasoning see the [inital_questions notebook](notebooks/initial_questions.ipynb)
+For reasoning see the [inital_questions notebook](../notebooks/initial_questions.ipynb)

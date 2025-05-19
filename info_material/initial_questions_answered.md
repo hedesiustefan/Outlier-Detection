@@ -203,7 +203,8 @@ The Outlier was detected with the Z-Score for the carbon-border-adjustment mecha
 | woolworth                     | 23        | Normal      |
 
 ### All Outliers for Carbon-Border-Adjustment Mechanism - Application
-Thos Overview shows which customers have outliers for this specific application. When you then go in the Streamlit-App as shown above on the detailed customers it is displayed which metric-action combination has an outlier and when you go on the specfic combination you get the visualization with the marked outlier as shown above. 
+This Overview shows which customers have outliers for this specific application. When you then go in the Streamlit-App as shown above on the detailed customers it is displayed which metric-action combination has an outlier and when you go on the specfic combination you get the visualization with the marked outlier as shown above. 
+The table underneath shows the customer-outliers for our currentyl five choose outlier detection methods: Z-Score / IQR/ Centroid Distance / Isolation Forest and SVM. The numbers behind evaluate how many outliers for this customer are detected by the method. We also plan to have the option to compare the methods and with that get ensemble results.
 
 | IQR                          | Z-Score         | Centroid Distance     | Isolation Forest              | SVM                        |
 |-----------------------------|-----------------|------------------------|-------------------------------|----------------------------|

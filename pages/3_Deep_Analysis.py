@@ -38,6 +38,17 @@ def get_application_names(db_path):
     conn.close()
     return sorted(df["name"].tolist())
 
+
+@st.cache_data
+def get_time_range(app, db_path):
+    conn = sqlite3.connect(db_path)
+    df = pd.read_sql(f"SELECT MIN(TimeRange) as min_time, MAX(TimeRange) as max_time FROM `{app}`", conn)
+    conn.close()
+    min_time = int(df['min_time'].iloc[0].split('-')[0])
+    max_time = int(df['max_time'].iloc[0].split('-')[1])
+    return min_time, max_time
+
+
 # Get all groups from all applications
 conn = sqlite3.connect(db_path)
 all_groups = set()
@@ -87,7 +98,7 @@ def get_groups(application, db_path):
 
 
 @st.cache_data
-def load_filtered_data(application, db_path, customer="All", activity="All", group="All"):
+def load_filtered_data(application, db_path, customer="All", activity="All", group="All", time_range=None):
     conn = sqlite3.connect(db_path)
     query = f"SELECT * FROM `{application}` WHERE 1=1"
     params = []
@@ -101,6 +112,10 @@ def load_filtered_data(application, db_path, customer="All", activity="All", gro
     if group != "All":
         query += " AND `Group` = ?"
         params.append(group)
+    if time_range:
+        start_time, end_time = time_range
+        query += " AND CAST(SUBSTR(TimeRange, 1, INSTR(TimeRange, '-')-1) AS INTEGER) >= ? AND CAST(SUBSTR(TimeRange, INSTR(TimeRange, '-')+1) AS INTEGER) <= ?"
+        params.extend([start_time, end_time])
 
     df = pd.read_sql(query, conn, params=params)
     conn.close()
@@ -128,11 +143,42 @@ applications = get_application_names(db_path)
 selected_app = st.sidebar.selectbox("📦 Select Application", [""] + applications)
 
 if selected_app:
+    # Add time range filter
+    min_time, max_time = get_time_range(selected_app, db_path)
+    min_date = pd.to_datetime(min_time, unit='ms')
+    max_date = pd.to_datetime(max_time, unit='ms')
+    
+    time_range = st.sidebar.date_input(
+        "📅 Select Date Range",
+        value=(min_date, max_date),
+        min_value=min_date,
+        max_value=max_date,
+        help="Select a date range to filter the data"
+    )
+    
+    time_range_filter = None
+    if len(time_range) == 2:
+        start_date, end_date = time_range
+        start_ms = int(pd.Timestamp(start_date).timestamp() * 1000)
+        end_ms = int(pd.Timestamp(end_date).timestamp() * 1000)
+        time_range_filter = (start_ms, end_ms)
+
     customers = get_customers_for_application(selected_app, db_path)
     selected_customer = st.sidebar.selectbox("👤 Select Customer", ["All"] + customers)
 
     activities = get_activities(selected_app, db_path, selected_customer)
-    selected_activity = st.sidebar.selectbox("⚙️ Select Activity", ["All"] + activities)
+    selected_activity = st.sidebar.selectbox("⚙️ Select Action", ["All"] + activities)
+
+    # Get available metrics and add metric selection
+    with st.spinner("Loading data..."):
+        df = load_filtered_data(
+            selected_app, db_path, selected_customer, selected_activity, group, time_range_filter
+        )
+
+    if not df.empty:
+        metrics = get_available_metrics(df)
+        if metrics:
+            selected_metric = st.sidebar.selectbox("📐 Select Metric", metrics)
 
     scale_option = st.sidebar.radio("Y-axis Scale", ["linear", "log"], index=0)
     dist_choice = st.sidebar.selectbox("📊 Distribution Type", ["Normal", "Exponential", "Poisson", "Log-Normal", "Binomial"])
@@ -143,19 +189,11 @@ if selected_app:
         confidence_percent = st.sidebar.slider("Confidence Interval (%)", 50, 99, 95)
         z_score = norm.ppf((1 + confidence_percent / 100) / 2)
 
-    with st.spinner("Loading data..."):
-        df = load_filtered_data(
-            selected_app, db_path, selected_customer, selected_activity, group
-        )
-
     if not df.empty:
         st.subheader("Data Summary")
         st.write(f"✅ {len(df)} records loaded")
 
-        metrics = get_available_metrics(df)
         if metrics:
-            selected_metric = st.selectbox("📐 Select a Metric", metrics)
-
             df[selected_metric] = pd.to_numeric(df[selected_metric], errors="coerce")
             df = df.dropna(subset=[selected_metric])
             metric_data = df[selected_metric]

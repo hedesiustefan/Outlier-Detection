@@ -30,6 +30,16 @@ def get_applications(DB_PATH):
 
 
 @st.cache_data
+def get_time_range(app, DB_PATH):
+    conn = sqlite3.connect(DB_PATH)
+    df = pd.read_sql(f"SELECT MIN(TimeRange) as min_time, MAX(TimeRange) as max_time FROM `{app}`", conn)
+    conn.close()
+    min_time = int(df['min_time'].iloc[0].split('-')[0])
+    max_time = int(df['max_time'].iloc[0].split('-')[1])
+    return min_time, max_time
+
+
+@st.cache_data
 def get_customers(app, DB_PATH):
     conn = sqlite3.connect(DB_PATH)
     df = pd.read_sql(f"SELECT DISTINCT CustomerName FROM `{app}`", conn)
@@ -61,7 +71,7 @@ def get_groups(app, DB_PATH):
 
 
 @st.cache_data
-def load_filtered_data(app, DB_PATH, customer=None, action=None, group=None):
+def load_filtered_data(app, DB_PATH, customer=None, action=None, group=None, time_range=None):
     conn = sqlite3.connect(DB_PATH)
     query = f"SELECT * FROM `{app}` WHERE 1=1"
     params = []
@@ -74,13 +84,17 @@ def load_filtered_data(app, DB_PATH, customer=None, action=None, group=None):
     if group is not None and group != "All":
         query += " AND `Group` = ?"
         params.append(group)
+    if time_range:
+        start_time, end_time = time_range
+        query += " AND CAST(SUBSTR(TimeRange, 1, INSTR(TimeRange, '-')-1) AS INTEGER) >= ? AND CAST(SUBSTR(TimeRange, INSTR(TimeRange, '-')+1) AS INTEGER) <= ?"
+        params.extend([start_time, end_time])
     df = pd.read_sql(query, conn, params=params)
     conn.close()
     return df
 
 
 @st.cache_data
-def load_grouped_data(app, metric, group_by, DB_PATH, customer=None, action=None, group=None):
+def load_grouped_data(app, metric, group_by, DB_PATH, customer=None, action=None, group=None, time_range=None):
     conn = sqlite3.connect(DB_PATH)
     query = f"SELECT {group_by}, SUM(CAST({metric} AS REAL)) AS metric_sum FROM `{app}` WHERE 1=1"
     params = []
@@ -93,6 +107,10 @@ def load_grouped_data(app, metric, group_by, DB_PATH, customer=None, action=None
     if group is not None and group != "All":
         query += " AND `Group` = ?"
         params.append(group)
+    if time_range:
+        start_time, end_time = time_range
+        query += " AND CAST(SUBSTR(TimeRange, 1, INSTR(TimeRange, '-')-1) AS INTEGER) >= ? AND CAST(SUBSTR(TimeRange, INSTR(TimeRange, '-')+1) AS INTEGER) <= ?"
+        params.extend([start_time, end_time])
     query += f" GROUP BY {group_by} ORDER BY {group_by}"
     df = pd.read_sql(query, conn, params=params)
     conn.close()
@@ -120,6 +138,8 @@ if "action" not in st.session_state:
     st.session_state.action = "All"
 if "group" not in st.session_state:
     st.session_state.group = "All"
+if "time_range" not in st.session_state:
+    st.session_state.time_range = None
 if "metric" not in st.session_state:
     st.session_state.metric = "CallCount"
 if "group_by" not in st.session_state:
@@ -163,6 +183,28 @@ with st.sidebar:
 
     if app:
         st.session_state.application = app
+        
+        # Add time range filter
+        min_time, max_time = get_time_range(app, DB_PATH)
+        min_date = pd.to_datetime(min_time, unit='ms')
+        max_date = pd.to_datetime(max_time, unit='ms')
+        
+        time_range = st.date_input(
+            "📅 Select Date Range",
+            value=(min_date, max_date),
+            min_value=min_date,
+            max_value=max_date,
+            help="Select a date range to filter the data"
+        )
+        
+        if len(time_range) == 2:
+            start_date, end_date = time_range
+            start_ms = int(pd.Timestamp(start_date).timestamp() * 1000)
+            end_ms = int(pd.Timestamp(end_date).timestamp() * 1000)
+            st.session_state.time_range = (start_ms, end_ms)
+        else:
+            st.session_state.time_range = None
+
         customers = get_customers(app, DB_PATH)
         customer = st.selectbox(
             "👤 Select Customer",
@@ -218,7 +260,7 @@ if app:
     with st.spinner("Loading data..."):
         if group_by in ["CustomerName", "TimeRange"]:
             grouped = load_grouped_data(
-                app, metric, group_by, DB_PATH, customer, action, group
+                app, metric, group_by, DB_PATH, customer, action, group, st.session_state.time_range
             )
         else:
             grouped = pd.DataFrame()
@@ -268,6 +310,34 @@ if app:
         )
 
         st.altair_chart(chart, use_container_width=True)
+
+        # Add top/bottom section
+        st.subheader("📈 Top/Bottom Analysis")
+        col1, col2 = st.columns(2)
+        with col1:
+            n_items = st.number_input("Number of items to show", min_value=1, max_value=50, value=10)
+        with col2:
+            show_highest = st.radio("Show", ["Highest Values", "Lowest Values"], index=0)
+        
+        # Get top/bottom items
+        if group_by in ["CustomerName", "TimeRange"]:
+            sorted_df = grouped.sort_values(by=metric, ascending=(show_highest == "Lowest Values"))
+            top_items = sorted_df.head(n_items)
+            
+            # Format the metric values for better readability
+            if metric in ["ExecutionTime", "ObjectSize"]:
+                top_items[metric] = top_items[metric].apply(lambda x: f"{x:,.2f}")
+            else:
+                top_items[metric] = top_items[metric].apply(lambda x: f"{x:,}")
+            
+            # Display the table with appropriate title
+            table_title = "Top/Bottom Days" if group_by == "TimeRange" else "Top/Bottom Customers"
+            st.markdown(f"**{table_title}**")
+            st.dataframe(
+                top_items[[group_by, metric]],
+                hide_index=True,
+                use_container_width=True
+            )
 
         if st.checkbox("🔍 Show raw grouped data"):
             st.dataframe(grouped)

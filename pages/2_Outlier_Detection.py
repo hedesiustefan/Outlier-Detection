@@ -9,6 +9,7 @@ from src.outlier_detection_methods import (
     detect_outliers_centroid_distance,
     detect_outliers_isolation_forest,
     detect_outliers_svm,
+    detect_outliers_intersection
 )
 
 st.set_page_config(page_title="🔎 Outlier Detection")
@@ -92,6 +93,7 @@ OUTLIER_DETECTION_METHODS = {
     "Centroid Distance": detect_outliers_centroid_distance,
     "Isolation Forest": detect_outliers_isolation_forest,
     "SVM": detect_outliers_svm,
+    "Intersection": detect_outliers_intersection,
 }
 
 apps = get_applications(DB_PATH)
@@ -128,17 +130,24 @@ selected_method = st.sidebar.selectbox(
 hyperparameters = {}
 if selected_method == "Z-Score":
     threshold = st.sidebar.number_input(
-        "Threshold (z-score)", min_value=0.0, value=3.0, step=0.5
+        "Threshold (z-score)",
+        min_value=0.0,
+        value=3.0,
+        step=0.5,
+        help="Higher values result in fewer outliers being detected, as only more extreme deviations are flagged."
     )
     hyperparameters["threshold"] = threshold
+
 elif selected_method == "IQR":
     multiplier = st.sidebar.number_input(
         "Multiplier (Interquartile Range)",
         min_value=0.0,
         value=3.0,
         step=0.5,
+        help="A higher multiplier increases the IQR range, reducing the number of outliers detected."
     )
     hyperparameters["multiplier"] = multiplier
+
 elif selected_method == "Centroid Distance":
     n_clusters = int(
         st.sidebar.number_input(
@@ -146,33 +155,100 @@ elif selected_method == "Centroid Distance":
             min_value=1.0,
             value=3.0,
             step=1.0,
+            help="More clusters allow finer separation of groups, which can reduce false positives but may overfit."
         )
     )
     hyperparameters["n_clusters"] = n_clusters
+
 elif selected_method == "Isolation Forest":
     contamination = st.sidebar.number_input(
         "Contamination",
         min_value=0.0,
         value=0.1,
         step=0.01,
+        help="Higher values classify more data points as outliers. Represents the expected proportion of anomalies."
     )
     hyperparameters["contamination"] = contamination
+
 elif selected_method == "SVM":
     nu = st.sidebar.number_input(
         "Nu (SVM)",
         min_value=0.0,
         value=0.5,
-        step=0.01,  
+        step=0.01,
+        help="Controls the trade-off between false positives and missed outliers. Higher values detect more outliers."
     )
     kernel = st.sidebar.selectbox(
         "Kernel",
         ["linear", "poly", "rbf", "sigmoid"],
         index=2,
+        help="Defines the shape of the decision boundary. 'rbf' is effective for non-linear patterns in the data."
     )
-    hyperparameters["nu"] = nu  
+    hyperparameters["nu"] = nu
     hyperparameters["kernel"] = kernel
 
-
+elif selected_method == "Intersection":
+    # Get the selected methods for intersection
+    selected_methods = st.sidebar.multiselect(
+        "Select Methods for Intersection",
+        list(OUTLIER_DETECTION_METHODS.keys()),
+        default=["Z-Score", "IQR"],
+        help="Select multiple methods to find common outliers."
+    )
+    hyperparameters["selected_methods"] = selected_methods
+    
+    # Collect hyperparameters for each selected method
+    method_params = {}
+    for method in selected_methods:
+        if method == "Z-Score":
+            method_params[method] = {"threshold": st.sidebar.number_input(
+                f"Threshold (z-score) for {method}",
+                min_value=0.0,
+                value=3.0,
+                step=0.5,
+                help="Higher values result in fewer outliers being detected."
+            )}
+        elif method == "IQR":
+            method_params[method] = {"multiplier": st.sidebar.number_input(
+                f"Multiplier (IQR) for {method}",
+                min_value=0.0,
+                value=3.0,
+                step=0.5,
+                help="A higher multiplier increases the IQR range."
+            )}
+        elif method == "Centroid Distance":
+            method_params[method] = {"n_clusters": int(st.sidebar.number_input(
+                f"N_Clusters for {method}",
+                min_value=1.0,
+                value=3.0,
+                step=1.0,
+                help="More clusters allow finer separation of groups."
+            ))}
+        elif method == "Isolation Forest":
+            method_params[method] = {"contamination": st.sidebar.number_input(
+                f"Contamination for {method}",
+                min_value=0.0,
+                value=0.1,
+                step=0.01,
+                help="Higher values classify more data points as outliers."
+            )}
+        elif method == "SVM":
+            method_params[method] = {
+                "nu": st.sidebar.number_input(
+                    f"Nu (SVM) for {method}",
+                    min_value=0.0,
+                    value=0.5,
+                    step=0.01,
+                    help="Controls the trade-off between false positives and missed outliers."
+                ),
+                "kernel": st.sidebar.selectbox(
+                    f"Kernel for {method}",
+                    ["linear", "poly", "rbf", "sigmoid"],
+                    index=2,
+                    help="Defines the shape of the decision boundary."
+                )
+            }
+    hyperparameters["method_params"] = method_params
 # ------------------ OUTLIER DETECTION ------------------
 
 
@@ -197,9 +273,16 @@ def detect_outliers(params):
             if not detection_function:
                 raise ValueError(f"Unsupported method: {method}")
 
-            detected_outliers = detection_function(
-                customer_mean_dict, **hyperparameters
-            )
+            if method == "Intersection":
+                detected_outliers = detection_function(
+                    customer_mean_dict,
+                    methods_to_use=hyperparameters["selected_methods"],
+                    params=hyperparameters["method_params"]
+                )
+            else:
+                detected_outliers = detection_function(
+                    customer_mean_dict, **hyperparameters
+                )
             detected_outliers_df = pd.DataFrame(
                 detected_outliers.items(), columns=["CustomerName", "Outlier"]
             )

@@ -146,6 +146,8 @@ For application `carbon-border-adjustment-mechanism` the
 - counters for **call-counts** likely changed here:
     - 2024-10-27 23:00:00, 2024-10-28 23:00:00
 
+  ![when you do not see the picture something went wrong. Maybe its time for a coffee break :)](Outlier-Detection.png)
+
 | CustomerName                   | CallCount | Highlight   |
 |--------------------------------|-----------|-------------|
 | ambaflex                      | 0         | Normal      |

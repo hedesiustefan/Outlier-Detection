@@ -257,6 +257,33 @@ The table underneath shows the customer-outliers for our currentyl five choose o
 |                             |                 |                        |                               | optima (38)               |
 |                             |                 |                        |                               | schou (35)                |
 
+### Highest Value Example: Cross-Application, BO Create, Call Count
+| CustomerName             | CallCount |
+|--------------------------|-----------|
+| einhell                  | 222       |
+| schunk-group             | 192       |
+| peek-und-cloppenburg     | 173       |
+| dbk-group                | 159       |
+| toennies                 | 158       |
+| mueller                  | 150       |
+| hkm                      | 129       |
+| dcregensburg             | 129       |
+| globus-handelshof        | 102       |
+| josefs-gesellschaft      | 92        |
+
+### Lowest Value Example: Cross-Application, BO Create, Call Count
+| CustomerName             | CallCount |
+|--------------------------|-----------|
+| zentis                   | 0         |
+| bsdwest                  | 0         |
+| tuicruises               | 0         |
+| caritas-einrichtungen    | 0         |
+| caritas-schulen          | 0         |
+| de-verband               | 0         |
+| bg-kliniken              | 0         |
+| wilms-gruppe             | 0         |
+| ansgar-gruppe            | 0         |
+| alnatura                 | 0         |
 
 
 For reasoning see the [inital_questions notebook](../notebooks/initial_questions.ipynb)

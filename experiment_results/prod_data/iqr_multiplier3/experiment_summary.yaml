@@ -1,0 +1,34 @@
+experiment_params:
+  data: prod
+  hyperparameters:
+    multiplier: 3
+  method: iqr
+summary:
+- Application: corporate-carbon-footprint
+  TotalOutliers: 52
+- Application: tpd
+  TotalOutliers: 120
+- Application: eu-deforestation-regulation
+  TotalOutliers: 64
+- Application: field-service-os
+  TotalOutliers: 8
+- Application: product-compliance-browser
+  TotalOutliers: 3
+- Application: landing-page
+  TotalOutliers: 396
+- Application: carbon-border-adjustment-mechanism
+  TotalOutliers: 26
+- Application: cmms
+  TotalOutliers: 33
+- Application: corporate-sustainability-reporting-directive
+  TotalOutliers: 76
+- Application: eu-taxonomy
+  TotalOutliers: 1
+- Application: BrandOS
+  TotalOutliers: 15
+- Application: cross-application
+  TotalOutliers: 80
+- Application: double-materiality-assessment
+  TotalOutliers: 94
+- Application: supplier-os-client
+  TotalOutliers: 408

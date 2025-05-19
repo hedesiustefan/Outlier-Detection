@@ -1,5 +1,3 @@
 __pycache__/
 .DS_Store
 *.egg-info/
-experiment_results/demo_data/
-experiment_results/prod_data/

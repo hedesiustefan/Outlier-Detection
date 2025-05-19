@@ -1,6 +1,0 @@
-{"CustomerName":"caritasverband-fdd-speyer","Metric_Action":[["CallCount","BO Delete"]]}
-{"CustomerName":"einhell","Metric_Action":[["CallCount","Queue Load"],["ExecutionTime","Queue Load"],["ObjectCount","Queue Load"],["ObjectSize","Monitoring"],["ObjectSize","Queue Load"]]}
-{"CustomerName":"internaltesting","Metric_Action":[["CallCount","IntegrationIn"]]}
-{"CustomerName":"peek-und-cloppenburg","Metric_Action":[["ObjectCount","BO Create"],["ObjectCount","BO Delete"]]}
-{"CustomerName":"schunk-group","Metric_Action":[["ExecutionTime","BO Create"],["ExecutionTime","BO Delete"],["ExecutionTime","IntegrationIn"],["ExecutionTime","Script"],["ExecutionTime","Worker"],["ObjectCount","Queue Create"],["ObjectCount","Worker"],["ObjectSize","BO Create"],["ObjectSize","IntegrationIn"],["ObjectSize","Queue Create"]]}
-{"CustomerName":"sitex","Metric_Action":[["CallCount","User session"]]}

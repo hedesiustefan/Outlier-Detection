@@ -1,8 +1,0 @@
-{"CustomerName":"caritasverband-fdd-speyer","Metric_Action":[["CallCount","BO Delete"]]}
-{"CustomerName":"dbk-group","Metric_Action":[["CallCount","BO Delete"]]}
-{"CustomerName":"einhell","Metric_Action":[["CallCount","Queue Create"],["CallCount","Queue Load"],["ExecutionTime","IntegrationIn"],["ExecutionTime","Monitoring"],["ExecutionTime","Queue Load"],["ExecutionTime","Script"],["ExecutionTime","Worker"],["ObjectCount","Monitoring"],["ObjectCount","Queue Load"],["ObjectSize","IntegrationIn"],["ObjectSize","Monitoring"],["ObjectSize","Queue Load"]]}
-{"CustomerName":"engelmann-sensor","Metric_Action":[["CallCount","Queue Create"]]}
-{"CustomerName":"internaltesting","Metric_Action":[["CallCount","BO Create"],["CallCount","IntegrationIn"],["ObjectCount","Monitoring"],["ObjectCount","Script"]]}
-{"CustomerName":"peek-und-cloppenburg","Metric_Action":[["ExecutionTime","Monitoring"],["ObjectCount","BO Create"],["ObjectCount","BO Delete"]]}
-{"CustomerName":"schunk-group","Metric_Action":[["CallCount","Queue Create"],["ExecutionTime","BO Create"],["ExecutionTime","BO Delete"],["ExecutionTime","IntegrationIn"],["ExecutionTime","Monitoring"],["ExecutionTime","Script"],["ExecutionTime","Worker"],["ObjectCount","Queue Create"],["ObjectCount","Worker"],["ObjectSize","BO Create"],["ObjectSize","IntegrationIn"],["ObjectSize","Monitoring"],["ObjectSize","Queue Create"],["ObjectSize","Script"]]}
-{"CustomerName":"sitex","Metric_Action":[["CallCount","Application Edit"],["CallCount","BO Delete"],["CallCount","User session"]]}

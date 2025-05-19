@@ -1,4 +1,0 @@
-data: prod
-hyperparameters:
-  threshold: 5
-method: z-score

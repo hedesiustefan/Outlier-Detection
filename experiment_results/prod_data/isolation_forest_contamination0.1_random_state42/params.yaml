@@ -1,5 +1,0 @@
-data: prod
-hyperparameters:
-  contamination: 0.1
-  random_state: 42
-method: isolation_forest

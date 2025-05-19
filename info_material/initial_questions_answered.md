@@ -146,4 +146,56 @@ For application `carbon-border-adjustment-mechanism` the
 - counters for **call-counts** likely changed here:
     - 2024-10-27 23:00:00, 2024-10-28 23:00:00
 
+| CustomerName                   | CallCount | Highlight   |
+|--------------------------------|-----------|-------------|
+| ambaflex                      | 0         | Normal      |
+| avez-sa                       | 31        | Normal      |
+| baader-global                 | 0         | Normal      |
+| basf                          | 0         | Normal      |
+| biat                          | 106       | Normal      |
+| buerkle                       | 51        | Normal      |
+| caterpillar-energy-solutions | 18        | Normal      |
+| costco                        | 0         | Normal      |
+| cybex                         | 0         | Normal      |
+| dannemann                     | 24        | Normal      |
+| dbk-group                     | 64        | Normal      |
+| de-rijke                      | 0         | Normal      |
+| delta-sport                   | 0         | Normal      |
+| dula-werke-dustmann           | 22        | Normal      |
+| emco-group                    | 0         | Normal      |
+| greatstar-europe              | 0         | Normal      |
+| guehring                      | 0         | Normal      |
+| guntram-end                   | 42        | Normal      |
+| hama                          | 0         | Normal      |
+| hanning-elektro-werke         | 14        | Normal      |
+| herma                         | 0         | Normal      |
+| hkm                           | 0         | Normal      |
+| indus                         | 0         | Normal      |
+| internaltesting               | 0         | Normal      |
+| komatsu                       | 1388      | Highlighted |
+| macrometal                    | 56        | Normal      |
+| mann-hummel                   | 0         | Normal      |
+| marinetech-edelstahlhandel    | 125       | Normal      |
+| mid-ocean                     | 0         | Normal      |
+| mouldart                      | 35        | Normal      |
+| nelisse-bv                    | 2         | Normal      |
+| nextra-consulting             | 0         | Normal      |
+| oase-gmbh                     | 11        | Normal      |
+| optima                        | 0         | Normal      |
+| osapiens-bpt                  | 0         | Normal      |
+| paul-lange                    | 0         | Normal      |
+| rolko-kohlgrueber             | 0         | Normal      |
+| salzgitter-ag                 | 0         | Normal      |
+| schou                         | 16        | Normal      |
+| schum                         | 1         | Normal      |
+| seg-automotive                | 0         | Normal      |
+| sglcarbon                     | 1         | Normal      |
+| stahl-holding-saar           | 0         | Normal      |
+| takkt                         | 0         | Normal      |
+| thomann                       | 0         | Normal      |
+| trixie                        | 0         | Normal      |
+| woodward                      | 0         | Normal      |
+| woolworth                     | 23        | Normal      |
+
+
 For reasoning see the [inital_questions notebook](../notebooks/initial_questions.ipynb)

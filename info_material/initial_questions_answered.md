@@ -145,8 +145,10 @@ For application `carbon-border-adjustment-mechanism` the
     - 2024-10-27 23:00:00, 2024-10-28 23:00:00
 - counters for **call-counts** likely changed here:
     - 2024-10-27 23:00:00, 2024-10-28 23:00:00
+      
 ### How we visualize detcted Outlier right now. 
 The Outlier was detected with the Z-Score for the carbon-border-adjustment mechanism - Application for the BO Create Action. So in this case the marked outlier was the customer "komatsu" with a CallCount of 1388 for the "BO Create" Action. 
+  ![When you do not see the picture something went wrong. Maybe its time for a coffee break :)](Outlier-Detection2.png)
   ![When you do not see the picture something went wrong. Maybe its time for a coffee break :)](Outlier-Detection.png)
 
 | CustomerName                   | CallCount | Highlight   |
@@ -200,7 +202,60 @@ The Outlier was detected with the Z-Score for the carbon-border-adjustment mecha
 | woodward                      | 0         | Normal      |
 | woolworth                     | 23        | Normal      |
 
- ![When you do not see the picture something went wrong. Maybe its time for a coffee break :)](Outlier-Detection2.png)
+### All Outliers for Carbon-Border-Adjustment Mechanism - Application
+Thos Overview shows which customers have outliers for this specific application. When you then go in the Streamlit-App as shown above on the detailed customers it is displayed which metric-action combination has an outlier and when you go on the specfic combination you get the visualization with the marked outlier as shown above. 
+
+| IQR                          | Z-Score         | Centroid Distance     | Isolation Forest              | SVM                        |
+|-----------------------------|-----------------|------------------------|-------------------------------|----------------------------|
+| biat (18)                   | komatsu (10)    | komatsu (10)          | biat (20)                     | biat (55)                  |
+| komatsu (16)               | biat (8)        | biat (7)              | komatsu (16)                  | ambaflex (51)              |
+| macrometal (12)            | internaltesting (8) | internaltesting (7) | macrometal (13)              | de-rijke (51)             |
+| woolworth (9)              |                 | delta-sport (1)       | internaltesting (9)          | baader-global (51)        |
+| dula-werke-dustmann (8)    |                 | oase-gmbh (1)         | woolworth (8)                 | basf (51)                 |
+| guntram-end (8)            |                 |                        | buerkle (8)                   | stahl-holding-saar (51)   |
+| buerkle (7)                |                 |                        | dbk-group (7)                 | mann-hummel (51)          |
+| internaltesting (7)        |                 |                        | marinetech-edelstahlhandel (5)| herma (51)                |
+| hanning-elektro-werke (6)  |                 |                        | seg-automotive (4)            | komatsu (50)              |
+|                             |                 |                        | nelisse-bv (4)                | buerkle (50)              |
+|                             |                 |                        | avez-sa (4)                   | marinetech-edelstahlhandel (49) |
+|                             |                 |                        | guntram-end (4)               | indus (49)                |
+|                             |                 |                        | dula-werke-dustmann (4)       | seg-automotive (48)       |
+|                             |                 |                        | indus (4)                     | macrometal (47)           |
+|                             |                 |                        | dannemann (3)                 | cybex (47)                |
+|                             |                 |                        | delta-sport (2)               | internaltesting (47)      |
+|                             |                 |                        | oase-gmbh (2)                 | rolko-kohlgrueber (46)    |
+|                             |                 |                        | optima (2)                    | takkt (45)                |
+|                             |                 |                        | schou (2)                     | guntram-end (45)          |
+|                             |                 |                        | caterpillar-energy-solutions (2)| nextra-consulting (45) |
+|                             |                 |                        | hanning-elektro-werke (1)     | dbk-group (45)            |
+|                             |                 |                        | mouldart (1)                  | mid-ocean (44)            |
+|                             |                 |                        | cybex (1)                     | hkm (44)                  |
+|                             |                 |                        |                               | schum (43)                |
+|                             |                 |                        |                               | woolworth (43)            |
+|                             |                 |                        |                               | mouldart (42)             |
+|                             |                 |                        |                               | osapiens-bpt (42)         |
+|                             |                 |                        |                               | trixie (41)               |
+|                             |                 |                        |                               | guehring (40)             |
+|                             |                 |                        |                               | costco (40)               |
+|                             |                 |                        |                               | hanning-elektro-werke (40)|
+|                             |                 |                        |                               | woodward (40)             |
+|                             |                 |                        |                               | oase-gmbh (40)            |
+|                             |                 |                        |                               | thomann (40)              |
+|                             |                 |                        |                               | delta-sport (40)          |
+|                             |                 |                        |                               | dula-werke-dustmann (40)  |
+|                             |                 |                        |                               | sglcarbon (40)            |
+|                             |                 |                        |                               | emco-group (39)           |
+|                             |                 |                        |                               | avez-sa (39)              |
+|                             |                 |                        |                               | salzgitter-ag (39)        |
+|                             |                 |                        |                               | caterpillar-energy-solutions (39) |
+|                             |                 |                        |                               | paul-lange (39)           |
+|                             |                 |                        |                               | hama (39)                 |
+|                             |                 |                        |                               | nelisse-bv (39)           |
+|                             |                 |                        |                               | dannemann (39)            |
+|                             |                 |                        |                               | greatstar-europe (38)     |
+|                             |                 |                        |                               | optima (38)               |
+|                             |                 |                        |                               | schou (35)                |
+
 
 
 For reasoning see the [inital_questions notebook](../notebooks/initial_questions.ipynb)

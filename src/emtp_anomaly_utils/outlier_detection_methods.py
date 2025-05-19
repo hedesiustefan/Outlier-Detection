@@ -221,3 +221,69 @@ def detect_outliers_svm(data, nu=0.1, kernel="rbf", gamma="scale"):
             outliers[customer] = (value, explanation)
 
     return outliers
+
+
+# Dictionary mapping method names to their required hyperparameters and descriptions
+OUTLIER_METHOD_HYPERPARAMETERS = {
+    "z-score": {
+        "threshold": {
+            "type": "float",
+            "default": 3.0,
+            "description": "The Z-score threshold to identify outliers.",
+        }
+    },
+    "iqr": {
+        "multiplier": {
+            "type": "float",
+            "default": 1.5,
+            "description": "The multiplier for the IQR to identify outliers.",
+        }
+    },
+    "centroid": {
+        "n_clusters": {
+            "type": "int",
+            "default": 3,
+            "description": "The number of clusters for KMeans.",
+        }
+    },
+    "isolation_forest": {
+        "contamination": {
+            "type": "float",
+            "default": 0.1,
+            "description": "The proportion of outliers in the data set.",
+        },
+        "random_state": {
+            "type": "int",
+            "default": 42,
+            "description": "Random seed for reproducibility.",
+        },
+    },
+    "svm": {
+        "nu": {
+            "type": "float",
+            "default": 0.1,
+            "description": "Upper bound on the fraction of training errors.",
+        },
+        "kernel": {
+            "type": "str",
+            "default": "rbf",
+            "description": "Specifies the kernel type to be used in the algorithm.",
+        },
+        "gamma": {
+            "type": "str or float",
+            "default": "scale",
+            "description": "Kernel coefficient.",
+        },
+    },
+}
+
+
+def get_method_hyperparameters(method_name):
+    """
+    Returns the hyperparameter specification for a given outlier detection method.
+    Args:
+        method_name (str): The name of the outlier detection method.
+    Returns:
+        dict: Hyperparameter specification for the method.
+    """
+    return OUTLIER_METHOD_HYPERPARAMETERS.get(method_name, {})

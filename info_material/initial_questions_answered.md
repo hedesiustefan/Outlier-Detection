@@ -257,6 +257,9 @@ The table underneath shows the customer-outliers for our currentyl five choose o
 |                             |                 |                        |                               | optima (38)               |
 |                             |                 |                        |                               | schou (35)                |
 
+### Display the Top 10 customer per Application / Across all Applications
+ ![When you do not see the picture something went wrong. Maybe its time for a coffee break :)](visualization.png)
+
 ### Highest Value Example: Cross-Application, BO Create, Call Count
 | CustomerName             | CallCount |
 |--------------------------|-----------|

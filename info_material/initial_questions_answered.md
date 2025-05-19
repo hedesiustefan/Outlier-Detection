@@ -288,5 +288,6 @@ The table underneath shows the customer-outliers for our currentyl five choose o
 | ansgar-gruppe            | 0         |
 | alnatura                 | 0         |
 
+Since we have a lot of possible combinations for metrics / actions / Applications / customer we decided to give an overview / example for each functionality. To get more details and see f.e. outliers for every metric per application or others please use the streamlit-app. 
 
 For reasoning see the [inital_questions notebook](../notebooks/initial_questions.ipynb)

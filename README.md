@@ -24,3 +24,21 @@ After installing the dependencies and setting up the database run:
 ```bash
 poetry run streamlit run home.py
 ```
+
+## Docker
+
+To build and run the app in Docker:
+
+```bash
+# Build the Docker image
+cd emtp-streamlit
+     
+docker build -t emtp-streamlit .
+
+# Run the container (with .env file if needed)
+docker run --env-file .env -p 8501:8501 emtp-streamlit
+```
+
+The app will be available at http://localhost:8501
+
+If you need to override environment variables, edit the `.env` file before running the container.

@@ -1,0 +1,58 @@
+,CustomerName,mean,Metric,Action
+0,nordex-pmcs,0.0,CallCount,Application Edit
+1,nordex-pmcs,0.0,CallCount,BO Create
+2,nordex-pmcs,0.0,CallCount,BO Delete
+3,nordex-pmcs,0.0,CallCount,Blob Create
+4,nordex-pmcs,0.0,CallCount,Blob Delete
+5,nordex-pmcs,0.0,CallCount,Customer Edit
+6,nordex-pmcs,0.0,CallCount,Email Create
+7,nordex-pmcs,0.0,CallCount,IntegrationIn
+8,nordex-pmcs,0.0,CallCount,IntegrationOut
+9,nordex-pmcs,0.0,CallCount,Mobile Sync
+10,nordex-pmcs,0.0,CallCount,Monitoring
+11,nordex-pmcs,0.0,CallCount,Portal Execution
+12,nordex-pmcs,0.0,CallCount,Queue Create
+13,nordex-pmcs,0.0,CallCount,Queue Load
+14,nordex-pmcs,0.0,CallCount,Script
+15,nordex-pmcs,0.0,CallCount,User session
+16,nordex-pmcs,0.0,CallCount,Worker
+18,nordex-pmcs,0.0,ExecutionTime,BO Create
+19,nordex-pmcs,0.0,ExecutionTime,BO Delete
+20,nordex-pmcs,0.0,ExecutionTime,Blob Create
+21,nordex-pmcs,0.0,ExecutionTime,Blob Delete
+23,nordex-pmcs,0.0,ExecutionTime,Email Create
+24,nordex-pmcs,0.0,ExecutionTime,IntegrationIn
+25,nordex-pmcs,0.0,ExecutionTime,IntegrationOut
+26,nordex-pmcs,0.0,ExecutionTime,Mobile Sync
+27,nordex-pmcs,0.7095890410958904,ExecutionTime,Monitoring
+28,nordex-pmcs,0.0,ExecutionTime,Portal Execution
+29,nordex-pmcs,0.0,ExecutionTime,Queue Create
+30,nordex-pmcs,0.0,ExecutionTime,Queue Load
+31,nordex-pmcs,0.0,ExecutionTime,Script
+33,nordex-pmcs,0.0,ExecutionTime,Worker
+35,nordex-pmcs,0.0,ObjectCount,BO Create
+36,nordex-pmcs,0.0,ObjectCount,BO Delete
+37,nordex-pmcs,0.0,ObjectCount,Blob Create
+38,nordex-pmcs,0.0,ObjectCount,Blob Delete
+40,nordex-pmcs,0.0,ObjectCount,Email Create
+41,nordex-pmcs,0.0,ObjectCount,IntegrationIn
+42,nordex-pmcs,0.0,ObjectCount,IntegrationOut
+43,nordex-pmcs,0.0,ObjectCount,Mobile Sync
+44,nordex-pmcs,3.271232876712329,ObjectCount,Monitoring
+46,nordex-pmcs,0.0,ObjectCount,Queue Create
+47,nordex-pmcs,0.0,ObjectCount,Queue Load
+48,nordex-pmcs,0.0,ObjectCount,Script
+50,nordex-pmcs,0.0,ObjectCount,Worker
+52,nordex-pmcs,0.0,ObjectSize,BO Create
+53,nordex-pmcs,0.0,ObjectSize,BO Delete
+54,nordex-pmcs,0.0,ObjectSize,Blob Create
+55,nordex-pmcs,0.0,ObjectSize,Blob Delete
+57,nordex-pmcs,0.0,ObjectSize,Email Create
+58,nordex-pmcs,0.0,ObjectSize,IntegrationIn
+59,nordex-pmcs,0.0,ObjectSize,IntegrationOut
+60,nordex-pmcs,0.0,ObjectSize,Mobile Sync
+61,nordex-pmcs,47.06575342465754,ObjectSize,Monitoring
+63,nordex-pmcs,0.0,ObjectSize,Queue Create
+64,nordex-pmcs,0.0,ObjectSize,Queue Load
+65,nordex-pmcs,0.0,ObjectSize,Script
+67,nordex-pmcs,0.0,ObjectSize,Worker

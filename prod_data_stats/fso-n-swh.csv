@@ -1,0 +1,58 @@
+,CustomerName,mean,Metric,Action
+0,thuega-pm,0.0,CallCount,Application Edit
+1,thuega-pm,0.0,CallCount,BO Create
+2,thuega-pm,0.0,CallCount,BO Delete
+3,thuega-pm,0.0,CallCount,Blob Create
+4,thuega-pm,0.0,CallCount,Blob Delete
+5,thuega-pm,0.0,CallCount,Customer Edit
+6,thuega-pm,0.0,CallCount,Email Create
+7,thuega-pm,0.0,CallCount,IntegrationIn
+8,thuega-pm,0.0,CallCount,IntegrationOut
+9,thuega-pm,0.0,CallCount,Mobile Sync
+10,thuega-pm,0.0,CallCount,Monitoring
+11,thuega-pm,0.0,CallCount,Portal Execution
+12,thuega-pm,0.0,CallCount,Queue Create
+13,thuega-pm,0.0,CallCount,Queue Load
+14,thuega-pm,0.0,CallCount,Script
+15,thuega-pm,0.0,CallCount,User session
+16,thuega-pm,0.0,CallCount,Worker
+18,thuega-pm,0.0,ExecutionTime,BO Create
+19,thuega-pm,0.0,ExecutionTime,BO Delete
+20,thuega-pm,0.0,ExecutionTime,Blob Create
+21,thuega-pm,0.0,ExecutionTime,Blob Delete
+23,thuega-pm,0.0,ExecutionTime,Email Create
+24,thuega-pm,0.0,ExecutionTime,IntegrationIn
+25,thuega-pm,0.0,ExecutionTime,IntegrationOut
+26,thuega-pm,0.0,ExecutionTime,Mobile Sync
+27,thuega-pm,0.0,ExecutionTime,Monitoring
+28,thuega-pm,0.0,ExecutionTime,Portal Execution
+29,thuega-pm,0.0,ExecutionTime,Queue Create
+30,thuega-pm,0.0,ExecutionTime,Queue Load
+31,thuega-pm,0.0,ExecutionTime,Script
+33,thuega-pm,0.0,ExecutionTime,Worker
+35,thuega-pm,0.0,ObjectCount,BO Create
+36,thuega-pm,0.0,ObjectCount,BO Delete
+37,thuega-pm,0.0,ObjectCount,Blob Create
+38,thuega-pm,0.0,ObjectCount,Blob Delete
+40,thuega-pm,0.0,ObjectCount,Email Create
+41,thuega-pm,0.0,ObjectCount,IntegrationIn
+42,thuega-pm,0.0,ObjectCount,IntegrationOut
+43,thuega-pm,0.0,ObjectCount,Mobile Sync
+44,thuega-pm,0.0,ObjectCount,Monitoring
+46,thuega-pm,0.0,ObjectCount,Queue Create
+47,thuega-pm,0.0,ObjectCount,Queue Load
+48,thuega-pm,0.0,ObjectCount,Script
+50,thuega-pm,0.0,ObjectCount,Worker
+52,thuega-pm,0.0,ObjectSize,BO Create
+53,thuega-pm,0.0,ObjectSize,BO Delete
+54,thuega-pm,0.0,ObjectSize,Blob Create
+55,thuega-pm,0.0,ObjectSize,Blob Delete
+57,thuega-pm,0.0,ObjectSize,Email Create
+58,thuega-pm,0.0,ObjectSize,IntegrationIn
+59,thuega-pm,0.0,ObjectSize,IntegrationOut
+60,thuega-pm,0.0,ObjectSize,Mobile Sync
+61,thuega-pm,0.0,ObjectSize,Monitoring
+63,thuega-pm,0.0,ObjectSize,Queue Create
+64,thuega-pm,0.0,ObjectSize,Queue Load
+65,thuega-pm,0.0,ObjectSize,Script
+67,thuega-pm,0.0,ObjectSize,Worker

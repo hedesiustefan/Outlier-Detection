@@ -1,0 +1,58 @@
+,CustomerName,mean,Metric,Action
+0,supplier-os-hub,0.16164383561643836,CallCount,Application Edit
+1,supplier-os-hub,31338.624657534245,CallCount,BO Create
+2,supplier-os-hub,36.964383561643835,CallCount,BO Delete
+3,supplier-os-hub,11.068493150684931,CallCount,Blob Create
+4,supplier-os-hub,1.5123287671232877,CallCount,Blob Delete
+5,supplier-os-hub,0.0,CallCount,Customer Edit
+6,supplier-os-hub,20.279452054794522,CallCount,Email Create
+7,supplier-os-hub,180903.21643835618,CallCount,IntegrationIn
+8,supplier-os-hub,8990.235616438356,CallCount,IntegrationOut
+9,supplier-os-hub,5.027397260273973,CallCount,Mobile Sync
+10,supplier-os-hub,0.0,CallCount,Monitoring
+11,supplier-os-hub,0.0,CallCount,Portal Execution
+12,supplier-os-hub,395.0301369863014,CallCount,Queue Create
+13,supplier-os-hub,156.7835616438356,CallCount,Queue Load
+14,supplier-os-hub,4350544.1424657535,CallCount,Script
+15,supplier-os-hub,6.780821917808219,CallCount,User session
+16,supplier-os-hub,95450.36438356164,CallCount,Worker
+18,supplier-os-hub,5192275.106849315,ExecutionTime,BO Create
+19,supplier-os-hub,2506.972602739726,ExecutionTime,BO Delete
+20,supplier-os-hub,0.2219178082191781,ExecutionTime,Blob Create
+21,supplier-os-hub,2.263013698630137,ExecutionTime,Blob Delete
+23,supplier-os-hub,8723.238356164384,ExecutionTime,Email Create
+24,supplier-os-hub,11252544.14520548,ExecutionTime,IntegrationIn
+25,supplier-os-hub,1175321.7726027397,ExecutionTime,IntegrationOut
+26,supplier-os-hub,320.72054794520545,ExecutionTime,Mobile Sync
+27,supplier-os-hub,5861.465753424657,ExecutionTime,Monitoring
+28,supplier-os-hub,0.0,ExecutionTime,Portal Execution
+29,supplier-os-hub,0.0,ExecutionTime,Queue Create
+30,supplier-os-hub,925.6630136986302,ExecutionTime,Queue Load
+31,supplier-os-hub,70783092.96438356,ExecutionTime,Script
+33,supplier-os-hub,124461451.2739726,ExecutionTime,Worker
+35,supplier-os-hub,259.9506849315068,ObjectCount,BO Create
+36,supplier-os-hub,259.9506849315068,ObjectCount,BO Delete
+37,supplier-os-hub,11.394520547945206,ObjectCount,Blob Create
+38,supplier-os-hub,1.5123287671232877,ObjectCount,Blob Delete
+40,supplier-os-hub,20.279452054794522,ObjectCount,Email Create
+41,supplier-os-hub,0.0,ObjectCount,IntegrationIn
+42,supplier-os-hub,5439.350684931507,ObjectCount,IntegrationOut
+43,supplier-os-hub,91.87945205479453,ObjectCount,Mobile Sync
+44,supplier-os-hub,223524.83835616437,ObjectCount,Monitoring
+46,supplier-os-hub,136292.92602739725,ObjectCount,Queue Create
+47,supplier-os-hub,1022.227397260274,ObjectCount,Queue Load
+48,supplier-os-hub,2796623.3643835615,ObjectCount,Script
+50,supplier-os-hub,495121.9890410959,ObjectCount,Worker
+52,supplier-os-hub,2074463265.079452,ObjectSize,BO Create
+53,supplier-os-hub,0.0,ObjectSize,BO Delete
+54,supplier-os-hub,11856867.775342466,ObjectSize,Blob Create
+55,supplier-os-hub,0.0,ObjectSize,Blob Delete
+57,supplier-os-hub,0.0,ObjectSize,Email Create
+58,supplier-os-hub,94422964.09041096,ObjectSize,IntegrationIn
+59,supplier-os-hub,170115094.67123288,ObjectSize,IntegrationOut
+60,supplier-os-hub,3598894.3479452054,ObjectSize,Mobile Sync
+61,supplier-os-hub,155219000.47945204,ObjectSize,Monitoring
+63,supplier-os-hub,14596940.010958904,ObjectSize,Queue Create
+64,supplier-os-hub,96845.02465753425,ObjectSize,Queue Load
+65,supplier-os-hub,1.3213724342493563e+17,ObjectSize,Script
+67,supplier-os-hub,0.0,ObjectSize,Worker

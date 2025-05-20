@@ -1,0 +1,58 @@
+,CustomerName,mean,Metric,Action
+0,cmms-starter-test,0.0,CallCount,Application Edit
+1,cmms-starter-test,0.0,CallCount,BO Create
+2,cmms-starter-test,0.0,CallCount,BO Delete
+3,cmms-starter-test,0.0,CallCount,Blob Create
+4,cmms-starter-test,0.0,CallCount,Blob Delete
+5,cmms-starter-test,0.0,CallCount,Customer Edit
+6,cmms-starter-test,0.0,CallCount,Email Create
+7,cmms-starter-test,0.0,CallCount,IntegrationIn
+8,cmms-starter-test,0.0,CallCount,IntegrationOut
+9,cmms-starter-test,0.0,CallCount,Mobile Sync
+10,cmms-starter-test,0.0,CallCount,Monitoring
+11,cmms-starter-test,0.0,CallCount,Portal Execution
+12,cmms-starter-test,0.0,CallCount,Queue Create
+13,cmms-starter-test,0.0,CallCount,Queue Load
+14,cmms-starter-test,0.0,CallCount,Script
+15,cmms-starter-test,0.0,CallCount,User session
+16,cmms-starter-test,0.0,CallCount,Worker
+18,cmms-starter-test,0.0,ExecutionTime,BO Create
+19,cmms-starter-test,0.0,ExecutionTime,BO Delete
+20,cmms-starter-test,0.0,ExecutionTime,Blob Create
+21,cmms-starter-test,0.0,ExecutionTime,Blob Delete
+23,cmms-starter-test,0.0,ExecutionTime,Email Create
+24,cmms-starter-test,0.0,ExecutionTime,IntegrationIn
+25,cmms-starter-test,0.0,ExecutionTime,IntegrationOut
+26,cmms-starter-test,0.0,ExecutionTime,Mobile Sync
+27,cmms-starter-test,0.5123287671232877,ExecutionTime,Monitoring
+28,cmms-starter-test,0.0,ExecutionTime,Portal Execution
+29,cmms-starter-test,0.0,ExecutionTime,Queue Create
+30,cmms-starter-test,0.0,ExecutionTime,Queue Load
+31,cmms-starter-test,0.0,ExecutionTime,Script
+33,cmms-starter-test,0.0,ExecutionTime,Worker
+35,cmms-starter-test,0.0,ObjectCount,BO Create
+36,cmms-starter-test,0.0,ObjectCount,BO Delete
+37,cmms-starter-test,0.0,ObjectCount,Blob Create
+38,cmms-starter-test,0.0,ObjectCount,Blob Delete
+40,cmms-starter-test,0.0,ObjectCount,Email Create
+41,cmms-starter-test,0.0,ObjectCount,IntegrationIn
+42,cmms-starter-test,0.0,ObjectCount,IntegrationOut
+43,cmms-starter-test,0.0,ObjectCount,Mobile Sync
+44,cmms-starter-test,0.547945205479452,ObjectCount,Monitoring
+46,cmms-starter-test,0.0,ObjectCount,Queue Create
+47,cmms-starter-test,0.0,ObjectCount,Queue Load
+48,cmms-starter-test,0.0,ObjectCount,Script
+50,cmms-starter-test,0.0,ObjectCount,Worker
+52,cmms-starter-test,0.0,ObjectSize,BO Create
+53,cmms-starter-test,0.0,ObjectSize,BO Delete
+54,cmms-starter-test,0.0,ObjectSize,Blob Create
+55,cmms-starter-test,0.0,ObjectSize,Blob Delete
+57,cmms-starter-test,0.0,ObjectSize,Email Create
+58,cmms-starter-test,0.0,ObjectSize,IntegrationIn
+59,cmms-starter-test,0.0,ObjectSize,IntegrationOut
+60,cmms-starter-test,0.0,ObjectSize,Mobile Sync
+61,cmms-starter-test,13.602739726027398,ObjectSize,Monitoring
+63,cmms-starter-test,0.0,ObjectSize,Queue Create
+64,cmms-starter-test,0.0,ObjectSize,Queue Load
+65,cmms-starter-test,0.0,ObjectSize,Script
+67,cmms-starter-test,0.0,ObjectSize,Worker

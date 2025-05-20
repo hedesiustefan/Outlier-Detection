@@ -9,21 +9,13 @@ After cloning the project install the dependencies with:
 poetry install --no-root
 ```
 
+Create the .env file by copying the .env.template file:
 
-## Important Note: Working with Git LFS
-
-This repository uses Git LFS (Large File Storage) to manage large files. If you do not have Git LFS set up, you may encounter issues when cloning the repository or accessing large files. To work with this repository without Git LFS:
-
-1. Install Git LFS:
-   ```bash
-   brew install git-lfs  # For macOS
-   git lfs install
-   ```
-2. If you cannot install Git LFS, you may see placeholder text files instead of the actual large files.
-3. To avoid issues, ensure Git LFS is set up before cloning the repository:
 ```bash
-git lfs clone <repository-url>
+cp .env.template .env
 ```
+
+The .env.template file is pre-populated except for the password. If you do not have the password, please reach out to Adrian Hagen.
 
 ## Set Up the Database
 
@@ -38,7 +30,7 @@ Make sure to set the paths in the script according to the type of data you want 
 
 ## Run the streamlit app
 
-After installing the dependencies, setting up Git LFS and the database run:
+After installing the dependencies and setting up the database run:
 
 ```bash
 poetry run streamlit run home.py

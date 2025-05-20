@@ -10,21 +10,52 @@ from src.outlier_detection_methods import (
     detect_outliers_isolation_forest,
     detect_outliers_svm,
 )
+from src.ssh_utils import fetch_remote_db
 
 st.set_page_config(page_title="🔎 Outlier Detection")
 st.title("🔎 Outlier Detection")
+
+# Set project root and local DB paths
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LOCAL_PROD_DB = os.path.join(PROJECT_ROOT, os.getenv("LOCAL_PROD_DB", "db/prod.db"))
+LOCAL_DEMO_DB = os.path.join(PROJECT_ROOT, os.getenv("LOCAL_DEMO_DB", "db/demo.db"))
+REMOTE_PROD_DB = os.getenv("REMOTE_PROD_DB")
+REMOTE_DEMO_DB = os.getenv("REMOTE_DEMO_DB")
+SSH_HOST = os.getenv("SSH_HOST")
+SSH_USER = os.getenv("SSH_USER")
+SSH_PASSWORD = os.getenv("SSH_PASSWORD")
+
+# Remove the re-fetch button logic from this page
 
 # ------------------ SIDEBAR FILTERS ------------------
 st.sidebar.header("Data Filters")
 
 # Select data type
 data_type = st.sidebar.selectbox("💾 Select Data Type", ["prod", "demo"], index=0)
+st.session_state.data_type = data_type
 if data_type == "prod":
-    DB_PATH = "db/prod_data.db"
+    if not os.path.exists(LOCAL_PROD_DB):
+        fetch_remote_db(
+            REMOTE_PROD_DB,
+            LOCAL_PROD_DB,
+            SSH_HOST,
+            SSH_USER,
+            ssh_password=SSH_PASSWORD,
+        )
+    DB_PATH = LOCAL_PROD_DB
     data_dir = "prod_data/stats"
 else:
-    DB_PATH = "db/demo_data.db"
+    if not os.path.exists(LOCAL_DEMO_DB):
+        fetch_remote_db(
+            REMOTE_DEMO_DB,
+            LOCAL_DEMO_DB,
+            SSH_HOST,
+            SSH_USER,
+            ssh_password=SSH_PASSWORD,
+        )
+    DB_PATH = LOCAL_DEMO_DB
     data_dir = "demo_data/stats"
+
 
 @st.cache_data
 def get_applications(DB_PATH):
@@ -35,6 +66,7 @@ def get_applications(DB_PATH):
     )
     conn.close()
     return sorted(df["name"].tolist())
+
 
 # Initialize session state for group if not exists
 if "group" not in st.session_state:
@@ -60,12 +92,14 @@ group = st.sidebar.selectbox(
 )
 st.session_state.group = group
 
+
 @st.cache_data
 def get_groups(app, DB_PATH):
     conn = sqlite3.connect(DB_PATH)
     df = pd.read_sql(f"SELECT DISTINCT `Group` FROM `{app}` ORDER BY `Group`", conn)
     conn.close()
     return sorted(df["Group"].tolist())
+
 
 @st.cache_data
 def load_filtered_data(app, DB_PATH, customer=None, action=None, group=None):
@@ -162,14 +196,14 @@ elif selected_method == "SVM":
         "Nu (SVM)",
         min_value=0.0,
         value=0.5,
-        step=0.01,  
+        step=0.01,
     )
     kernel = st.sidebar.selectbox(
         "Kernel",
         ["linear", "poly", "rbf", "sigmoid"],
         index=2,
     )
-    hyperparameters["nu"] = nu  
+    hyperparameters["nu"] = nu
     hyperparameters["kernel"] = kernel
 
 
@@ -214,20 +248,22 @@ def detect_outliers(params):
 
     customer_outliers_df = pd.DataFrame(customer_outliers)
     exploded_df = customer_outliers_df.explode("Customers")
-    
+
     # Check if there are any outliers
     if exploded_df.empty:
-        return pd.DataFrame(columns=["CustomerName", "Metric and Action causing Outlier"])
-        
+        return pd.DataFrame(
+            columns=["CustomerName", "Metric and Action causing Outlier"]
+        )
+
     exploded_df = exploded_df.rename(columns={"Customers": "CustomerName"})
-    
+
     # Create the Metric and Action pairs directly during grouping
     grouped_df = exploded_df.groupby("CustomerName", as_index=False).apply(
-        lambda x: pd.Series({
-            "Metric and Action causing Outlier": list(zip(x["Metric"], x["Action"]))
-        })
+        lambda x: pd.Series(
+            {"Metric and Action causing Outlier": list(zip(x["Metric"], x["Action"]))}
+        )
     )
-    
+
     return grouped_df
 
 
@@ -240,7 +276,9 @@ grouped_outliers = detect_outliers(params)
 
 # Check if there are any outliers
 if grouped_outliers.empty:
-    st.info("No outliers detected with the current parameters. Try adjusting the detection method or its parameters.")
+    st.info(
+        "No outliers detected with the current parameters. Try adjusting the detection method or its parameters."
+    )
 else:
     # Add a column to count the number of metric_action pairs for each customer
     grouped_outliers["Metric_Action_Count"] = grouped_outliers[

@@ -6,6 +6,8 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 from scipy.stats import norm, poisson, lognorm, binom
 import plotly.express as px
+import os
+from src.ssh_utils import fetch_remote_db
 
 st.set_page_config(page_title="🔬 Deep Analysis", layout="wide")
 st.write(
@@ -14,19 +16,49 @@ st.write(
 """
 )
 
+# Set project root and local DB paths
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LOCAL_PROD_DB = os.path.join(PROJECT_ROOT, os.getenv("LOCAL_PROD_DB", "db/prod.db"))
+LOCAL_DEMO_DB = os.path.join(PROJECT_ROOT, os.getenv("LOCAL_DEMO_DB", "db/demo.db"))
+REMOTE_PROD_DB = os.getenv("REMOTE_PROD_DB")
+REMOTE_DEMO_DB = os.getenv("REMOTE_DEMO_DB")
+SSH_HOST = os.getenv("SSH_HOST")
+SSH_USER = os.getenv("SSH_USER")
+SSH_PASSWORD = os.getenv("SSH_PASSWORD")
+
 # ------------------ SIDEBAR FILTERS ------------------
 st.sidebar.header("Data Filters")
 
 # Select data type
 data_type = st.sidebar.selectbox("💾 Select Data Type", ["prod", "demo"], index=0)
+st.session_state.data_type = data_type
 if data_type == "prod":
-    db_path = "./db/prod_data.db"
+    if not os.path.exists(LOCAL_PROD_DB):
+        fetch_remote_db(
+            REMOTE_PROD_DB,
+            LOCAL_PROD_DB,
+            SSH_HOST,
+            SSH_USER,
+            ssh_password=SSH_PASSWORD,
+        )
+    db_path = LOCAL_PROD_DB
+    data_dir = "prod_data/stats"
 else:
-    db_path = "./db/demo_data.db"
+    if not os.path.exists(LOCAL_DEMO_DB):
+        fetch_remote_db(
+            REMOTE_DEMO_DB,
+            LOCAL_DEMO_DB,
+            SSH_HOST,
+            SSH_USER,
+            ssh_password=SSH_PASSWORD,
+        )
+    db_path = LOCAL_DEMO_DB
+    data_dir = "demo_data/stats"
 
 # Initialize session state for group if not exists
 if "group" not in st.session_state:
     st.session_state.group = "All"
+
 
 @st.cache_data
 def get_application_names(db_path):
@@ -42,10 +74,13 @@ def get_application_names(db_path):
 @st.cache_data
 def get_time_range(app, db_path):
     conn = sqlite3.connect(db_path)
-    df = pd.read_sql(f"SELECT MIN(TimeRange) as min_time, MAX(TimeRange) as max_time FROM `{app}`", conn)
+    df = pd.read_sql(
+        f"SELECT MIN(TimeRange) as min_time, MAX(TimeRange) as max_time FROM `{app}`",
+        conn,
+    )
     conn.close()
-    min_time = int(df['min_time'].iloc[0].split('-')[0])
-    max_time = int(df['max_time'].iloc[0].split('-')[1])
+    min_time = int(df["min_time"].iloc[0].split("-")[0])
+    max_time = int(df["max_time"].iloc[0].split("-")[1])
     return min_time, max_time
 
 
@@ -68,6 +103,7 @@ group = st.sidebar.selectbox(
     ),
 )
 st.session_state.group = group
+
 
 @st.cache_data
 def get_customers_for_application(application, db_path):
@@ -92,13 +128,17 @@ def get_activities(application, db_path, customer=None):
 @st.cache_data
 def get_groups(application, db_path):
     conn = sqlite3.connect(db_path)
-    df = pd.read_sql(f"SELECT DISTINCT `Group` FROM `{application}` ORDER BY `Group`", conn)
+    df = pd.read_sql(
+        f"SELECT DISTINCT `Group` FROM `{application}` ORDER BY `Group`", conn
+    )
     conn.close()
     return sorted(df["Group"].tolist())
 
 
 @st.cache_data
-def load_filtered_data(application, db_path, customer="All", activity="All", group="All", time_range=None):
+def load_filtered_data(
+    application, db_path, customer="All", activity="All", group="All", time_range=None
+):
     conn = sqlite3.connect(db_path)
     query = f"SELECT * FROM `{application}` WHERE 1=1"
     params = []
@@ -145,17 +185,17 @@ selected_app = st.sidebar.selectbox("📦 Select Application", [""] + applicatio
 if selected_app:
     # Add time range filter
     min_time, max_time = get_time_range(selected_app, db_path)
-    min_date = pd.to_datetime(min_time, unit='ms')
-    max_date = pd.to_datetime(max_time, unit='ms')
-    
+    min_date = pd.to_datetime(min_time, unit="ms")
+    max_date = pd.to_datetime(max_time, unit="ms")
+
     time_range = st.sidebar.date_input(
         "📅 Select Date Range",
         value=(min_date, max_date),
         min_value=min_date,
         max_value=max_date,
-        help="Select a date range to filter the data"
+        help="Select a date range to filter the data",
     )
-    
+
     time_range_filter = None
     if len(time_range) == 2:
         start_date, end_date = time_range
@@ -172,7 +212,12 @@ if selected_app:
     # Get available metrics and add metric selection
     with st.spinner("Loading data..."):
         df = load_filtered_data(
-            selected_app, db_path, selected_customer, selected_activity, group, time_range_filter
+            selected_app,
+            db_path,
+            selected_customer,
+            selected_activity,
+            group,
+            time_range_filter,
         )
 
     if not df.empty:
@@ -181,7 +226,10 @@ if selected_app:
             selected_metric = st.sidebar.selectbox("📐 Select Metric", metrics)
 
     scale_option = st.sidebar.radio("Y-axis Scale", ["linear", "log"], index=0)
-    dist_choice = st.sidebar.selectbox("📊 Distribution Type", ["Normal", "Exponential", "Poisson", "Log-Normal", "Binomial"])
+    dist_choice = st.sidebar.selectbox(
+        "📊 Distribution Type",
+        ["Normal", "Exponential", "Poisson", "Log-Normal", "Binomial"],
+    )
     apply_outlier_detection = st.sidebar.checkbox("Detect Outliers", value=False)
     confidence_percent = None
     z_score = None
@@ -222,13 +270,27 @@ if selected_app:
                 with col1:
                     st.subheader("Distribution")
                     fig, ax = plt.subplots(figsize=(6, 4))
-                    sns.histplot(metric_data, kde=False, ax=ax, bins=20, color="skyblue", stat="density", label="Histogram")
+                    sns.histplot(
+                        metric_data,
+                        kde=False,
+                        ax=ax,
+                        bins=20,
+                        color="skyblue",
+                        stat="density",
+                        label="Histogram",
+                    )
                     ax.set_yscale(scale_option)
 
                     if dist_choice == "Normal":
                         x = np.linspace(metric_data.min(), metric_data.max(), 200)
                         y = norm.pdf(x, mu, sigma)
-                        ax.plot(x, y, color="red", linewidth=2, label=f"Normal (μ={mu:.2f}, σ={sigma:.2f})")
+                        ax.plot(
+                            x,
+                            y,
+                            color="red",
+                            linewidth=2,
+                            label=f"Normal (μ={mu:.2f}, σ={sigma:.2f})",
+                        )
 
                     elif dist_choice == "Exponential":
                         x = np.linspace(metric_data.min(), metric_data.max(), 200)
@@ -236,37 +298,81 @@ if selected_app:
                         scale = max(mu - loc, 1e-6)
                         y = (1 / scale) * np.exp(-(x - loc) / scale)
                         y[x < loc] = 0
-                        ax.plot(x, y, color="green", linewidth=2, label=f"Exponential (λ={1/scale:.2f})")
+                        ax.plot(
+                            x,
+                            y,
+                            color="green",
+                            linewidth=2,
+                            label=f"Exponential (λ={1/scale:.2f})",
+                        )
 
                     elif dist_choice == "Poisson":
-                        metric_data_int = metric_data[metric_data >= 0].round().astype(int)
+                        metric_data_int = (
+                            metric_data[metric_data >= 0].round().astype(int)
+                        )
                         lambda_poisson = metric_data_int.mean()
                         x = np.arange(0, int(metric_data_int.max()) + 1)
                         y = poisson.pmf(x, mu=lambda_poisson)
-                        ax.vlines(x, 0, y, colors="purple", lw=2, label=f"Poisson (λ={lambda_poisson:.2f})")
+                        ax.vlines(
+                            x,
+                            0,
+                            y,
+                            colors="purple",
+                            lw=2,
+                            label=f"Poisson (λ={lambda_poisson:.2f})",
+                        )
 
                     elif dist_choice == "Log-Normal":
                         positive_data = metric_data[metric_data > 0]
                         if len(positive_data) > 0:
                             shape, loc, scale = lognorm.fit(positive_data, floc=0)
-                            x = np.linspace(positive_data.min(), positive_data.max(), 200)
+                            x = np.linspace(
+                                positive_data.min(), positive_data.max(), 200
+                            )
                             y = lognorm.pdf(x, shape, loc=loc, scale=scale)
-                            ax.plot(x, y, color="orange", linewidth=2, label=f"Log-Normal (σ={shape:.2f})")
+                            ax.plot(
+                                x,
+                                y,
+                                color="orange",
+                                linewidth=2,
+                                label=f"Log-Normal (σ={shape:.2f})",
+                            )
                         else:
-                            st.warning("Log-Normal distribution requires strictly positive values.")
+                            st.warning(
+                                "Log-Normal distribution requires strictly positive values."
+                            )
 
                     elif dist_choice == "Binomial":
-                        metric_data_int = metric_data[metric_data >= 0].round().astype(int)
+                        metric_data_int = (
+                            metric_data[metric_data >= 0].round().astype(int)
+                        )
                         n_trials = int(metric_data_int.max())
                         mean = metric_data_int.mean()
                         p = min(mean / n_trials, 1.0) if n_trials > 0 else 0
                         x = np.arange(0, n_trials + 1)
                         y = binom.pmf(x, n_trials, p)
-                        ax.vlines(x, 0, y, colors="blue", lw=2, label=f"Binomial (n={n_trials}, p={p:.2f})")
+                        ax.vlines(
+                            x,
+                            0,
+                            y,
+                            colors="blue",
+                            lw=2,
+                            label=f"Binomial (n={n_trials}, p={p:.2f})",
+                        )
 
                     if apply_outlier_detection and dist_choice == "Normal":
-                        ax.axvline(lower_bound, color='red', linestyle='--', label='Lower Bound')
-                        ax.axvline(upper_bound, color='red', linestyle='--', label='Upper Bound')
+                        ax.axvline(
+                            lower_bound,
+                            color="red",
+                            linestyle="--",
+                            label="Lower Bound",
+                        )
+                        ax.axvline(
+                            upper_bound,
+                            color="red",
+                            linestyle="--",
+                            label="Upper Bound",
+                        )
 
                     ax.set_title(f"Distribution of {selected_metric}")
                     ax.set_xlabel(selected_metric)

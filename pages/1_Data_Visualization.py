@@ -2,21 +2,54 @@ import streamlit as st
 import sqlite3
 import pandas as pd
 import altair as alt
+import os
+from dotenv import load_dotenv
+from src.ssh_utils import fetch_remote_db
 
 st.set_page_config(page_title="📊 Data Visualization", layout="wide")
 st.title("📊 Data Visualization")
+
+# Load environment variables
+load_dotenv()
+
+SSH_HOST = os.getenv("SSH_HOST")
+SSH_USER = os.getenv("SSH_USER")
+SSH_PASSWORD = os.getenv("SSH_PASSWORD")
+REMOTE_PROD_DB = os.getenv("REMOTE_PROD_DB")
+REMOTE_DEMO_DB = os.getenv("REMOTE_DEMO_DB")
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LOCAL_PROD_DB = os.path.join(PROJECT_ROOT, os.getenv("LOCAL_PROD_DB"))
+LOCAL_DEMO_DB = os.path.join(PROJECT_ROOT, os.getenv("LOCAL_DEMO_DB"))
 
 # ------------------ UI: Data Type Selection ------------------
 
 with st.sidebar:
     st.sidebar.header("Data Filters")
     data_type = st.selectbox("💾 Select Data Type", ["prod", "demo"], index=0)
+    st.session_state.data_type = data_type
     if data_type == "prod":
-        DB_PATH = "db/prod_data.db"
+        if not os.path.exists(LOCAL_PROD_DB):
+            fetch_remote_db(
+                REMOTE_PROD_DB,
+                LOCAL_PROD_DB,
+                SSH_HOST,
+                SSH_USER,
+                ssh_password=SSH_PASSWORD,
+            )
+        DB_PATH = LOCAL_PROD_DB
     else:
-        DB_PATH = "db/demo_data.db"
+        if not os.path.exists(LOCAL_DEMO_DB):
+            fetch_remote_db(
+                REMOTE_DEMO_DB,
+                LOCAL_DEMO_DB,
+                SSH_HOST,
+                SSH_USER,
+                ssh_password=SSH_PASSWORD,
+            )
+        DB_PATH = LOCAL_DEMO_DB
 
 # ------------------ CACHED HELPERS ------------------
+
 
 @st.cache_data
 def get_applications(DB_PATH):
@@ -32,10 +65,13 @@ def get_applications(DB_PATH):
 @st.cache_data
 def get_time_range(app, DB_PATH):
     conn = sqlite3.connect(DB_PATH)
-    df = pd.read_sql(f"SELECT MIN(TimeRange) as min_time, MAX(TimeRange) as max_time FROM `{app}`", conn)
+    df = pd.read_sql(
+        f"SELECT MIN(TimeRange) as min_time, MAX(TimeRange) as max_time FROM `{app}`",
+        conn,
+    )
     conn.close()
-    min_time = int(df['min_time'].iloc[0].split('-')[0])
-    max_time = int(df['max_time'].iloc[0].split('-')[1])
+    min_time = int(df["min_time"].iloc[0].split("-")[0])
+    max_time = int(df["max_time"].iloc[0].split("-")[1])
     return min_time, max_time
 
 
@@ -71,7 +107,9 @@ def get_groups(app, DB_PATH):
 
 
 @st.cache_data
-def load_filtered_data(app, DB_PATH, customer=None, action=None, group=None, time_range=None):
+def load_filtered_data(
+    app, DB_PATH, customer=None, action=None, group=None, time_range=None
+):
     conn = sqlite3.connect(DB_PATH)
     query = f"SELECT * FROM `{app}` WHERE 1=1"
     params = []
@@ -94,7 +132,16 @@ def load_filtered_data(app, DB_PATH, customer=None, action=None, group=None, tim
 
 
 @st.cache_data
-def load_grouped_data(app, metric, group_by, DB_PATH, customer=None, action=None, group=None, time_range=None):
+def load_grouped_data(
+    app,
+    metric,
+    group_by,
+    DB_PATH,
+    customer=None,
+    action=None,
+    group=None,
+    time_range=None,
+):
     conn = sqlite3.connect(DB_PATH)
     query = f"SELECT {group_by}, SUM(CAST({metric} AS REAL)) AS metric_sum FROM `{app}` WHERE 1=1"
     params = []
@@ -183,20 +230,20 @@ with st.sidebar:
 
     if app:
         st.session_state.application = app
-        
+
         # Add time range filter
         min_time, max_time = get_time_range(app, DB_PATH)
-        min_date = pd.to_datetime(min_time, unit='ms')
-        max_date = pd.to_datetime(max_time, unit='ms')
-        
+        min_date = pd.to_datetime(min_time, unit="ms")
+        max_date = pd.to_datetime(max_time, unit="ms")
+
         time_range = st.date_input(
             "📅 Select Date Range",
             value=(min_date, max_date),
             min_value=min_date,
             max_value=max_date,
-            help="Select a date range to filter the data"
+            help="Select a date range to filter the data",
         )
-        
+
         if len(time_range) == 2:
             start_date, end_date = time_range
             start_ms = int(pd.Timestamp(start_date).timestamp() * 1000)
@@ -252,7 +299,7 @@ with st.sidebar:
         sort_order = st.selectbox(
             "📊 Sort Order",
             sort_options,
-            index=sort_options.index(st.session_state.sort_order)
+            index=sort_options.index(st.session_state.sort_order),
         )
         st.session_state.sort_order = sort_order
 
@@ -260,7 +307,14 @@ if app:
     with st.spinner("Loading data..."):
         if group_by in ["CustomerName", "TimeRange"]:
             grouped = load_grouped_data(
-                app, metric, group_by, DB_PATH, customer, action, group, st.session_state.time_range
+                app,
+                metric,
+                group_by,
+                DB_PATH,
+                customer,
+                action,
+                group,
+                st.session_state.time_range,
             )
         else:
             grouped = pd.DataFrame()
@@ -273,7 +327,9 @@ if app:
         # Sort the data based on the selected sort order
         if group_by == "TimeRange" and st.session_state.sort_order == "Time Order":
             # For TimeRange, extract the start date and sort by it
-            grouped["sort_key"] = grouped["TimeRange"].apply(lambda x: x.split(" to ")[0])
+            grouped["sort_key"] = grouped["TimeRange"].apply(
+                lambda x: x.split(" to ")[0]
+            )
             grouped = grouped.sort_values(by="sort_key")
             grouped = grouped.drop(columns=["sort_key"])
         elif st.session_state.sort_order == "Alphabetical":
@@ -297,7 +353,9 @@ if app:
             alt.Chart(grouped)
             .mark_bar()
             .encode(
-                x=alt.X(group_by, title=group_by, sort=None),  # Disable Altair's default sorting
+                x=alt.X(
+                    group_by, title=group_by, sort=None
+                ),  # Disable Altair's default sorting
                 y=alt.Y(metric, title=metric),
                 color=alt.condition(
                     alt.datum.Highlight == "Highlighted",
@@ -315,28 +373,34 @@ if app:
         st.subheader("📈 Top/Bottom Analysis")
         col1, col2 = st.columns(2)
         with col1:
-            n_items = st.number_input("Number of items to show", min_value=1, max_value=50, value=10)
+            n_items = st.number_input(
+                "Number of items to show", min_value=1, max_value=50, value=10
+            )
         with col2:
-            show_highest = st.radio("Show", ["Highest Values", "Lowest Values"], index=0)
-        
+            show_highest = st.radio(
+                "Show", ["Highest Values", "Lowest Values"], index=0
+            )
+
         # Get top/bottom items
         if group_by in ["CustomerName", "TimeRange"]:
-            sorted_df = grouped.sort_values(by=metric, ascending=(show_highest == "Lowest Values"))
+            sorted_df = grouped.sort_values(
+                by=metric, ascending=(show_highest == "Lowest Values")
+            )
             top_items = sorted_df.head(n_items)
-            
+
             # Format the metric values for better readability
             if metric in ["ExecutionTime", "ObjectSize"]:
                 top_items[metric] = top_items[metric].apply(lambda x: f"{x:,.2f}")
             else:
                 top_items[metric] = top_items[metric].apply(lambda x: f"{x:,}")
-            
+
             # Display the table with appropriate title
-            table_title = "Top/Bottom Days" if group_by == "TimeRange" else "Top/Bottom Customers"
+            table_title = (
+                "Top/Bottom Days" if group_by == "TimeRange" else "Top/Bottom Customers"
+            )
             st.markdown(f"**{table_title}**")
             st.dataframe(
-                top_items[[group_by, metric]],
-                hide_index=True,
-                use_container_width=True
+                top_items[[group_by, metric]], hide_index=True, use_container_width=True
             )
 
         if st.checkbox("🔍 Show raw grouped data"):

@@ -248,6 +248,9 @@ with st.sidebar:
             sort_options = ["Time Order", "Ascending Values", "Descending Values"]
             if st.session_state.sort_order not in sort_options:
                 st.session_state.sort_order = "Time Order"
+        else:
+            if st.session_state.sort_order not in sort_options:
+                st.session_state.sort_order = "Alphabetical"
 
         sort_order = st.selectbox(
             "📊 Sort Order",

@@ -240,39 +240,6 @@ st.markdown(
 """
 )
 
-# Add re-fetch database button to the top right corner of the home page
-
-PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LOCAL_PROD_DB = os.path.join(PROJECT_ROOT, os.getenv("LOCAL_PROD_DB", "db/prod.db"))
-LOCAL_DEMO_DB = os.path.join(PROJECT_ROOT, os.getenv("LOCAL_DEMO_DB", "db/demo.db"))
-REMOTE_PROD_DB = os.getenv("REMOTE_PROD_DB")
-REMOTE_DEMO_DB = os.getenv("REMOTE_DEMO_DB")
-SSH_HOST = os.getenv("SSH_HOST")
-SSH_USER = os.getenv("SSH_USER")
-SSH_PASSWORD = os.getenv("SSH_PASSWORD")
-
-col_left, col_right = st.columns([8, 1])
-with col_right:
-    if st.button("🔄 Re-fetch Database"):
-        data_type = st.session_state.get("data_type", "prod")
-        if data_type == "prod":
-            fetch_remote_db(
-                REMOTE_PROD_DB,
-                LOCAL_PROD_DB,
-                SSH_HOST,
-                SSH_USER,
-                ssh_password=SSH_PASSWORD,
-            )
-        else:
-            fetch_remote_db(
-                REMOTE_DEMO_DB,
-                LOCAL_DEMO_DB,
-                SSH_HOST,
-                SSH_USER,
-                ssh_password=SSH_PASSWORD,
-            )
-        st.success("Database re-fetched!")
-
 # Upload JSON file
 st.subheader("📥 Import Customer Usage JSON")
 uploaded_file = st.file_uploader("Upload JSON File", type="json")

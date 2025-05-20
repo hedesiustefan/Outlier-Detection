@@ -26,23 +26,43 @@ data_type = st.sidebar.selectbox("💾 Select Data Type", ["prod", "demo"], inde
 st.session_state.data_type = data_type
 if data_type == "prod":
     if not os.path.exists(LOCAL_PROD_DB):
-        fetch_remote_db(
-            REMOTE_PROD_DB,
-            LOCAL_PROD_DB,
-            SSH_HOST,
-            SSH_USER,
-            ssh_password=SSH_PASSWORD,
-        )
+        status = st.empty()
+
+        def status_callback(msg):
+            status.info(msg)
+
+        try:
+            fetch_remote_db(
+                REMOTE_PROD_DB,
+                LOCAL_PROD_DB,
+                SSH_HOST,
+                SSH_USER,
+                ssh_password=SSH_PASSWORD,
+                status_callback=status_callback,
+            )
+            status.success(f"Downloaded {LOCAL_PROD_DB}")
+        except Exception as e:
+            status.error(f"Download failed: {e}")
     DB_PATH = LOCAL_PROD_DB
 else:
     if not os.path.exists(LOCAL_DEMO_DB):
-        fetch_remote_db(
-            REMOTE_DEMO_DB,
-            LOCAL_DEMO_DB,
-            SSH_HOST,
-            SSH_USER,
-            ssh_password=SSH_PASSWORD,
-        )
+        status = st.empty()
+
+        def status_callback(msg):
+            status.info(msg)
+
+        try:
+            fetch_remote_db(
+                REMOTE_DEMO_DB,
+                LOCAL_DEMO_DB,
+                SSH_HOST,
+                SSH_USER,
+                ssh_password=SSH_PASSWORD,
+                status_callback=status_callback,
+            )
+            status.success(f"Downloaded {LOCAL_DEMO_DB}")
+        except Exception as e:
+            status.error(f"Download failed: {e}")
     DB_PATH = LOCAL_DEMO_DB
 
 

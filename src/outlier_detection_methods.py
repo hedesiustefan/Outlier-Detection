@@ -221,3 +221,71 @@ def detect_outliers_svm(data, nu=0.1, kernel="rbf", gamma="scale"):
             outliers[customer] = (value, explanation)
 
     return outliers
+
+
+def detect_outliers_intersection(data, methods_to_use, params):
+    """
+    Runs multiple outlier detection methods and returns only the intersecting outliers.
+    
+    Args:
+        data (dict): Dictionary of key-value pairs to analyze.
+        methods_to_use (list): List of method names to use. Options: "Z-Score", "IQR", "Centroid Distance", "IsolationForest", "SVM".
+        params (dict): Dictionary of hyperparameters for each method. Keys: method names.
+
+    Returns:
+        dict: Dictionary of customers flagged as outliers by all selected methods, with combined explanations.
+    """
+    outlier_keys = []
+    all_outliers = {}
+
+    if "Z-Score" in methods_to_use:
+        z_outliers = detect_outliers_zscore(data, params.get("Z-Score", {}).get("threshold", 3.0))
+        outlier_keys.append(set(z_outliers.keys()))
+        all_outliers["Z-Score"] = z_outliers
+
+    if "IQR" in methods_to_use:
+        iqr_outliers = detect_outliers_iqr(data, params.get("IQR", {}).get("multiplier", 1.5))
+        outlier_keys.append(set(iqr_outliers.keys()))
+        all_outliers["IQR"] = iqr_outliers
+
+    if "Centroid Distance" in methods_to_use:
+        centroid_outliers = detect_outliers_centroid_distance(data, params.get("Centroid Distance", {}).get("n_clusters", 3))
+        outlier_keys.append(set(centroid_outliers.keys()))
+        all_outliers["Centroid Distance"] = centroid_outliers
+
+    if "Isolation Forest" in methods_to_use:
+        iso_outliers = detect_outliers_isolation_forest(data, params.get("Isolation Forest", {}).get("contamination", 0.1))
+        outlier_keys.append(set(iso_outliers.keys()))
+        all_outliers["Isolation Forest"] = iso_outliers
+
+    if "SVM" in methods_to_use:
+        svm_params = params.get("SVM", {})
+        svm_outliers = detect_outliers_svm(
+            data,
+            nu=svm_params.get("nu", 0.1),
+            kernel=svm_params.get("kernel", "rbf"),
+            gamma=svm_params.get("gamma", "scale")
+        )
+        outlier_keys.append(set(svm_outliers.keys()))
+        all_outliers["SVM"] = svm_outliers
+
+    if not outlier_keys:
+        return {}
+
+    # Find intersection of all selected methods' outlier sets
+    common_outliers = set.intersection(*outlier_keys)
+
+    # Build combined output with aggregated explanations
+    combined_outliers = {}
+    for customer in common_outliers:
+        value = data[customer]
+        explanations = []
+
+        for method_name in methods_to_use:
+            method_outliers = all_outliers.get(method_name, {})
+            if customer in method_outliers:
+                explanations.append(method_outliers[customer][1])
+
+        combined_outliers[customer] = (value, "\n".join(explanations))
+
+    return combined_outliers

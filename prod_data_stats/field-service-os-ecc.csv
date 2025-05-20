@@ -1,0 +1,58 @@
+,CustomerName,mean,Metric,Action
+0,nordex-pmcs,0.024657534246575342,CallCount,Application Edit
+1,nordex-pmcs,553.2630136986302,CallCount,BO Create
+2,nordex-pmcs,0.2821917808219178,CallCount,BO Delete
+3,nordex-pmcs,0.0547945205479452,CallCount,Blob Create
+4,nordex-pmcs,0.0,CallCount,Blob Delete
+5,nordex-pmcs,0.0,CallCount,Customer Edit
+6,nordex-pmcs,0.0,CallCount,Email Create
+7,nordex-pmcs,171.73698630136985,CallCount,IntegrationIn
+8,nordex-pmcs,0.4,CallCount,IntegrationOut
+9,nordex-pmcs,7.67945205479452,CallCount,Mobile Sync
+10,nordex-pmcs,0.0,CallCount,Monitoring
+11,nordex-pmcs,0.00821917808219178,CallCount,Portal Execution
+12,nordex-pmcs,4.4082191780821915,CallCount,Queue Create
+13,nordex-pmcs,117.72876712328767,CallCount,Queue Load
+14,nordex-pmcs,445819.10684931505,CallCount,Script
+15,nordex-pmcs,15.32876712328767,CallCount,User session
+16,nordex-pmcs,27764.698630136987,CallCount,Worker
+18,nordex-pmcs,20512.531506849315,ExecutionTime,BO Create
+19,nordex-pmcs,9.01095890410959,ExecutionTime,BO Delete
+20,nordex-pmcs,0.0027397260273972603,ExecutionTime,Blob Create
+21,nordex-pmcs,0.0,ExecutionTime,Blob Delete
+23,nordex-pmcs,0.0,ExecutionTime,Email Create
+24,nordex-pmcs,17017.89589041096,ExecutionTime,IntegrationIn
+25,nordex-pmcs,63.54520547945206,ExecutionTime,IntegrationOut
+26,nordex-pmcs,1587.490410958904,ExecutionTime,Mobile Sync
+27,nordex-pmcs,311.0794520547945,ExecutionTime,Monitoring
+28,nordex-pmcs,0.0273972602739726,ExecutionTime,Portal Execution
+29,nordex-pmcs,0.0,ExecutionTime,Queue Create
+30,nordex-pmcs,808.5452054794521,ExecutionTime,Queue Load
+31,nordex-pmcs,377184.97534246574,ExecutionTime,Script
+33,nordex-pmcs,989246.704109589,ExecutionTime,Worker
+35,nordex-pmcs,0.3013698630136986,ObjectCount,BO Create
+36,nordex-pmcs,0.3013698630136986,ObjectCount,BO Delete
+37,nordex-pmcs,0.06575342465753424,ObjectCount,Blob Create
+38,nordex-pmcs,0.0,ObjectCount,Blob Delete
+40,nordex-pmcs,0.0,ObjectCount,Email Create
+41,nordex-pmcs,0.0,ObjectCount,IntegrationIn
+42,nordex-pmcs,0.4,ObjectCount,IntegrationOut
+43,nordex-pmcs,10167.413698630136,ObjectCount,Mobile Sync
+44,nordex-pmcs,1363.7972602739726,ObjectCount,Monitoring
+46,nordex-pmcs,589.4054794520548,ObjectCount,Queue Create
+47,nordex-pmcs,23.736986301369864,ObjectCount,Queue Load
+48,nordex-pmcs,9092.657534246575,ObjectCount,Script
+50,nordex-pmcs,7677.139726027397,ObjectCount,Worker
+52,nordex-pmcs,1571931.9890410958,ObjectSize,BO Create
+53,nordex-pmcs,0.0,ObjectSize,BO Delete
+54,nordex-pmcs,1138.7397260273972,ObjectSize,Blob Create
+55,nordex-pmcs,0.0,ObjectSize,Blob Delete
+57,nordex-pmcs,0.0,ObjectSize,Email Create
+58,nordex-pmcs,8469098.983561644,ObjectSize,IntegrationIn
+59,nordex-pmcs,2276.917808219178,ObjectSize,IntegrationOut
+60,nordex-pmcs,3156835.4356164383,ObjectSize,Mobile Sync
+61,nordex-pmcs,493191.5068493151,ObjectSize,Monitoring
+63,nordex-pmcs,11101.317808219179,ObjectSize,Queue Create
+64,nordex-pmcs,9653.21095890411,ObjectSize,Queue Load
+65,nordex-pmcs,102106535873.8411,ObjectSize,Script
+67,nordex-pmcs,0.0,ObjectSize,Worker

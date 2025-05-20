@@ -1,0 +1,514 @@
+,CustomerName,mean,Metric,Action
+0,alpha,0.536986301369863,CallCount,Application Edit
+1,beta,0.32054794520547947,CallCount,Application Edit
+2,hotfix,4.057534246575343,CallCount,Application Edit
+3,hotfix-supplier-os-data-provider,0.6575342465753424,CallCount,Application Edit
+4,rhea,0.873972602739726,CallCount,Application Edit
+5,supplier-os-data-provider,0.16164383561643836,CallCount,Application Edit
+6,supplier-os-static-content,3.252054794520548,CallCount,Application Edit
+7,titan,0.32054794520547947,CallCount,Application Edit
+8,titan-supplier-os-static-content,0.5452054794520548,CallCount,Application Edit
+9,alpha,5342.145205479452,CallCount,BO Create
+10,beta,108.58082191780822,CallCount,BO Create
+11,hotfix,4030.7041095890413,CallCount,BO Create
+12,hotfix-supplier-os-data-provider,11.93972602739726,CallCount,BO Create
+13,rhea,316.7013698630137,CallCount,BO Create
+14,supplier-os-data-provider,1039.1780821917807,CallCount,BO Create
+15,supplier-os-static-content,0.0,CallCount,BO Create
+16,titan,2398.3671232876713,CallCount,BO Create
+17,titan-supplier-os-static-content,0.0,CallCount,BO Create
+18,alpha,1.0082191780821919,CallCount,BO Delete
+19,beta,0.16164383561643836,CallCount,BO Delete
+20,hotfix,27.254794520547946,CallCount,BO Delete
+21,hotfix-supplier-os-data-provider,0.0273972602739726,CallCount,BO Delete
+22,rhea,0.8246575342465754,CallCount,BO Delete
+23,supplier-os-data-provider,0.11506849315068493,CallCount,BO Delete
+24,supplier-os-static-content,0.0,CallCount,BO Delete
+25,titan,162.53150684931506,CallCount,BO Delete
+26,titan-supplier-os-static-content,0.0,CallCount,BO Delete
+27,alpha,0.4712328767123288,CallCount,Blob Create
+28,beta,0.0,CallCount,Blob Create
+29,hotfix,22.432876712328767,CallCount,Blob Create
+30,hotfix-supplier-os-data-provider,0.0,CallCount,Blob Create
+31,rhea,0.024657534246575342,CallCount,Blob Create
+32,supplier-os-data-provider,130.72328767123287,CallCount,Blob Create
+33,supplier-os-static-content,0.0,CallCount,Blob Create
+34,titan,1.2219178082191782,CallCount,Blob Create
+35,titan-supplier-os-static-content,0.0,CallCount,Blob Create
+36,alpha,0.0410958904109589,CallCount,Blob Delete
+37,beta,0.0,CallCount,Blob Delete
+38,hotfix,0.0,CallCount,Blob Delete
+39,hotfix-supplier-os-data-provider,0.0,CallCount,Blob Delete
+40,rhea,0.0027397260273972603,CallCount,Blob Delete
+41,supplier-os-data-provider,6.06027397260274,CallCount,Blob Delete
+42,supplier-os-static-content,0.0,CallCount,Blob Delete
+43,titan,0.11506849315068493,CallCount,Blob Delete
+44,titan-supplier-os-static-content,0.0,CallCount,Blob Delete
+45,alpha,0.0,CallCount,Customer Edit
+46,beta,0.0,CallCount,Customer Edit
+47,hotfix,0.0,CallCount,Customer Edit
+48,hotfix-supplier-os-data-provider,0.0,CallCount,Customer Edit
+49,rhea,0.0,CallCount,Customer Edit
+50,supplier-os-data-provider,0.0,CallCount,Customer Edit
+51,supplier-os-static-content,0.0,CallCount,Customer Edit
+52,titan,0.0,CallCount,Customer Edit
+53,titan-supplier-os-static-content,0.0,CallCount,Customer Edit
+54,alpha,0.536986301369863,CallCount,Email Create
+55,beta,0.0,CallCount,Email Create
+56,hotfix,0.0,CallCount,Email Create
+57,hotfix-supplier-os-data-provider,0.0,CallCount,Email Create
+58,rhea,0.0,CallCount,Email Create
+59,supplier-os-data-provider,0.0,CallCount,Email Create
+60,supplier-os-static-content,0.0,CallCount,Email Create
+61,titan,0.0027397260273972603,CallCount,Email Create
+62,titan-supplier-os-static-content,0.0,CallCount,Email Create
+63,alpha,14665.079452054795,CallCount,IntegrationIn
+64,beta,649.8931506849315,CallCount,IntegrationIn
+65,hotfix,14071.246575342466,CallCount,IntegrationIn
+66,hotfix-supplier-os-data-provider,0.33972602739726027,CallCount,IntegrationIn
+67,rhea,3417.131506849315,CallCount,IntegrationIn
+68,supplier-os-data-provider,71163.0,CallCount,IntegrationIn
+69,supplier-os-static-content,0.0,CallCount,IntegrationIn
+70,titan,12950.189041095891,CallCount,IntegrationIn
+71,titan-supplier-os-static-content,0.0,CallCount,IntegrationIn
+72,alpha,15810.323287671234,CallCount,IntegrationOut
+73,beta,5560.47397260274,CallCount,IntegrationOut
+74,hotfix,15806.783561643835,CallCount,IntegrationOut
+75,hotfix-supplier-os-data-provider,112.97260273972603,CallCount,IntegrationOut
+76,rhea,15376.241095890411,CallCount,IntegrationOut
+77,supplier-os-data-provider,199.82191780821918,CallCount,IntegrationOut
+78,supplier-os-static-content,0.0,CallCount,IntegrationOut
+79,titan,5868.082191780822,CallCount,IntegrationOut
+80,titan-supplier-os-static-content,0.0,CallCount,IntegrationOut
+81,alpha,0.0,CallCount,Mobile Sync
+82,beta,0.0,CallCount,Mobile Sync
+83,hotfix,0.0,CallCount,Mobile Sync
+84,hotfix-supplier-os-data-provider,0.0,CallCount,Mobile Sync
+85,rhea,0.5972602739726027,CallCount,Mobile Sync
+86,supplier-os-data-provider,0.0,CallCount,Mobile Sync
+87,supplier-os-static-content,0.0,CallCount,Mobile Sync
+88,titan,0.0,CallCount,Mobile Sync
+89,titan-supplier-os-static-content,0.0,CallCount,Mobile Sync
+90,alpha,0.0,CallCount,Monitoring
+91,beta,0.0,CallCount,Monitoring
+92,hotfix,0.0,CallCount,Monitoring
+93,hotfix-supplier-os-data-provider,0.0,CallCount,Monitoring
+94,rhea,0.0,CallCount,Monitoring
+95,supplier-os-data-provider,0.0,CallCount,Monitoring
+96,supplier-os-static-content,0.0,CallCount,Monitoring
+97,titan,0.0,CallCount,Monitoring
+98,titan-supplier-os-static-content,0.0,CallCount,Monitoring
+99,alpha,0.0,CallCount,Portal Execution
+100,beta,0.0,CallCount,Portal Execution
+101,hotfix,0.0,CallCount,Portal Execution
+102,hotfix-supplier-os-data-provider,0.0,CallCount,Portal Execution
+103,rhea,0.0,CallCount,Portal Execution
+104,supplier-os-data-provider,0.0,CallCount,Portal Execution
+105,supplier-os-static-content,0.0,CallCount,Portal Execution
+106,titan,0.0,CallCount,Portal Execution
+107,titan-supplier-os-static-content,0.0,CallCount,Portal Execution
+108,alpha,67.87945205479453,CallCount,Queue Create
+109,beta,25.356164383561644,CallCount,Queue Create
+110,hotfix,118.25205479452055,CallCount,Queue Create
+111,hotfix-supplier-os-data-provider,0.0,CallCount,Queue Create
+112,rhea,80.42465753424658,CallCount,Queue Create
+113,supplier-os-data-provider,48.0027397260274,CallCount,Queue Create
+114,supplier-os-static-content,0.0,CallCount,Queue Create
+115,titan,90.24109589041096,CallCount,Queue Create
+116,titan-supplier-os-static-content,0.0,CallCount,Queue Create
+117,alpha,154.75890410958905,CallCount,Queue Load
+118,beta,152.23013698630137,CallCount,Queue Load
+119,hotfix,153.05205479452056,CallCount,Queue Load
+120,hotfix-supplier-os-data-provider,0.0,CallCount,Queue Load
+121,rhea,143.27671232876713,CallCount,Queue Load
+122,supplier-os-data-provider,0.9534246575342465,CallCount,Queue Load
+123,supplier-os-static-content,0.0,CallCount,Queue Load
+124,titan,152.15890410958903,CallCount,Queue Load
+125,titan-supplier-os-static-content,0.0,CallCount,Queue Load
+126,alpha,1420419.7315068494,CallCount,Script
+127,beta,1085865.8630136987,CallCount,Script
+128,hotfix,1052171.9506849316,CallCount,Script
+129,hotfix-supplier-os-data-provider,77928.83287671233,CallCount,Script
+130,rhea,857409.7232876712,CallCount,Script
+131,supplier-os-data-provider,562767.8356164383,CallCount,Script
+132,supplier-os-static-content,0.11506849315068493,CallCount,Script
+133,titan,1341203.5479452056,CallCount,Script
+134,titan-supplier-os-static-content,0.0410958904109589,CallCount,Script
+135,alpha,0.6136986301369863,CallCount,User session
+136,beta,0.29041095890410956,CallCount,User session
+137,hotfix,25.838356164383562,CallCount,User session
+138,hotfix-supplier-os-data-provider,0.8136986301369863,CallCount,User session
+139,rhea,2.958904109589041,CallCount,User session
+140,supplier-os-data-provider,67890.95890410959,CallCount,User session
+141,supplier-os-static-content,0.6904109589041096,CallCount,User session
+142,titan,29.27123287671233,CallCount,User session
+143,titan-supplier-os-static-content,0.5424657534246575,CallCount,User session
+144,alpha,78127.52328767124,CallCount,Worker
+145,beta,80883.69041095891,CallCount,Worker
+146,hotfix,69688.86575342466,CallCount,Worker
+147,hotfix-supplier-os-data-provider,7771.890410958904,CallCount,Worker
+148,rhea,63799.09315068493,CallCount,Worker
+149,supplier-os-data-provider,2639.698630136986,CallCount,Worker
+150,supplier-os-static-content,0.0,CallCount,Worker
+151,titan,80875.1205479452,CallCount,Worker
+152,titan-supplier-os-static-content,0.0,CallCount,Worker
+162,alpha,3881286.2767123287,ExecutionTime,BO Create
+163,beta,14082.846575342466,ExecutionTime,BO Create
+164,hotfix,80834.1506849315,ExecutionTime,BO Create
+165,hotfix-supplier-os-data-provider,24019.002739726027,ExecutionTime,BO Create
+166,rhea,70625.53150684932,ExecutionTime,BO Create
+167,supplier-os-data-provider,1370518.6410958904,ExecutionTime,BO Create
+168,supplier-os-static-content,0.0,ExecutionTime,BO Create
+169,titan,1095257.679452055,ExecutionTime,BO Create
+170,titan-supplier-os-static-content,0.0,ExecutionTime,BO Create
+171,alpha,95.98082191780821,ExecutionTime,BO Delete
+172,beta,24.915068493150685,ExecutionTime,BO Delete
+173,hotfix,2425.3561643835615,ExecutionTime,BO Delete
+174,hotfix-supplier-os-data-provider,3.1397260273972605,ExecutionTime,BO Delete
+175,rhea,95.03287671232877,ExecutionTime,BO Delete
+176,supplier-os-data-provider,23.942465753424656,ExecutionTime,BO Delete
+177,supplier-os-static-content,0.0,ExecutionTime,BO Delete
+178,titan,16249.397260273972,ExecutionTime,BO Delete
+179,titan-supplier-os-static-content,0.0,ExecutionTime,BO Delete
+180,alpha,0.019178082191780823,ExecutionTime,Blob Create
+181,beta,0.0,ExecutionTime,Blob Create
+182,hotfix,0.5260273972602739,ExecutionTime,Blob Create
+183,hotfix-supplier-os-data-provider,0.0,ExecutionTime,Blob Create
+184,rhea,0.0,ExecutionTime,Blob Create
+185,supplier-os-data-provider,12.506849315068493,ExecutionTime,Blob Create
+186,supplier-os-static-content,0.0,ExecutionTime,Blob Create
+187,titan,0.0547945205479452,ExecutionTime,Blob Create
+188,titan-supplier-os-static-content,0.0,ExecutionTime,Blob Create
+189,alpha,0.0,ExecutionTime,Blob Delete
+190,beta,0.0,ExecutionTime,Blob Delete
+191,hotfix,0.0,ExecutionTime,Blob Delete
+192,hotfix-supplier-os-data-provider,0.0,ExecutionTime,Blob Delete
+193,rhea,0.0,ExecutionTime,Blob Delete
+194,supplier-os-data-provider,10.0,ExecutionTime,Blob Delete
+195,supplier-os-static-content,0.0,ExecutionTime,Blob Delete
+196,titan,0.3178082191780822,ExecutionTime,Blob Delete
+197,titan-supplier-os-static-content,0.0,ExecutionTime,Blob Delete
+207,alpha,259.77260273972604,ExecutionTime,Email Create
+208,beta,0.0,ExecutionTime,Email Create
+209,hotfix,0.0,ExecutionTime,Email Create
+210,hotfix-supplier-os-data-provider,0.0,ExecutionTime,Email Create
+211,rhea,0.0,ExecutionTime,Email Create
+212,supplier-os-data-provider,0.0,ExecutionTime,Email Create
+213,supplier-os-static-content,0.0,ExecutionTime,Email Create
+214,titan,42.16712328767123,ExecutionTime,Email Create
+215,titan-supplier-os-static-content,0.0,ExecutionTime,Email Create
+216,alpha,883889.4849315068,ExecutionTime,IntegrationIn
+217,beta,19141.865753424656,ExecutionTime,IntegrationIn
+218,hotfix,913221.3342465754,ExecutionTime,IntegrationIn
+219,hotfix-supplier-os-data-provider,4.947945205479452,ExecutionTime,IntegrationIn
+220,rhea,435123.50410958903,ExecutionTime,IntegrationIn
+221,supplier-os-data-provider,50091179.41369863,ExecutionTime,IntegrationIn
+222,supplier-os-static-content,0.0,ExecutionTime,IntegrationIn
+223,titan,1562215.7123287672,ExecutionTime,IntegrationIn
+224,titan-supplier-os-static-content,0.0,ExecutionTime,IntegrationIn
+225,alpha,8915975.65479452,ExecutionTime,IntegrationOut
+226,beta,751377.6191780822,ExecutionTime,IntegrationOut
+227,hotfix,2351403.8493150687,ExecutionTime,IntegrationOut
+228,hotfix-supplier-os-data-provider,368544.2520547945,ExecutionTime,IntegrationOut
+229,rhea,2251260.030136986,ExecutionTime,IntegrationOut
+230,supplier-os-data-provider,1521219.1260273973,ExecutionTime,IntegrationOut
+231,supplier-os-static-content,0.0,ExecutionTime,IntegrationOut
+232,titan,2105008.493150685,ExecutionTime,IntegrationOut
+233,titan-supplier-os-static-content,0.0,ExecutionTime,IntegrationOut
+234,alpha,0.0,ExecutionTime,Mobile Sync
+235,beta,0.0,ExecutionTime,Mobile Sync
+236,hotfix,0.0,ExecutionTime,Mobile Sync
+237,hotfix-supplier-os-data-provider,0.0,ExecutionTime,Mobile Sync
+238,rhea,45.37534246575343,ExecutionTime,Mobile Sync
+239,supplier-os-data-provider,0.0,ExecutionTime,Mobile Sync
+240,supplier-os-static-content,0.0,ExecutionTime,Mobile Sync
+241,titan,0.0,ExecutionTime,Mobile Sync
+242,titan-supplier-os-static-content,0.0,ExecutionTime,Mobile Sync
+243,alpha,1424.676712328767,ExecutionTime,Monitoring
+244,beta,75.55068493150685,ExecutionTime,Monitoring
+245,hotfix,851.5506849315068,ExecutionTime,Monitoring
+246,hotfix-supplier-os-data-provider,82.16164383561645,ExecutionTime,Monitoring
+247,rhea,479.013698630137,ExecutionTime,Monitoring
+248,supplier-os-data-provider,27991.572602739725,ExecutionTime,Monitoring
+249,supplier-os-static-content,1.6273972602739726,ExecutionTime,Monitoring
+250,titan,989.0931506849315,ExecutionTime,Monitoring
+251,titan-supplier-os-static-content,0.8246575342465754,ExecutionTime,Monitoring
+252,alpha,0.0,ExecutionTime,Portal Execution
+253,beta,0.0,ExecutionTime,Portal Execution
+254,hotfix,0.0,ExecutionTime,Portal Execution
+255,hotfix-supplier-os-data-provider,0.0,ExecutionTime,Portal Execution
+256,rhea,0.0,ExecutionTime,Portal Execution
+257,supplier-os-data-provider,0.0,ExecutionTime,Portal Execution
+258,supplier-os-static-content,0.0,ExecutionTime,Portal Execution
+259,titan,0.0,ExecutionTime,Portal Execution
+260,titan-supplier-os-static-content,0.0,ExecutionTime,Portal Execution
+261,alpha,0.0,ExecutionTime,Queue Create
+262,beta,0.0,ExecutionTime,Queue Create
+263,hotfix,0.0,ExecutionTime,Queue Create
+264,hotfix-supplier-os-data-provider,0.0,ExecutionTime,Queue Create
+265,rhea,0.0,ExecutionTime,Queue Create
+266,supplier-os-data-provider,0.0,ExecutionTime,Queue Create
+267,supplier-os-static-content,0.0,ExecutionTime,Queue Create
+268,titan,0.0,ExecutionTime,Queue Create
+269,titan-supplier-os-static-content,0.0,ExecutionTime,Queue Create
+270,alpha,23.523287671232875,ExecutionTime,Queue Load
+271,beta,0.0,ExecutionTime,Queue Load
+272,hotfix,0.3095890410958904,ExecutionTime,Queue Load
+273,hotfix-supplier-os-data-provider,0.0,ExecutionTime,Queue Load
+274,rhea,0.09315068493150686,ExecutionTime,Queue Load
+275,supplier-os-data-provider,36.178082191780824,ExecutionTime,Queue Load
+276,supplier-os-static-content,0.0,ExecutionTime,Queue Load
+277,titan,460.3123287671233,ExecutionTime,Queue Load
+278,titan-supplier-os-static-content,0.0,ExecutionTime,Queue Load
+279,alpha,32961908.257534247,ExecutionTime,Script
+280,beta,1861024.2575342467,ExecutionTime,Script
+281,hotfix,2238435.912328767,ExecutionTime,Script
+282,hotfix-supplier-os-data-provider,240678.5397260274,ExecutionTime,Script
+283,rhea,1904143.0164383561,ExecutionTime,Script
+284,supplier-os-data-provider,72815921.76164384,ExecutionTime,Script
+285,supplier-os-static-content,0.12054794520547946,ExecutionTime,Script
+286,titan,21691735.449315067,ExecutionTime,Script
+287,titan-supplier-os-static-content,0.00821917808219178,ExecutionTime,Script
+297,alpha,64341524.80547945,ExecutionTime,Worker
+298,beta,3739404.7835616437,ExecutionTime,Worker
+299,hotfix,3150848.687671233,ExecutionTime,Worker
+300,hotfix-supplier-os-data-provider,257321.15342465753,ExecutionTime,Worker
+301,rhea,3062116.616438356,ExecutionTime,Worker
+302,supplier-os-data-provider,83551038.71780822,ExecutionTime,Worker
+303,supplier-os-static-content,0.0,ExecutionTime,Worker
+304,titan,39644485.13424657,ExecutionTime,Worker
+305,titan-supplier-os-static-content,0.0,ExecutionTime,Worker
+315,alpha,3.9643835616438357,ObjectCount,BO Create
+316,beta,2.3013698630136985,ObjectCount,BO Create
+317,hotfix,29.024657534246575,ObjectCount,BO Create
+318,hotfix-supplier-os-data-provider,0.3041095890410959,ObjectCount,BO Create
+319,rhea,9.775342465753425,ObjectCount,BO Create
+320,supplier-os-data-provider,3.128767123287671,ObjectCount,BO Create
+321,supplier-os-static-content,0.0,ObjectCount,BO Create
+322,titan,249.75068493150684,ObjectCount,BO Create
+323,titan-supplier-os-static-content,0.0,ObjectCount,BO Create
+324,alpha,3.9643835616438357,ObjectCount,BO Delete
+325,beta,2.3013698630136985,ObjectCount,BO Delete
+326,hotfix,29.024657534246575,ObjectCount,BO Delete
+327,hotfix-supplier-os-data-provider,0.3041095890410959,ObjectCount,BO Delete
+328,rhea,9.775342465753425,ObjectCount,BO Delete
+329,supplier-os-data-provider,3.128767123287671,ObjectCount,BO Delete
+330,supplier-os-static-content,0.0,ObjectCount,BO Delete
+331,titan,249.75068493150684,ObjectCount,BO Delete
+332,titan-supplier-os-static-content,0.0,ObjectCount,BO Delete
+333,alpha,0.4712328767123288,ObjectCount,Blob Create
+334,beta,0.0,ObjectCount,Blob Create
+335,hotfix,22.432876712328767,ObjectCount,Blob Create
+336,hotfix-supplier-os-data-provider,0.0,ObjectCount,Blob Create
+337,rhea,0.024657534246575342,ObjectCount,Blob Create
+338,supplier-os-data-provider,3562.2520547945205,ObjectCount,Blob Create
+339,supplier-os-static-content,0.0,ObjectCount,Blob Create
+340,titan,1.2465753424657535,ObjectCount,Blob Create
+341,titan-supplier-os-static-content,0.0,ObjectCount,Blob Create
+342,alpha,0.0410958904109589,ObjectCount,Blob Delete
+343,beta,0.0,ObjectCount,Blob Delete
+344,hotfix,0.0,ObjectCount,Blob Delete
+345,hotfix-supplier-os-data-provider,0.0,ObjectCount,Blob Delete
+346,rhea,0.0027397260273972603,ObjectCount,Blob Delete
+347,supplier-os-data-provider,298.3315068493151,ObjectCount,Blob Delete
+348,supplier-os-static-content,0.0,ObjectCount,Blob Delete
+349,titan,0.11506849315068493,ObjectCount,Blob Delete
+350,titan-supplier-os-static-content,0.0,ObjectCount,Blob Delete
+360,alpha,0.536986301369863,ObjectCount,Email Create
+361,beta,0.0,ObjectCount,Email Create
+362,hotfix,0.0,ObjectCount,Email Create
+363,hotfix-supplier-os-data-provider,0.0,ObjectCount,Email Create
+364,rhea,0.0,ObjectCount,Email Create
+365,supplier-os-data-provider,0.0,ObjectCount,Email Create
+366,supplier-os-static-content,0.0,ObjectCount,Email Create
+367,titan,0.0027397260273972603,ObjectCount,Email Create
+368,titan-supplier-os-static-content,0.0,ObjectCount,Email Create
+369,alpha,0.0,ObjectCount,IntegrationIn
+370,beta,0.0,ObjectCount,IntegrationIn
+371,hotfix,0.0,ObjectCount,IntegrationIn
+372,hotfix-supplier-os-data-provider,0.0,ObjectCount,IntegrationIn
+373,rhea,0.0,ObjectCount,IntegrationIn
+374,supplier-os-data-provider,0.0,ObjectCount,IntegrationIn
+375,supplier-os-static-content,0.0,ObjectCount,IntegrationIn
+376,titan,0.0,ObjectCount,IntegrationIn
+377,titan-supplier-os-static-content,0.0,ObjectCount,IntegrationIn
+378,alpha,7612.257534246575,ObjectCount,IntegrationOut
+379,beta,1723.841095890411,ObjectCount,IntegrationOut
+380,hotfix,6807.684931506849,ObjectCount,IntegrationOut
+381,hotfix-supplier-os-data-provider,105.16712328767123,ObjectCount,IntegrationOut
+382,rhea,6542.372602739726,ObjectCount,IntegrationOut
+383,supplier-os-data-provider,277.33972602739726,ObjectCount,IntegrationOut
+384,supplier-os-static-content,0.0,ObjectCount,IntegrationOut
+385,titan,2417.5095890410958,ObjectCount,IntegrationOut
+386,titan-supplier-os-static-content,0.0,ObjectCount,IntegrationOut
+387,alpha,0.0,ObjectCount,Mobile Sync
+388,beta,0.0,ObjectCount,Mobile Sync
+389,hotfix,0.0,ObjectCount,Mobile Sync
+390,hotfix-supplier-os-data-provider,0.0,ObjectCount,Mobile Sync
+391,rhea,14.863013698630137,ObjectCount,Mobile Sync
+392,supplier-os-data-provider,0.0,ObjectCount,Mobile Sync
+393,supplier-os-static-content,0.0,ObjectCount,Mobile Sync
+394,titan,0.0,ObjectCount,Mobile Sync
+395,titan-supplier-os-static-content,0.0,ObjectCount,Mobile Sync
+396,alpha,26964.194520547946,ObjectCount,Monitoring
+397,beta,981.8767123287671,ObjectCount,Monitoring
+398,hotfix,23925.843835616437,ObjectCount,Monitoring
+399,hotfix-supplier-os-data-provider,2451.2109589041097,ObjectCount,Monitoring
+400,rhea,9585.065753424658,ObjectCount,Monitoring
+401,supplier-os-data-provider,155839.50410958903,ObjectCount,Monitoring
+402,supplier-os-static-content,9.780821917808218,ObjectCount,Monitoring
+403,titan,16971.328767123287,ObjectCount,Monitoring
+404,titan-supplier-os-static-content,2.4136986301369863,ObjectCount,Monitoring
+414,alpha,4879.997260273973,ObjectCount,Queue Create
+415,beta,1098.268493150685,ObjectCount,Queue Create
+416,hotfix,5636.7945205479455,ObjectCount,Queue Create
+417,hotfix-supplier-os-data-provider,0.0,ObjectCount,Queue Create
+418,rhea,3231.5068493150684,ObjectCount,Queue Create
+419,supplier-os-data-provider,10255.824657534247,ObjectCount,Queue Create
+420,supplier-os-static-content,0.0,ObjectCount,Queue Create
+421,titan,124525.4410958904,ObjectCount,Queue Create
+422,titan-supplier-os-static-content,0.0,ObjectCount,Queue Create
+423,alpha,216.26301369863015,ObjectCount,Queue Load
+424,beta,152.23013698630137,ObjectCount,Queue Load
+425,hotfix,153.14520547945204,ObjectCount,Queue Load
+426,hotfix-supplier-os-data-provider,0.0,ObjectCount,Queue Load
+427,rhea,143.3095890410959,ObjectCount,Queue Load
+428,supplier-os-data-provider,90.27945205479452,ObjectCount,Queue Load
+429,supplier-os-static-content,0.0,ObjectCount,Queue Load
+430,titan,193.9041095890411,ObjectCount,Queue Load
+431,titan-supplier-os-static-content,0.0,ObjectCount,Queue Load
+432,alpha,947883.101369863,ObjectCount,Script
+433,beta,664419.4191780821,ObjectCount,Script
+434,hotfix,654329.5698630137,ObjectCount,Script
+435,hotfix-supplier-os-data-provider,5585.786301369863,ObjectCount,Script
+436,rhea,500672.39452054794,ObjectCount,Script
+437,supplier-os-data-provider,360748.0493150685,ObjectCount,Script
+438,supplier-os-static-content,0.06301369863013699,ObjectCount,Script
+439,titan,812537.6438356164,ObjectCount,Script
+440,titan-supplier-os-static-content,0.0136986301369863,ObjectCount,Script
+450,alpha,167289.86301369863,ObjectCount,Worker
+451,beta,1195.4712328767123,ObjectCount,Worker
+452,hotfix,8862.950684931508,ObjectCount,Worker
+453,hotfix-supplier-os-data-provider,33802.717808219175,ObjectCount,Worker
+454,rhea,6814.260273972603,ObjectCount,Worker
+455,supplier-os-data-provider,177789.11232876714,ObjectCount,Worker
+456,supplier-os-static-content,0.0,ObjectCount,Worker
+457,titan,130342.95068493151,ObjectCount,Worker
+458,titan-supplier-os-static-content,0.0,ObjectCount,Worker
+468,alpha,1051646752.2438356,ObjectSize,BO Create
+469,beta,4512539.232876712,ObjectSize,BO Create
+470,hotfix,80692164.8410959,ObjectSize,BO Create
+471,hotfix-supplier-os-data-provider,1604302.6547945205,ObjectSize,BO Create
+472,rhea,81600747.6739726,ObjectSize,BO Create
+473,supplier-os-data-provider,720411293.9753425,ObjectSize,BO Create
+474,supplier-os-static-content,0.0,ObjectSize,BO Create
+475,titan,332342471.00547945,ObjectSize,BO Create
+476,titan-supplier-os-static-content,0.0,ObjectSize,BO Create
+477,alpha,0.0,ObjectSize,BO Delete
+478,beta,0.0,ObjectSize,BO Delete
+479,hotfix,0.0,ObjectSize,BO Delete
+480,hotfix-supplier-os-data-provider,0.0,ObjectSize,BO Delete
+481,rhea,0.0,ObjectSize,BO Delete
+482,supplier-os-data-provider,0.0,ObjectSize,BO Delete
+483,supplier-os-static-content,0.0,ObjectSize,BO Delete
+484,titan,0.0,ObjectSize,BO Delete
+485,titan-supplier-os-static-content,0.0,ObjectSize,BO Delete
+486,alpha,115561.43561643835,ObjectSize,Blob Create
+487,beta,0.0,ObjectSize,Blob Create
+488,hotfix,6924.986301369863,ObjectSize,Blob Create
+489,hotfix-supplier-os-data-provider,0.0,ObjectSize,Blob Create
+490,rhea,16388.057534246575,ObjectSize,Blob Create
+491,supplier-os-data-provider,704835927.7643836,ObjectSize,Blob Create
+492,supplier-os-static-content,0.0,ObjectSize,Blob Create
+493,titan,619272.6,ObjectSize,Blob Create
+494,titan-supplier-os-static-content,0.0,ObjectSize,Blob Create
+495,alpha,0.0,ObjectSize,Blob Delete
+496,beta,0.0,ObjectSize,Blob Delete
+497,hotfix,0.0,ObjectSize,Blob Delete
+498,hotfix-supplier-os-data-provider,0.0,ObjectSize,Blob Delete
+499,rhea,0.0,ObjectSize,Blob Delete
+500,supplier-os-data-provider,0.0,ObjectSize,Blob Delete
+501,supplier-os-static-content,0.0,ObjectSize,Blob Delete
+502,titan,0.0,ObjectSize,Blob Delete
+503,titan-supplier-os-static-content,0.0,ObjectSize,Blob Delete
+513,alpha,0.0,ObjectSize,Email Create
+514,beta,0.0,ObjectSize,Email Create
+515,hotfix,0.0,ObjectSize,Email Create
+516,hotfix-supplier-os-data-provider,0.0,ObjectSize,Email Create
+517,rhea,0.0,ObjectSize,Email Create
+518,supplier-os-data-provider,0.0,ObjectSize,Email Create
+519,supplier-os-static-content,0.0,ObjectSize,Email Create
+520,titan,0.0,ObjectSize,Email Create
+521,titan-supplier-os-static-content,0.0,ObjectSize,Email Create
+522,alpha,25535082.194520548,ObjectSize,IntegrationIn
+523,beta,477418.01369863015,ObjectSize,IntegrationIn
+524,hotfix,472191.5506849315,ObjectSize,IntegrationIn
+525,hotfix-supplier-os-data-provider,74.75068493150685,ObjectSize,IntegrationIn
+526,rhea,23096611.27671233,ObjectSize,IntegrationIn
+527,supplier-os-data-provider,73360375219.96712,ObjectSize,IntegrationIn
+528,supplier-os-static-content,0.0,ObjectSize,IntegrationIn
+529,titan,45170593.1260274,ObjectSize,IntegrationIn
+530,titan-supplier-os-static-content,0.0,ObjectSize,IntegrationIn
+531,alpha,660129753.7616439,ObjectSize,IntegrationOut
+532,beta,53296213.60547945,ObjectSize,IntegrationOut
+533,hotfix,183086632.23561645,ObjectSize,IntegrationOut
+534,hotfix-supplier-os-data-provider,81381555.8630137,ObjectSize,IntegrationOut
+535,rhea,181570895.72876713,ObjectSize,IntegrationOut
+536,supplier-os-data-provider,238734397.99178082,ObjectSize,IntegrationOut
+537,supplier-os-static-content,0.0,ObjectSize,IntegrationOut
+538,titan,344356234.9726027,ObjectSize,IntegrationOut
+539,titan-supplier-os-static-content,0.0,ObjectSize,IntegrationOut
+540,alpha,0.0,ObjectSize,Mobile Sync
+541,beta,0.0,ObjectSize,Mobile Sync
+542,hotfix,0.0,ObjectSize,Mobile Sync
+543,hotfix-supplier-os-data-provider,0.0,ObjectSize,Mobile Sync
+544,rhea,398136.7479452055,ObjectSize,Mobile Sync
+545,supplier-os-data-provider,0.0,ObjectSize,Mobile Sync
+546,supplier-os-static-content,0.0,ObjectSize,Mobile Sync
+547,titan,0.0,ObjectSize,Mobile Sync
+548,titan-supplier-os-static-content,0.0,ObjectSize,Mobile Sync
+549,alpha,139289362.23561645,ObjectSize,Monitoring
+550,beta,27382000.624657534,ObjectSize,Monitoring
+551,hotfix,92189350.69589041,ObjectSize,Monitoring
+552,hotfix-supplier-os-data-provider,5246763.2,ObjectSize,Monitoring
+553,rhea,80393145.94520548,ObjectSize,Monitoring
+554,supplier-os-data-provider,11515072789.882193,ObjectSize,Monitoring
+555,supplier-os-static-content,2694.26301369863,ObjectSize,Monitoring
+556,titan,146178782.13150686,ObjectSize,Monitoring
+557,titan-supplier-os-static-content,473.73424657534247,ObjectSize,Monitoring
+567,alpha,1544298.1616438357,ObjectSize,Queue Create
+568,beta,670899.202739726,ObjectSize,Queue Create
+569,hotfix,919978.5342465753,ObjectSize,Queue Create
+570,hotfix-supplier-os-data-provider,0.0,ObjectSize,Queue Create
+571,rhea,499720.2712328767,ObjectSize,Queue Create
+572,supplier-os-data-provider,863735.4821917808,ObjectSize,Queue Create
+573,supplier-os-static-content,0.0,ObjectSize,Queue Create
+574,titan,13638197.991780821,ObjectSize,Queue Create
+575,titan-supplier-os-static-content,0.0,ObjectSize,Queue Create
+576,alpha,618790.8767123288,ObjectSize,Queue Load
+577,beta,0.0,ObjectSize,Queue Load
+578,hotfix,0.0,ObjectSize,Queue Load
+579,hotfix-supplier-os-data-provider,0.0,ObjectSize,Queue Load
+580,rhea,0.0,ObjectSize,Queue Load
+581,supplier-os-data-provider,191946.28219178083,ObjectSize,Queue Load
+582,supplier-os-static-content,0.0,ObjectSize,Queue Load
+583,titan,5358.501369863014,ObjectSize,Queue Load
+584,titan-supplier-os-static-content,0.0,ObjectSize,Queue Load
+585,alpha,1.675474965766512e+17,ObjectSize,Script
+586,beta,1.202589615432488e+17,ObjectSize,Script
+587,hotfix,1.7696064707919242e+17,ObjectSize,Script
+588,hotfix-supplier-os-data-provider,7.97868880989837e+16,ObjectSize,Script
+589,rhea,1.4262821949933275e+17,ObjectSize,Script
+590,supplier-os-data-provider,1.611152515561197e+16,ObjectSize,Script
+591,supplier-os-static-content,5647.8027397260275,ObjectSize,Script
+592,titan,1.7068622018722394e+17,ObjectSize,Script
+593,titan-supplier-os-static-content,1864.7452054794521,ObjectSize,Script
+603,alpha,0.0,ObjectSize,Worker
+604,beta,0.0,ObjectSize,Worker
+605,hotfix,0.0,ObjectSize,Worker
+606,hotfix-supplier-os-data-provider,0.0,ObjectSize,Worker
+607,rhea,0.0,ObjectSize,Worker
+608,supplier-os-data-provider,0.0,ObjectSize,Worker
+609,supplier-os-static-content,0.0,ObjectSize,Worker
+610,titan,0.0,ObjectSize,Worker
+611,titan-supplier-os-static-content,0.0,ObjectSize,Worker

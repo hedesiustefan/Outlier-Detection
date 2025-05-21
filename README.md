@@ -39,6 +39,7 @@ Repository for exploring data and experimenting with models and approaches. Feel
   /data/prod_data_grouped_by_app/all_prod_apps_as_csv_files
   /data/prod_data_stats/all_prod_apps_as_csv_files
   ```
+- Note that you can remove the `/data/demo_customer_usage_data/` and the `/data/prod_customer_usage_data/` directories if you like as they are not needed anywhere in the project.
 
 ---
 

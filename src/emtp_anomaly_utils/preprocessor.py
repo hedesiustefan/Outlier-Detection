@@ -6,7 +6,6 @@ import traceback
 import re
 import json
 import sqlite3
-import hashlib
 from constants import METRICS_LIST, ACTIONS_LIST
 
 
@@ -401,21 +400,12 @@ def get_paths(env):
     return data_folder, db_path
 
 
-def hash_file(file_path):
-    """Hash the full contents of the CSV file for duplicate detection."""
-    with open(file_path, "rb") as f:
-        return hashlib.sha256(f.read()).hexdigest()
-
-
 def process_all_csvs(data_folder, db_path):
     conn = sqlite3.connect(db_path)
     cursor = conn.cursor()
     for filename in os.listdir(data_folder):
         if filename.endswith(".csv"):
             file_path = os.path.join(data_folder, filename)
-
-            # Hash the file to detect duplicates
-            file_hash = hash_file(file_path)
 
             # Check if a table already exists with the same name (without .csv extension)
             table_name = filename.replace(".csv", "")

@@ -2,80 +2,38 @@ import streamlit as st
 import sqlite3
 import pandas as pd
 import os
-from src.constants import ACTIONS_LIST, METRICS_LIST
-from src.outlier_detection_methods import (
+import sys
+
+sys.path.insert(
+    0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../../src"))
+)
+
+from emtp_anomaly_utils.constants import ACTIONS_LIST, METRICS_LIST
+from emtp_anomaly_utils.outlier_detection_methods import (
     detect_outliers_zscore,
     detect_outliers_iqr,
     detect_outliers_centroid_distance,
     detect_outliers_isolation_forest,
     detect_outliers_svm,
-    detect_outliers_intersection
+    detect_outliers_intersection,  # Added intersection import
 )
-from src.ssh_utils import fetch_remote_db
 
 st.set_page_config(page_title="🔎 Outlier Detection")
 st.title("🔎 Outlier Detection")
-
-# Set project root and local DB paths
-PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LOCAL_PROD_DB = os.path.join(PROJECT_ROOT, os.getenv("LOCAL_PROD_DB", "db/prod.db"))
-LOCAL_DEMO_DB = os.path.join(PROJECT_ROOT, os.getenv("LOCAL_DEMO_DB", "db/demo.db"))
-REMOTE_PROD_DB = os.getenv("REMOTE_PROD_DB")
-REMOTE_DEMO_DB = os.getenv("REMOTE_DEMO_DB")
-SSH_HOST = os.getenv("SSH_HOST")
-SSH_USER = os.getenv("SSH_USER")
-SSH_PASSWORD = os.getenv("SSH_PASSWORD")
-
-# Remove the re-fetch button logic from this page
 
 # ------------------ SIDEBAR FILTERS ------------------
 st.sidebar.header("Data Filters")
 
 # Select data type
-data_type = st.sidebar.selectbox("💾 Select Data Type", ["prod", "demo"], index=0)
-st.session_state.data_type = data_type
-if data_type == "prod":
-    if not os.path.exists(LOCAL_PROD_DB):
-        status = st.empty()
-
-        def status_callback(msg):
-            status.info(msg)
-
-        try:
-            fetch_remote_db(
-                REMOTE_PROD_DB,
-                LOCAL_PROD_DB,
-                SSH_HOST,
-                SSH_USER,
-                ssh_password=SSH_PASSWORD,
-                status_callback=status_callback,
-            )
-            status.success(f"Downloaded {LOCAL_PROD_DB}")
-        except Exception as e:
-            status.error(f"Download failed: {e}")
-    DB_PATH = LOCAL_PROD_DB
-    data_dir = "prod_data_stats"
+st.session_state.data_type = st.sidebar.selectbox(
+    "💾 Select Data Type", ["prod", "demo"], index=0
+)
+if st.session_state.data_type == "prod":
+    DB_PATH = "db/prod_data.db"
+    data_dir = "data/prod_data_stats"
 else:
-    if not os.path.exists(LOCAL_DEMO_DB):
-        status = st.empty()
-
-        def status_callback(msg):
-            status.info(msg)
-
-        try:
-            fetch_remote_db(
-                REMOTE_DEMO_DB,
-                LOCAL_DEMO_DB,
-                SSH_HOST,
-                SSH_USER,
-                ssh_password=SSH_PASSWORD,
-                status_callback=status_callback,
-            )
-            status.success(f"Downloaded {LOCAL_DEMO_DB}")
-        except Exception as e:
-            status.error(f"Download failed: {e}")
-    DB_PATH = LOCAL_DEMO_DB
-    data_dir = "demo_data_stats"
+    DB_PATH = "db/demo_data.db"
+    data_dir = "data/demo_data_stats"
 
 
 @st.cache_data
@@ -188,7 +146,7 @@ if selected_method == "Z-Score":
         min_value=0.0,
         value=3.0,
         step=0.5,
-        help="Higher values result in fewer outliers being detected, as only more extreme deviations are flagged."
+        help="Higher values result in fewer outliers being detected, as only more extreme deviations are flagged.",
     )
     hyperparameters["threshold"] = threshold
 
@@ -198,7 +156,7 @@ elif selected_method == "IQR":
         min_value=0.0,
         value=3.0,
         step=0.5,
-        help="A higher multiplier increases the IQR range, reducing the number of outliers detected."
+        help="A higher multiplier increases the IQR range, reducing the number of outliers detected.",
     )
     hyperparameters["multiplier"] = multiplier
 
@@ -209,7 +167,7 @@ elif selected_method == "Centroid Distance":
             min_value=1.0,
             value=3.0,
             step=1.0,
-            help="More clusters allow finer separation of groups, which can reduce false positives but may overfit."
+            help="More clusters allow finer separation of groups, which can reduce false positives but may overfit.",
         )
     )
     hyperparameters["n_clusters"] = n_clusters
@@ -220,7 +178,7 @@ elif selected_method == "Isolation Forest":
         min_value=0.0,
         value=0.1,
         step=0.01,
-        help="Higher values classify more data points as outliers. Represents the expected proportion of anomalies."
+        help="Higher values classify more data points as outliers. Represents the expected proportion of anomalies.",
     )
     hyperparameters["contamination"] = contamination
 
@@ -230,13 +188,13 @@ elif selected_method == "SVM":
         min_value=0.0,
         value=0.5,
         step=0.01,
-        help="Controls the trade-off between false positives and missed outliers. Higher values detect more outliers."
+        help="Controls the trade-off between false positives and missed outliers. Higher values detect more outliers.",
     )
     kernel = st.sidebar.selectbox(
         "Kernel",
         ["linear", "poly", "rbf", "sigmoid"],
         index=2,
-        help="Defines the shape of the decision boundary. 'rbf' is effective for non-linear patterns in the data."
+        help="Defines the shape of the decision boundary. 'rbf' is effective for non-linear patterns in the data.",
     )
     hyperparameters["nu"] = nu
     hyperparameters["kernel"] = kernel
@@ -247,45 +205,55 @@ elif selected_method == "Intersection":
         "Select Methods for Intersection",
         list(OUTLIER_DETECTION_METHODS.keys()),
         default=["Z-Score", "IQR"],
-        help="Select multiple methods to find common outliers."
+        help="Select multiple methods to find common outliers.",
     )
     hyperparameters["selected_methods"] = selected_methods
-    
+
     # Collect hyperparameters for each selected method
     method_params = {}
     for method in selected_methods:
         if method == "Z-Score":
-            method_params[method] = {"threshold": st.sidebar.number_input(
-                f"Threshold (z-score) for {method}",
-                min_value=0.0,
-                value=3.0,
-                step=0.5,
-                help="Higher values result in fewer outliers being detected."
-            )}
+            method_params[method] = {
+                "threshold": st.sidebar.number_input(
+                    f"Threshold (z-score) for {method}",
+                    min_value=0.0,
+                    value=3.0,
+                    step=0.5,
+                    help="Higher values result in fewer outliers being detected.",
+                )
+            }
         elif method == "IQR":
-            method_params[method] = {"multiplier": st.sidebar.number_input(
-                f"Multiplier (IQR) for {method}",
-                min_value=0.0,
-                value=3.0,
-                step=0.5,
-                help="A higher multiplier increases the IQR range."
-            )}
+            method_params[method] = {
+                "multiplier": st.sidebar.number_input(
+                    f"Multiplier (IQR) for {method}",
+                    min_value=0.0,
+                    value=3.0,
+                    step=0.5,
+                    help="A higher multiplier increases the IQR range.",
+                )
+            }
         elif method == "Centroid Distance":
-            method_params[method] = {"n_clusters": int(st.sidebar.number_input(
-                f"N_Clusters for {method}",
-                min_value=1.0,
-                value=3.0,
-                step=1.0,
-                help="More clusters allow finer separation of groups."
-            ))}
+            method_params[method] = {
+                "n_clusters": int(
+                    st.sidebar.number_input(
+                        f"N_Clusters for {method}",
+                        min_value=1.0,
+                        value=3.0,
+                        step=1.0,
+                        help="More clusters allow finer separation of groups.",
+                    )
+                )
+            }
         elif method == "Isolation Forest":
-            method_params[method] = {"contamination": st.sidebar.number_input(
-                f"Contamination for {method}",
-                min_value=0.0,
-                value=0.1,
-                step=0.01,
-                help="Higher values classify more data points as outliers."
-            )}
+            method_params[method] = {
+                "contamination": st.sidebar.number_input(
+                    f"Contamination for {method}",
+                    min_value=0.0,
+                    value=0.1,
+                    step=0.01,
+                    help="Higher values classify more data points as outliers.",
+                )
+            }
         elif method == "SVM":
             method_params[method] = {
                 "nu": st.sidebar.number_input(
@@ -293,14 +261,14 @@ elif selected_method == "Intersection":
                     min_value=0.0,
                     value=0.5,
                     step=0.01,
-                    help="Controls the trade-off between false positives and missed outliers."
+                    help="Controls the trade-off between false positives and missed outliers.",
                 ),
                 "kernel": st.sidebar.selectbox(
                     f"Kernel for {method}",
                     ["linear", "poly", "rbf", "sigmoid"],
                     index=2,
-                    help="Defines the shape of the decision boundary."
-                )
+                    help="Defines the shape of the decision boundary.",
+                ),
             }
     hyperparameters["method_params"] = method_params
 # ------------------ OUTLIER DETECTION ------------------
@@ -331,7 +299,7 @@ def detect_outliers(params):
                 detected_outliers = detection_function(
                     customer_mean_dict,
                     methods_to_use=hyperparameters["selected_methods"],
-                    params=hyperparameters["method_params"]
+                    params=hyperparameters["method_params"],
                 )
             else:
                 detected_outliers = detection_function(

@@ -223,6 +223,82 @@ def detect_outliers_svm(data, nu=0.1, kernel="rbf", gamma="scale"):
     return outliers
 
 
+def detect_outliers_intersection(data, methods_to_use, params):
+    """
+    Runs multiple outlier detection methods and returns only the intersecting outliers.
+
+    Args:
+        data (dict): Dictionary of key-value pairs to analyze.
+        methods_to_use (list): List of method names to use. Options: "z-score", "iqr", "centroid", "isolation_forest", "svm".
+        params (dict): Dictionary of hyperparameters for each method. Keys: method names.
+
+    Returns:
+        dict: Dictionary of customers flagged as outliers by all selected methods, with combined explanations.
+    """
+    outlier_keys = []
+    all_outliers = {}
+
+    if "z-score" in methods_to_use:
+        z_outliers = detect_outliers_zscore(
+            data, params.get("z-score", {}).get("threshold", 3.0)
+        )
+        outlier_keys.append(set(z_outliers.keys()))
+        all_outliers["z-score"] = z_outliers
+
+    if "iqr" in methods_to_use:
+        iqr_outliers = detect_outliers_iqr(
+            data, params.get("iqr", {}).get("multiplier", 1.5)
+        )
+        outlier_keys.append(set(iqr_outliers.keys()))
+        all_outliers["iqr"] = iqr_outliers
+
+    if "centroid" in methods_to_use:
+        centroid_outliers = detect_outliers_centroid_distance(
+            data, params.get("centroid", {}).get("n_clusters", 3)
+        )
+        outlier_keys.append(set(centroid_outliers.keys()))
+        all_outliers["centroid"] = centroid_outliers
+
+    if "isolation_forest" in methods_to_use:
+        iso_outliers = detect_outliers_isolation_forest(
+            data, params.get("isolation_forest", {}).get("contamination", 0.1)
+        )
+        outlier_keys.append(set(iso_outliers.keys()))
+        all_outliers["isolation_forest"] = iso_outliers
+
+    if "svm" in methods_to_use:
+        svm_params = params.get("svm", {})
+        svm_outliers = detect_outliers_svm(
+            data,
+            nu=svm_params.get("nu", 0.1),
+            kernel=svm_params.get("kernel", "rbf"),
+            gamma=svm_params.get("gamma", "scale"),
+        )
+        outlier_keys.append(set(svm_outliers.keys()))
+        all_outliers["svm"] = svm_outliers
+
+    if not outlier_keys:
+        return {}
+
+    # Find intersection of all selected methods' outlier sets
+    common_outliers = set.intersection(*outlier_keys)
+
+    # Build combined output with aggregated explanations
+    combined_outliers = {}
+    for customer in common_outliers:
+        value = data[customer]
+        explanations = []
+
+        for method_name in methods_to_use:
+            method_outliers = all_outliers.get(method_name, {})
+            if customer in method_outliers:
+                explanations.append(method_outliers[customer][1])
+
+        combined_outliers[customer] = (value, "\n".join(explanations))
+
+    return combined_outliers
+
+
 # Dictionary mapping method names to their required hyperparameters and descriptions
 OUTLIER_METHOD_HYPERPARAMETERS = {
     "z-score": {
@@ -273,6 +349,18 @@ OUTLIER_METHOD_HYPERPARAMETERS = {
             "type": "str or float",
             "default": "scale",
             "description": "Kernel coefficient.",
+        },
+    },
+    "intersection": {
+        "methods_to_use": {
+            "type": "list",
+            "default": ["z-score", "iqr"],
+            "description": "List of outlier detection methods to use for intersection.",
+        },
+        "params": {
+            "type": "dict",
+            "default": {},
+            "description": "Dictionary of hyperparameters for each method.",
         },
     },
 }

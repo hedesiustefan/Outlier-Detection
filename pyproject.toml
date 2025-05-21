@@ -18,6 +18,8 @@ dependencies = [
     "jinja2 (>=3.1.6,<4.0.0)",
     "emtp-anomaly-utils @ ./src",
     "setuptools (>=80.3.0,<81.0.0)",
+    "streamlit (>=1.45.1,<2.0.0)",
+    "altair (>=5.5.0,<6.0.0)",
 ]
 
 

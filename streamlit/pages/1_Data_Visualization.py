@@ -10,10 +10,24 @@ st.title("📊 Data Visualization")
 
 with st.sidebar:
     st.sidebar.header("Data Filters")
-    data_type = st.selectbox("💾 Select Data Type", ["prod", "demo"], index=0)
-    st.session_state.data_type = data_type
+    data_type_options = ["prod", "demo"]
+    # Use session_state.data_type if present, else default to 0
+    default_data_type = (
+        data_type_options.index(st.session_state.data_type)
+        if "data_type" in st.session_state
+        and st.session_state.data_type in data_type_options
+        else 0
+    )
+    st.session_state.data_type = st.selectbox(
+        "💾 Select Data Type", data_type_options, index=default_data_type
+    )
 
 # ------------------ CACHED HELPERS ------------------
+
+if st.session_state.data_type == "prod":
+    DB_PATH = "db/prod_data.db"
+else:
+    DB_PATH = "db/demo_data.db"
 
 
 @st.cache_data

@@ -7,7 +7,6 @@ import seaborn as sns
 from scipy.stats import norm, poisson, lognorm, binom
 import plotly.express as px
 import os
-from src.ssh_utils import fetch_remote_db
 
 st.set_page_config(page_title="🔬 Deep Analysis", layout="wide")
 st.write(
@@ -16,62 +15,20 @@ st.write(
 """
 )
 
-# Set project root and local DB paths
+# Set local DB paths (created by preprocessor)
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LOCAL_PROD_DB = os.path.join(PROJECT_ROOT, os.getenv("LOCAL_PROD_DB", "db/prod.db"))
-LOCAL_DEMO_DB = os.path.join(PROJECT_ROOT, os.getenv("LOCAL_DEMO_DB", "db/demo.db"))
-REMOTE_PROD_DB = os.getenv("REMOTE_PROD_DB")
-REMOTE_DEMO_DB = os.getenv("REMOTE_DEMO_DB")
-SSH_HOST = os.getenv("SSH_HOST")
-SSH_USER = os.getenv("SSH_USER")
-SSH_PASSWORD = os.getenv("SSH_PASSWORD")
+LOCAL_PROD_DB = os.path.join(PROJECT_ROOT, "db/prod_data.db")
+LOCAL_DEMO_DB = os.path.join(PROJECT_ROOT, "db/demo_data.db")
 
 # ------------------ SIDEBAR FILTERS ------------------
 st.sidebar.header("Data Filters")
 
-# Select data type
 data_type = st.sidebar.selectbox("💾 Select Data Type", ["prod", "demo"], index=0)
 st.session_state.data_type = data_type
 if data_type == "prod":
-    if not os.path.exists(LOCAL_PROD_DB):
-        status = st.empty()
-
-        def status_callback(msg):
-            status.info(msg)
-
-        try:
-            fetch_remote_db(
-                REMOTE_PROD_DB,
-                LOCAL_PROD_DB,
-                SSH_HOST,
-                SSH_USER,
-                ssh_password=SSH_PASSWORD,
-                status_callback=status_callback,
-            )
-            status.success(f"Downloaded {LOCAL_PROD_DB}")
-        except Exception as e:
-            status.error(f"Download failed: {e}")
     db_path = LOCAL_PROD_DB
     data_dir = "prod_data_stats"
 else:
-    if not os.path.exists(LOCAL_DEMO_DB):
-        status = st.empty()
-
-        def status_callback(msg):
-            status.info(msg)
-
-        try:
-            fetch_remote_db(
-                REMOTE_DEMO_DB,
-                LOCAL_DEMO_DB,
-                SSH_HOST,
-                SSH_USER,
-                ssh_password=SSH_PASSWORD,
-                status_callback=status_callback,
-            )
-            status.success(f"Downloaded {LOCAL_DEMO_DB}")
-        except Exception as e:
-            status.error(f"Download failed: {e}")
     db_path = LOCAL_DEMO_DB
     data_dir = "demo_data_stats"
 

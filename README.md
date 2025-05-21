@@ -1,6 +1,6 @@
-# EMTP Data Science Experiments
+🕵🍃 EMTP Osapiens Outlier Detection 🇷🇴🇩🇪
 
-Repository for exploring data and experimenting with models and approaches. Feel free to commit any experiments you do as long as they do not interfere with others.
+This is the EMTP Streamlit App to visualize the outlier detection.
 
 ## Setup
 

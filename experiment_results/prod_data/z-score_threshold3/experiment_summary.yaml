@@ -1,0 +1,34 @@
+experiment_params:
+  data: prod
+  hyperparameters:
+    threshold: 3
+  method: z-score
+summary:
+- Application: corporate-carbon-footprint
+  TotalOutliers: 19
+- Application: tpd
+  TotalOutliers: 37
+- Application: eu-deforestation-regulation
+  TotalOutliers: 8
+- Application: field-service-os
+  TotalOutliers: 5
+- Application: product-compliance-browser
+  TotalOutliers: 1
+- Application: landing-page
+  TotalOutliers: 15
+- Application: carbon-border-adjustment-mechanism
+  TotalOutliers: 3
+- Application: cmms
+  TotalOutliers: 14
+- Application: corporate-sustainability-reporting-directive
+  TotalOutliers: 21
+- Application: eu-taxonomy
+  TotalOutliers: 1
+- Application: BrandOS
+  TotalOutliers: 8
+- Application: cross-application
+  TotalOutliers: 36
+- Application: double-materiality-assessment
+  TotalOutliers: 40
+- Application: supplier-os-client
+  TotalOutliers: 53

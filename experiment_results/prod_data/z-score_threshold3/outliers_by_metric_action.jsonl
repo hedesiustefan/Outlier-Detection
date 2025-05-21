@@ -1,0 +1,385 @@
+{"Application":"corporate-carbon-footprint","Metric":"CallCount","Action":"Application Edit","Customers":["internaltesting","peek-und-cloppenburg","sitex"]}
+{"Application":"corporate-carbon-footprint","Metric":"CallCount","Action":"BO Create","Customers":["bzn-online","dbk-group","einhell","internaltesting","josefs-gesellschaft","papierfabrik-adolf-jass","peek-und-cloppenburg","schunk-group","sitex","wkk-hei"]}
+{"Application":"corporate-carbon-footprint","Metric":"CallCount","Action":"BO Delete","Customers":["caritasverband-fdd-speyer","dbk-group","sitex"]}
+{"Application":"corporate-carbon-footprint","Metric":"CallCount","Action":"IntegrationIn","Customers":["internaltesting"]}
+{"Application":"corporate-carbon-footprint","Metric":"CallCount","Action":"Queue Create","Customers":["einhell","engelmann-sensor","johanniter","schunk-group"]}
+{"Application":"corporate-carbon-footprint","Metric":"CallCount","Action":"Queue Load","Customers":["diakovere","einhell","schunk-group"]}
+{"Application":"corporate-carbon-footprint","Metric":"CallCount","Action":"Script","Customers":["einhell","internaltesting"]}
+{"Application":"corporate-carbon-footprint","Metric":"CallCount","Action":"User session","Customers":["sitex"]}
+{"Application":"corporate-carbon-footprint","Metric":"CallCount","Action":"Worker","Customers":["internaltesting","peek-und-cloppenburg","wasgau"]}
+{"Application":"corporate-carbon-footprint","Metric":"ExecutionTime","Action":"BO Create","Customers":["einhell","peek-und-cloppenburg","schunk-group"]}
+{"Application":"corporate-carbon-footprint","Metric":"ExecutionTime","Action":"BO Delete","Customers":["einhell","peek-und-cloppenburg","schunk-group"]}
+{"Application":"corporate-carbon-footprint","Metric":"ExecutionTime","Action":"IntegrationIn","Customers":["einhell","schunk-group"]}
+{"Application":"corporate-carbon-footprint","Metric":"ExecutionTime","Action":"Monitoring","Customers":["einhell","johanniter","josefs-gesellschaft","peek-und-cloppenburg","schunk-group","sitex"]}
+{"Application":"corporate-carbon-footprint","Metric":"ExecutionTime","Action":"Queue Load","Customers":["einhell"]}
+{"Application":"corporate-carbon-footprint","Metric":"ExecutionTime","Action":"Script","Customers":["einhell","peek-und-cloppenburg","schunk-group"]}
+{"Application":"corporate-carbon-footprint","Metric":"ExecutionTime","Action":"Worker","Customers":["einhell","peek-und-cloppenburg","schunk-group"]}
+{"Application":"corporate-carbon-footprint","Metric":"ObjectCount","Action":"BO Create","Customers":["peek-und-cloppenburg"]}
+{"Application":"corporate-carbon-footprint","Metric":"ObjectCount","Action":"BO Delete","Customers":["peek-und-cloppenburg"]}
+{"Application":"corporate-carbon-footprint","Metric":"ObjectCount","Action":"Monitoring","Customers":["einhell","internaltesting","peek-und-cloppenburg","schunk-group"]}
+{"Application":"corporate-carbon-footprint","Metric":"ObjectCount","Action":"Queue Create","Customers":["einhell","schunk-group"]}
+{"Application":"corporate-carbon-footprint","Metric":"ObjectCount","Action":"Queue Load","Customers":["einhell"]}
+{"Application":"corporate-carbon-footprint","Metric":"ObjectCount","Action":"Script","Customers":["hospitalverbund-hellweg","internaltesting","kath-kliniken-mk","peek-und-cloppenburg","rottal-inn-kliniken","schunk-group","sitex","toennies"]}
+{"Application":"corporate-carbon-footprint","Metric":"ObjectCount","Action":"Worker","Customers":["peek-und-cloppenburg","schunk-group"]}
+{"Application":"corporate-carbon-footprint","Metric":"ObjectSize","Action":"BO Create","Customers":["einhell","peek-und-cloppenburg","schunk-group"]}
+{"Application":"corporate-carbon-footprint","Metric":"ObjectSize","Action":"IntegrationIn","Customers":["einhell","schunk-group"]}
+{"Application":"corporate-carbon-footprint","Metric":"ObjectSize","Action":"Monitoring","Customers":["einhell","johanniter","josefs-gesellschaft","peek-und-cloppenburg","schunk-group"]}
+{"Application":"corporate-carbon-footprint","Metric":"ObjectSize","Action":"Queue Create","Customers":["einhell","schunk-group"]}
+{"Application":"corporate-carbon-footprint","Metric":"ObjectSize","Action":"Queue Load","Customers":["einhell"]}
+{"Application":"corporate-carbon-footprint","Metric":"ObjectSize","Action":"Script","Customers":["schunk-group"]}
+{"Application":"tpd","Metric":"CallCount","Action":"Application Edit","Customers":["osapiens"]}
+{"Application":"tpd","Metric":"CallCount","Action":"BO Create","Customers":["jcortes","stg","swedishmatch"]}
+{"Application":"tpd","Metric":"CallCount","Action":"BO Delete","Customers":["comet","delfood","hg68","jcortes","musgrave","parfetts","realtobacco","stg"]}
+{"Application":"tpd","Metric":"CallCount","Action":"Blob Create","Customers":["mst_prod","swedishmatch","twisttobacco"]}
+{"Application":"tpd","Metric":"CallCount","Action":"Blob Delete","Customers":["swedishmatch"]}
+{"Application":"tpd","Metric":"CallCount","Action":"Email Create","Customers":["davidoff","jcortes","musgrave","osapiens","van-dalen","wasgau"]}
+{"Application":"tpd","Metric":"CallCount","Action":"IntegrationIn","Customers":["jcortes","stg","swedishmatch"]}
+{"Application":"tpd","Metric":"CallCount","Action":"IntegrationOut","Customers":["adalya","davidoff","dios-tobacco","ha-sewing","jcortes","kopp-tobaccos","meerapfel","mst_prod","my-and-mi","stg","swedishmatch"]}
+{"Application":"tpd","Metric":"CallCount","Action":"Mobile Sync","Customers":["comet","jcortes","kleinlagel","kopp-tobaccos","realtobacco","stg"]}
+{"Application":"tpd","Metric":"CallCount","Action":"Portal Execution","Customers":["stubbe-tobacco","tugra-tobacco-gmbh"]}
+{"Application":"tpd","Metric":"CallCount","Action":"Queue Create","Customers":["realtobacco","swedishmatch"]}
+{"Application":"tpd","Metric":"CallCount","Action":"Queue Load","Customers":["davidoff","donstefano","jcortes","kopp-tobaccos","premium-cigars"]}
+{"Application":"tpd","Metric":"CallCount","Action":"Script","Customers":["stg","swedishmatch"]}
+{"Application":"tpd","Metric":"CallCount","Action":"User session","Customers":["kopp-tobaccos","stg","swedishmatch","villiger-soehne-gmbh"]}
+{"Application":"tpd","Metric":"ExecutionTime","Action":"BO Create","Customers":["davidoff","jcortes","kopp-tobaccos","stg","swedishmatch"]}
+{"Application":"tpd","Metric":"ExecutionTime","Action":"BO Delete","Customers":["comet","hg68","jcortes"]}
+{"Application":"tpd","Metric":"ExecutionTime","Action":"Blob Create","Customers":["mst_prod","swedishmatch","twisttobacco"]}
+{"Application":"tpd","Metric":"ExecutionTime","Action":"Blob Delete","Customers":["swedishmatch"]}
+{"Application":"tpd","Metric":"ExecutionTime","Action":"Email Create","Customers":["davidoff","jcortes","luening","musgrave","van-dalen"]}
+{"Application":"tpd","Metric":"ExecutionTime","Action":"IntegrationIn","Customers":["realtobacco","stg","swedishmatch"]}
+{"Application":"tpd","Metric":"ExecutionTime","Action":"IntegrationOut","Customers":["2mm","villiger-soehne-gmbh"]}
+{"Application":"tpd","Metric":"ExecutionTime","Action":"Mobile Sync","Customers":["jcortes","kleinlagel","kopp-tobaccos","realtobacco"]}
+{"Application":"tpd","Metric":"ExecutionTime","Action":"Monitoring","Customers":["ctiec","davidoff","realtobacco","stg","swedishmatch","villiger-soehne-gmbh"]}
+{"Application":"tpd","Metric":"ExecutionTime","Action":"Portal Execution","Customers":["tugra-tobacco-gmbh"]}
+{"Application":"tpd","Metric":"ExecutionTime","Action":"Queue Create","Customers":["comet"]}
+{"Application":"tpd","Metric":"ExecutionTime","Action":"Queue Load","Customers":["swedishmatch"]}
+{"Application":"tpd","Metric":"ExecutionTime","Action":"Script","Customers":["lkbitronic","realtobacco","stg","swedishmatch"]}
+{"Application":"tpd","Metric":"ExecutionTime","Action":"Worker","Customers":["comet","kopp-tobaccos","mst_prod","realtobacco","stg"]}
+{"Application":"tpd","Metric":"ObjectCount","Action":"BO Create","Customers":["comet","hg68"]}
+{"Application":"tpd","Metric":"ObjectCount","Action":"BO Delete","Customers":["comet","hg68"]}
+{"Application":"tpd","Metric":"ObjectCount","Action":"Blob Create","Customers":["mst_prod","swedishmatch"]}
+{"Application":"tpd","Metric":"ObjectCount","Action":"Blob Delete","Customers":["swedishmatch"]}
+{"Application":"tpd","Metric":"ObjectCount","Action":"Email Create","Customers":["davidoff","jcortes","musgrave","osapiens","van-dalen","wasgau"]}
+{"Application":"tpd","Metric":"ObjectCount","Action":"IntegrationIn","Customers":["bat","lkbitronic","orbico","trendy-foods"]}
+{"Application":"tpd","Metric":"ObjectCount","Action":"IntegrationOut","Customers":["davidoff","jcortes","realtobacco","swedishmatch"]}
+{"Application":"tpd","Metric":"ObjectCount","Action":"Mobile Sync","Customers":["comet","jcortes","stg","villiger-soehne-gmbh"]}
+{"Application":"tpd","Metric":"ObjectCount","Action":"Monitoring","Customers":["davidoff","jcortes","stg","swedishmatch"]}
+{"Application":"tpd","Metric":"ObjectCount","Action":"Queue Create","Customers":["kopp-tobaccos","villiger-soehne-gmbh"]}
+{"Application":"tpd","Metric":"ObjectCount","Action":"Queue Load","Customers":["davidoff","donstefano","jcortes","kopp-tobaccos","premium-cigars","stg"]}
+{"Application":"tpd","Metric":"ObjectCount","Action":"Script","Customers":["stg","swedishmatch"]}
+{"Application":"tpd","Metric":"ObjectCount","Action":"Worker","Customers":["kopp-tobaccos","villiger-soehne-gmbh"]}
+{"Application":"tpd","Metric":"ObjectSize","Action":"BO Create","Customers":["davidoff","jcortes","kopp-tobaccos","stg","swedishmatch"]}
+{"Application":"tpd","Metric":"ObjectSize","Action":"Blob Create","Customers":["mst_prod","swedishmatch"]}
+{"Application":"tpd","Metric":"ObjectSize","Action":"IntegrationIn","Customers":["ftm","jcortes"]}
+{"Application":"tpd","Metric":"ObjectSize","Action":"IntegrationOut","Customers":["davidoff","jcortes","realtobacco","stg","swedishmatch"]}
+{"Application":"tpd","Metric":"ObjectSize","Action":"Mobile Sync","Customers":["jcortes","mst_prod","realtobacco","stg"]}
+{"Application":"tpd","Metric":"ObjectSize","Action":"Monitoring","Customers":["ftm","jcortes","stg"]}
+{"Application":"tpd","Metric":"ObjectSize","Action":"Queue Create","Customers":["davidoff","jcortes","kopp-tobaccos","villiger-soehne-gmbh"]}
+{"Application":"tpd","Metric":"ObjectSize","Action":"Queue Load","Customers":["davidoff","jti-cipro","mst_prod","stg"]}
+{"Application":"tpd","Metric":"ObjectSize","Action":"Script","Customers":["davidoff","gn-tobacco","jcortes","kopp-tobaccos","mst_prod","realtobacco","stg","villiger-soehne-gmbh"]}
+{"Application":"eu-deforestation-regulation","Metric":"CallCount","Action":"Application Edit","Customers":["komatsu"]}
+{"Application":"eu-deforestation-regulation","Metric":"CallCount","Action":"Email Create","Customers":["bela"]}
+{"Application":"eu-deforestation-regulation","Metric":"CallCount","Action":"IntegrationIn","Customers":["coffeeteam","internaltesting"]}
+{"Application":"eu-deforestation-regulation","Metric":"CallCount","Action":"Script","Customers":["coffeeteam","internaltesting"]}
+{"Application":"eu-deforestation-regulation","Metric":"CallCount","Action":"User session","Customers":["coffeeteam"]}
+{"Application":"eu-deforestation-regulation","Metric":"ExecutionTime","Action":"Email Create","Customers":["bela"]}
+{"Application":"eu-deforestation-regulation","Metric":"ExecutionTime","Action":"IntegrationIn","Customers":["coffeeteam","neumann-kaffee","yokohama-tws"]}
+{"Application":"eu-deforestation-regulation","Metric":"ExecutionTime","Action":"Monitoring","Customers":["internaltesting"]}
+{"Application":"eu-deforestation-regulation","Metric":"ExecutionTime","Action":"Script","Customers":["coffeeteam","neumann-kaffee","yokohama-tws"]}
+{"Application":"eu-deforestation-regulation","Metric":"ObjectCount","Action":"Email Create","Customers":["bela"]}
+{"Application":"eu-deforestation-regulation","Metric":"ObjectCount","Action":"Monitoring","Customers":["coffeeteam","internaltesting"]}
+{"Application":"eu-deforestation-regulation","Metric":"ObjectCount","Action":"Script","Customers":["internaltesting"]}
+{"Application":"eu-deforestation-regulation","Metric":"ObjectSize","Action":"IntegrationIn","Customers":["coffeeteam","yokohama-tws"]}
+{"Application":"eu-deforestation-regulation","Metric":"ObjectSize","Action":"Monitoring","Customers":["coffeeteam","erwin-hymer-group","hela-tische-moebel-vertriebs","internaltesting","neumann-kaffee","yokohama-tws"]}
+{"Application":"eu-deforestation-regulation","Metric":"ObjectSize","Action":"Script","Customers":["internaltesting"]}
+{"Application":"field-service-os","Metric":"CallCount","Action":"BO Create","Customers":["efaflex"]}
+{"Application":"field-service-os","Metric":"CallCount","Action":"Blob Create","Customers":["bkw-pm"]}
+{"Application":"field-service-os","Metric":"CallCount","Action":"Blob Delete","Customers":["swo-pm"]}
+{"Application":"field-service-os","Metric":"CallCount","Action":"IntegrationIn","Customers":["nordex-pmcs"]}
+{"Application":"field-service-os","Metric":"CallCount","Action":"IntegrationOut","Customers":["efaflex"]}
+{"Application":"field-service-os","Metric":"CallCount","Action":"Portal Execution","Customers":["nordex-pmcs"]}
+{"Application":"field-service-os","Metric":"CallCount","Action":"Queue Load","Customers":["efaflex"]}
+{"Application":"field-service-os","Metric":"CallCount","Action":"User session","Customers":["nordex-pmcs"]}
+{"Application":"field-service-os","Metric":"ExecutionTime","Action":"Blob Create","Customers":["bkw-pm"]}
+{"Application":"field-service-os","Metric":"ExecutionTime","Action":"Email Create","Customers":["nordex-pmcs"]}
+{"Application":"field-service-os","Metric":"ExecutionTime","Action":"IntegrationOut","Customers":["efaflex"]}
+{"Application":"field-service-os","Metric":"ExecutionTime","Action":"Mobile Sync","Customers":["efaflex"]}
+{"Application":"field-service-os","Metric":"ExecutionTime","Action":"Portal Execution","Customers":["nordex-pmcs"]}
+{"Application":"field-service-os","Metric":"ObjectCount","Action":"Blob Create","Customers":["bkw-pm"]}
+{"Application":"field-service-os","Metric":"ObjectCount","Action":"Blob Delete","Customers":["swo-pm"]}
+{"Application":"field-service-os","Metric":"ObjectCount","Action":"IntegrationOut","Customers":["schaeffler-pm"]}
+{"Application":"field-service-os","Metric":"ObjectCount","Action":"Queue Create","Customers":["efaflex"]}
+{"Application":"field-service-os","Metric":"ObjectCount","Action":"Queue Load","Customers":["efaflex"]}
+{"Application":"field-service-os","Metric":"ObjectCount","Action":"Worker","Customers":["nordex-pmcs"]}
+{"Application":"field-service-os","Metric":"ObjectSize","Action":"BO Create","Customers":["efaflex"]}
+{"Application":"field-service-os","Metric":"ObjectSize","Action":"Blob Create","Customers":["bkw-pm"]}
+{"Application":"field-service-os","Metric":"ObjectSize","Action":"IntegrationIn","Customers":["efaflex"]}
+{"Application":"field-service-os","Metric":"ObjectSize","Action":"IntegrationOut","Customers":["schaeffler-pm"]}
+{"Application":"field-service-os","Metric":"ObjectSize","Action":"Mobile Sync","Customers":["efaflex"]}
+{"Application":"field-service-os","Metric":"ObjectSize","Action":"Monitoring","Customers":["efaflex"]}
+{"Application":"field-service-os","Metric":"ObjectSize","Action":"Queue Create","Customers":["efaflex"]}
+{"Application":"field-service-os","Metric":"ObjectSize","Action":"Queue Load","Customers":["efaflex"]}
+{"Application":"product-compliance-browser","Metric":"CallCount","Action":"IntegrationIn","Customers":["internaltesting"]}
+{"Application":"product-compliance-browser","Metric":"CallCount","Action":"Script","Customers":["internaltesting"]}
+{"Application":"product-compliance-browser","Metric":"ExecutionTime","Action":"IntegrationIn","Customers":["internaltesting"]}
+{"Application":"product-compliance-browser","Metric":"ExecutionTime","Action":"Monitoring","Customers":["internaltesting"]}
+{"Application":"product-compliance-browser","Metric":"ObjectCount","Action":"Monitoring","Customers":["internaltesting"]}
+{"Application":"product-compliance-browser","Metric":"ObjectCount","Action":"Script","Customers":["internaltesting"]}
+{"Application":"product-compliance-browser","Metric":"ObjectSize","Action":"IntegrationIn","Customers":["internaltesting"]}
+{"Application":"product-compliance-browser","Metric":"ObjectSize","Action":"Monitoring","Customers":["internaltesting"]}
+{"Application":"product-compliance-browser","Metric":"ObjectSize","Action":"Script","Customers":["internaltesting"]}
+{"Application":"landing-page","Metric":"CallCount","Action":"Application Edit","Customers":["asb-hessen","elisabeth-vinzenz-verbund","heimbach","internaltesting","mueller","peek-und-cloppenburg","segmueller"]}
+{"Application":"landing-page","Metric":"CallCount","Action":"Email Create","Customers":["bela"]}
+{"Application":"landing-page","Metric":"CallCount","Action":"IntegrationIn","Customers":["internaltesting"]}
+{"Application":"landing-page","Metric":"CallCount","Action":"Script","Customers":["internaltesting"]}
+{"Application":"landing-page","Metric":"CallCount","Action":"User session","Customers":["drk-baden-wuerttemberg","hela-tische-moebel-vertriebs"]}
+{"Application":"landing-page","Metric":"ExecutionTime","Action":"Email Create","Customers":["bela"]}
+{"Application":"landing-page","Metric":"ExecutionTime","Action":"IntegrationIn","Customers":["internaltesting"]}
+{"Application":"landing-page","Metric":"ExecutionTime","Action":"Monitoring","Customers":["internaltesting"]}
+{"Application":"landing-page","Metric":"ExecutionTime","Action":"Script","Customers":["internaltesting"]}
+{"Application":"landing-page","Metric":"ObjectCount","Action":"Email Create","Customers":["bela"]}
+{"Application":"landing-page","Metric":"ObjectCount","Action":"Monitoring","Customers":["internaltesting"]}
+{"Application":"landing-page","Metric":"ObjectCount","Action":"Script","Customers":["internaltesting"]}
+{"Application":"landing-page","Metric":"ObjectSize","Action":"IntegrationIn","Customers":["internaltesting"]}
+{"Application":"landing-page","Metric":"ObjectSize","Action":"Monitoring","Customers":["augustinum","diakovere","einhell","internaltesting","josefs-gesellschaft","unite"]}
+{"Application":"landing-page","Metric":"ObjectSize","Action":"Script","Customers":["internaltesting"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"CallCount","Action":"Application Edit","Customers":["internaltesting"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"CallCount","Action":"BO Create","Customers":["komatsu"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"CallCount","Action":"BO Delete","Customers":["komatsu"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"CallCount","Action":"IntegrationIn","Customers":["internaltesting"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"CallCount","Action":"Queue Create","Customers":["biat"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"CallCount","Action":"Queue Load","Customers":["biat"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"CallCount","Action":"Script","Customers":["internaltesting"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"ExecutionTime","Action":"BO Create","Customers":["komatsu"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"ExecutionTime","Action":"BO Delete","Customers":["komatsu"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"ExecutionTime","Action":"IntegrationIn","Customers":["komatsu"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"ExecutionTime","Action":"Monitoring","Customers":["internaltesting"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"ExecutionTime","Action":"Queue Load","Customers":["biat"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"ExecutionTime","Action":"Script","Customers":["komatsu"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"ObjectCount","Action":"BO Create","Customers":["komatsu"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"ObjectCount","Action":"BO Delete","Customers":["komatsu"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"ObjectCount","Action":"Monitoring","Customers":["internaltesting"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"ObjectCount","Action":"Queue Create","Customers":["biat"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"ObjectCount","Action":"Queue Load","Customers":["biat"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"ObjectCount","Action":"Script","Customers":["internaltesting"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"ObjectCount","Action":"Worker","Customers":["biat"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"ObjectSize","Action":"BO Create","Customers":["komatsu"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"ObjectSize","Action":"IntegrationIn","Customers":["komatsu"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"ObjectSize","Action":"Monitoring","Customers":["internaltesting"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"ObjectSize","Action":"Queue Create","Customers":["biat"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"ObjectSize","Action":"Queue Load","Customers":["biat"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"ObjectSize","Action":"Script","Customers":["internaltesting"]}
+{"Application":"cmms","Metric":"CallCount","Action":"Application Edit","Customers":["cmms-actemium","cmms-alles-spitze-reinigung","cmms-bora","cmms-gfr-rohrtechnik","cmms-m-plus-d","cmms-tesla","cmms-wasa-tec","cmms-westerstetten"]}
+{"Application":"cmms","Metric":"CallCount","Action":"BO Create","Customers":["cmms-amanduskahl","cmms-bitter-kg","cmms-gfr-rohrtechnik","cmms-m-plus-d","cmms-westerstetten"]}
+{"Application":"cmms","Metric":"CallCount","Action":"BO Delete","Customers":["cmms-gfr-rohrtechnik","cmms-westerstetten"]}
+{"Application":"cmms","Metric":"CallCount","Action":"Blob Create","Customers":["cmms-gfr-rohrtechnik","cmms-westerstetten"]}
+{"Application":"cmms","Metric":"CallCount","Action":"Blob Delete","Customers":["cmms-actemium","cmms-movicoders"]}
+{"Application":"cmms","Metric":"CallCount","Action":"IntegrationIn","Customers":["cmms-amanduskahl","cmms-bitter-kg","cmms-gfr-rohrtechnik","cmms-graeser-eschbach","cmms-m-plus-d","cmms-westerstetten"]}
+{"Application":"cmms","Metric":"CallCount","Action":"Mobile Sync","Customers":["cmms-actemium","cmms-gfr-rohrtechnik","cmms-westerstetten"]}
+{"Application":"cmms","Metric":"CallCount","Action":"Queue Create","Customers":["cmms-bitter-kg","cmms-gfr-rohrtechnik","cmms-m-plus-d","cmms-westerstetten"]}
+{"Application":"cmms","Metric":"CallCount","Action":"Queue Load","Customers":["cmms-gfr-rohrtechnik"]}
+{"Application":"cmms","Metric":"CallCount","Action":"Script","Customers":["cmms-actemium","cmms-alles-spitze-reinigung","cmms-bora","cmms-gfr-rohrtechnik","cmms-tesla","cmms-wasa-tec","cmms-westerstetten"]}
+{"Application":"cmms","Metric":"CallCount","Action":"User session","Customers":["cmms-bitter-kg","cmms-gfr-rohrtechnik","cmms-tesla","cmms-westerstetten"]}
+{"Application":"cmms","Metric":"CallCount","Action":"Worker","Customers":["cmms-actemium","cmms-alles-spitze-reinigung","cmms-bora","cmms-gfr-rohrtechnik","cmms-tesla","cmms-wasa-tec","cmms-westerstetten"]}
+{"Application":"cmms","Metric":"ExecutionTime","Action":"BO Create","Customers":["cmms-amanduskahl","cmms-bitter-kg","cmms-gfr-rohrtechnik","cmms-m-plus-d","cmms-westerstetten"]}
+{"Application":"cmms","Metric":"ExecutionTime","Action":"BO Delete","Customers":["cmms-gfr-rohrtechnik","cmms-westerstetten"]}
+{"Application":"cmms","Metric":"ExecutionTime","Action":"IntegrationIn","Customers":["cmms-bitter-kg","cmms-gfr-rohrtechnik","cmms-graeser-eschbach","cmms-m-plus-d","cmms-westerstetten"]}
+{"Application":"cmms","Metric":"ExecutionTime","Action":"Mobile Sync","Customers":["cmms-actemium","cmms-gfr-rohrtechnik","cmms-westerstetten"]}
+{"Application":"cmms","Metric":"ExecutionTime","Action":"Monitoring","Customers":["cmms-bitter-kg","cmms-gfr-rohrtechnik","cmms-m-plus-d","cmms-westerstetten"]}
+{"Application":"cmms","Metric":"ExecutionTime","Action":"Queue Load","Customers":["cmms-gfr-rohrtechnik"]}
+{"Application":"cmms","Metric":"ExecutionTime","Action":"Script","Customers":["cmms-actemium","cmms-alles-spitze-reinigung","cmms-bora","cmms-gfr-rohrtechnik","cmms-tesla","cmms-wasa-tec","cmms-westerstetten"]}
+{"Application":"cmms","Metric":"ExecutionTime","Action":"Worker","Customers":["cmms-actemium","cmms-alles-spitze-reinigung","cmms-bora","cmms-gfr-rohrtechnik","cmms-tesla","cmms-wasa-tec","cmms-westerstetten"]}
+{"Application":"cmms","Metric":"ObjectCount","Action":"BO Create","Customers":["cmms-gfr-rohrtechnik","cmms-westerstetten"]}
+{"Application":"cmms","Metric":"ObjectCount","Action":"BO Delete","Customers":["cmms-gfr-rohrtechnik","cmms-westerstetten"]}
+{"Application":"cmms","Metric":"ObjectCount","Action":"Blob Create","Customers":["cmms-gfr-rohrtechnik","cmms-westerstetten"]}
+{"Application":"cmms","Metric":"ObjectCount","Action":"Blob Delete","Customers":["cmms-actemium","cmms-movicoders"]}
+{"Application":"cmms","Metric":"ObjectCount","Action":"Mobile Sync","Customers":["cmms-actemium","cmms-gfr-rohrtechnik","cmms-westerstetten"]}
+{"Application":"cmms","Metric":"ObjectCount","Action":"Monitoring","Customers":["cmms-bitter-kg","cmms-gfr-rohrtechnik","cmms-m-plus-d","cmms-tesla","cmms-wasa-tec","cmms-westerstetten"]}
+{"Application":"cmms","Metric":"ObjectCount","Action":"Queue Create","Customers":["cmms-000001","cmms-alles-spitze-reinigung","cmms-bitter-kg","cmms-bora","cmms-gfr-rohrtechnik","cmms-gh-holzverbinder","cmms-graeser-eschbach","cmms-m-plus-d","cmms-movicoders","cmms-westerstetten"]}
+{"Application":"cmms","Metric":"ObjectCount","Action":"Queue Load","Customers":["cmms-gfr-rohrtechnik"]}
+{"Application":"cmms","Metric":"ObjectCount","Action":"Script","Customers":["cmms-actemium","cmms-alles-spitze-reinigung","cmms-bora","cmms-gfr-rohrtechnik","cmms-tesla","cmms-wasa-tec","cmms-westerstetten"]}
+{"Application":"cmms","Metric":"ObjectCount","Action":"Worker","Customers":["cmms-gfr-rohrtechnik","cmms-m-plus-d","cmms-westerstetten"]}
+{"Application":"cmms","Metric":"ObjectSize","Action":"BO Create","Customers":["cmms-gfr-rohrtechnik","cmms-westerstetten"]}
+{"Application":"cmms","Metric":"ObjectSize","Action":"Blob Create","Customers":["cmms-actemium","cmms-gfr-rohrtechnik","cmms-westerstetten"]}
+{"Application":"cmms","Metric":"ObjectSize","Action":"IntegrationIn","Customers":["cmms-gfr-rohrtechnik","cmms-westerstetten"]}
+{"Application":"cmms","Metric":"ObjectSize","Action":"Mobile Sync","Customers":["cmms-actemium","cmms-gfr-rohrtechnik","cmms-westerstetten"]}
+{"Application":"cmms","Metric":"ObjectSize","Action":"Monitoring","Customers":["cmms-gfr-rohrtechnik","cmms-m-plus-d","cmms-westerstetten"]}
+{"Application":"cmms","Metric":"ObjectSize","Action":"Queue Create","Customers":["cmms-000001","cmms-alles-spitze-reinigung","cmms-bitter-kg","cmms-bora","cmms-gfr-rohrtechnik","cmms-gh-holzverbinder","cmms-graeser-eschbach","cmms-m-plus-d","cmms-movicoders","cmms-westerstetten"]}
+{"Application":"cmms","Metric":"ObjectSize","Action":"Script","Customers":["cmms-actemium","cmms-bora","cmms-gfr-rohrtechnik","cmms-m-plus-d","cmms-tesla","cmms-wasa-tec","cmms-westerstetten"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"CallCount","Action":"BO Create","Customers":["asb-hessen","einhell","gema","hkm"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"CallCount","Action":"BO Delete","Customers":["edeka-hessenring","hkm"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"CallCount","Action":"Blob Create","Customers":["asb-hessen","engelmann-sensor","hkm"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"CallCount","Action":"Blob Delete","Customers":["asb-hessen","hkm"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"CallCount","Action":"Email Create","Customers":["asb-hessen","hkm"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"CallCount","Action":"IntegrationIn","Customers":["asb-hessen","einhell","hkm","internaltesting"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"CallCount","Action":"Queue Load","Customers":["greatstar-europe","kjf-augsburg"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"CallCount","Action":"Script","Customers":["asb-hessen","einhell","gema","hagebau","hkm","internaltesting","sglcarbon"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ExecutionTime","Action":"BO Create","Customers":["dermapharm","einhell","gema","hagebau","hkm","papierfabrik-adolf-jass"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ExecutionTime","Action":"BO Delete","Customers":["edeka-hessenring"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ExecutionTime","Action":"Blob Create","Customers":["engelmann-sensor"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ExecutionTime","Action":"Email Create","Customers":["asb-hessen","bsw-kehl","hama","hkm","internaltesting","kondjunge","oikos-group","papierfabrik-adolf-jass","thalia"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ExecutionTime","Action":"IntegrationIn","Customers":["asb-hessen","einhell","gema","hagebau","hkm"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ExecutionTime","Action":"Monitoring","Customers":["hkm","internaltesting"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ExecutionTime","Action":"Script","Customers":["asb-hessen","einhell","gema","hagebau","hkm"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ExecutionTime","Action":"Worker","Customers":["asb-hessen","hkm","optima"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ObjectCount","Action":"BO Create","Customers":["hkm"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ObjectCount","Action":"BO Delete","Customers":["hkm"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ObjectCount","Action":"Blob Create","Customers":["asb-hessen","hkm","optima"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ObjectCount","Action":"Blob Delete","Customers":["asb-hessen","hkm"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ObjectCount","Action":"Email Create","Customers":["asb-hessen","hkm"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ObjectCount","Action":"Monitoring","Customers":["asb-hessen","augustinum","internaltesting","schunk-group"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ObjectCount","Action":"Script","Customers":["asb-hessen","einhell","hkm","internaltesting","sglcarbon"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ObjectCount","Action":"Worker","Customers":["asb-hessen","hkm","optima"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ObjectSize","Action":"BO Create","Customers":["einhell","gema","hagebau","hkm","papierfabrik-adolf-jass"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ObjectSize","Action":"Blob Create","Customers":["gema","hkm"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ObjectSize","Action":"IntegrationIn","Customers":["asb-hessen","dermapharm","einhell","gema","hagebau","hkm","sglcarbon"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ObjectSize","Action":"Monitoring","Customers":["asb-hessen","augustinum","hkm","internaltesting","schunk-group"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ObjectSize","Action":"Script","Customers":["internaltesting"]}
+{"Application":"eu-taxonomy","Metric":"CallCount","Action":"IntegrationIn","Customers":["internaltesting"]}
+{"Application":"eu-taxonomy","Metric":"ExecutionTime","Action":"IntegrationIn","Customers":["internaltesting"]}
+{"Application":"eu-taxonomy","Metric":"ExecutionTime","Action":"Monitoring","Customers":["internaltesting"]}
+{"Application":"eu-taxonomy","Metric":"ObjectCount","Action":"Monitoring","Customers":["internaltesting"]}
+{"Application":"eu-taxonomy","Metric":"ObjectSize","Action":"Monitoring","Customers":["internaltesting"]}
+{"Application":"BrandOS","Metric":"CallCount","Action":"Application Edit","Customers":["Schaeffler"]}
+{"Application":"BrandOS","Metric":"CallCount","Action":"BO Create","Customers":["Bosch","Schaeffler"]}
+{"Application":"BrandOS","Metric":"CallCount","Action":"BO Delete","Customers":["Bosch"]}
+{"Application":"BrandOS","Metric":"CallCount","Action":"Blob Create","Customers":["BorgWarner"]}
+{"Application":"BrandOS","Metric":"CallCount","Action":"Email Create","Customers":["Schaeffler"]}
+{"Application":"BrandOS","Metric":"CallCount","Action":"IntegrationIn","Customers":["BrandOSMaster"]}
+{"Application":"BrandOS","Metric":"CallCount","Action":"IntegrationOut","Customers":["Continental_Aftermarket"]}
+{"Application":"BrandOS","Metric":"CallCount","Action":"Mobile Sync","Customers":["BrandOSMaster"]}
+{"Application":"BrandOS","Metric":"CallCount","Action":"Portal Execution","Customers":["Schaeffler"]}
+{"Application":"BrandOS","Metric":"CallCount","Action":"Queue Create","Customers":["Continental_Aftermarket"]}
+{"Application":"BrandOS","Metric":"CallCount","Action":"Script","Customers":["Continental_Aftermarket"]}
+{"Application":"BrandOS","Metric":"CallCount","Action":"User session","Customers":["BrandOSMaster"]}
+{"Application":"BrandOS","Metric":"CallCount","Action":"Worker","Customers":["Schaeffler"]}
+{"Application":"BrandOS","Metric":"ExecutionTime","Action":"BO Create","Customers":["Schaeffler"]}
+{"Application":"BrandOS","Metric":"ExecutionTime","Action":"BO Delete","Customers":["Schaeffler"]}
+{"Application":"BrandOS","Metric":"ExecutionTime","Action":"Blob Create","Customers":["BorgWarner"]}
+{"Application":"BrandOS","Metric":"ExecutionTime","Action":"Email Create","Customers":["Schaeffler"]}
+{"Application":"BrandOS","Metric":"ExecutionTime","Action":"IntegrationIn","Customers":["BrandOSMaster"]}
+{"Application":"BrandOS","Metric":"ExecutionTime","Action":"IntegrationOut","Customers":["JTEKT"]}
+{"Application":"BrandOS","Metric":"ExecutionTime","Action":"Mobile Sync","Customers":["BrandOSMaster"]}
+{"Application":"BrandOS","Metric":"ExecutionTime","Action":"Monitoring","Customers":["Bosch"]}
+{"Application":"BrandOS","Metric":"ExecutionTime","Action":"Portal Execution","Customers":["Schaeffler"]}
+{"Application":"BrandOS","Metric":"ExecutionTime","Action":"Queue Load","Customers":["Bosch"]}
+{"Application":"BrandOS","Metric":"ExecutionTime","Action":"Script","Customers":["Bosch"]}
+{"Application":"BrandOS","Metric":"ExecutionTime","Action":"Worker","Customers":["Bosch"]}
+{"Application":"BrandOS","Metric":"ObjectCount","Action":"BO Create","Customers":["Schaeffler"]}
+{"Application":"BrandOS","Metric":"ObjectCount","Action":"BO Delete","Customers":["Schaeffler"]}
+{"Application":"BrandOS","Metric":"ObjectCount","Action":"Blob Create","Customers":["BorgWarner"]}
+{"Application":"BrandOS","Metric":"ObjectCount","Action":"Email Create","Customers":["Schaeffler"]}
+{"Application":"BrandOS","Metric":"ObjectCount","Action":"IntegrationOut","Customers":["JTEKT"]}
+{"Application":"BrandOS","Metric":"ObjectCount","Action":"Mobile Sync","Customers":["BrandOSMaster"]}
+{"Application":"BrandOS","Metric":"ObjectCount","Action":"Monitoring","Customers":["BrandOSMaster"]}
+{"Application":"BrandOS","Metric":"ObjectCount","Action":"Queue Create","Customers":["Bosch"]}
+{"Application":"BrandOS","Metric":"ObjectCount","Action":"Script","Customers":["Schaeffler"]}
+{"Application":"BrandOS","Metric":"ObjectCount","Action":"Worker","Customers":["Continental_Aftermarket"]}
+{"Application":"BrandOS","Metric":"ObjectSize","Action":"BO Create","Customers":["Schaeffler"]}
+{"Application":"BrandOS","Metric":"ObjectSize","Action":"Blob Create","Customers":["Schaeffler"]}
+{"Application":"BrandOS","Metric":"ObjectSize","Action":"IntegrationIn","Customers":["BrandOSMaster"]}
+{"Application":"BrandOS","Metric":"ObjectSize","Action":"IntegrationOut","Customers":["Continental_Aftermarket"]}
+{"Application":"BrandOS","Metric":"ObjectSize","Action":"Mobile Sync","Customers":["BrandOSMaster"]}
+{"Application":"BrandOS","Metric":"ObjectSize","Action":"Monitoring","Customers":["BrandOSMaster"]}
+{"Application":"BrandOS","Metric":"ObjectSize","Action":"Queue Create","Customers":["Bosch"]}
+{"Application":"BrandOS","Metric":"ObjectSize","Action":"Queue Load","Customers":["ZF"]}
+{"Application":"BrandOS","Metric":"ObjectSize","Action":"Script","Customers":["MS_Motorservice"]}
+{"Application":"cross-application","Metric":"CallCount","Action":"BO Create","Customers":["dbk-group","dcregensburg","einhell","hkm","mueller","peek-und-cloppenburg","schunk-group","toennies"]}
+{"Application":"cross-application","Metric":"CallCount","Action":"BO Delete","Customers":["bach-handel","indus"]}
+{"Application":"cross-application","Metric":"CallCount","Action":"Email Create","Customers":["autodoc","cybex","diakovere","einhell","hkm","josefs-gesellschaft","mobil-isc","ritter-sport","schunk-group","toennies"]}
+{"Application":"cross-application","Metric":"CallCount","Action":"IntegrationIn","Customers":["internaltesting"]}
+{"Application":"cross-application","Metric":"CallCount","Action":"Queue Load","Customers":["nhu-eu"]}
+{"Application":"cross-application","Metric":"CallCount","Action":"Script","Customers":["einhell","hkm","internaltesting","peek-und-cloppenburg","schunk-group"]}
+{"Application":"cross-application","Metric":"CallCount","Action":"User session","Customers":["dbk-group","einhell","globus-handelshof","peek-und-cloppenburg"]}
+{"Application":"cross-application","Metric":"ExecutionTime","Action":"BO Create","Customers":["dk-stuttgart","einhell","gema","michelsgruppe","nhu-eu","peek-und-cloppenburg"]}
+{"Application":"cross-application","Metric":"ExecutionTime","Action":"BO Delete","Customers":["bach-handel","indus"]}
+{"Application":"cross-application","Metric":"ExecutionTime","Action":"Email Create","Customers":["diakovere","einhell","hkm","josefs-gesellschaft","mobil-isc","peek-und-cloppenburg","schunk-group","sglcarbon","toennies"]}
+{"Application":"cross-application","Metric":"ExecutionTime","Action":"IntegrationIn","Customers":["internaltesting"]}
+{"Application":"cross-application","Metric":"ExecutionTime","Action":"Monitoring","Customers":["dk-stuttgart","emons-spedition","greenado","internaltesting","ukaugsburg"]}
+{"Application":"cross-application","Metric":"ExecutionTime","Action":"Script","Customers":["einhell","peek-und-cloppenburg","schunk-group","toennies"]}
+{"Application":"cross-application","Metric":"ObjectCount","Action":"BO Create","Customers":["bach-handel","indus"]}
+{"Application":"cross-application","Metric":"ObjectCount","Action":"BO Delete","Customers":["bach-handel","indus"]}
+{"Application":"cross-application","Metric":"ObjectCount","Action":"Email Create","Customers":["autodoc","cybex","diakovere","einhell","hkm","josefs-gesellschaft","mobil-isc","ritter-sport","schunk-group","toennies"]}
+{"Application":"cross-application","Metric":"ObjectCount","Action":"Monitoring","Customers":["internaltesting"]}
+{"Application":"cross-application","Metric":"ObjectCount","Action":"Script","Customers":["einhell","internaltesting","peek-und-cloppenburg","schunk-group"]}
+{"Application":"cross-application","Metric":"ObjectSize","Action":"BO Create","Customers":["dcregensburg","einhell","globus-handelshof","hephata-mg","mueller","peek-und-cloppenburg","schunk-group","toennies"]}
+{"Application":"cross-application","Metric":"ObjectSize","Action":"IntegrationIn","Customers":["dbk-group","einhell","globus-handelshof","internaltesting","mueller","peek-und-cloppenburg","schunk-group","toennies"]}
+{"Application":"cross-application","Metric":"ObjectSize","Action":"Monitoring","Customers":["internaltesting","w-renner"]}
+{"Application":"cross-application","Metric":"ObjectSize","Action":"Script","Customers":["bzn-online","dbk-group","einhell","hohenstein-laboratories","internaltesting","johanniter","josefs-gesellschaft","kayser-automotive","klinikheidenheim","mueller","papierfabrik-adolf-jass","peek-und-cloppenburg","schunk-group","sitex","toennies","wkk-hei"]}
+{"Application":"double-materiality-assessment","Metric":"CallCount","Action":"BO Create","Customers":["asb-hessen","augustinum","cordesgroup","dermapharm","einhell","grn-gesundheitszentren","nextra-consulting","optima","peek-und-cloppenburg","toennies","ukregensburg","unite"]}
+{"Application":"double-materiality-assessment","Metric":"CallCount","Action":"BO Delete","Customers":["marienhaus"]}
+{"Application":"double-materiality-assessment","Metric":"CallCount","Action":"Blob Create","Customers":["arnold-andre","einhell","paul-lange"]}
+{"Application":"double-materiality-assessment","Metric":"CallCount","Action":"Email Create","Customers":["bsw-kehl","dermapharm","diakovere","drk-kliniken-berlin","hkm","kath-kliniken-mk","mobil-isc","peek-und-cloppenburg","ritter-sport","ukregensburg","uksh","unite"]}
+{"Application":"double-materiality-assessment","Metric":"CallCount","Action":"IntegrationIn","Customers":["asb-hessen","augustinum","cordesgroup","internaltesting","nextra-consulting","peek-und-cloppenburg","ukregensburg","uksh","unite"]}
+{"Application":"double-materiality-assessment","Metric":"CallCount","Action":"Queue Create","Customers":["dermapharm","mobil-isc","optima"]}
+{"Application":"double-materiality-assessment","Metric":"CallCount","Action":"Queue Load","Customers":["drk-kliniken-berlin","optima"]}
+{"Application":"double-materiality-assessment","Metric":"CallCount","Action":"Script","Customers":["asb-hessen","augustinum","cordesgroup","internaltesting","nextra-consulting","optima","peek-und-cloppenburg","tecAlliance","ukregensburg","uksh","unite"]}
+{"Application":"double-materiality-assessment","Metric":"CallCount","Action":"User session","Customers":["asb-hessen","cordesgroup","dermapharm","nextra-consulting","optima","tecAlliance","ukregensburg","uksh","unite"]}
+{"Application":"double-materiality-assessment","Metric":"CallCount","Action":"Worker","Customers":["asb-hessen","einhell","heimbach","optima","schwoererhaus","tecAlliance"]}
+{"Application":"double-materiality-assessment","Metric":"ExecutionTime","Action":"BO Create","Customers":["augustinum","kayser-automotive","peek-und-cloppenburg","toennies","uksh"]}
+{"Application":"double-materiality-assessment","Metric":"ExecutionTime","Action":"BO Delete","Customers":["marienhaus"]}
+{"Application":"double-materiality-assessment","Metric":"ExecutionTime","Action":"Blob Create","Customers":["odyssey-hotel-group","proselis","toennies"]}
+{"Application":"double-materiality-assessment","Metric":"ExecutionTime","Action":"Email Create","Customers":["bsw-kehl","cts","dermapharm","diakovere","drk-kliniken-berlin","hkm","kath-kliniken-mk","mobil-isc","peek-und-cloppenburg","ritter-sport","uksh","unite"]}
+{"Application":"double-materiality-assessment","Metric":"ExecutionTime","Action":"IntegrationIn","Customers":["asb-hessen","augustinum","cordesgroup","hagebau","internaltesting","nextra-consulting","peek-und-cloppenburg","toennies","ukregensburg","uksh"]}
+{"Application":"double-materiality-assessment","Metric":"ExecutionTime","Action":"Monitoring","Customers":["dbk-group","heinzmann","marienhaus","srh"]}
+{"Application":"double-materiality-assessment","Metric":"ExecutionTime","Action":"Queue Load","Customers":["drk-kliniken-berlin","optima"]}
+{"Application":"double-materiality-assessment","Metric":"ExecutionTime","Action":"Script","Customers":["augustinum","cordesgroup","hagebau","nextra-consulting","peek-und-cloppenburg","toennies","ukregensburg","uksh"]}
+{"Application":"double-materiality-assessment","Metric":"ExecutionTime","Action":"Worker","Customers":["arnold-andre","asb-hessen","bayernland","dermapharm","einhell","hagebau","josefs-gesellschaft","nextra-consulting","optima","papierfabrik-adolf-jass","tecAlliance"]}
+{"Application":"double-materiality-assessment","Metric":"ObjectCount","Action":"BO Create","Customers":["marienhaus"]}
+{"Application":"double-materiality-assessment","Metric":"ObjectCount","Action":"BO Delete","Customers":["marienhaus"]}
+{"Application":"double-materiality-assessment","Metric":"ObjectCount","Action":"Blob Create","Customers":["arnold-andre","einhell","paul-lange"]}
+{"Application":"double-materiality-assessment","Metric":"ObjectCount","Action":"Email Create","Customers":["bsw-kehl","dermapharm","diakovere","drk-kliniken-berlin","hkm","kath-kliniken-mk","mobil-isc","peek-und-cloppenburg","ritter-sport","ukregensburg","uksh","unite"]}
+{"Application":"double-materiality-assessment","Metric":"ObjectCount","Action":"Monitoring","Customers":["asb-hessen","augustinum","cordesgroup","internaltesting","nextra-consulting","peek-und-cloppenburg","ukregensburg","uksh","unite"]}
+{"Application":"double-materiality-assessment","Metric":"ObjectCount","Action":"Queue Create","Customers":["dermapharm","mobil-isc","optima"]}
+{"Application":"double-materiality-assessment","Metric":"ObjectCount","Action":"Queue Load","Customers":["drk-kliniken-berlin","optima"]}
+{"Application":"double-materiality-assessment","Metric":"ObjectCount","Action":"Script","Customers":["asb-hessen","augustinum","dermapharm","einhell","internaltesting","nextra-consulting","optima","tecAlliance","ukregensburg","uksh","unite"]}
+{"Application":"double-materiality-assessment","Metric":"ObjectCount","Action":"Worker","Customers":["asb-hessen","bayernland","chiron","dermapharm","einhell","heimbach","josefs-gesellschaft","nextra-consulting","optima","papierfabrik-adolf-jass","tecAlliance"]}
+{"Application":"double-materiality-assessment","Metric":"ObjectSize","Action":"BO Create","Customers":["asb-hessen","bkf-gmbh","cordesgroup","hagebau","nextra-consulting","ukregensburg"]}
+{"Application":"double-materiality-assessment","Metric":"ObjectSize","Action":"Blob Create","Customers":["arnold-andre","einhell","paul-lange"]}
+{"Application":"double-materiality-assessment","Metric":"ObjectSize","Action":"IntegrationIn","Customers":["asb-hessen","augustinum","cordesgroup","hagebau","nextra-consulting","optima","peek-und-cloppenburg","toennies","ukregensburg","uksh","unite"]}
+{"Application":"double-materiality-assessment","Metric":"ObjectSize","Action":"Monitoring","Customers":["asb-hessen","cordesgroup","dermapharm","einhell","internaltesting","optima","tecAlliance","toennies"]}
+{"Application":"double-materiality-assessment","Metric":"ObjectSize","Action":"Queue Create","Customers":["dermapharm","mobil-isc","optima"]}
+{"Application":"double-materiality-assessment","Metric":"ObjectSize","Action":"Script","Customers":["internaltesting"]}
+{"Application":"supplier-os-client","Metric":"CallCount","Action":"BO Create","Customers":["alba","citti","dp-world","edeka","knappk","schwarz-gruppe","skbs","thalia","ukwuerzburg"]}
+{"Application":"supplier-os-client","Metric":"CallCount","Action":"BO Delete","Customers":["buenting","edeka","hagebau","kriegerhandelholding","os-org-canda-prod"]}
+{"Application":"supplier-os-client","Metric":"CallCount","Action":"Blob Create","Customers":["buenting","edeka","goldbeck","indus","neumann-kaffee","porta"]}
+{"Application":"supplier-os-client","Metric":"CallCount","Action":"Blob Delete","Customers":["alsco","aurubis","begros","buenting","giz","griesson","hagebau","heidelberg","indus","muehlbauer","neumann-kaffee","wackerneuson"]}
+{"Application":"supplier-os-client","Metric":"CallCount","Action":"Email Create","Customers":["Weig","buenting","dp-world","enercity","giz","manz","muehlbauer","neumann-kaffee","os-org-canda-prod","porta","tui-tech","vacuumschmelze","wackerneuson"]}
+{"Application":"supplier-os-client","Metric":"CallCount","Action":"IntegrationIn","Customers":["Bosch","alba","citti","dp-world","edeka","internaltesting","knappk","schwarz-gruppe","skbs","thalia","ukwuerzburg"]}
+{"Application":"supplier-os-client","Metric":"CallCount","Action":"IntegrationOut","Customers":["coffeeteam"]}
+{"Application":"supplier-os-client","Metric":"CallCount","Action":"Portal Execution","Customers":["der-touristik","goldbeck","katekse","neumann-kaffee"]}
+{"Application":"supplier-os-client","Metric":"CallCount","Action":"Queue Create","Customers":["buenting","edeka","giz","goldbeck","hagebau","indus","kriegerhandelholding","neumann-kaffee","schwarz-gruppe","vacuumschmelze","wackerneuson"]}
+{"Application":"supplier-os-client","Metric":"CallCount","Action":"Queue Load","Customers":["celenus-kliniken","coffeeteam","edeka","einhell","giz","goldbeck","os-org-canda-prod"]}
+{"Application":"supplier-os-client","Metric":"CallCount","Action":"Script","Customers":["internaltesting"]}
+{"Application":"supplier-os-client","Metric":"CallCount","Action":"User session","Customers":["aurubis","edeka","evm","goldbeck","indus","internaltesting","kriegerhandelholding","mercereurope","metro","mvv","neumann-kaffee","os-org-canda-prod","salzgitter-ag","schwarz-gruppe","segmueller"]}
+{"Application":"supplier-os-client","Metric":"ExecutionTime","Action":"BO Create","Customers":["citti","edeka","goldbeck","salzgitter-ag","schwarz-gruppe","wackerneuson"]}
+{"Application":"supplier-os-client","Metric":"ExecutionTime","Action":"BO Delete","Customers":["salzgitter-ag","schwarz-gruppe"]}
+{"Application":"supplier-os-client","Metric":"ExecutionTime","Action":"Blob Create","Customers":["buenting","neumann-kaffee","tedox"]}
+{"Application":"supplier-os-client","Metric":"ExecutionTime","Action":"Blob Delete","Customers":["alsco","aurubis","griesson","heidelberg","leonhard-kurz","neumann-kaffee","stifcellmaria","thalia","triuso"]}
+{"Application":"supplier-os-client","Metric":"ExecutionTime","Action":"Email Create","Customers":["buenting","enercity","giz","hellweg","norma"]}
+{"Application":"supplier-os-client","Metric":"ExecutionTime","Action":"IntegrationIn","Customers":["edeka","goldbeck","indus","internaltesting","neumann-kaffee","porta","schwarz-gruppe"]}
+{"Application":"supplier-os-client","Metric":"ExecutionTime","Action":"IntegrationOut","Customers":["coffeeteam"]}
+{"Application":"supplier-os-client","Metric":"ExecutionTime","Action":"Monitoring","Customers":["coffeeteam","neumann-kaffee"]}
+{"Application":"supplier-os-client","Metric":"ExecutionTime","Action":"Portal Execution","Customers":["baeko","bsvhp"]}
+{"Application":"supplier-os-client","Metric":"ExecutionTime","Action":"Queue Load","Customers":["celenus-kliniken","coffeeteam","edeka","einhell","goldbeck","neumann-kaffee","os-org-canda-prod"]}
+{"Application":"supplier-os-client","Metric":"ExecutionTime","Action":"Script","Customers":["goldbeck","internaltesting","salzgitter-ag","schwarz-gruppe"]}
+{"Application":"supplier-os-client","Metric":"ExecutionTime","Action":"Worker","Customers":["salzgitter-ag","schwarz-gruppe"]}
+{"Application":"supplier-os-client","Metric":"ObjectCount","Action":"BO Create","Customers":["salzgitter-ag","schwarz-gruppe"]}
+{"Application":"supplier-os-client","Metric":"ObjectCount","Action":"BO Delete","Customers":["salzgitter-ag","schwarz-gruppe"]}
+{"Application":"supplier-os-client","Metric":"ObjectCount","Action":"Blob Create","Customers":["buenting","edeka","goldbeck","indus","neumann-kaffee","porta"]}
+{"Application":"supplier-os-client","Metric":"ObjectCount","Action":"Blob Delete","Customers":["alsco","aurubis","bayernland","buenting","giz","griesson","hagebau","heidelberg","indus","muehlbauer","neumann-kaffee","wackerneuson"]}
+{"Application":"supplier-os-client","Metric":"ObjectCount","Action":"Email Create","Customers":["Weig","buenting","dp-world","enercity","giz","manz","muehlbauer","neumann-kaffee","os-org-canda-prod","porta","tui-tech","vacuumschmelze","wackerneuson"]}
+{"Application":"supplier-os-client","Metric":"ObjectCount","Action":"IntegrationOut","Customers":["coffeeteam"]}
+{"Application":"supplier-os-client","Metric":"ObjectCount","Action":"Monitoring","Customers":["alba","citti","dp-world","edeka","knappk","schwarz-gruppe","skbs","thalia","ukwuerzburg"]}
+{"Application":"supplier-os-client","Metric":"ObjectCount","Action":"Queue Create","Customers":["goldbeck","mvv","neumann-kaffee","salzgitter-ag","schwarz-gruppe"]}
+{"Application":"supplier-os-client","Metric":"ObjectCount","Action":"Queue Load","Customers":["coffeeteam","edeka","goldbeck","neumann-kaffee"]}
+{"Application":"supplier-os-client","Metric":"ObjectCount","Action":"Worker","Customers":["Bosch","alba","edeka","goldbeck","salzgitter-ag","schwarz-gruppe"]}
+{"Application":"supplier-os-client","Metric":"ObjectSize","Action":"BO Create","Customers":["citti","salzgitter-ag","schwarz-gruppe","wackerneuson"]}
+{"Application":"supplier-os-client","Metric":"ObjectSize","Action":"Blob Create","Customers":["buenting","goldbeck"]}
+{"Application":"supplier-os-client","Metric":"ObjectSize","Action":"Email Create","Customers":["alsco","bomag","edeka","manz","metro","neumann-kaffee","porta","tui-tech","vacuumschmelze"]}
+{"Application":"supplier-os-client","Metric":"ObjectSize","Action":"IntegrationIn","Customers":["buenting","goldbeck","hagebau","indus","internaltesting","neumann-kaffee","os-org-canda-prod","porta","salzgitter-ag","segmueller"]}
+{"Application":"supplier-os-client","Metric":"ObjectSize","Action":"IntegrationOut","Customers":["coffeeteam"]}
+{"Application":"supplier-os-client","Metric":"ObjectSize","Action":"Monitoring","Customers":["begros","neumann-kaffee"]}
+{"Application":"supplier-os-client","Metric":"ObjectSize","Action":"Queue Create","Customers":["citti","salzgitter-ag","schwarz-gruppe","wackerneuson"]}
+{"Application":"supplier-os-client","Metric":"ObjectSize","Action":"Queue Load","Customers":["coffeeteam","edeka","einhell","goldbeck","neumann-kaffee","os-org-canda-prod"]}
+{"Application":"supplier-os-client","Metric":"ObjectSize","Action":"Script","Customers":["Bosch","citti","edeka","knappk","skbs"]}

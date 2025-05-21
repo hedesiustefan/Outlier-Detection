@@ -273,8 +273,8 @@ elif selected_method == "Intersection":
     hyperparameters["method_params"] = method_params
 
 # Add debug logging
-print(f"Selected method: {selected_method}")
-print(f"Hyperparameters: {hyperparameters}")
+logging.debug(f"Selected method: {selected_method}")
+logging.debug(f"Hyperparameters: {hyperparameters}")
 
 params = {
     "method": selected_method,

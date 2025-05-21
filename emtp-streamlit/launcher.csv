@@ -1,0 +1,58 @@
+,CustomerName,mean,Metric,Action
+0,batvansalesuk,0.0,CallCount,Application Edit
+1,batvansalesuk,0.0,CallCount,BO Create
+2,batvansalesuk,0.0,CallCount,BO Delete
+3,batvansalesuk,0.0,CallCount,Blob Create
+4,batvansalesuk,0.0,CallCount,Blob Delete
+5,batvansalesuk,0.0,CallCount,Customer Edit
+6,batvansalesuk,0.0,CallCount,Email Create
+7,batvansalesuk,77.63561643835617,CallCount,IntegrationIn
+8,batvansalesuk,0.0,CallCount,IntegrationOut
+9,batvansalesuk,0.1589041095890411,CallCount,Mobile Sync
+10,batvansalesuk,0.0,CallCount,Monitoring
+11,batvansalesuk,0.6164383561643836,CallCount,Portal Execution
+12,batvansalesuk,0.0,CallCount,Queue Create
+13,batvansalesuk,0.0,CallCount,Queue Load
+14,batvansalesuk,224.33424657534246,CallCount,Script
+15,batvansalesuk,0.021917808219178082,CallCount,User session
+16,batvansalesuk,0.0,CallCount,Worker
+18,batvansalesuk,0.0,ExecutionTime,BO Create
+19,batvansalesuk,0.0,ExecutionTime,BO Delete
+20,batvansalesuk,0.0,ExecutionTime,Blob Create
+21,batvansalesuk,0.0,ExecutionTime,Blob Delete
+23,batvansalesuk,0.0,ExecutionTime,Email Create
+24,batvansalesuk,1068.1972602739727,ExecutionTime,IntegrationIn
+25,batvansalesuk,0.0,ExecutionTime,IntegrationOut
+26,batvansalesuk,3.5506849315068494,ExecutionTime,Mobile Sync
+27,batvansalesuk,12.038356164383561,ExecutionTime,Monitoring
+28,batvansalesuk,0.4301369863013699,ExecutionTime,Portal Execution
+29,batvansalesuk,0.0,ExecutionTime,Queue Create
+30,batvansalesuk,0.0,ExecutionTime,Queue Load
+31,batvansalesuk,366.25479452054793,ExecutionTime,Script
+33,batvansalesuk,0.0,ExecutionTime,Worker
+35,batvansalesuk,0.0,ObjectCount,BO Create
+36,batvansalesuk,0.0,ObjectCount,BO Delete
+37,batvansalesuk,0.0,ObjectCount,Blob Create
+38,batvansalesuk,0.0,ObjectCount,Blob Delete
+40,batvansalesuk,0.0,ObjectCount,Email Create
+41,batvansalesuk,0.0,ObjectCount,IntegrationIn
+42,batvansalesuk,0.0,ObjectCount,IntegrationOut
+43,batvansalesuk,2.6794520547945204,ObjectCount,Mobile Sync
+44,batvansalesuk,154.6904109589041,ObjectCount,Monitoring
+46,batvansalesuk,0.0,ObjectCount,Queue Create
+47,batvansalesuk,0.0,ObjectCount,Queue Load
+48,batvansalesuk,186.19452054794522,ObjectCount,Script
+50,batvansalesuk,0.0,ObjectCount,Worker
+52,batvansalesuk,0.0,ObjectSize,BO Create
+53,batvansalesuk,0.0,ObjectSize,BO Delete
+54,batvansalesuk,0.0,ObjectSize,Blob Create
+55,batvansalesuk,0.0,ObjectSize,Blob Delete
+57,batvansalesuk,0.0,ObjectSize,Email Create
+58,batvansalesuk,19264.24109589041,ObjectSize,IntegrationIn
+59,batvansalesuk,0.0,ObjectSize,IntegrationOut
+60,batvansalesuk,207.42465753424656,ObjectSize,Mobile Sync
+61,batvansalesuk,212653.2301369863,ObjectSize,Monitoring
+63,batvansalesuk,0.0,ObjectSize,Queue Create
+64,batvansalesuk,0.0,ObjectSize,Queue Load
+65,batvansalesuk,5075094367805.173,ObjectSize,Script
+67,batvansalesuk,0.0,ObjectSize,Worker

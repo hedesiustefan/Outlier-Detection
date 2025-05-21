@@ -1,0 +1,58 @@
+,CustomerName,mean,Metric,Action
+0,one-id-plus-drs,0.0,CallCount,Application Edit
+1,one-id-plus-drs,95.18630136986302,CallCount,BO Create
+2,one-id-plus-drs,0.09863013698630137,CallCount,BO Delete
+3,one-id-plus-drs,4.720547945205479,CallCount,Blob Create
+4,one-id-plus-drs,0.03287671232876712,CallCount,Blob Delete
+5,one-id-plus-drs,0.038356164383561646,CallCount,Customer Edit
+6,one-id-plus-drs,0.0,CallCount,Email Create
+7,one-id-plus-drs,240.3013698630137,CallCount,IntegrationIn
+8,one-id-plus-drs,0.0,CallCount,IntegrationOut
+9,one-id-plus-drs,65.72602739726027,CallCount,Mobile Sync
+10,one-id-plus-drs,0.0,CallCount,Monitoring
+11,one-id-plus-drs,0.0821917808219178,CallCount,Portal Execution
+12,one-id-plus-drs,0.010958904109589041,CallCount,Queue Create
+13,one-id-plus-drs,0.0,CallCount,Queue Load
+14,one-id-plus-drs,2306.3205479452054,CallCount,Script
+15,one-id-plus-drs,10.038356164383561,CallCount,User session
+16,one-id-plus-drs,492.5561643835616,CallCount,Worker
+18,one-id-plus-drs,610.786301369863,ExecutionTime,BO Create
+19,one-id-plus-drs,2.6027397260273974,ExecutionTime,BO Delete
+20,one-id-plus-drs,0.07397260273972603,ExecutionTime,Blob Create
+21,one-id-plus-drs,0.0,ExecutionTime,Blob Delete
+23,one-id-plus-drs,0.0,ExecutionTime,Email Create
+24,one-id-plus-drs,59346.46575342466,ExecutionTime,IntegrationIn
+25,one-id-plus-drs,0.0,ExecutionTime,IntegrationOut
+26,one-id-plus-drs,46333.40273972603,ExecutionTime,Mobile Sync
+27,one-id-plus-drs,142.91232876712328,ExecutionTime,Monitoring
+28,one-id-plus-drs,0.010958904109589041,ExecutionTime,Portal Execution
+29,one-id-plus-drs,0.0,ExecutionTime,Queue Create
+30,one-id-plus-drs,0.0,ExecutionTime,Queue Load
+31,one-id-plus-drs,45918.23835616438,ExecutionTime,Script
+33,one-id-plus-drs,6897.956164383561,ExecutionTime,Worker
+35,one-id-plus-drs,0.38904109589041097,ObjectCount,BO Create
+36,one-id-plus-drs,0.38904109589041097,ObjectCount,BO Delete
+37,one-id-plus-drs,4.720547945205479,ObjectCount,Blob Create
+38,one-id-plus-drs,0.03287671232876712,ObjectCount,Blob Delete
+40,one-id-plus-drs,0.0,ObjectCount,Email Create
+41,one-id-plus-drs,0.0,ObjectCount,IntegrationIn
+42,one-id-plus-drs,0.0,ObjectCount,IntegrationOut
+43,one-id-plus-drs,668.931506849315,ObjectCount,Mobile Sync
+44,one-id-plus-drs,423.6657534246575,ObjectCount,Monitoring
+46,one-id-plus-drs,0.010958904109589041,ObjectCount,Queue Create
+47,one-id-plus-drs,0.0,ObjectCount,Queue Load
+48,one-id-plus-drs,1467.4630136986302,ObjectCount,Script
+50,one-id-plus-drs,1.0301369863013699,ObjectCount,Worker
+52,one-id-plus-drs,62248.29041095891,ObjectSize,BO Create
+53,one-id-plus-drs,0.0,ObjectSize,BO Delete
+54,one-id-plus-drs,5782021.01369863,ObjectSize,Blob Create
+55,one-id-plus-drs,0.0,ObjectSize,Blob Delete
+57,one-id-plus-drs,0.0,ObjectSize,Email Create
+58,one-id-plus-drs,440455495.03287673,ObjectSize,IntegrationIn
+59,one-id-plus-drs,0.0,ObjectSize,IntegrationOut
+60,one-id-plus-drs,68771912.79726027,ObjectSize,Mobile Sync
+61,one-id-plus-drs,321176487.70684934,ObjectSize,Monitoring
+63,one-id-plus-drs,0.7232876712328767,ObjectSize,Queue Create
+64,one-id-plus-drs,0.0,ObjectSize,Queue Load
+65,one-id-plus-drs,66483444677402.96,ObjectSize,Script
+67,one-id-plus-drs,0.0,ObjectSize,Worker

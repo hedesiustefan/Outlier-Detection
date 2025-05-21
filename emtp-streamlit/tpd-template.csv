@@ -1,0 +1,58 @@
+,CustomerName,mean,Metric,Action
+0,stg,0.0136986301369863,CallCount,Application Edit
+1,stg,0.0,CallCount,BO Create
+2,stg,0.0,CallCount,BO Delete
+3,stg,0.0,CallCount,Blob Create
+4,stg,0.0,CallCount,Blob Delete
+5,stg,0.0,CallCount,Customer Edit
+6,stg,0.0,CallCount,Email Create
+7,stg,0.0,CallCount,IntegrationIn
+8,stg,0.0,CallCount,IntegrationOut
+9,stg,0.0,CallCount,Mobile Sync
+10,stg,0.0,CallCount,Monitoring
+11,stg,0.0,CallCount,Portal Execution
+12,stg,0.0,CallCount,Queue Create
+13,stg,0.0,CallCount,Queue Load
+14,stg,42084.94520547945,CallCount,Script
+15,stg,0.0,CallCount,User session
+16,stg,4637.1671232876715,CallCount,Worker
+18,stg,0.0,ExecutionTime,BO Create
+19,stg,0.0,ExecutionTime,BO Delete
+20,stg,0.0,ExecutionTime,Blob Create
+21,stg,0.0,ExecutionTime,Blob Delete
+23,stg,0.0,ExecutionTime,Email Create
+24,stg,0.0,ExecutionTime,IntegrationIn
+25,stg,0.0,ExecutionTime,IntegrationOut
+26,stg,0.0,ExecutionTime,Mobile Sync
+27,stg,6.375342465753425,ExecutionTime,Monitoring
+28,stg,0.0,ExecutionTime,Portal Execution
+29,stg,0.0,ExecutionTime,Queue Create
+30,stg,0.0,ExecutionTime,Queue Load
+31,stg,54339.364383561646,ExecutionTime,Script
+33,stg,170532.86301369863,ExecutionTime,Worker
+35,stg,0.0,ObjectCount,BO Create
+36,stg,0.0,ObjectCount,BO Delete
+37,stg,0.0,ObjectCount,Blob Create
+38,stg,0.0,ObjectCount,Blob Delete
+40,stg,0.0,ObjectCount,Email Create
+41,stg,0.0,ObjectCount,IntegrationIn
+42,stg,0.0,ObjectCount,IntegrationOut
+43,stg,0.0,ObjectCount,Mobile Sync
+44,stg,231.02191780821917,ObjectCount,Monitoring
+46,stg,0.0,ObjectCount,Queue Create
+47,stg,0.0,ObjectCount,Queue Load
+48,stg,257.0109589041096,ObjectCount,Script
+50,stg,0.8191780821917808,ObjectCount,Worker
+52,stg,0.0,ObjectSize,BO Create
+53,stg,0.0,ObjectSize,BO Delete
+54,stg,0.0,ObjectSize,Blob Create
+55,stg,0.0,ObjectSize,Blob Delete
+57,stg,0.0,ObjectSize,Email Create
+58,stg,0.0,ObjectSize,IntegrationIn
+59,stg,0.0,ObjectSize,IntegrationOut
+60,stg,0.0,ObjectSize,Mobile Sync
+61,stg,33389.99726027397,ObjectSize,Monitoring
+63,stg,0.0,ObjectSize,Queue Create
+64,stg,0.0,ObjectSize,Queue Load
+65,stg,56952981649.99452,ObjectSize,Script
+67,stg,0.0,ObjectSize,Worker

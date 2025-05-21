@@ -1,0 +1,115 @@
+,CustomerName,mean,Metric,Action
+0,cchbc-distos-prod,0.0,CallCount,Application Edit
+1,itg-distos-prod,0.00821917808219178,CallCount,Application Edit
+2,cchbc-distos-prod,0.0,CallCount,BO Create
+3,itg-distos-prod,10046.26301369863,CallCount,BO Create
+4,cchbc-distos-prod,0.0,CallCount,BO Delete
+5,itg-distos-prod,2.6246575342465754,CallCount,BO Delete
+6,cchbc-distos-prod,0.0,CallCount,Blob Create
+7,itg-distos-prod,203.4054794520548,CallCount,Blob Create
+8,cchbc-distos-prod,0.0,CallCount,Blob Delete
+9,itg-distos-prod,0.0,CallCount,Blob Delete
+10,cchbc-distos-prod,0.0,CallCount,Customer Edit
+11,itg-distos-prod,0.0,CallCount,Customer Edit
+12,cchbc-distos-prod,0.0,CallCount,Email Create
+13,itg-distos-prod,0.0136986301369863,CallCount,Email Create
+14,cchbc-distos-prod,0.0,CallCount,IntegrationIn
+15,itg-distos-prod,306.85753424657537,CallCount,IntegrationIn
+16,cchbc-distos-prod,0.0,CallCount,IntegrationOut
+17,itg-distos-prod,5.2164383561643834,CallCount,IntegrationOut
+18,cchbc-distos-prod,0.0,CallCount,Mobile Sync
+19,itg-distos-prod,2592.304109589041,CallCount,Mobile Sync
+20,cchbc-distos-prod,0.0,CallCount,Monitoring
+21,itg-distos-prod,0.0,CallCount,Monitoring
+22,cchbc-distos-prod,0.0,CallCount,Portal Execution
+23,itg-distos-prod,0.0,CallCount,Portal Execution
+24,cchbc-distos-prod,0.0,CallCount,Queue Create
+25,itg-distos-prod,2623.912328767123,CallCount,Queue Create
+26,cchbc-distos-prod,0.0,CallCount,Queue Load
+27,itg-distos-prod,5989.3835616438355,CallCount,Queue Load
+28,cchbc-distos-prod,0.0,CallCount,Script
+29,itg-distos-prod,465692.2301369863,CallCount,Script
+30,cchbc-distos-prod,0.0,CallCount,User session
+31,itg-distos-prod,18.39178082191781,CallCount,User session
+32,cchbc-distos-prod,0.0,CallCount,Worker
+33,itg-distos-prod,43043.29863013699,CallCount,Worker
+36,cchbc-distos-prod,0.0,ExecutionTime,BO Create
+37,itg-distos-prod,378798.8301369863,ExecutionTime,BO Create
+38,cchbc-distos-prod,0.0,ExecutionTime,BO Delete
+39,itg-distos-prod,3769.9945205479453,ExecutionTime,BO Delete
+40,cchbc-distos-prod,0.0,ExecutionTime,Blob Create
+41,itg-distos-prod,1.356164383561644,ExecutionTime,Blob Create
+42,cchbc-distos-prod,0.0,ExecutionTime,Blob Delete
+43,itg-distos-prod,0.0,ExecutionTime,Blob Delete
+46,cchbc-distos-prod,0.0,ExecutionTime,Email Create
+47,itg-distos-prod,257.8191780821918,ExecutionTime,Email Create
+48,cchbc-distos-prod,0.0,ExecutionTime,IntegrationIn
+49,itg-distos-prod,35456.94794520548,ExecutionTime,IntegrationIn
+50,cchbc-distos-prod,0.0,ExecutionTime,IntegrationOut
+51,itg-distos-prod,3543.095890410959,ExecutionTime,IntegrationOut
+52,cchbc-distos-prod,0.0,ExecutionTime,Mobile Sync
+53,itg-distos-prod,1809188.0739726028,ExecutionTime,Mobile Sync
+54,cchbc-distos-prod,0.0,ExecutionTime,Monitoring
+55,itg-distos-prod,72558.26575342465,ExecutionTime,Monitoring
+56,cchbc-distos-prod,0.0,ExecutionTime,Portal Execution
+57,itg-distos-prod,0.0,ExecutionTime,Portal Execution
+58,cchbc-distos-prod,0.0,ExecutionTime,Queue Create
+59,itg-distos-prod,18254.408219178084,ExecutionTime,Queue Create
+60,cchbc-distos-prod,0.0,ExecutionTime,Queue Load
+61,itg-distos-prod,32758.416438356166,ExecutionTime,Queue Load
+62,cchbc-distos-prod,0.0,ExecutionTime,Script
+63,itg-distos-prod,1218347.2547945206,ExecutionTime,Script
+66,cchbc-distos-prod,0.0,ExecutionTime,Worker
+67,itg-distos-prod,2996192.7095890413,ExecutionTime,Worker
+70,cchbc-distos-prod,0.0,ObjectCount,BO Create
+71,itg-distos-prod,1003.5671232876713,ObjectCount,BO Create
+72,cchbc-distos-prod,0.0,ObjectCount,BO Delete
+73,itg-distos-prod,1003.5671232876713,ObjectCount,BO Delete
+74,cchbc-distos-prod,0.0,ObjectCount,Blob Create
+75,itg-distos-prod,316.7479452054794,ObjectCount,Blob Create
+76,cchbc-distos-prod,0.0,ObjectCount,Blob Delete
+77,itg-distos-prod,0.0,ObjectCount,Blob Delete
+80,cchbc-distos-prod,0.0,ObjectCount,Email Create
+81,itg-distos-prod,0.0136986301369863,ObjectCount,Email Create
+82,cchbc-distos-prod,0.0,ObjectCount,IntegrationIn
+83,itg-distos-prod,0.0,ObjectCount,IntegrationIn
+84,cchbc-distos-prod,0.0,ObjectCount,IntegrationOut
+85,itg-distos-prod,0.0,ObjectCount,IntegrationOut
+86,cchbc-distos-prod,0.0,ObjectCount,Mobile Sync
+87,itg-distos-prod,332800.63561643835,ObjectCount,Mobile Sync
+88,cchbc-distos-prod,0.0,ObjectCount,Monitoring
+89,itg-distos-prod,333825.6684931507,ObjectCount,Monitoring
+92,cchbc-distos-prod,0.0,ObjectCount,Queue Create
+93,itg-distos-prod,2570.013698630137,ObjectCount,Queue Create
+94,cchbc-distos-prod,0.0,ObjectCount,Queue Load
+95,itg-distos-prod,2355.882191780822,ObjectCount,Queue Load
+96,cchbc-distos-prod,0.0,ObjectCount,Script
+97,itg-distos-prod,10927.48493150685,ObjectCount,Script
+100,cchbc-distos-prod,0.0,ObjectCount,Worker
+101,itg-distos-prod,263098.7123287671,ObjectCount,Worker
+104,cchbc-distos-prod,0.0,ObjectSize,BO Create
+105,itg-distos-prod,37731284.706849314,ObjectSize,BO Create
+106,cchbc-distos-prod,0.0,ObjectSize,BO Delete
+107,itg-distos-prod,0.0,ObjectSize,BO Delete
+108,cchbc-distos-prod,0.0,ObjectSize,Blob Create
+109,itg-distos-prod,19657908.364383563,ObjectSize,Blob Create
+110,cchbc-distos-prod,0.0,ObjectSize,Blob Delete
+111,itg-distos-prod,0.0,ObjectSize,Blob Delete
+114,cchbc-distos-prod,0.0,ObjectSize,Email Create
+115,itg-distos-prod,0.0,ObjectSize,Email Create
+116,cchbc-distos-prod,0.0,ObjectSize,IntegrationIn
+117,itg-distos-prod,3145040.0630136984,ObjectSize,IntegrationIn
+118,cchbc-distos-prod,0.0,ObjectSize,IntegrationOut
+119,itg-distos-prod,0.08767123287671233,ObjectSize,IntegrationOut
+120,cchbc-distos-prod,0.0,ObjectSize,Mobile Sync
+121,itg-distos-prod,0.0,ObjectSize,Mobile Sync
+122,cchbc-distos-prod,0.0,ObjectSize,Monitoring
+123,itg-distos-prod,134776536.46027398,ObjectSize,Monitoring
+126,cchbc-distos-prod,0.0,ObjectSize,Queue Create
+127,itg-distos-prod,21811339.252054796,ObjectSize,Queue Create
+128,cchbc-distos-prod,0.0,ObjectSize,Queue Load
+129,itg-distos-prod,1846044.9150684932,ObjectSize,Queue Load
+130,cchbc-distos-prod,0.0,ObjectSize,Script
+131,itg-distos-prod,2.0684973399152205e+17,ObjectSize,Script
+134,cchbc-distos-prod,0.0,ObjectSize,Worker
+135,itg-distos-prod,0.0,ObjectSize,Worker

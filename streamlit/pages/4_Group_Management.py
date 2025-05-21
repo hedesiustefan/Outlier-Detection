@@ -6,20 +6,19 @@ import os
 st.set_page_config(page_title="👥 Group Management", layout="wide")
 st.title("👥 Group Management")
 
-# Set local DB paths (created by preprocessor)
-PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LOCAL_PROD_DB = os.path.join(PROJECT_ROOT, "db/prod_data.db")
-LOCAL_DEMO_DB = os.path.join(PROJECT_ROOT, "db/demo_data.db")
-
 # ------------------ SIDEBAR FILTERS ------------------
 st.sidebar.header("Data Filters")
 
-data_type = st.sidebar.selectbox("💾 Select Data Type", ["prod", "demo"], index=0)
-st.session_state.data_type = data_type
-if data_type == "prod":
-    DB_PATH = LOCAL_PROD_DB
+# Use the same DB path logic as in Outlier Detection
+st.session_state.data_type = st.sidebar.selectbox(
+    "💾 Select Data Type", ["prod", "demo"], index=0
+)
+if st.session_state.data_type == "prod":
+    DB_PATH = "db/prod_data.db"
+    data_dir = "data/prod_data_stats"
 else:
-    DB_PATH = LOCAL_DEMO_DB
+    DB_PATH = "db/demo_data.db"
+    data_dir = "data/demo_data_stats"
 
 
 @st.cache_data

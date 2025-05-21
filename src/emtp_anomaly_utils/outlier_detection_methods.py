@@ -229,53 +229,73 @@ def detect_outliers_intersection(data, methods_to_use, params):
 
     Args:
         data (dict): Dictionary of key-value pairs to analyze.
-        methods_to_use (list): List of method names to use. Options: "z-score", "iqr", "centroid", "isolation_forest", "svm".
+        methods_to_use (list): List of method names to use. Options: "Z-Score", "IQR", "Centroid Distance", "Isolation Forest", "SVM".
         params (dict): Dictionary of hyperparameters for each method. Keys: method names.
 
     Returns:
         dict: Dictionary of customers flagged as outliers by all selected methods, with combined explanations.
     """
+    # Map UI method names to function names
+    method_mapping = {
+        "Z-Score": "z-score",
+        "IQR": "iqr",
+        "Centroid Distance": "centroid",
+        "Isolation Forest": "isolation_forest",
+        "SVM": "svm"
+    }
+
+    # If only one method is selected, use it directly
+    if len(methods_to_use) == 1:
+        method = methods_to_use[0]
+        method_params = params.get(method, {})
+        if method == "Z-Score":
+            return detect_outliers_zscore(data, method_params.get("threshold", 3.0))
+        elif method == "IQR":
+            return detect_outliers_iqr(data, method_params.get("multiplier", 1.5))
+        elif method == "Centroid Distance":
+            return detect_outliers_centroid_distance(data, method_params.get("n_clusters", 3))
+        elif method == "Isolation Forest":
+            return detect_outliers_isolation_forest(data, method_params.get("contamination", 0.1))
+        elif method == "SVM":
+            svm_params = method_params
+            return detect_outliers_svm(
+                data,
+                nu=svm_params.get("nu", 0.1),
+                kernel=svm_params.get("kernel", "rbf"),
+                gamma=svm_params.get("gamma", "scale")
+            )
+
     outlier_keys = []
     all_outliers = {}
 
-    if "z-score" in methods_to_use:
-        z_outliers = detect_outliers_zscore(
-            data, params.get("z-score", {}).get("threshold", 3.0)
-        )
-        outlier_keys.append(set(z_outliers.keys()))
-        all_outliers["z-score"] = z_outliers
-
-    if "iqr" in methods_to_use:
-        iqr_outliers = detect_outliers_iqr(
-            data, params.get("iqr", {}).get("multiplier", 1.5)
-        )
-        outlier_keys.append(set(iqr_outliers.keys()))
-        all_outliers["iqr"] = iqr_outliers
-
-    if "centroid" in methods_to_use:
-        centroid_outliers = detect_outliers_centroid_distance(
-            data, params.get("centroid", {}).get("n_clusters", 3)
-        )
-        outlier_keys.append(set(centroid_outliers.keys()))
-        all_outliers["centroid"] = centroid_outliers
-
-    if "isolation_forest" in methods_to_use:
-        iso_outliers = detect_outliers_isolation_forest(
-            data, params.get("isolation_forest", {}).get("contamination", 0.1)
-        )
-        outlier_keys.append(set(iso_outliers.keys()))
-        all_outliers["isolation_forest"] = iso_outliers
-
-    if "svm" in methods_to_use:
-        svm_params = params.get("svm", {})
-        svm_outliers = detect_outliers_svm(
-            data,
-            nu=svm_params.get("nu", 0.1),
-            kernel=svm_params.get("kernel", "rbf"),
-            gamma=svm_params.get("gamma", "scale"),
-        )
-        outlier_keys.append(set(svm_outliers.keys()))
-        all_outliers["svm"] = svm_outliers
+    for method in methods_to_use:
+        method_params = params.get(method, {})
+        if method == "Z-Score":
+            z_outliers = detect_outliers_zscore(data, method_params.get("threshold", 3.0))
+            outlier_keys.append(set(z_outliers.keys()))
+            all_outliers[method] = z_outliers
+        elif method == "IQR":
+            iqr_outliers = detect_outliers_iqr(data, method_params.get("multiplier", 1.5))
+            outlier_keys.append(set(iqr_outliers.keys()))
+            all_outliers[method] = iqr_outliers
+        elif method == "Centroid Distance":
+            centroid_outliers = detect_outliers_centroid_distance(data, method_params.get("n_clusters", 3))
+            outlier_keys.append(set(centroid_outliers.keys()))
+            all_outliers[method] = centroid_outliers
+        elif method == "Isolation Forest":
+            iso_outliers = detect_outliers_isolation_forest(data, method_params.get("contamination", 0.1))
+            outlier_keys.append(set(iso_outliers.keys()))
+            all_outliers[method] = iso_outliers
+        elif method == "SVM":
+            svm_params = method_params
+            svm_outliers = detect_outliers_svm(
+                data,
+                nu=svm_params.get("nu", 0.1),
+                kernel=svm_params.get("kernel", "rbf"),
+                gamma=svm_params.get("gamma", "scale")
+            )
+            outlier_keys.append(set(svm_outliers.keys()))
+            all_outliers[method] = svm_outliers
 
     if not outlier_keys:
         return {}

@@ -271,6 +271,16 @@ elif selected_method == "Intersection":
                 ),
             }
     hyperparameters["method_params"] = method_params
+
+# Add debug logging
+print(f"Selected method: {selected_method}")
+print(f"Hyperparameters: {hyperparameters}")
+
+params = {
+    "method": selected_method,
+    "hyperparameters": hyperparameters,
+}
+
 # ------------------ OUTLIER DETECTION ------------------
 
 
@@ -296,26 +306,34 @@ def detect_outliers(params):
                 raise ValueError(f"Unsupported method: {method}")
 
             if method == "Intersection":
+                # For intersection, we need to pass the selected methods and their parameters
                 detected_outliers = detection_function(
                     customer_mean_dict,
                     methods_to_use=hyperparameters["selected_methods"],
-                    params=hyperparameters["method_params"],
+                    params=hyperparameters["method_params"]
                 )
             else:
                 detected_outliers = detection_function(
                     customer_mean_dict, **hyperparameters
                 )
-            detected_outliers_df = pd.DataFrame(
-                detected_outliers.items(), columns=["CustomerName", "Outlier"]
-            )
 
-            customer_outliers.append(
-                {
-                    "Metric": metric,
-                    "Action": action,
-                    "Customers": detected_outliers_df["CustomerName"].tolist(),
-                }
-            )
+            # Only add to customer_outliers if outliers were found
+            if detected_outliers:
+                detected_outliers_df = pd.DataFrame(
+                    detected_outliers.items(), columns=["CustomerName", "Outlier"]
+                )
+                customer_outliers.append(
+                    {
+                        "Metric": metric,
+                        "Action": action,
+                        "Customers": detected_outliers_df["CustomerName"].tolist(),
+                    }
+                )
+
+    if not customer_outliers:
+        return pd.DataFrame(
+            columns=["CustomerName", "Metric and Action causing Outlier"]
+        )
 
     customer_outliers_df = pd.DataFrame(customer_outliers)
     exploded_df = customer_outliers_df.explode("Customers")
@@ -337,11 +355,6 @@ def detect_outliers(params):
 
     return grouped_df
 
-
-params = {
-    "method": selected_method,
-    "hyperparameters": hyperparameters,
-}
 
 grouped_outliers = detect_outliers(params)
 

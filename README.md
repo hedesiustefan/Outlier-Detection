@@ -1,4 +1,4 @@
-🕵🍃 EMTP Osapiens Outlier Detection 🇷🇴🇩🇪
+#🕵🍃 EMTP Osapiens Outlier Detection 🇷🇴🇩🇪
 
 This is the EMTP Streamlit App to visualize the outlier detection.
 

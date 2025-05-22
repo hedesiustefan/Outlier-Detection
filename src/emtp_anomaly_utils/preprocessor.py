@@ -6,7 +6,6 @@ import traceback
 import re
 import json
 import sqlite3
-import hashlib
 from constants import METRICS_LIST, ACTIONS_LIST
 
 
@@ -407,12 +406,6 @@ def get_paths(env):
     else:
         raise ValueError("Environment must be 'prod' or 'demo'")
     return data_folder, db_path
-
-
-def hash_file(file_path):
-    """Hash the full contents of the CSV file for duplicate detection."""
-    with open(file_path, "rb") as f:
-        return hashlib.sha256(f.read()).hexdigest()
 
 
 def process_all_csvs(data_folder, db_path):

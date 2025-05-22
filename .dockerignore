@@ -1,0 +1,6 @@
+data/*
+!data/demo_data_stats/
+!data/prod_data_stats/
+.venv/
+info_material/
+notebooks/

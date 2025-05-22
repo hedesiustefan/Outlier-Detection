@@ -1,0 +1,363 @@
+{"Application":"corporate-carbon-footprint","Metric":"CallCount","Action":"Application Edit","Customers":["supplier-os-org-alpha","supplier-os-org-hotfix","supplier-os-org-hotfix-e2etest"]}
+{"Application":"corporate-carbon-footprint","Metric":"CallCount","Action":"BO Delete","Customers":["odes-sandbox-051","odes-sandbox-093"]}
+{"Application":"corporate-carbon-footprint","Metric":"CallCount","Action":"IntegrationIn","Customers":["rhea-gefi","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-hotfix","supplier-os-org-main"]}
+{"Application":"corporate-carbon-footprint","Metric":"CallCount","Action":"Queue Create","Customers":["Toennies","caritasverband-fdd-speyer","odes-sandbox-051","supplier-os-org-alpha"]}
+{"Application":"corporate-carbon-footprint","Metric":"CallCount","Action":"Queue Load","Customers":["odes-sandbox-029","supplier-os-org-alpha"]}
+{"Application":"corporate-carbon-footprint","Metric":"CallCount","Action":"Script","Customers":["Toennies","odes-sandbox-051","supplier-os-org-alpha"]}
+{"Application":"corporate-carbon-footprint","Metric":"CallCount","Action":"User session","Customers":["odes-sandbox-029","odes-sandbox-051","odes-sandbox-072","supplier-os-org-alpha","supplier-os-org-hotfix"]}
+{"Application":"corporate-carbon-footprint","Metric":"ExecutionTime","Action":"BO Create","Customers":["Toennies","supplier-os-org-alpha"]}
+{"Application":"corporate-carbon-footprint","Metric":"ExecutionTime","Action":"BO Delete","Customers":["odes-sandbox-029","odes-sandbox-051","supplier-os-org-alpha"]}
+{"Application":"corporate-carbon-footprint","Metric":"ExecutionTime","Action":"IntegrationIn","Customers":["Toennies","odes-sandbox-051","supplier-os-org-alpha","supplier-os-org-beta"]}
+{"Application":"corporate-carbon-footprint","Metric":"ExecutionTime","Action":"Monitoring","Customers":["Toennies","supplier-os-org-alpha"]}
+{"Application":"corporate-carbon-footprint","Metric":"ExecutionTime","Action":"Queue Load","Customers":["Toennies","odes-sandbox-029","supplier-os-org-alpha"]}
+{"Application":"corporate-carbon-footprint","Metric":"ExecutionTime","Action":"Script","Customers":["Toennies","supplier-os-org-alpha"]}
+{"Application":"corporate-carbon-footprint","Metric":"ExecutionTime","Action":"Worker","Customers":["Toennies","supplier-os-org-alpha"]}
+{"Application":"corporate-carbon-footprint","Metric":"ObjectCount","Action":"BO Create","Customers":["Toennies","odes-sandbox-051","supplier-os-org-alpha"]}
+{"Application":"corporate-carbon-footprint","Metric":"ObjectCount","Action":"BO Delete","Customers":["Toennies","odes-sandbox-051","supplier-os-org-alpha"]}
+{"Application":"corporate-carbon-footprint","Metric":"ObjectCount","Action":"Monitoring","Customers":["Toennies","odes-sandbox-051","supplier-os-org-alpha","supplier-os-org-beta"]}
+{"Application":"corporate-carbon-footprint","Metric":"ObjectCount","Action":"Queue Create","Customers":["Toennies","caritasverband-fdd-speyer","odes-sandbox-051","supplier-os-org-alpha"]}
+{"Application":"corporate-carbon-footprint","Metric":"ObjectCount","Action":"Queue Load","Customers":["odes-sandbox-029"]}
+{"Application":"corporate-carbon-footprint","Metric":"ObjectCount","Action":"Script","Customers":["supplier-os-org-alpha","supplier-os-org-beta"]}
+{"Application":"corporate-carbon-footprint","Metric":"ObjectCount","Action":"Worker","Customers":["supplier-os-org-alpha"]}
+{"Application":"corporate-carbon-footprint","Metric":"ObjectSize","Action":"BO Create","Customers":["Toennies","supplier-os-org-alpha"]}
+{"Application":"corporate-carbon-footprint","Metric":"ObjectSize","Action":"IntegrationIn","Customers":["Toennies","odes-sandbox-051","supplier-os-org-alpha"]}
+{"Application":"corporate-carbon-footprint","Metric":"ObjectSize","Action":"Monitoring","Customers":["supplier-os-org-alpha"]}
+{"Application":"corporate-carbon-footprint","Metric":"ObjectSize","Action":"Queue Create","Customers":["Toennies","caritasverband-fdd-speyer","odes-sandbox-051","supplier-os-org-alpha"]}
+{"Application":"corporate-carbon-footprint","Metric":"ObjectSize","Action":"Queue Load","Customers":["odes-sandbox-029"]}
+{"Application":"corporate-carbon-footprint","Metric":"ObjectSize","Action":"Script","Customers":["Toennies","odes-sandbox-051","supplier-os-org-alpha"]}
+{"Application":"tpd","Metric":"CallCount","Action":"Application Edit","Customers":["bat-sam","logista"]}
+{"Application":"tpd","Metric":"CallCount","Action":"BO Create","Customers":["davidoff","logista","stg-re1-300"]}
+{"Application":"tpd","Metric":"CallCount","Action":"BO Delete","Customers":["davidoff","logista","luzan","pt-djarum","stubbe-tobacco"]}
+{"Application":"tpd","Metric":"CallCount","Action":"Blob Create","Customers":["logista"]}
+{"Application":"tpd","Metric":"CallCount","Action":"Email Create","Customers":["odes-sandbox-059","osapiens"]}
+{"Application":"tpd","Metric":"CallCount","Action":"IntegrationIn","Customers":["davidoff","gn-tobacco","logista","osapiensinter","premiumcigars"]}
+{"Application":"tpd","Metric":"CallCount","Action":"IntegrationOut","Customers":["davidoff","ftm"]}
+{"Application":"tpd","Metric":"CallCount","Action":"Mobile Sync","Customers":["DemoMA","premiumcigars","stubbe-tobacco"]}
+{"Application":"tpd","Metric":"CallCount","Action":"Portal Execution","Customers":["stubbe-tobacco"]}
+{"Application":"tpd","Metric":"CallCount","Action":"Queue Create","Customers":["bat-sam","melius","mksoehne","pasionpuro","stg-qer2-600"]}
+{"Application":"tpd","Metric":"CallCount","Action":"Queue Load","Customers":["davidoff","el-guajiro","stg-re1-300"]}
+{"Application":"tpd","Metric":"CallCount","Action":"Script","Customers":["bat","davidoff","logista","stg-re1-300"]}
+{"Application":"tpd","Metric":"CallCount","Action":"User session","Customers":["bat"]}
+{"Application":"tpd","Metric":"ExecutionTime","Action":"BO Create","Customers":["bat-sam","demotd","el-guajiro","stg-qer2-600","stg-re1-300"]}
+{"Application":"tpd","Metric":"ExecutionTime","Action":"BO Delete","Customers":["stg-re1-330","villiger-soehne-gmbh"]}
+{"Application":"tpd","Metric":"ExecutionTime","Action":"Email Create","Customers":["odes-sandbox-059","osapiens"]}
+{"Application":"tpd","Metric":"ExecutionTime","Action":"IntegrationIn","Customers":["bat","davidoff","logista","premiumcigars"]}
+{"Application":"tpd","Metric":"ExecutionTime","Action":"IntegrationOut","Customers":["leridainternationalsrl"]}
+{"Application":"tpd","Metric":"ExecutionTime","Action":"Mobile Sync","Customers":["DemoMA","premiumcigars","stubbe-tobacco"]}
+{"Application":"tpd","Metric":"ExecutionTime","Action":"Monitoring","Customers":["bat","davidoff","logista","osapiensinter","stg-qer2-600","stg-re1-300"]}
+{"Application":"tpd","Metric":"ExecutionTime","Action":"Portal Execution","Customers":["stubbe-tobacco","yousefredha"]}
+{"Application":"tpd","Metric":"ExecutionTime","Action":"Queue Create","Customers":["DemoMA","premiumcigars","stg","stubbe-tobacco"]}
+{"Application":"tpd","Metric":"ExecutionTime","Action":"Queue Load","Customers":["logista","premiumcigars","stg"]}
+{"Application":"tpd","Metric":"ExecutionTime","Action":"Script","Customers":["davidoff","demotd","leridainternationalsrl","premiumcigars","stg-re1-300"]}
+{"Application":"tpd","Metric":"ExecutionTime","Action":"Worker","Customers":["ali-tobbaco","bat-sam","metco","serbetli-tobacco"]}
+{"Application":"tpd","Metric":"ObjectCount","Action":"BO Create","Customers":["villiger-soehne-gmbh"]}
+{"Application":"tpd","Metric":"ObjectCount","Action":"BO Delete","Customers":["villiger-soehne-gmbh"]}
+{"Application":"tpd","Metric":"ObjectCount","Action":"Blob Create","Customers":["logista"]}
+{"Application":"tpd","Metric":"ObjectCount","Action":"Email Create","Customers":["odes-sandbox-059","osapiens"]}
+{"Application":"tpd","Metric":"ObjectCount","Action":"IntegrationIn","Customers":["bat"]}
+{"Application":"tpd","Metric":"ObjectCount","Action":"IntegrationOut","Customers":["bat-sam","demotd"]}
+{"Application":"tpd","Metric":"ObjectCount","Action":"Mobile Sync","Customers":["luzan","stg-re1-300","stubbe-tobacco"]}
+{"Application":"tpd","Metric":"ObjectCount","Action":"Monitoring","Customers":["davidoff","logista","osapiensinter","stg-re1-300"]}
+{"Application":"tpd","Metric":"ObjectCount","Action":"Queue Create","Customers":["bat-sam","pt-djarum"]}
+{"Application":"tpd","Metric":"ObjectCount","Action":"Queue Load","Customers":["davidoff","el-guajiro","stg"]}
+{"Application":"tpd","Metric":"ObjectCount","Action":"Script","Customers":["bat-sam","davidoff","el-guajiro","logista","stg-re1-300"]}
+{"Application":"tpd","Metric":"ObjectCount","Action":"Worker","Customers":["bat-sam","pt-djarum"]}
+{"Application":"tpd","Metric":"ObjectSize","Action":"BO Create","Customers":["demotd","stg-re1-300"]}
+{"Application":"tpd","Metric":"ObjectSize","Action":"Blob Create","Customers":["logista"]}
+{"Application":"tpd","Metric":"ObjectSize","Action":"IntegrationIn","Customers":["logista","premiumcigars"]}
+{"Application":"tpd","Metric":"ObjectSize","Action":"IntegrationOut","Customers":["bat-sam"]}
+{"Application":"tpd","Metric":"ObjectSize","Action":"Mobile Sync","Customers":["DemoMA","premiumcigars","stg-re1-300"]}
+{"Application":"tpd","Metric":"ObjectSize","Action":"Monitoring","Customers":["logista","premiumcigars"]}
+{"Application":"tpd","Metric":"ObjectSize","Action":"Queue Create","Customers":["bat-sam","pt-djarum"]}
+{"Application":"tpd","Metric":"ObjectSize","Action":"Queue Load","Customers":["bat-sam","logista","stg"]}
+{"Application":"tpd","Metric":"ObjectSize","Action":"Script","Customers":["davidoff"]}
+{"Application":"eu-deforestation-regulation","Metric":"CallCount","Action":"Application Edit","Customers":["rhea-alza","rhea-gefi","rhea-maju","rhea-pala","rhea-stwa"]}
+{"Application":"eu-deforestation-regulation","Metric":"CallCount","Action":"IntegrationIn","Customers":["neumann-kaffee","rhea-gefi","rhea-pala","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-hotfix","supplier-os-org-main"]}
+{"Application":"eu-deforestation-regulation","Metric":"CallCount","Action":"Queue Load","Customers":["rhea-alza","rhea-pala"]}
+{"Application":"eu-deforestation-regulation","Metric":"CallCount","Action":"Script","Customers":["neumann-kaffee","rhea-gefi","rhea-pala","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-main"]}
+{"Application":"eu-deforestation-regulation","Metric":"CallCount","Action":"User session","Customers":["essity","neumann-kaffee","odes-sandbox-007","odes-sandbox-021","odes-sandbox-023","odes-sandbox-037","odes-sandbox-047","odes-sandbox-066","odes-sandbox-075","odes-sandbox-076","odes-sandbox-080","odes-sandbox-093","odes-sandbox-095","odes-sandbox-100","odes-sandbox-109"]}
+{"Application":"eu-deforestation-regulation","Metric":"ExecutionTime","Action":"IntegrationIn","Customers":["neumann-kaffee","rhea-gefi","rhea-pala"]}
+{"Application":"eu-deforestation-regulation","Metric":"ExecutionTime","Action":"Monitoring","Customers":["supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-hotfix"]}
+{"Application":"eu-deforestation-regulation","Metric":"ExecutionTime","Action":"Script","Customers":["neumann-kaffee","rhea-gefi","rhea-pala"]}
+{"Application":"eu-deforestation-regulation","Metric":"ObjectCount","Action":"Monitoring","Customers":["neumann-kaffee","rhea-gefi","rhea-pala","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-hotfix","supplier-os-org-main"]}
+{"Application":"eu-deforestation-regulation","Metric":"ObjectCount","Action":"Script","Customers":["rhea-gefi","rhea-pala","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-main"]}
+{"Application":"eu-deforestation-regulation","Metric":"ObjectSize","Action":"IntegrationIn","Customers":["odes-sandbox-021","rhea-gefi","rhea-pala"]}
+{"Application":"eu-deforestation-regulation","Metric":"ObjectSize","Action":"Monitoring","Customers":["neumann-kaffee","supplier-os-org-hotfix","supplier-os-org-porta"]}
+{"Application":"eu-deforestation-regulation","Metric":"ObjectSize","Action":"Script","Customers":["Schwarz-Gruppe","essity","neumann-kaffee","rhea-gefi","rhea-pala","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-main"]}
+{"Application":"field-service-os","Metric":"CallCount","Action":"Application Edit","Customers":["service-os-demo","service-os-demo-sap"]}
+{"Application":"field-service-os","Metric":"CallCount","Action":"BO Create","Customers":["bkw-pm-demo","efaflex-eq1"]}
+{"Application":"field-service-os","Metric":"CallCount","Action":"BO Delete","Customers":["bkw-pm-demo"]}
+{"Application":"field-service-os","Metric":"CallCount","Action":"Blob Create","Customers":["service-os-demo"]}
+{"Application":"field-service-os","Metric":"CallCount","Action":"Blob Delete","Customers":["service-os-demo"]}
+{"Application":"field-service-os","Metric":"CallCount","Action":"Email Create","Customers":["foodplus-qa-ext"]}
+{"Application":"field-service-os","Metric":"CallCount","Action":"IntegrationIn","Customers":["bkw-pm-demo"]}
+{"Application":"field-service-os","Metric":"CallCount","Action":"IntegrationOut","Customers":["schaeffler-pp"]}
+{"Application":"field-service-os","Metric":"CallCount","Action":"Mobile Sync","Customers":["bkw-pm-demo"]}
+{"Application":"field-service-os","Metric":"CallCount","Action":"Portal Execution","Customers":["foodplus-qa"]}
+{"Application":"field-service-os","Metric":"CallCount","Action":"Queue Create","Customers":["bkw-pm-demo"]}
+{"Application":"field-service-os","Metric":"CallCount","Action":"Queue Load","Customers":["efaflex-eq1","service-os-demo-sap"]}
+{"Application":"field-service-os","Metric":"CallCount","Action":"User session","Customers":["bkw-pm-demo"]}
+{"Application":"field-service-os","Metric":"ExecutionTime","Action":"BO Create","Customers":["bkw-pm-demo"]}
+{"Application":"field-service-os","Metric":"ExecutionTime","Action":"BO Delete","Customers":["bkw-pm-demo"]}
+{"Application":"field-service-os","Metric":"ExecutionTime","Action":"Blob Create","Customers":["service-os-demo"]}
+{"Application":"field-service-os","Metric":"ExecutionTime","Action":"Blob Delete","Customers":["service-os-demo"]}
+{"Application":"field-service-os","Metric":"ExecutionTime","Action":"Email Create","Customers":["foodplus-qa-ext"]}
+{"Application":"field-service-os","Metric":"ExecutionTime","Action":"IntegrationIn","Customers":["bkw-pm-demo"]}
+{"Application":"field-service-os","Metric":"ExecutionTime","Action":"IntegrationOut","Customers":["efaflex-eq1"]}
+{"Application":"field-service-os","Metric":"ExecutionTime","Action":"Mobile Sync","Customers":["bkw-pm-demo"]}
+{"Application":"field-service-os","Metric":"ExecutionTime","Action":"Monitoring","Customers":["thuega-nq1"]}
+{"Application":"field-service-os","Metric":"ExecutionTime","Action":"Portal Execution","Customers":["thuega-nq1"]}
+{"Application":"field-service-os","Metric":"ExecutionTime","Action":"Queue Load","Customers":["service-os-demo-sap"]}
+{"Application":"field-service-os","Metric":"ExecutionTime","Action":"Script","Customers":["bkw-pm-demo"]}
+{"Application":"field-service-os","Metric":"ExecutionTime","Action":"Worker","Customers":["bkw-pm-demo"]}
+{"Application":"field-service-os","Metric":"ObjectCount","Action":"BO Create","Customers":["bkw-pm-demo"]}
+{"Application":"field-service-os","Metric":"ObjectCount","Action":"BO Delete","Customers":["bkw-pm-demo"]}
+{"Application":"field-service-os","Metric":"ObjectCount","Action":"Blob Create","Customers":["service-os-demo"]}
+{"Application":"field-service-os","Metric":"ObjectCount","Action":"Blob Delete","Customers":["service-os-demo"]}
+{"Application":"field-service-os","Metric":"ObjectCount","Action":"Email Create","Customers":["foodplus-qa-ext"]}
+{"Application":"field-service-os","Metric":"ObjectCount","Action":"IntegrationOut","Customers":["schaeffler-pp"]}
+{"Application":"field-service-os","Metric":"ObjectCount","Action":"Mobile Sync","Customers":["bkw-pm-demo"]}
+{"Application":"field-service-os","Metric":"ObjectCount","Action":"Queue Create","Customers":["bkw-pm-demo"]}
+{"Application":"field-service-os","Metric":"ObjectCount","Action":"Queue Load","Customers":["efaflex-eq1"]}
+{"Application":"field-service-os","Metric":"ObjectCount","Action":"Worker","Customers":["bkw-pm-demo"]}
+{"Application":"field-service-os","Metric":"ObjectSize","Action":"BO Create","Customers":["bkw-pm-demo"]}
+{"Application":"field-service-os","Metric":"ObjectSize","Action":"Blob Create","Customers":["iwb-pm-qa"]}
+{"Application":"field-service-os","Metric":"ObjectSize","Action":"IntegrationIn","Customers":["bkw-pm-demo"]}
+{"Application":"field-service-os","Metric":"ObjectSize","Action":"IntegrationOut","Customers":["schaeffler-pp"]}
+{"Application":"field-service-os","Metric":"ObjectSize","Action":"Mobile Sync","Customers":["bkw-pm-demo"]}
+{"Application":"field-service-os","Metric":"ObjectSize","Action":"Monitoring","Customers":["bkw-pm-demo"]}
+{"Application":"field-service-os","Metric":"ObjectSize","Action":"Queue Create","Customers":["bkw-pm-demo"]}
+{"Application":"field-service-os","Metric":"ObjectSize","Action":"Queue Load","Customers":["iwb-pm-qa"]}
+{"Application":"landing-page","Metric":"CallCount","Action":"Application Edit","Customers":["Toennies","eudr-trace","paul-lange","rhea-alza","rhea-gefi","rhea-maju","rhea-stwa","service-os-demo-sap","supplier-os-org-alpha","supplier-os-org-komatsu","supplier-os-org-optima"]}
+{"Application":"landing-page","Metric":"CallCount","Action":"IntegrationIn","Customers":["rhea-gefi","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-hotfix","supplier-os-org-main"]}
+{"Application":"landing-page","Metric":"CallCount","Action":"Queue Load","Customers":["odes-sandbox-061"]}
+{"Application":"landing-page","Metric":"CallCount","Action":"Script","Customers":["rhea-gefi","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-main"]}
+{"Application":"landing-page","Metric":"CallCount","Action":"User session","Customers":["odes-sandbox-002","odes-sandbox-004","odes-sandbox-005","odes-sandbox-009","odes-sandbox-015","odes-sandbox-017","odes-sandbox-030","odes-sandbox-032","odes-sandbox-049","odes-sandbox-051","odes-sandbox-081","odes-sandbox-093","odes-sandbox-107","odes-sandbox-108","supplier-os-org-alpha"]}
+{"Application":"landing-page","Metric":"ExecutionTime","Action":"IntegrationIn","Customers":["rhea-gefi","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-main"]}
+{"Application":"landing-page","Metric":"ExecutionTime","Action":"Monitoring","Customers":["dr-becker-kliniken","kliniken-gz-kru","nagel-gmbh","nestle","odes-sandbox-045","pfalzklinikum","rhea-gefi","supplier-os-org-alpha","supplier-os-org-bezirksklinikenmfr","supplier-os-org-gk-herdecke","supplier-os-org-heller","supplier-os-org-hotfix","supplier-os-org-kbo","supplier-os-org-main","supplier-os-org-medi-de","supplier-os-org-ottokrahn2","supplier-os-org-tui-ag","supplier-os-org-wernermerz"]}
+{"Application":"landing-page","Metric":"ExecutionTime","Action":"Script","Customers":["costco","hama","neumann-kaffee","odes-sandbox-004","odes-sandbox-005","odes-sandbox-007","odes-sandbox-030","odes-sandbox-032","odes-sandbox-036","odes-sandbox-049","odes-sandbox-051","odes-sandbox-068","odes-sandbox-072","odes-sandbox-080","odes-sandbox-081","odes-sandbox-093","rhea-gefi","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-main"]}
+{"Application":"landing-page","Metric":"ObjectCount","Action":"Monitoring","Customers":["rhea-gefi","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-hotfix","supplier-os-org-main"]}
+{"Application":"landing-page","Metric":"ObjectCount","Action":"Script","Customers":["rhea-gefi","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-main"]}
+{"Application":"landing-page","Metric":"ObjectSize","Action":"IntegrationIn","Customers":["odes-sandbox-093","rhea-gefi","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-main"]}
+{"Application":"landing-page","Metric":"ObjectSize","Action":"Monitoring","Customers":["Schwarz-Gruppe","costco","mondelez","neumann-kaffee","odes-sandbox-005","odes-sandbox-020","odes-sandbox-030","odes-sandbox-038","odes-sandbox-045","rhea-gefi","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-dm","supplier-os-org-hotfix","supplier-os-org-main"]}
+{"Application":"landing-page","Metric":"ObjectSize","Action":"Script","Customers":["rhea-gefi","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-main"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"CallCount","Action":"Application Edit","Customers":["supplier-os-org-hotfix","supplier-os-org-komatsu"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"CallCount","Action":"BO Create","Customers":["odes-sandbox-022","odes-sandbox-051","rhea-gefi","supplier-os-org-alpha","supplier-os-org-komatsu"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"CallCount","Action":"BO Delete","Customers":["odes-sandbox-022","odes-sandbox-023","odes-sandbox-051","rhea-gefi","supplier-os-org-komatsu"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"CallCount","Action":"Email Create","Customers":["rhea-gefi"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"CallCount","Action":"IntegrationIn","Customers":["rhea-gefi","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-hotfix","supplier-os-org-main"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"CallCount","Action":"Queue Create","Customers":["odes-sandbox-014","odes-sandbox-022","odes-sandbox-023","odes-sandbox-051","rhea-gefi"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"CallCount","Action":"Script","Customers":["mouldart","rhea-gefi","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-hotfix","supplier-os-org-main"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"CallCount","Action":"User session","Customers":["macrometal","odes-sandbox-022","supplier-os-org-hotfix","supplier-os-org-komatsu"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"ExecutionTime","Action":"BO Create","Customers":["odes-sandbox-022","rhea-gefi","supplier-os-org-komatsu"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"ExecutionTime","Action":"BO Delete","Customers":["supplier-os-org-komatsu"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"ExecutionTime","Action":"Email Create","Customers":["rhea-gefi"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"ExecutionTime","Action":"IntegrationIn","Customers":["odes-sandbox-022","rhea-gefi","supplier-os-org-alpha","supplier-os-org-komatsu"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"ExecutionTime","Action":"Monitoring","Customers":["mouldart","supplier-os-org-alpha","supplier-os-org-beta"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"ExecutionTime","Action":"Script","Customers":["odes-sandbox-022","rhea-gefi","supplier-os-org-komatsu"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"ObjectCount","Action":"BO Create","Customers":["supplier-os-org-komatsu"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"ObjectCount","Action":"BO Delete","Customers":["supplier-os-org-komatsu"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"ObjectCount","Action":"Email Create","Customers":["rhea-gefi"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"ObjectCount","Action":"Monitoring","Customers":["rhea-gefi","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-hotfix","supplier-os-org-main"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"ObjectCount","Action":"Queue Create","Customers":["odes-sandbox-014","odes-sandbox-022","odes-sandbox-023","odes-sandbox-051"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"ObjectCount","Action":"Script","Customers":["rhea-gefi","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-hotfix","supplier-os-org-main"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"ObjectCount","Action":"Worker","Customers":["rhea-gefi"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"ObjectSize","Action":"BO Create","Customers":["supplier-os-org-alpha","supplier-os-org-komatsu"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"ObjectSize","Action":"IntegrationIn","Customers":["odes-sandbox-022","odes-sandbox-051","rhea-gefi","supplier-os-org-alpha","supplier-os-org-komatsu"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"ObjectSize","Action":"Monitoring","Customers":["mouldart"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"ObjectSize","Action":"Queue Create","Customers":["odes-sandbox-014","odes-sandbox-022","odes-sandbox-023","odes-sandbox-051"]}
+{"Application":"carbon-border-adjustment-mechanism","Metric":"ObjectSize","Action":"Script","Customers":["rhea-gefi","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-hotfix","supplier-os-org-main"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"CallCount","Action":"Application Edit","Customers":["supplier-os-org-alpha"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"CallCount","Action":"BO Create","Customers":["odes-sandbox-004","odes-sandbox-005","odes-sandbox-016","odes-sandbox-021","odes-sandbox-030","odes-sandbox-032","odes-sandbox-053","odes-sandbox-055","odes-sandbox-068","odes-sandbox-072","odes-sandbox-093","supplier-os-org-alpha","supplier-os-org-edeka"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"CallCount","Action":"BO Delete","Customers":["odes-sandbox-002","odes-sandbox-004","odes-sandbox-005","odes-sandbox-016","odes-sandbox-021","odes-sandbox-023","odes-sandbox-032","odes-sandbox-040","odes-sandbox-053","odes-sandbox-055"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"CallCount","Action":"Blob Create","Customers":["edeka-rhein-ruhr","odes-sandbox-004","odes-sandbox-017","odes-sandbox-018","odes-sandbox-020","odes-sandbox-021","odes-sandbox-030","odes-sandbox-053","odes-sandbox-055","odes-sandbox-056","odes-sandbox-093","odes-sandbox-097","odes-sandbox-104","odes-sandbox-107","odes-sandbox-108","odes-sandbox-110","supplier-os-org-alpha","supplier-os-org-edeka"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"CallCount","Action":"Blob Delete","Customers":["edeka-rhein-ruhr","odes-sandbox-004","odes-sandbox-017","odes-sandbox-018","odes-sandbox-020","odes-sandbox-021","odes-sandbox-030","odes-sandbox-053","odes-sandbox-055","odes-sandbox-056","odes-sandbox-093","odes-sandbox-097","odes-sandbox-104","odes-sandbox-107","odes-sandbox-108","odes-sandbox-110","supplier-os-org-edeka"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"CallCount","Action":"Email Create","Customers":["odes-sandbox-020","odes-sandbox-021","odes-sandbox-093","supplier-os-org-alpha","supplier-os-org-edeka"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"CallCount","Action":"IntegrationIn","Customers":["odes-sandbox-093","rhea-gefi","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-hotfix","supplier-os-org-main","supplier-os-org-titan-ALZA"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"CallCount","Action":"Portal Execution","Customers":["odes-sandbox-069"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"CallCount","Action":"Queue Create","Customers":["supplier-os-org-alpha","supplier-os-org-alpha2","supplier-os-org-edeka"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"CallCount","Action":"Script","Customers":["odes-sandbox-004","odes-sandbox-032","odes-sandbox-068","odes-sandbox-093","rhea-gefi","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-edeka","supplier-os-org-titan-ALZA"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"CallCount","Action":"User session","Customers":["odes-sandbox-004","odes-sandbox-005","odes-sandbox-021","odes-sandbox-032","odes-sandbox-059","odes-sandbox-068","odes-sandbox-072","odes-sandbox-073","odes-sandbox-093","supplier-os-org-alpha","supplier-os-org-edeka"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ExecutionTime","Action":"BO Create","Customers":["odes-sandbox-005","odes-sandbox-016","odes-sandbox-021","odes-sandbox-032","odes-sandbox-038","odes-sandbox-053","odes-sandbox-068","odes-sandbox-072","supplier-os-org-alpha"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ExecutionTime","Action":"BO Delete","Customers":["odes-sandbox-002","odes-sandbox-004","odes-sandbox-016","odes-sandbox-021","odes-sandbox-029","odes-sandbox-030","odes-sandbox-032","odes-sandbox-040","odes-sandbox-050","odes-sandbox-053"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ExecutionTime","Action":"Blob Create","Customers":["edeka-rhein-ruhr","odes-sandbox-004","odes-sandbox-015","odes-sandbox-017","odes-sandbox-018","odes-sandbox-021","odes-sandbox-093","odes-sandbox-108","odes-sandbox-128","supplier-os-org-alpha"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ExecutionTime","Action":"Blob Delete","Customers":["edeka-rhein-ruhr","odes-sandbox-018","odes-sandbox-020","odes-sandbox-093","odes-sandbox-108"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ExecutionTime","Action":"Email Create","Customers":["edeka-rhein-ruhr","odes-sandbox-004","odes-sandbox-020","odes-sandbox-021","odes-sandbox-053","odes-sandbox-093","odes-sandbox-097","supplier-os-org-alpha","supplier-os-org-edeka"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ExecutionTime","Action":"IntegrationIn","Customers":["odes-sandbox-004","odes-sandbox-032","odes-sandbox-068","odes-sandbox-072","odes-sandbox-093","supplier-os-org-alpha","supplier-os-org-edeka"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ExecutionTime","Action":"Monitoring","Customers":["odes-sandbox-004","odes-sandbox-093","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-edeka"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ExecutionTime","Action":"Script","Customers":["odes-sandbox-004","odes-sandbox-005","odes-sandbox-032","odes-sandbox-068","odes-sandbox-072","odes-sandbox-093","supplier-os-org-alpha","supplier-os-org-edeka"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ExecutionTime","Action":"Worker","Customers":["odes-sandbox-020","odes-sandbox-021","odes-sandbox-093","supplier-os-org-alpha","supplier-os-org-edeka"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ObjectCount","Action":"BO Create","Customers":["odes-sandbox-067","odes-sandbox-068","odes-sandbox-093","odes-sandbox-105","supplier-os-org-alpha"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ObjectCount","Action":"BO Delete","Customers":["odes-sandbox-067","odes-sandbox-068","odes-sandbox-093","odes-sandbox-105","supplier-os-org-alpha"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ObjectCount","Action":"Blob Create","Customers":["odes-sandbox-021","odes-sandbox-093","supplier-os-org-alpha","supplier-os-org-edeka"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ObjectCount","Action":"Blob Delete","Customers":["edeka-rhein-ruhr","odes-sandbox-004","odes-sandbox-017","odes-sandbox-018","odes-sandbox-020","odes-sandbox-021","odes-sandbox-030","odes-sandbox-053","odes-sandbox-055","odes-sandbox-056","odes-sandbox-093","odes-sandbox-097","odes-sandbox-104","odes-sandbox-107","odes-sandbox-108","odes-sandbox-110","supplier-os-org-edeka"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ObjectCount","Action":"Email Create","Customers":["odes-sandbox-020","odes-sandbox-021","odes-sandbox-093","supplier-os-org-alpha","supplier-os-org-edeka"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ObjectCount","Action":"Monitoring","Customers":["odes-sandbox-032","odes-sandbox-068","odes-sandbox-093","rhea-gefi","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-edeka","supplier-os-org-hotfix","supplier-os-org-main","supplier-os-org-titan-ALZA"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ObjectCount","Action":"Queue Create","Customers":["supplier-os-org-alpha","supplier-os-org-alpha2","supplier-os-org-edeka"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ObjectCount","Action":"Script","Customers":["odes-sandbox-032","rhea-gefi","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-titan-ALZA"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ObjectCount","Action":"Worker","Customers":["odes-sandbox-021","odes-sandbox-093","supplier-os-org-alpha","supplier-os-org-edeka"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ObjectSize","Action":"BO Create","Customers":["odes-sandbox-032","odes-sandbox-068","odes-sandbox-093","supplier-os-org-alpha"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ObjectSize","Action":"Blob Create","Customers":["gabor-shoes-ag","odes-sandbox-058","odes-sandbox-068","odes-sandbox-072","odes-sandbox-093","supplier-os-org-alpha","supplier-os-org-edeka"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ObjectSize","Action":"IntegrationIn","Customers":["odes-sandbox-004","odes-sandbox-005","odes-sandbox-017","odes-sandbox-021","odes-sandbox-032","odes-sandbox-068","odes-sandbox-072","odes-sandbox-093","supplier-os-org-alpha"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ObjectSize","Action":"Monitoring","Customers":["odes-sandbox-021","odes-sandbox-032","odes-sandbox-068","odes-sandbox-072","supplier-os-org-alpha","supplier-os-org-hotfix"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ObjectSize","Action":"Queue Create","Customers":["supplier-os-org-alpha","supplier-os-org-alpha2","supplier-os-org-edeka"]}
+{"Application":"corporate-sustainability-reporting-directive","Metric":"ObjectSize","Action":"Script","Customers":["odes-sandbox-032","rhea-gefi","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-main"]}
+{"Application":"eu-taxonomy","Metric":"CallCount","Action":"Application Edit","Customers":["supplier-os-org-alpha"]}
+{"Application":"eu-taxonomy","Metric":"CallCount","Action":"BO Create","Customers":["odes-sandbox-023","supplier-os-org-alpha"]}
+{"Application":"eu-taxonomy","Metric":"CallCount","Action":"BO Delete","Customers":["odes-sandbox-023","supplier-os-org-alpha"]}
+{"Application":"eu-taxonomy","Metric":"CallCount","Action":"IntegrationIn","Customers":["rhea-gefi","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-hotfix","supplier-os-org-main"]}
+{"Application":"eu-taxonomy","Metric":"CallCount","Action":"Queue Create","Customers":["odes-sandbox-023","supplier-os-org-alpha"]}
+{"Application":"eu-taxonomy","Metric":"CallCount","Action":"Script","Customers":["odes-sandbox-020","odes-sandbox-093","supplier-os-org-alpha","supplier-os-org-beta"]}
+{"Application":"eu-taxonomy","Metric":"CallCount","Action":"User session","Customers":["odes-sandbox-020","odes-sandbox-022","odes-sandbox-093","supplier-os-org-alpha"]}
+{"Application":"eu-taxonomy","Metric":"ExecutionTime","Action":"BO Create","Customers":["odes-sandbox-020","supplier-os-org-alpha"]}
+{"Application":"eu-taxonomy","Metric":"ExecutionTime","Action":"BO Delete","Customers":["supplier-os-org-alpha"]}
+{"Application":"eu-taxonomy","Metric":"ExecutionTime","Action":"IntegrationIn","Customers":["odes-sandbox-002","odes-sandbox-020","supplier-os-org-alpha"]}
+{"Application":"eu-taxonomy","Metric":"ExecutionTime","Action":"Monitoring","Customers":["odes-sandbox-020","odes-sandbox-032","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-hotfix"]}
+{"Application":"eu-taxonomy","Metric":"ExecutionTime","Action":"Script","Customers":["odes-sandbox-002","odes-sandbox-020","supplier-os-org-alpha"]}
+{"Application":"eu-taxonomy","Metric":"ExecutionTime","Action":"Worker","Customers":["odes-sandbox-TEMPLATE","supplier-os-org-alpha-TEMPLATE"]}
+{"Application":"eu-taxonomy","Metric":"ObjectCount","Action":"BO Create","Customers":["odes-sandbox-023","supplier-os-org-alpha"]}
+{"Application":"eu-taxonomy","Metric":"ObjectCount","Action":"BO Delete","Customers":["odes-sandbox-023","supplier-os-org-alpha"]}
+{"Application":"eu-taxonomy","Metric":"ObjectCount","Action":"Monitoring","Customers":["odes-sandbox-020","odes-sandbox-032","odes-sandbox-093","rhea-gefi","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-hotfix"]}
+{"Application":"eu-taxonomy","Metric":"ObjectCount","Action":"Queue Create","Customers":["supplier-os-org-alpha"]}
+{"Application":"eu-taxonomy","Metric":"ObjectCount","Action":"Script","Customers":["rhea-gefi","supplier-os-org-alpha","supplier-os-org-beta"]}
+{"Application":"eu-taxonomy","Metric":"ObjectCount","Action":"Worker","Customers":["supplier-os-org-alpha"]}
+{"Application":"eu-taxonomy","Metric":"ObjectSize","Action":"BO Create","Customers":["supplier-os-org-alpha"]}
+{"Application":"eu-taxonomy","Metric":"ObjectSize","Action":"IntegrationIn","Customers":["supplier-os-org-alpha"]}
+{"Application":"eu-taxonomy","Metric":"ObjectSize","Action":"Monitoring","Customers":["odes-sandbox-020","odes-sandbox-032","odes-sandbox-093","supplier-os-org-alpha"]}
+{"Application":"eu-taxonomy","Metric":"ObjectSize","Action":"Queue Create","Customers":["supplier-os-org-alpha"]}
+{"Application":"eu-taxonomy","Metric":"ObjectSize","Action":"Script","Customers":["supplier-os-org-alpha"]}
+{"Application":"traceability","Metric":"CallCount","Action":"Application Edit","Customers":["ftrace-coffee"]}
+{"Application":"traceability","Metric":"CallCount","Action":"BO Create","Customers":["eudr-trace","ftrace-coffee"]}
+{"Application":"traceability","Metric":"CallCount","Action":"BO Delete","Customers":["eudr-trace"]}
+{"Application":"traceability","Metric":"CallCount","Action":"IntegrationIn","Customers":["eudr-trace"]}
+{"Application":"traceability","Metric":"CallCount","Action":"Queue Create","Customers":["ftrace-coffee"]}
+{"Application":"traceability","Metric":"CallCount","Action":"Queue Load","Customers":["ftrace-coffee"]}
+{"Application":"traceability","Metric":"CallCount","Action":"Script","Customers":["eudr-trace","ftrace-coffee"]}
+{"Application":"traceability","Metric":"CallCount","Action":"User session","Customers":["ftrace-coffee"]}
+{"Application":"traceability","Metric":"CallCount","Action":"Worker","Customers":["eudr-trace","ftrace-coffee"]}
+{"Application":"traceability","Metric":"ExecutionTime","Action":"BO Create","Customers":["eudr-trace"]}
+{"Application":"traceability","Metric":"ExecutionTime","Action":"BO Delete","Customers":["eudr-trace"]}
+{"Application":"traceability","Metric":"ExecutionTime","Action":"IntegrationIn","Customers":["eudr-trace"]}
+{"Application":"traceability","Metric":"ExecutionTime","Action":"Monitoring","Customers":["eudr-trace","ftrace-coffee"]}
+{"Application":"traceability","Metric":"ExecutionTime","Action":"Queue Load","Customers":["ftrace-coffee"]}
+{"Application":"traceability","Metric":"ExecutionTime","Action":"Script","Customers":["ftrace-coffee"]}
+{"Application":"traceability","Metric":"ExecutionTime","Action":"Worker","Customers":["eudr-trace","ftrace-coffee"]}
+{"Application":"traceability","Metric":"ObjectCount","Action":"BO Create","Customers":["eudr-trace"]}
+{"Application":"traceability","Metric":"ObjectCount","Action":"BO Delete","Customers":["eudr-trace"]}
+{"Application":"traceability","Metric":"ObjectCount","Action":"IntegrationIn","Customers":["ftrace-coffee"]}
+{"Application":"traceability","Metric":"ObjectCount","Action":"Monitoring","Customers":["eudr-trace","ftrace-coffee"]}
+{"Application":"traceability","Metric":"ObjectCount","Action":"Queue Create","Customers":["ftrace-coffee"]}
+{"Application":"traceability","Metric":"ObjectCount","Action":"Queue Load","Customers":["ftrace-coffee"]}
+{"Application":"traceability","Metric":"ObjectCount","Action":"Script","Customers":["eudr-trace","ftrace-coffee"]}
+{"Application":"traceability","Metric":"ObjectCount","Action":"Worker","Customers":["ftrace-coffee"]}
+{"Application":"traceability","Metric":"ObjectSize","Action":"BO Create","Customers":["eudr-trace","ftrace-coffee"]}
+{"Application":"traceability","Metric":"ObjectSize","Action":"IntegrationIn","Customers":["eudr-trace"]}
+{"Application":"traceability","Metric":"ObjectSize","Action":"Monitoring","Customers":["eudr-trace","ftrace-coffee"]}
+{"Application":"traceability","Metric":"ObjectSize","Action":"Queue Create","Customers":["ftrace-coffee"]}
+{"Application":"traceability","Metric":"ObjectSize","Action":"Queue Load","Customers":["ftrace-coffee"]}
+{"Application":"traceability","Metric":"ObjectSize","Action":"Script","Customers":["eudr-trace"]}
+{"Application":"cross-application","Metric":"CallCount","Action":"Application Edit","Customers":["supplier-os-org-alpha","supplier-os-org-hotfix"]}
+{"Application":"cross-application","Metric":"CallCount","Action":"BO Create","Customers":["odes-sandbox-032","odes-sandbox-051","odes-sandbox-093","supplier-os-org-alpha"]}
+{"Application":"cross-application","Metric":"CallCount","Action":"BO Delete","Customers":["odes-sandbox-050","odes-sandbox-053","odes-sandbox-055"]}
+{"Application":"cross-application","Metric":"CallCount","Action":"Email Create","Customers":["cybex","klinikum-hef-rof","odes-sandbox-093","st-marienkrankenhaus","supplier-os-org-alpha"]}
+{"Application":"cross-application","Metric":"CallCount","Action":"IntegrationIn","Customers":["rhea-gefi","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-hotfix","supplier-os-org-main"]}
+{"Application":"cross-application","Metric":"CallCount","Action":"Queue Load","Customers":["recura-kliniken","supplier-os-org-alpha"]}
+{"Application":"cross-application","Metric":"CallCount","Action":"Script","Customers":["Toennies","odes-sandbox-093","rhea-gefi","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-hotfix","supplier-os-org-main"]}
+{"Application":"cross-application","Metric":"CallCount","Action":"User session","Customers":["odes-sandbox-032","odes-sandbox-072","odes-sandbox-073","odes-sandbox-093","supplier-os-org-alpha","supplier-os-org-edeka","supplier-os-org-hotfix"]}
+{"Application":"cross-application","Metric":"ExecutionTime","Action":"BO Create","Customers":["st-marienkrankenhaus","supplier-os-org-alpha"]}
+{"Application":"cross-application","Metric":"ExecutionTime","Action":"BO Delete","Customers":["odes-sandbox-001","odes-sandbox-002","odes-sandbox-029","odes-sandbox-040","odes-sandbox-044","odes-sandbox-050","odes-sandbox-051","odes-sandbox-055","odes-sandbox-059"]}
+{"Application":"cross-application","Metric":"ExecutionTime","Action":"Email Create","Customers":["cybex","klinikum-hef-rof","odes-sandbox-093","st-marienkrankenhaus","supplier-os-org-alpha"]}
+{"Application":"cross-application","Metric":"ExecutionTime","Action":"IntegrationIn","Customers":["rhea-gefi","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-hotfix","supplier-os-org-main"]}
+{"Application":"cross-application","Metric":"ExecutionTime","Action":"Monitoring","Customers":["odes-sandbox-079","rhea-gefi","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-hotfix","supplier-os-org-main","weinrich-schokolade"]}
+{"Application":"cross-application","Metric":"ExecutionTime","Action":"Script","Customers":["Toennies","odes-sandbox-093","supplier-os-org-alpha"]}
+{"Application":"cross-application","Metric":"ObjectCount","Action":"BO Create","Customers":["edeka-handelsgesellschaft-nord","engelmann-sensor","odes-sandbox-053","odes-sandbox-093","supplier-os-org-alpha","supplier-os-org-beta","tank-rast"]}
+{"Application":"cross-application","Metric":"ObjectCount","Action":"BO Delete","Customers":["edeka-handelsgesellschaft-nord","engelmann-sensor","odes-sandbox-053","odes-sandbox-093","supplier-os-org-alpha","supplier-os-org-beta","tank-rast"]}
+{"Application":"cross-application","Metric":"ObjectCount","Action":"Email Create","Customers":["cybex","klinikum-hef-rof","odes-sandbox-093","st-marienkrankenhaus","supplier-os-org-alpha"]}
+{"Application":"cross-application","Metric":"ObjectCount","Action":"Monitoring","Customers":["rhea-gefi","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-hotfix","supplier-os-org-main"]}
+{"Application":"cross-application","Metric":"ObjectCount","Action":"Script","Customers":["Toennies","odes-sandbox-093","rhea-gefi","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-hotfix","supplier-os-org-main"]}
+{"Application":"cross-application","Metric":"ObjectCount","Action":"Worker","Customers":["supplier-os-org-beta"]}
+{"Application":"cross-application","Metric":"ObjectSize","Action":"BO Create","Customers":["Toennies","globus-gruppe","marienhaus","supplier-os-org-alpha"]}
+{"Application":"cross-application","Metric":"ObjectSize","Action":"IntegrationIn","Customers":["odes-sandbox-093","supplier-os-org-alpha","supplier-os-org-beta"]}
+{"Application":"cross-application","Metric":"ObjectSize","Action":"Monitoring","Customers":["odes-sandbox-079","rhea-gefi","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-hotfix","supplier-os-org-main"]}
+{"Application":"cross-application","Metric":"ObjectSize","Action":"Script","Customers":["Toennies"]}
+{"Application":"double-materiality-assessment","Metric":"CallCount","Action":"Application Edit","Customers":["dula-werke-dustmann","rhea-alza","rhea-gefi","rhea-maju","rhea-stwa"]}
+{"Application":"double-materiality-assessment","Metric":"CallCount","Action":"BO Create","Customers":["cordesgroup","odes-sandbox-004","odes-sandbox-005","odes-sandbox-021","odes-sandbox-032","odes-sandbox-048","odes-sandbox-053","odes-sandbox-068","odes-sandbox-093","supplier-os-org-alpha","supplier-os-org-gnh","supplier-os-org-optima","supplier-os-org-st-vincenz"]}
+{"Application":"double-materiality-assessment","Metric":"CallCount","Action":"BO Delete","Customers":["odes-sandbox-004","odes-sandbox-005","odes-sandbox-009","odes-sandbox-015","odes-sandbox-016","odes-sandbox-018","odes-sandbox-021","odes-sandbox-032","odes-sandbox-040","odes-sandbox-048","odes-sandbox-053","odes-sandbox-068","odes-sandbox-093"]}
+{"Application":"double-materiality-assessment","Metric":"CallCount","Action":"Blob Create","Customers":["arnold-andre","dula-werke-dustmann","oase-gmbh","odes-sandbox-004","odes-sandbox-005","odes-sandbox-008","odes-sandbox-011","odes-sandbox-018","odes-sandbox-024","odes-sandbox-047","supplier-os-org-mueller","supplier-os-org-optima","supplier-os-org-srh"]}
+{"Application":"double-materiality-assessment","Metric":"CallCount","Action":"Email Create","Customers":["apogepha","asb-hessen","dmk-deutsches-milchkontor","drk-kliniken-berlin","hescuro-kliniken","odes-sandbox-021","odes-sandbox-069","odes-sandbox-072","supplier-os-org-alpha","supplier-os-org-diakovere","supplier-os-org-rkh-gesundheit","supplier-os-org-uksh2"]}
+{"Application":"double-materiality-assessment","Metric":"CallCount","Action":"IntegrationIn","Customers":["rhea-gefi","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-hotfix","supplier-os-org-main","supplier-os-org-optima"]}
+{"Application":"double-materiality-assessment","Metric":"CallCount","Action":"Portal Execution","Customers":["supplier-os-org-alpha-olymp","supplier-os-org-optima"]}
+{"Application":"double-materiality-assessment","Metric":"CallCount","Action":"Queue Create","Customers":["asb-hessen","supplier-os-org-titan-ALZA","titan-bemi","titan-vakr"]}
+{"Application":"double-materiality-assessment","Metric":"CallCount","Action":"Queue Load","Customers":["arnold-andre","dula-werke-dustmann","haribo-holding","hescuro-kliniken","rmi-immosb"]}
+{"Application":"double-materiality-assessment","Metric":"CallCount","Action":"Script","Customers":["odes-sandbox-093","rhea-gefi","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-gnh","supplier-os-org-main","supplier-os-org-optima"]}
+{"Application":"double-materiality-assessment","Metric":"CallCount","Action":"User session","Customers":["drk-kliniken-berlin","getec","hescuro-kliniken","odes-sandbox-052","supplier-os-org-gnh","supplier-os-org-hagebau2","supplier-os-org-optima","supplier-os-org-st-vincenz","wkk-hei"]}
+{"Application":"double-materiality-assessment","Metric":"ExecutionTime","Action":"BO Create","Customers":["odes-sandbox-004","odes-sandbox-005","odes-sandbox-009","odes-sandbox-015","odes-sandbox-021","odes-sandbox-032","odes-sandbox-048","odes-sandbox-068","supplier-os-org-alpha"]}
+{"Application":"double-materiality-assessment","Metric":"ExecutionTime","Action":"BO Delete","Customers":["odes-sandbox-002","odes-sandbox-004","odes-sandbox-005","odes-sandbox-015","odes-sandbox-017","odes-sandbox-021","odes-sandbox-029","odes-sandbox-032","odes-sandbox-033","odes-sandbox-040","odes-sandbox-044","odes-sandbox-048","odes-sandbox-050","odes-sandbox-053","odes-sandbox-054","odes-sandbox-055","odes-sandbox-059"]}
+{"Application":"double-materiality-assessment","Metric":"ExecutionTime","Action":"Blob Create","Customers":["jokey","odes-sandbox-001","odes-sandbox-005","odes-sandbox-006","odes-sandbox-013","odes-sandbox-031","odes-sandbox-035","odes-sandbox-038","odes-sandbox-048","odes-sandbox-091","supplier-os-org-dk-stuttgart","supplier-os-org-nvl","supplier-os-org-schwoererhaus","supplier-os-org-titan-priwei"]}
+{"Application":"double-materiality-assessment","Metric":"ExecutionTime","Action":"Email Create","Customers":["supplier-os-org-diakovere","zebralution"]}
+{"Application":"double-materiality-assessment","Metric":"ExecutionTime","Action":"IntegrationIn","Customers":["odes-sandbox-004","odes-sandbox-005","odes-sandbox-032","odes-sandbox-068","odes-sandbox-093","rhea-gefi","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-gnh","supplier-os-org-main","supplier-os-org-optima","supplier-os-org-titan-ALZA"]}
+{"Application":"double-materiality-assessment","Metric":"ExecutionTime","Action":"Monitoring","Customers":["edeka-rhein-ruhr","eta","kpmg-csrd","odes-sandbox-004","odes-sandbox-093","rhea-gefi","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-hotfix","supplier-os-org-main","supplier-os-org-optima","supplier-os-org-titan-maku","supplier-os-org-titan-monp","supplier-os-org-titan-priwei","titan-vica"]}
+{"Application":"double-materiality-assessment","Metric":"ExecutionTime","Action":"Portal Execution","Customers":["supplier-os-org-alpha-olymp"]}
+{"Application":"double-materiality-assessment","Metric":"ExecutionTime","Action":"Queue Load","Customers":["dula-werke-dustmann","haribo-holding","rmi-immosb"]}
+{"Application":"double-materiality-assessment","Metric":"ExecutionTime","Action":"Script","Customers":["odes-sandbox-002","odes-sandbox-004","odes-sandbox-005","odes-sandbox-009","odes-sandbox-032","odes-sandbox-048","odes-sandbox-052","odes-sandbox-058","odes-sandbox-068","odes-sandbox-072","odes-sandbox-093","supplier-os-org-alpha","supplier-os-org-titan-ALZA"]}
+{"Application":"double-materiality-assessment","Metric":"ExecutionTime","Action":"Worker","Customers":["odes-sandbox-002","odes-sandbox-005","odes-sandbox-008","odes-sandbox-048","odes-sandbox-052","odes-sandbox-058","odes-sandbox-072","supplier-os-org-titan-ALZA"]}
+{"Application":"double-materiality-assessment","Metric":"ObjectCount","Action":"BO Create","Customers":["supplier-os-org-titan-ALZA"]}
+{"Application":"double-materiality-assessment","Metric":"ObjectCount","Action":"BO Delete","Customers":["supplier-os-org-titan-ALZA"]}
+{"Application":"double-materiality-assessment","Metric":"ObjectCount","Action":"Blob Create","Customers":["arnold-andre","dula-werke-dustmann","oase-gmbh","odes-sandbox-004","odes-sandbox-005","odes-sandbox-008","odes-sandbox-011","odes-sandbox-018","odes-sandbox-024","odes-sandbox-047","supplier-os-org-mueller","supplier-os-org-optima","supplier-os-org-srh"]}
+{"Application":"double-materiality-assessment","Metric":"ObjectCount","Action":"Email Create","Customers":["apogepha","asb-hessen","dmk-deutsches-milchkontor","drk-kliniken-berlin","hescuro-kliniken","odes-sandbox-021","odes-sandbox-069","odes-sandbox-072","supplier-os-org-alpha","supplier-os-org-diakovere","supplier-os-org-rkh-gesundheit","supplier-os-org-uksh2"]}
+{"Application":"double-materiality-assessment","Metric":"ObjectCount","Action":"Monitoring","Customers":["odes-sandbox-093","rhea-gefi","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-hotfix","supplier-os-org-main","supplier-os-org-optima"]}
+{"Application":"double-materiality-assessment","Metric":"ObjectCount","Action":"Queue Create","Customers":["asb-hessen","supplier-os-org-titan-ALZA","titan-bemi","titan-vakr"]}
+{"Application":"double-materiality-assessment","Metric":"ObjectCount","Action":"Queue Load","Customers":["arnold-andre","dula-werke-dustmann","haribo-holding","rmi-immosb"]}
+{"Application":"double-materiality-assessment","Metric":"ObjectCount","Action":"Script","Customers":["rhea-gefi","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-main","supplier-os-org-optima","supplier-os-org-titan-ALZA"]}
+{"Application":"double-materiality-assessment","Metric":"ObjectCount","Action":"Worker","Customers":["odes-sandbox-002","odes-sandbox-005","odes-sandbox-072","supplier-os-org-titan-ALZA"]}
+{"Application":"double-materiality-assessment","Metric":"ObjectSize","Action":"BO Create","Customers":["odes-sandbox-002","odes-sandbox-004","odes-sandbox-005","odes-sandbox-009","odes-sandbox-015","odes-sandbox-018","odes-sandbox-020","odes-sandbox-032","odes-sandbox-048","odes-sandbox-053","odes-sandbox-068"]}
+{"Application":"double-materiality-assessment","Metric":"ObjectSize","Action":"Blob Create","Customers":["arnold-andre","dula-werke-dustmann","oase-gmbh","odes-sandbox-004","odes-sandbox-005","odes-sandbox-008","odes-sandbox-011","odes-sandbox-018","odes-sandbox-024","odes-sandbox-047","supplier-os-org-mueller","supplier-os-org-optima","supplier-os-org-srh"]}
+{"Application":"double-materiality-assessment","Metric":"ObjectSize","Action":"IntegrationIn","Customers":["cordesgroup","develey","drk-kliniken-berlin","odes-sandbox-004","odes-sandbox-005","odes-sandbox-020","odes-sandbox-021","odes-sandbox-032","odes-sandbox-093","supplier-os-org-alpha","supplier-os-org-gnh","supplier-os-org-optima","supplier-os-org-st-vincenz","supplier-os-org-titan-ALZA"]}
+{"Application":"double-materiality-assessment","Metric":"ObjectSize","Action":"Monitoring","Customers":["odes-sandbox-005","odes-sandbox-020","odes-sandbox-093","rhea-alza","rhea-gefi","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-hotfix","supplier-os-org-optima"]}
+{"Application":"double-materiality-assessment","Metric":"ObjectSize","Action":"Queue Create","Customers":["supplier-os-org-titan-ALZA"]}
+{"Application":"double-materiality-assessment","Metric":"ObjectSize","Action":"Script","Customers":["odes-sandbox-032","odes-sandbox-081","odes-sandbox-093","rhea-gefi","supplier-os-org-alpha","supplier-os-org-beta","supplier-os-org-gnh","supplier-os-org-main"]}
+{"Application":"supplier-os-client","Metric":"CallCount","Action":"Application Edit","Customers":["supplier-os-org-alpha","supplier-os-org-alpha2","supplier-os-org-canda","supplier-os-org-hotfix","supplier-os-org-hotfix-e2etest"]}
+{"Application":"supplier-os-client","Metric":"CallCount","Action":"BO Create","Customers":["neumann-kaffee","supplier-os-org-alpha","supplier-os-org-alpha-olymp","supplier-os-org-edeka"]}
+{"Application":"supplier-os-client","Metric":"CallCount","Action":"BO Delete","Customers":["odes-sandbox-023","supplier-os-org-hotfix-e2etest"]}
+{"Application":"supplier-os-client","Metric":"CallCount","Action":"Blob Create","Customers":["doehler","neumann-kaffee","supplier-os-org-edeka","supplier-os-org-hotfix-e2etest"]}
+{"Application":"supplier-os-client","Metric":"CallCount","Action":"Blob Delete","Customers":["aurubis","doehler","neumann-kaffee","supplier-os-org-alpha","supplier-os-org-bpw"]}
+{"Application":"supplier-os-client","Metric":"CallCount","Action":"Email Create","Customers":["aurubis","neumann-kaffee","supplier-os-org-alpha","supplier-os-org-hotfix-e2etest"]}
+{"Application":"supplier-os-client","Metric":"CallCount","Action":"IntegrationIn","Customers":["neumann-kaffee","rewe","supplier-os-org-alpha","supplier-os-org-alpha-olymp","supplier-os-org-edeka"]}
+{"Application":"supplier-os-client","Metric":"CallCount","Action":"IntegrationOut","Customers":["odes-sandbox-021","odes-sandbox-047","rhea-alza","rhea-gefi","rhea-pala","supplier-os-org-alpha-olymp"]}
+{"Application":"supplier-os-client","Metric":"CallCount","Action":"Portal Execution","Customers":["neumann-kaffee","supplier-os-org-alpha-olymp","supplier-os-org-goldbeck","supplier-os-org-klinikumforchheim"]}
+{"Application":"supplier-os-client","Metric":"CallCount","Action":"Queue Create","Customers":["odes-sandbox-019","odes-sandbox-021","odes-sandbox-047","rhea-alza","rhea-gefi","rhea-pala","supplier-os-org-alpha-olymp","supplier-os-org-giz","supplier-os-org-hotfix-e2etest","supplier-os-org-mainova"]}
+{"Application":"supplier-os-client","Metric":"CallCount","Action":"Queue Load","Customers":["odes-sandbox-061","supplier-os-org-alpha"]}
+{"Application":"supplier-os-client","Metric":"CallCount","Action":"Script","Customers":["supplier-os-org-alpha","supplier-os-org-alpha-olymp","supplier-os-org-hotfix-e2etest"]}
+{"Application":"supplier-os-client","Metric":"CallCount","Action":"User session","Customers":["Schwarz-Gruppe","aurubis","ds-smith","jako-ag","marc-opolo-se","neumann-kaffee","ritter-sport","supplier-os-org-alpha","supplier-os-org-bhs-corrugated","supplier-os-org-bpw","supplier-os-org-edeka","supplier-os-org-evm","supplier-os-org-hotfix-e2etest","supplier-os-org-kaufland","supplier-os-org-leonhard-kurz","supplier-os-org-mercereurope","supplier-os-org-mnet","supplier-os-org-thuega","titan-sascha"]}
+{"Application":"supplier-os-client","Metric":"ExecutionTime","Action":"BO Create","Customers":["aurubis","neumann-kaffee","supplier-os-org-alpha","supplier-os-org-alpha-olymp","supplier-os-org-badenovanetze","supplier-os-org-edeka","supplier-os-org-hotfix-e2etest","supplier-os-org-k-aschaff-alz","supplier-os-org-mainova","supplier-os-org-salzgitter","supplier-os-org-wackerneuson"]}
+{"Application":"supplier-os-client","Metric":"ExecutionTime","Action":"BO Delete","Customers":["odes-sandbox-006","odes-sandbox-023","odes-sandbox-030","odes-sandbox-050","supplier-os-org-hotfix-e2etest","supplier-os-org-mainova","supplier-os-org-salzgitter"]}
+{"Application":"supplier-os-client","Metric":"ExecutionTime","Action":"Blob Create","Customers":["neumann-kaffee","supplier-os-org-edeka","supplier-os-org-hotfix-e2etest","supplier-os-org-rkh-gesundheit"]}
+{"Application":"supplier-os-client","Metric":"ExecutionTime","Action":"Blob Delete","Customers":["neumann-kaffee","odes-sandbox-005","odes-sandbox-061","rewe","supplier-os-org-alpha","supplier-os-org-bpw"]}
+{"Application":"supplier-os-client","Metric":"ExecutionTime","Action":"Email Create","Customers":["aurubis","neumann-kaffee","supplier-os-org-alpha","supplier-os-org-hotfix-e2etest","supplier-os-org-wackerneuson"]}
+{"Application":"supplier-os-client","Metric":"ExecutionTime","Action":"IntegrationIn","Customers":["neumann-kaffee","rewe","supplier-os-org-alpha","supplier-os-org-alpha-olymp","supplier-os-org-hotfix-e2etest","supplier-os-org-komatsu"]}
+{"Application":"supplier-os-client","Metric":"ExecutionTime","Action":"IntegrationOut","Customers":["odes-sandbox-019","odes-sandbox-021","odes-sandbox-047","rhea-alza","rhea-gefi","rhea-pala","supplier-os-org-alpha"]}
+{"Application":"supplier-os-client","Metric":"ExecutionTime","Action":"Monitoring","Customers":["supplier-os-org-alpha-olymp"]}
+{"Application":"supplier-os-client","Metric":"ExecutionTime","Action":"Portal Execution","Customers":["supplier-os-org-bsvhp","supplier-os-org-klinikumforchheim"]}
+{"Application":"supplier-os-client","Metric":"ExecutionTime","Action":"Queue Load","Customers":["odes-sandbox-061","supplier-os-org-alpha"]}
+{"Application":"supplier-os-client","Metric":"ExecutionTime","Action":"Script","Customers":["neumann-kaffee","supplier-os-org-alpha","supplier-os-org-alpha-olymp","supplier-os-org-begros","supplier-os-org-hotfix-e2etest","supplier-os-org-k-aschaff-alz","supplier-os-org-salzgitter"]}
+{"Application":"supplier-os-client","Metric":"ExecutionTime","Action":"Worker","Customers":["supplier-os-org-alpha","supplier-os-org-badenovanetze","supplier-os-org-begros","supplier-os-org-hotfix-e2etest","supplier-os-org-k-aschaff-alz","supplier-os-org-salzgitter"]}
+{"Application":"supplier-os-client","Metric":"ObjectCount","Action":"BO Create","Customers":["supplier-os-org-mainova","supplier-os-org-salzgitter"]}
+{"Application":"supplier-os-client","Metric":"ObjectCount","Action":"BO Delete","Customers":["supplier-os-org-mainova","supplier-os-org-salzgitter"]}
+{"Application":"supplier-os-client","Metric":"ObjectCount","Action":"Blob Create","Customers":["doehler","neumann-kaffee","supplier-os-org-edeka","supplier-os-org-hotfix-e2etest"]}
+{"Application":"supplier-os-client","Metric":"ObjectCount","Action":"Blob Delete","Customers":["aurubis","doehler","neumann-kaffee","supplier-os-org-alpha","supplier-os-org-bpw"]}
+{"Application":"supplier-os-client","Metric":"ObjectCount","Action":"Email Create","Customers":["aurubis","neumann-kaffee","supplier-os-org-alpha","supplier-os-org-hotfix-e2etest"]}
+{"Application":"supplier-os-client","Metric":"ObjectCount","Action":"IntegrationOut","Customers":["odes-sandbox-021","odes-sandbox-047","rhea-alza","rhea-gefi","rhea-pala","supplier-os-org-alpha-olymp"]}
+{"Application":"supplier-os-client","Metric":"ObjectCount","Action":"Monitoring","Customers":["neumann-kaffee","rewe","supplier-os-org-alpha","supplier-os-org-alpha-olymp","supplier-os-org-edeka"]}
+{"Application":"supplier-os-client","Metric":"ObjectCount","Action":"Queue Create","Customers":["supplier-os-org-badenovanetze","supplier-os-org-k-aschaff-alz"]}
+{"Application":"supplier-os-client","Metric":"ObjectCount","Action":"Queue Load","Customers":["rhea-pala","supplier-os-org-alpha","supplier-os-org-alpha-olymp","supplier-os-org-ukessen"]}
+{"Application":"supplier-os-client","Metric":"ObjectCount","Action":"Script","Customers":["supplier-os-org-alpha-olymp"]}
+{"Application":"supplier-os-client","Metric":"ObjectCount","Action":"Worker","Customers":["neumann-kaffee","supplier-os-org-alba","supplier-os-org-alpha","supplier-os-org-alpha-olymp","supplier-os-org-bosch","supplier-os-org-giz","supplier-os-org-goldbeck","supplier-os-org-k-aschaff-alz","supplier-os-org-mainova","supplier-os-org-salzgitter"]}
+{"Application":"supplier-os-client","Metric":"ObjectSize","Action":"BO Create","Customers":["supplier-os-org-alpha","supplier-os-org-alpha-olymp","supplier-os-org-badenovanetze","supplier-os-org-hotfix-e2etest","supplier-os-org-k-aschaff-alz","supplier-os-org-salzgitter","supplier-os-org-wackerneuson"]}
+{"Application":"supplier-os-client","Metric":"ObjectSize","Action":"Blob Create","Customers":["supplier-os-org-edeka"]}
+{"Application":"supplier-os-client","Metric":"ObjectSize","Action":"Email Create","Customers":["neumann-kaffee"]}
+{"Application":"supplier-os-client","Metric":"ObjectSize","Action":"IntegrationIn","Customers":["neumann-kaffee","supplier-os-org-alpha","supplier-os-org-hotfix-e2etest"]}
+{"Application":"supplier-os-client","Metric":"ObjectSize","Action":"IntegrationOut","Customers":["odes-sandbox-021","odes-sandbox-047","rhea-alza","rhea-gefi","rhea-pala","supplier-os-org-alpha-olymp"]}
+{"Application":"supplier-os-client","Metric":"ObjectSize","Action":"Monitoring","Customers":["cordesgroup","neumann-kaffee","rewe","rhea-pala","schlitt","supplier-os-org-alpha","supplier-os-org-alpha-olymp","supplier-os-org-alpha2","supplier-os-org-edeka","supplier-os-org-hotfix-e2etest","supplier-os-org-qesar","supplier-os-org-salzgitter","supplier-os-org-unite"]}
+{"Application":"supplier-os-client","Metric":"ObjectSize","Action":"Queue Create","Customers":["supplier-os-org-alpha","supplier-os-org-badenovanetze","supplier-os-org-giz","supplier-os-org-hotfix-e2etest","supplier-os-org-k-aschaff-alz","supplier-os-org-mainova"]}
+{"Application":"supplier-os-client","Metric":"ObjectSize","Action":"Queue Load","Customers":["supplier-os-org-alpha","supplier-os-org-alpha-olymp"]}
+{"Application":"supplier-os-client","Metric":"ObjectSize","Action":"Script","Customers":["Schwarz-Gruppe","aurubis","doehler","neumann-kaffee","supplier-os-org-alpha","supplier-os-org-alpha-olymp","supplier-os-org-edeka"]}

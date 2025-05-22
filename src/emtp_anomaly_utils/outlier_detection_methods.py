@@ -4,6 +4,9 @@ from sklearn.discriminant_analysis import StandardScaler
 from scipy.spatial.distance import cdist
 from sklearn.ensemble import IsolationForest
 from sklearn.svm import OneClassSVM
+import torch
+import torch.nn as nn
+import torch.optim as optim
 
 
 def detect_outliers_zscore(data, threshold):
@@ -223,13 +226,84 @@ def detect_outliers_svm(data, nu=0.1, kernel="rbf", gamma="scale"):
     return outliers
 
 
-def detect_outliers_intersection(data, methods_to_use, params):
+def detect_outliers_autoencoder(
+    data, threshold=2.0, epochs=100, learning_rate=0.01, hidden_dim=8, random_state=42
+):
+    """
+    Detects outliers in a dictionary of key-value pairs using a simple Autoencoder neural network.
+    Args:
+        data (dict): A dictionary where keys are identifiers and values are numerical data.
+        threshold (float): The reconstruction error threshold to identify outliers.
+        epochs (int): Number of training epochs for the autoencoder.
+        learning_rate (float): Learning rate for the optimizer.
+        hidden_dim (int): Number of hidden units in the autoencoder.
+        random_state (int): Random seed for reproducibility.
+    Returns:
+        dict: A dictionary containing the outliers with their corresponding keys, values, and explanations.
+    """
+    if not data:
+        return {}
+
+    torch.manual_seed(random_state)
+    client_names = list(data.keys())
+    values = np.array(list(data.values()), dtype=np.float32).reshape(-1, 1)
+
+    # Standardize the values
+    scaler = StandardScaler()
+    scaled_values = scaler.fit_transform(values)
+    X = torch.tensor(scaled_values, dtype=torch.float32)
+
+    # Define a simple autoencoder
+    class Autoencoder(nn.Module):
+        def __init__(self, input_dim, hidden_dim):
+            super().__init__()
+            self.encoder = nn.Linear(input_dim, hidden_dim)
+            self.decoder = nn.Linear(hidden_dim, input_dim)
+
+        def forward(self, x):
+            encoded = torch.relu(self.encoder(x))
+            decoded = self.decoder(encoded)
+            return decoded
+
+    input_dim = X.shape[1]
+    model = Autoencoder(input_dim, hidden_dim)
+    criterion = nn.MSELoss()
+    optimizer = optim.Adam(model.parameters(), lr=learning_rate)
+
+    # Train the autoencoder
+    for epoch in range(epochs):
+        optimizer.zero_grad()
+        outputs = model(X)
+        loss = criterion(outputs, X)
+        loss.backward()
+        optimizer.step()
+
+    # Compute reconstruction errors
+    with torch.no_grad():
+        reconstructed = model(X)
+        errors = torch.mean((X - reconstructed) ** 2, dim=1).numpy()
+
+    # Find outliers
+    outliers = {}
+    for i, error in enumerate(errors):
+        if error > threshold:
+            customer = client_names[i]
+            value = values[i][0]
+            explanation = (
+                f"Customer '{customer}' with value {value} was detected as an outlier by Autoencoder "
+                f"(reconstruction error: {error:.4f}, threshold: {threshold})."
+            )
+            outliers[customer] = (value, explanation)
+    return outliers
+
+
+def detect_outliers_intersection(data, selected_methods, params):
     """
     Runs multiple outlier detection methods and returns only the intersecting outliers.
 
     Args:
         data (dict): Dictionary of key-value pairs to analyze.
-        methods_to_use (list): List of method names to use. Options: "z-score", "iqr", "centroid", "isolation_forest", "svm".
+        selected_methods (list): List of method names to use. Options: "z-score", "iqr", "centroid", "isolation_forest", "svm".
         params (dict): Dictionary of hyperparameters for each method. Keys: method names.
 
     Returns:
@@ -238,35 +312,35 @@ def detect_outliers_intersection(data, methods_to_use, params):
     outlier_keys = []
     all_outliers = {}
 
-    if "z-score" in methods_to_use:
+    if "z-score" in selected_methods:
         z_outliers = detect_outliers_zscore(
             data, params.get("z-score", {}).get("threshold", 3.0)
         )
         outlier_keys.append(set(z_outliers.keys()))
         all_outliers["z-score"] = z_outliers
 
-    if "iqr" in methods_to_use:
+    if "iqr" in selected_methods:
         iqr_outliers = detect_outliers_iqr(
             data, params.get("iqr", {}).get("multiplier", 1.5)
         )
         outlier_keys.append(set(iqr_outliers.keys()))
         all_outliers["iqr"] = iqr_outliers
 
-    if "centroid" in methods_to_use:
+    if "centroid" in selected_methods:
         centroid_outliers = detect_outliers_centroid_distance(
             data, params.get("centroid", {}).get("n_clusters", 3)
         )
         outlier_keys.append(set(centroid_outliers.keys()))
         all_outliers["centroid"] = centroid_outliers
 
-    if "isolation_forest" in methods_to_use:
+    if "isolation_forest" in selected_methods:
         iso_outliers = detect_outliers_isolation_forest(
             data, params.get("isolation_forest", {}).get("contamination", 0.1)
         )
         outlier_keys.append(set(iso_outliers.keys()))
         all_outliers["isolation_forest"] = iso_outliers
 
-    if "svm" in methods_to_use:
+    if "svm" in selected_methods:
         svm_params = params.get("svm", {})
         svm_outliers = detect_outliers_svm(
             data,
@@ -276,6 +350,19 @@ def detect_outliers_intersection(data, methods_to_use, params):
         )
         outlier_keys.append(set(svm_outliers.keys()))
         all_outliers["svm"] = svm_outliers
+
+    if "autoencoder" in selected_methods:
+        auto_params = params.get("autoencoder", {})
+        auto_outliers = detect_outliers_autoencoder(
+            data,
+            threshold=auto_params.get("threshold", 2.0),
+            epochs=auto_params.get("epochs", 100),
+            learning_rate=auto_params.get("learning_rate", 0.01),
+            hidden_dim=auto_params.get("hidden_dim", 8),
+            random_state=auto_params.get("random_state", 42),
+        )
+        outlier_keys.append(set(auto_outliers.keys()))
+        all_outliers["autoencoder"] = auto_outliers
 
     if not outlier_keys:
         return {}
@@ -289,7 +376,7 @@ def detect_outliers_intersection(data, methods_to_use, params):
         value = data[customer]
         explanations = []
 
-        for method_name in methods_to_use:
+        for method_name in selected_methods:
             method_outliers = all_outliers.get(method_name, {})
             if customer in method_outliers:
                 explanations.append(method_outliers[customer][1])
@@ -351,8 +438,35 @@ OUTLIER_METHOD_HYPERPARAMETERS = {
             "description": "Kernel coefficient.",
         },
     },
+    "autoencoder": {
+        "threshold": {
+            "type": "float",
+            "default": 0.1,
+            "description": "Reconstruction error threshold to identify outliers.",
+        },
+        "epochs": {
+            "type": "int",
+            "default": 100,
+            "description": "Number of training epochs for the autoencoder.",
+        },
+        "learning_rate": {
+            "type": "float",
+            "default": 0.01,
+            "description": "Learning rate for the optimizer.",
+        },
+        "hidden_dim": {
+            "type": "int",
+            "default": 2,
+            "description": "Number of hidden units in the autoencoder.",
+        },
+        "random_state": {
+            "type": "int",
+            "default": 42,
+            "description": "Random seed for reproducibility.",
+        },
+    },
     "intersection": {
-        "methods_to_use": {
+        "selected_methods": {
             "type": "list",
             "default": ["z-score", "iqr"],
             "description": "List of outlier detection methods to use for intersection.",

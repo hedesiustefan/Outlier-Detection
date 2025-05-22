@@ -321,34 +321,42 @@ def create_data_stats(data_type, application_dict):
         for app in application_dict.keys():
             input_file = f"data/{data_type}_data_grouped_by_app/{app}.csv"
             output_file = os.path.join(output_dir, f"{app}.csv")
-
-            data = pd.read_csv(input_file)
-            combined_stats = (
-                pd.DataFrame()
-            )  # Initialize an empty DataFrame to store combined stats
-
-            for metric in METRICS_LIST:
-                for action in ACTIONS_LIST:
-                    stats = create_stats(data[data["Action"] == action], metric, action)
-
-                    if combined_stats.empty:
-                        combined_stats = stats
-                    else:
-                        combined_stats = pd.concat(
-                            [combined_stats, stats], ignore_index=True
-                        )
-
-            combined_stats = combined_stats.dropna()
-
-            combined_stats.to_csv(output_file)
+            
+            print(f"Processing file: {input_file}")
+            
+            try:
+                # Read the file in chunks with a smaller chunk size
+                chunk_size = 10000  # Reduced chunk size
+                chunks = pd.read_csv(input_file, chunksize=chunk_size)
+                
+                combined_stats = pd.DataFrame()
+                
+                for chunk_num, chunk in enumerate(chunks):
+                    print(f"Processing chunk {chunk_num + 1} for {app}")
+                    
+                    for metric in METRICS_LIST:
+                        for action in ACTIONS_LIST:
+                            stats = create_stats(chunk[chunk["Action"] == action], metric, action)
+                            
+                            if combined_stats.empty:
+                                combined_stats = stats
+                            else:
+                                combined_stats = pd.concat([combined_stats, stats], ignore_index=True)
+                
+                combined_stats = combined_stats.dropna()
+                combined_stats.to_csv(output_file)
+                print(f"Successfully processed {app}")
+                
+            except Exception as e:
+                print(f"Error processing {app}: {str(e)}")
+                continue
 
         return output_dir
     except Exception as e:
         print(f"An error occurred: {e}")
         traceback.print_exc()
-        shutil.rmtree(output_dir)
-        return None
-    finally:
+        if os.path.exists(output_dir):
+            shutil.rmtree(output_dir)
         return None
 
 
@@ -410,53 +418,73 @@ def hash_file(file_path):
 def process_all_csvs(data_folder, db_path):
     conn = sqlite3.connect(db_path)
     cursor = conn.cursor()
+    
     for filename in os.listdir(data_folder):
         if filename.endswith(".csv"):
             file_path = os.path.join(data_folder, filename)
+            print(f"Processing file: {filename}")
+            
+            try:
+                # Check if a table already exists with the same name
+                table_name = filename.replace(".csv", "")
+                cursor.execute(
+                    f"SELECT name FROM sqlite_master WHERE type='table' AND name='{table_name}'"
+                )
+                if cursor.fetchone():
+                    print(f"🔁 Skipping duplicate table: {table_name}")
+                    continue
 
-            # Hash the file to detect duplicates
-            file_hash = hash_file(file_path)
-
-            # Check if a table already exists with the same name (without .csv extension)
-            table_name = filename.replace(".csv", "")
-            cursor.execute(
-                f"SELECT name FROM sqlite_master WHERE type='table' AND name='{table_name}'"
-            )
-            if cursor.fetchone():
-                print(f"🔁 Skipping duplicate table: {table_name}")
-                continue
-
-            # Load data from CSV
-            df = pd.read_csv(file_path)
-
-            # Create the table with columns matching the CSV headers
-            columns = ", ".join(
-                [f'"{col}" TEXT' for col in df.columns]
-            )  # Treat all columns as TEXT for simplicity
-            cursor.execute(
-                f"""
-            CREATE TABLE IF NOT EXISTS "{table_name}" (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                {columns}
-            )
-            """
-            )
-            conn.commit()
-
-            # Insert data into the newly created table
-            for _, row in df.iterrows():
-                values = tuple(row)
-                placeholders = ", ".join("?" for _ in range(len(values)))
+                # Read the file in chunks
+                chunk_size = 10000
+                chunks = pd.read_csv(file_path, chunksize=chunk_size)
+                
+                # Create the table with columns matching the CSV headers
+                first_chunk = next(chunks)
+                columns = ", ".join([f'"{col}" TEXT' for col in first_chunk.columns])
                 cursor.execute(
                     f"""
-                INSERT INTO "{table_name}" ({', '.join(df.columns)}) 
-                VALUES ({placeholders})
-                """,
-                    values,
+                    CREATE TABLE IF NOT EXISTS "{table_name}" (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        {columns}
+                    )
+                    """
                 )
-            conn.commit()
+                conn.commit()
 
-            print(f"✅ Added data from: {filename}")
+                # Process the first chunk
+                for _, row in first_chunk.iterrows():
+                    values = tuple(row)
+                    placeholders = ", ".join("?" for _ in range(len(values)))
+                    cursor.execute(
+                        f"""
+                        INSERT INTO "{table_name}" ({', '.join(first_chunk.columns)}) 
+                        VALUES ({placeholders})
+                        """,
+                        values,
+                    )
+                conn.commit()
+
+                # Process remaining chunks
+                for chunk_num, chunk in enumerate(chunks):
+                    print(f"Processing chunk {chunk_num + 2} for {filename}")
+                    for _, row in chunk.iterrows():
+                        values = tuple(row)
+                        placeholders = ", ".join("?" for _ in range(len(values)))
+                        cursor.execute(
+                            f"""
+                            INSERT INTO "{table_name}" ({', '.join(chunk.columns)}) 
+                            VALUES ({placeholders})
+                            """,
+                            values,
+                        )
+                    conn.commit()
+
+                print(f"✅ Added data from: {filename}")
+                
+            except Exception as e:
+                print(f"Error processing {filename}: {str(e)}")
+                continue
+                
     conn.close()
 
 

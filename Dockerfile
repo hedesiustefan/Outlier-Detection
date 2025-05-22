@@ -19,7 +19,7 @@ COPY . /app/
 RUN pip install poetry
 
 # Install dependencies
-RUN poetry config virtualenvs.create false && poetry install --no-interaction --no-ansi
+RUN poetry lock --no-interaction --no-ansi && poetry config virtualenvs.create false && poetry install --no-interaction --no-ansi
 
 # Expose Streamlit port
 EXPOSE 8501

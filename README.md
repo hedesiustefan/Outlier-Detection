@@ -1,4 +1,4 @@
-# EMTP Data Science Experiments
+# EMTP Osapiens Outlier
 
 ## 🚀 Quick Start: View the Streamlit App with Docker
 
@@ -28,7 +28,7 @@ Access the app at: http://localhost:8501
 
 ## 🛠️ Development Setup
 
-If you want to develop, experiment, or process your own data, follow these steps:
+If you want to develop and experiment follow these steps:
 
 ### 1. Environment Setup
 - This repository uses [Poetry](https://python-poetry.org/) for dependency management.

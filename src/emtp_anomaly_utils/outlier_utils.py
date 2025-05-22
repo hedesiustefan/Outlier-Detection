@@ -1,5 +1,10 @@
 import pandas as pd
-from emtp_anomaly_utils.constants import ACTIONS_LIST, METRICS_LIST
+from emtp_anomaly_utils.constants import (
+    ACTIONS_LIST,
+    METRICS_LIST,
+    SEPARATE_METHODS,
+    AGGREGATE_METHODS,
+)
 from emtp_anomaly_utils.outlier_detection_methods import (
     detect_outliers_zscore,
     detect_outliers_iqr,
@@ -22,10 +27,12 @@ OUTLIER_DETECTION_METHODS = {
 
 
 def find_outliers(stats, method, hyperparameters, output_dir, app, experiment_params):
-    if method[0] == "autoencoder":
+    if method in AGGREGATE_METHODS:
         return find_outliers_feature_aggregate(stats, method, hyperparameters)
-    else:
+    elif method in SEPARATE_METHODS:
         return find_outliers_feature_separate(stats, method, hyperparameters, app)
+    else:
+        raise ValueError(f"Unsupported method: {method}")
 
 
 def find_outliers_feature_separate(stats, method, hyperparameters, app):
@@ -41,11 +48,11 @@ def find_outliers_feature_separate(stats, method, hyperparameters, app):
                 "mean"
             ].to_dict()
 
-            detection_function = OUTLIER_DETECTION_METHODS.get(method[0])
+            detection_function = OUTLIER_DETECTION_METHODS.get(method)
             if not detection_function:
-                raise ValueError(f"Unsupported method: {method[0]}")
+                raise ValueError(f"Unsupported method: {method}")
 
-            if method[0] == "intersection":
+            if method == "intersection":
                 # Pass selected_methods and params explicitly
                 selected_methods = hyperparameters.get("selected_methods", [])
                 params = hyperparameters.get("method_params", {})
@@ -97,42 +104,14 @@ def find_outliers_feature_separate(stats, method, hyperparameters, app):
 
 
 def find_outliers_feature_aggregate(stats, method, hyperparameters):
-    if stats.empty:
-        return [], [], 0
+    stats["Metric_Action"] = stats["Metric"] + "-" + stats["Action"]
     pivot_df = stats.pivot_table(
-        index="CustomerName", columns=["Metric", "Action"], values="mean"
+        index="CustomerName", columns="Metric_Action", values="mean", fill_value=0
     )
-    # Drop customers with all-NaN rows
-    pivot_df = pivot_df.dropna(how="all")
-    if pivot_df.empty:
-        return [], [], 0
-    # Fill remaining NaNs with the column mean (or 0, or another strategy)
-    pivot_df = pivot_df.apply(lambda col: col.fillna(col.mean()), axis=0)
-    # Prepare data for outlier detection
-    X = pivot_df.values
-    customer_names = pivot_df.index.tolist()
-    detection_function = OUTLIER_DETECTION_METHODS.get(method[0])
+    # Convert to customer: list of values dict
+    customer_feature_dict = {k: list(v) for k, v in pivot_df.iterrows()}
+    detection_function = OUTLIER_DETECTION_METHODS.get(method)
     if not detection_function:
-        raise ValueError(f"Unsupported method: {method[0]}")
-    # The autoencoder and some other methods may expect a dict or array
-    # Here, pass as dict mapping customer to feature vector
-    data_dict = {name: X[i] for i, name in enumerate(customer_names)}
-    detected_outliers = detection_function(data_dict, **hyperparameters)
-    detected_outlier_customers = [k for k, v in detected_outliers.items() if v]
-    metric_action_records = []
-    customer_records = []
-    if detected_outlier_customers:
-        for cust in detected_outlier_customers:
-            customer_records.append(
-                {
-                    "CustomerName": cust,
-                    "Metric_Action_Features": list(pivot_df.columns),
-                }
-            )
-        metric_action_records.append(
-            {
-                "Customers": detected_outlier_customers,
-                "Metric_Action_Features": list(pivot_df.columns),
-            }
-        )
-    return metric_action_records, customer_records, len(detected_outlier_customers)
+        raise ValueError(f"Unsupported method: {method}")
+    detected_outliers = detection_function(customer_feature_dict, **hyperparameters)
+    return detected_outliers.values(), detected_outliers.keys(), len(detected_outliers)

@@ -24,3 +24,15 @@ ACTIONS_LIST = [
     "User session",
     "Worker",
 ]
+
+SEPARATE_METHODS = [
+    "z-score",
+    "iqr",
+    "centroid",
+    "isolation_forest",
+    "intersection",
+]
+
+AGGREGATE_METHODS = [
+    "autoencoder",
+]

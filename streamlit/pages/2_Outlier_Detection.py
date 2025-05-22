@@ -9,6 +9,7 @@ sys.path.insert(
 )
 
 from emtp_anomaly_utils.outlier_utils import OUTLIER_DETECTION_METHODS, find_outliers
+from emtp_anomaly_utils.constants import SEPARATE_METHODS, AGGREGATE_METHODS
 
 st.set_page_config(page_title="🔎 Outlier Detection")
 st.title("🔎 Outlier Detection")
@@ -182,6 +183,16 @@ elif selected_method == "svm":
     hyperparameters["nu"] = nu
     hyperparameters["kernel"] = kernel
 
+elif selected_method == "autoencoder":
+    threshold = st.sidebar.number_input(
+        f"Reconstruction Error Threshold",
+        min_value=0.0,
+        value=2.0,
+        step=0.01,
+        help="Higher values result in fewer outliers being detected by the autoencoder.",
+    )
+    hyperparameters["threshold"] = threshold
+
 elif selected_method == "intersection":
     # Get the selected methods for intersection
     selected_methods = st.sidebar.multiselect(
@@ -259,7 +270,7 @@ elif selected_method == "intersection":
                     f"Reconstruction Error Threshold for {method}",
                     min_value=0.0,
                     value=2.0,
-                    step=0.1,
+                    step=0.01,
                     help="Higher values result in fewer outliers being detected by the autoencoder.",
                 ),
                 "epochs": st.sidebar.number_input(
@@ -294,25 +305,16 @@ def detect_outliers(params):
     method = params["method"]
     hyperparameters = params["hyperparameters"]
     stats = pd.read_csv(os.path.join(data_dir, f"{app}.csv"))
-    # No need for method_map, use method directly (already lowercase)
-    internal_method = [method]
-    # Use the generic find_outliers utility
-    # For compatibility, pass None for output_dir and experiment_params (not used in UI)
-    metric_action_records, customer_records, _ = find_outliers(
-        stats, internal_method, hyperparameters, None, app, None
+    reasons, customer_records, _ = find_outliers(
+        stats, method, hyperparameters, None, app, None
     )
     if not customer_records:
-        return pd.DataFrame(
-            columns=["CustomerName", "Metric and Action causing Outlier"]
+        # Always return a tuple of DataFrames
+        return (
+            pd.DataFrame(columns=["CustomerName", "Metric and Action causing Outlier"]),
+            pd.DataFrame(),
         )
-    df = pd.DataFrame(customer_records)
-    # print(df)
-    # grouped_df = df.groupby("CustomerName", as_index=False).apply(
-    #     lambda x: pd.Series(
-    #         {"Metric and Action causing Outlier": list(zip(x["Metric"], x["Action"]))}
-    #     )
-    # )
-    return df
+    return pd.DataFrame(reasons), pd.DataFrame(customer_records)
 
 
 params = {
@@ -320,7 +322,7 @@ params = {
     "hyperparameters": hyperparameters,
 }
 
-grouped_outliers = detect_outliers(params)
+reasons, grouped_outliers = detect_outliers(params)
 
 # Check if there are any outliers
 if grouped_outliers.empty:
@@ -328,36 +330,56 @@ if grouped_outliers.empty:
         "No outliers detected with the current parameters. Try adjusting the detection method or its parameters."
     )
 else:
-    # Add a column to count the number of metric_action pairs for each customer
-    grouped_outliers["Metric_Action_Count"] = grouped_outliers["Metric_Action"].apply(
-        len
-    )
-
-    grouped_outliers = grouped_outliers.sort_values(
-        by="Metric_Action_Count", ascending=False
-    )
-
     st.subheader("Customer Outliers")
+    if selected_method in SEPARATE_METHODS:
+        # Add a column to count the number of metric_action pairs for each customer
+        grouped_outliers["Metric_Action_Count"] = grouped_outliers[
+            "Metric_Action"
+        ].apply(len)
 
-    for _, row in grouped_outliers.iterrows():
-        customer_name = row["CustomerName"]
-        metrics_actions = row["Metric_Action"]
-        metric_action_count = len(metrics_actions)
+        grouped_outliers = grouped_outliers.sort_values(
+            by="Metric_Action_Count", ascending=False
+        )
 
-        with st.expander(f"{customer_name} ({metric_action_count})"):
-            num_columns = 3
-            columns = st.columns(num_columns)
+        for _, row in grouped_outliers.iterrows():
+            customer_name = row["CustomerName"]
+            metrics_actions = row["Metric_Action"]
+            metric_action_count = len(metrics_actions)
 
-            for idx, (metric, action) in enumerate(metrics_actions):
-                col = columns[idx % num_columns]
-                with col:
-                    if st.button(
-                        f"{metric} - {action}", key=f"{customer_name}_{metric}_{action}"
-                    ):
-                        st.session_state.application = app
-                        st.session_state.customer = "All"
-                        st.session_state.metric = metric
-                        st.session_state.action = action
-                        st.session_state.group_by = "CustomerName"
-                        st.session_state.customer_to_highlight = customer_name
-                        st.switch_page("pages/1_Data_Visualization.py")
+            with st.expander(f"{customer_name} ({metric_action_count})"):
+                num_columns = 3
+                columns = st.columns(num_columns)
+
+                for idx, (metric, action) in enumerate(metrics_actions):
+                    col = columns[idx % num_columns]
+                    with col:
+                        if st.button(
+                            f"{metric} - {action}",
+                            key=f"{customer_name}_{metric}_{action}",
+                        ):
+                            st.session_state.application = app
+                            st.session_state.customer = "All"
+                            st.session_state.metric = metric
+                            st.session_state.action = action
+                            st.session_state.group_by = "CustomerName"
+                            st.session_state.customer_to_highlight = customer_name
+                            st.switch_page("pages/1_Data_Visualization.py")
+    elif selected_method in AGGREGATE_METHODS:
+        # Calculate the difference between reconstruction error and threshold
+        differences = reasons.iloc[:, 0] - reasons.iloc[:, 1]
+        sorted_indices = differences.argsort()[::-1]  # Descending order
+        st.markdown("---")
+        for i in sorted_indices:
+            row = grouped_outliers.iloc[i]
+            rec_error = float(reasons.iloc[i][0])
+            threshold = float(reasons.iloc[i][1])
+            diff = rec_error - threshold
+            st.markdown(f"### {row[0]}")
+            st.markdown(f"**Reconstruction Error:** `{rec_error:.4f}`")
+            st.markdown(f"**Threshold:** `{threshold:.4f}`")
+            st.markdown(f"**Difference:** `{diff:.4f}`")
+            st.markdown("---")
+    else:
+        st.error(
+            "Unsupported method for outlier detection. Please select a valid method."
+        )

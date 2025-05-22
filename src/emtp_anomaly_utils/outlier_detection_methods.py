@@ -227,12 +227,12 @@ def detect_outliers_svm(data, nu=0.1, kernel="rbf", gamma="scale"):
 
 
 def detect_outliers_autoencoder(
-    data, threshold=2.0, epochs=100, learning_rate=0.01, hidden_dim=8, random_state=42
+    data, threshold=0.01, epochs=100, learning_rate=0.01, hidden_dim=8, random_state=42
 ):
     """
     Detects outliers in a dictionary of key-value pairs using a simple Autoencoder neural network.
     Args:
-        data (dict): A dictionary where keys are identifiers and values are numerical data.
+        data (dict): A dictionary where keys are identifiers and values are numerical data or dicts of features.
         threshold (float): The reconstruction error threshold to identify outliers.
         epochs (int): Number of training epochs for the autoencoder.
         learning_rate (float): Learning rate for the optimizer.
@@ -246,7 +246,8 @@ def detect_outliers_autoencoder(
 
     torch.manual_seed(random_state)
     client_names = list(data.keys())
-    values = np.array(list(data.values()), dtype=np.float32).reshape(-1, 1)
+    values_list = list(data.values())
+    values = np.array(values_list)
 
     # Standardize the values
     scaler = StandardScaler()
@@ -270,7 +271,6 @@ def detect_outliers_autoencoder(
     criterion = nn.MSELoss()
     optimizer = optim.Adam(model.parameters(), lr=learning_rate)
 
-    # Train the autoencoder
     for epoch in range(epochs):
         optimizer.zero_grad()
         outputs = model(X)
@@ -278,22 +278,15 @@ def detect_outliers_autoencoder(
         loss.backward()
         optimizer.step()
 
-    # Compute reconstruction errors
     with torch.no_grad():
         reconstructed = model(X)
         errors = torch.mean((X - reconstructed) ** 2, dim=1).numpy()
-
-    # Find outliers
     outliers = {}
+
     for i, error in enumerate(errors):
         if error > threshold:
             customer = client_names[i]
-            value = values[i][0]
-            explanation = (
-                f"Customer '{customer}' with value {value} was detected as an outlier by Autoencoder "
-                f"(reconstruction error: {error:.4f}, threshold: {threshold})."
-            )
-            outliers[customer] = (value, explanation)
+            outliers[customer] = (error, threshold)
     return outliers
 
 
@@ -441,7 +434,7 @@ OUTLIER_METHOD_HYPERPARAMETERS = {
     "autoencoder": {
         "threshold": {
             "type": "float",
-            "default": 0.1,
+            "default": 2.0,
             "description": "Reconstruction error threshold to identify outliers.",
         },
         "epochs": {

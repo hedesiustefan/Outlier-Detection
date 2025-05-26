@@ -25,4 +25,4 @@ RUN poetry lock --no-interaction --no-ansi && poetry config virtualenvs.create f
 EXPOSE 8501
 
 # Set Streamlit entrypoint (adjust path if needed)
-CMD ["streamlit", "run", "streamlit/home.py"]
+CMD ["poetry", "run", "streamlit", "run", "streamlit/home.py"]

@@ -31,6 +31,7 @@ SEPARATE_METHODS = [
     "centroid",
     "isolation_forest",
     "intersection",
+    "svm",
 ]
 
 AGGREGATE_METHODS = [

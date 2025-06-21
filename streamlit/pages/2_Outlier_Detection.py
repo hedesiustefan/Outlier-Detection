@@ -8,8 +8,11 @@ sys.path.insert(
     0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../../src"))
 )
 
-from emtp_anomaly_utils.outlier_utils import OUTLIER_DETECTION_METHODS, find_outliers
-from emtp_anomaly_utils.constants import SEPARATE_METHODS, AGGREGATE_METHODS
+from emtp_anomaly_utils.outlier_detection_methods import detect_outliers
+from emtp_anomaly_utils.constants import (
+    OUTLIER_METHODS,
+    OUTLIER_DETECTION_METHODS,
+)
 
 st.set_page_config(page_title="🔎 Outlier Detection")
 st.title("🔎 Outlier Detection")
@@ -118,201 +121,86 @@ if app:
 # Select method
 selected_method = st.sidebar.selectbox(
     "🔍 Select Outlier Detection Method",
-    list(OUTLIER_DETECTION_METHODS.keys()),
+    OUTLIER_DETECTION_METHODS,
     index=0,  # Default to the first method
 )
 
 # Dynamically display hyperparameter fields based on the selected method
 hyperparameters = {}
-if selected_method == "z-score":
-    threshold = st.sidebar.number_input(
-        "Threshold (z-score)",
-        min_value=0.0,
-        value=3.0,
-        step=0.5,
-        help="Higher values result in fewer outliers being detected, as only more extreme deviations are flagged.",
-    )
-    hyperparameters["threshold"] = threshold
+method_info = OUTLIER_METHODS[selected_method]
+mode = method_info.get("mode")
 
-elif selected_method == "iqr":
-    multiplier = st.sidebar.number_input(
-        "Multiplier (Interquartile Range)",
-        min_value=0.0,
-        value=3.0,
-        step=0.5,
-        help="A higher multiplier increases the IQR range, reducing the number of outliers detected.",
-    )
-    hyperparameters["multiplier"] = multiplier
-
-elif selected_method == "centroid":
-    n_clusters = int(
-        st.sidebar.number_input(
-            "N_Clusters (Centroid Distance)",
-            min_value=1.0,
-            value=3.0,
-            step=1.0,
-            help="More clusters allow finer separation of groups, which can reduce false positives but may overfit.",
-        )
-    )
-    hyperparameters["n_clusters"] = n_clusters
-
-elif selected_method == "isolation_forest":
-    contamination = st.sidebar.number_input(
-        "Contamination",
-        min_value=0.0,
-        value=0.1,
-        step=0.01,
-        help="Higher values classify more data points as outliers. Represents the expected proportion of anomalies.",
-    )
-    hyperparameters["contamination"] = contamination
-
-elif selected_method == "svm":
-    nu = st.sidebar.number_input(
-        "Nu (SVM)",
-        min_value=0.0,
-        value=0.5,
-        step=0.01,
-        help="Controls the trade-off between false positives and missed outliers. Higher values detect more outliers.",
-    )
-    kernel = st.sidebar.selectbox(
-        "Kernel",
-        ["linear", "poly", "rbf", "sigmoid"],
-        index=2,
-        help="Defines the shape of the decision boundary. 'rbf' is effective for non-linear patterns in the data.",
-    )
-    hyperparameters["nu"] = nu
-    hyperparameters["kernel"] = kernel
-
-elif selected_method == "autoencoder":
-    threshold = st.sidebar.number_input(
-        f"Reconstruction Error Threshold",
-        min_value=0.0,
-        value=2.0,
-        step=0.01,
-        help="Higher values result in fewer outliers being detected by the autoencoder.",
-    )
-    hyperparameters["threshold"] = threshold
-
-elif selected_method == "intersection":
+if selected_method == "intersection":
     # Get the selected methods for intersection
+    selectable_methods = [m for m in OUTLIER_DETECTION_METHODS if m != "intersection"]
     selected_methods = st.sidebar.multiselect(
         "Select Methods for Intersection",
-        list(OUTLIER_DETECTION_METHODS.keys()),
+        selectable_methods,
         default=["z-score", "iqr"],
         help="Select multiple methods to find common outliers.",
     )
     hyperparameters["selected_methods"] = selected_methods
-
     # Collect hyperparameters for each selected method
     method_params = {}
     for method in selected_methods:
-        if method == "z-score":
-            method_params[method] = {
-                "threshold": st.sidebar.number_input(
-                    f"Threshold (z-score) for {method}",
+        m_info = OUTLIER_METHODS[method]
+        for param, param_info in m_info["hyperparameters"].items():
+            if param_info["type"] == "float":
+                value = st.sidebar.number_input(
+                    f"{param_info['description']} for {method}",
                     min_value=0.0,
-                    value=3.0,
-                    step=0.5,
-                    help="Higher values result in fewer outliers being detected.",
-                )
-            }
-        elif method == "iqr":
-            method_params[method] = {
-                "multiplier": st.sidebar.number_input(
-                    f"Multiplier (IQR) for {method}",
-                    min_value=0.0,
-                    value=3.0,
-                    step=0.5,
-                    help="A higher multiplier increases the IQR range.",
-                )
-            }
-        elif method == "centroid":
-            method_params[method] = {
-                "n_clusters": int(
-                    st.sidebar.number_input(
-                        f"N_Clusters for {method}",
-                        min_value=1.0,
-                        value=3.0,
-                        step=1.0,
-                        help="More clusters allow finer separation of groups.",
-                    )
-                )
-            }
-        elif method == "isolation_forest":
-            method_params[method] = {
-                "contamination": st.sidebar.number_input(
-                    f"Contamination for {method}",
-                    min_value=0.0,
-                    value=0.1,
+                    value=param_info["default"],
                     step=0.01,
-                    help="Higher values classify more data points as outliers.",
                 )
-            }
-        elif method == "svm":
-            method_params[method] = {
-                "nu": st.sidebar.number_input(
-                    f"Nu (SVM) for {method}",
-                    min_value=0.0,
-                    value=0.5,
-                    step=0.01,
-                    help="Controls the trade-off between false positives and missed outliers.",
-                ),
-                "kernel": st.sidebar.selectbox(
-                    f"Kernel for {method}",
-                    ["linear", "poly", "rbf", "sigmoid"],
-                    index=2,
-                    help="Defines the shape of the decision boundary.",
-                ),
-            }
-        elif method == "autoencoder":
-            method_params[method] = {
-                "threshold": st.sidebar.number_input(
-                    f"Reconstruction Error Threshold for {method}",
-                    min_value=0.0,
-                    value=2.0,
-                    step=0.01,
-                    help="Higher values result in fewer outliers being detected by the autoencoder.",
-                ),
-                "epochs": st.sidebar.number_input(
-                    f"Epochs for {method}",
+            elif param_info["type"] == "int":
+                value = st.sidebar.number_input(
+                    f"{param_info['description']} for {method}",
                     min_value=1,
-                    value=100,
+                    value=param_info["default"],
                     step=1,
-                    help="Number of training epochs for the autoencoder.",
-                ),
-                "learning_rate": st.sidebar.number_input(
-                    f"Learning Rate for {method}",
-                    min_value=0.0001,
-                    value=0.01,
-                    step=0.0001,
-                    format="%.4f",
-                    help="Learning rate for the optimizer.",
-                ),
-                "hidden_dim": st.sidebar.number_input(
-                    f"Hidden Dimension for {method}",
-                    min_value=1,
-                    value=8,
-                    step=1,
-                    help="Number of hidden units in the autoencoder.",
-                ),
-            }
+                )
+            elif param_info["type"] == "str":
+                value = st.sidebar.selectbox(
+                    f"{param_info['description']} for {method}",
+                    [param_info["default"]],
+                )
+            else:
+                value = param_info["default"]
+            method_params.setdefault(method, {})[param] = value
     hyperparameters["method_params"] = method_params
-
-params = {
-    "method": selected_method,
-    "hyperparameters": hyperparameters,
-}
+else:
+    for param, param_info in method_info["hyperparameters"].items():
+        if param_info["type"] == "float":
+            value = st.sidebar.number_input(
+                param_info["description"],
+                min_value=0.0,
+                value=param_info["default"],
+                step=0.01,
+            )
+        elif param_info["type"] == "int":
+            value = st.sidebar.number_input(
+                param_info["description"],
+                min_value=1,
+                value=param_info["default"],
+                step=1,
+            )
+        elif param_info["type"] == "str":
+            value = st.sidebar.selectbox(
+                param_info["description"],
+                [param_info["default"]],
+            )
+        else:
+            value = param_info["default"]
+        hyperparameters[param] = value
 
 # ------------------ OUTLIER DETECTION ------------------
 
 
-def detect_outliers(params):
+def st_detect_outliers(params):
     method = params["method"]
     hyperparameters = params["hyperparameters"]
     stats = pd.read_csv(os.path.join(data_dir, f"{app}.csv"))
-    reasons, customer_records, _ = find_outliers(
-        stats, method, hyperparameters, None, app, None
-    )
+    reasons, customer_records, _ = detect_outliers(stats, method, hyperparameters)
     if not customer_records:
         # Always return a tuple of DataFrames
         return (
@@ -327,7 +215,7 @@ params = {
     "hyperparameters": hyperparameters,
 }
 
-reasons, grouped_outliers = detect_outliers(params)
+reasons, grouped_outliers = st_detect_outliers(params)
 
 # Check if there are any outliers
 if grouped_outliers.empty:
@@ -336,7 +224,7 @@ if grouped_outliers.empty:
     )
 else:
     st.subheader("Customer Outliers")
-    if selected_method in SEPARATE_METHODS:
+    if mode == "univariate":
         # Add a column to count the number of metric_action pairs for each customer
         grouped_outliers["Metric_Action_Count"] = grouped_outliers[
             "Metric_Action"
@@ -369,7 +257,7 @@ else:
                             st.session_state.group_by = "CustomerName"
                             st.session_state.customer_to_highlight = customer_name
                             st.switch_page("pages/1_Data_Visualization.py")
-    elif selected_method in AGGREGATE_METHODS:
+    elif mode == "multivariate":
         # Calculate the difference between reconstruction error and threshold
         differences = reasons.iloc[:, 0] - reasons.iloc[:, 1]
         sorted_indices = differences.argsort()[::-1]  # Descending order

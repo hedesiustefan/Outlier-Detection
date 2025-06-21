@@ -7,6 +7,88 @@ from sklearn.svm import OneClassSVM
 import torch
 import torch.nn as nn
 import torch.optim as optim
+import pandas as pd
+from emtp_anomaly_utils.constants import (
+    METRICS_LIST,
+    ACTIONS_LIST,
+    OUTLIER_METHODS,
+)
+
+
+def detect_outliers(data, method, hyperparameters):
+    method_info = OUTLIER_METHODS.get(method)
+    if not method_info:
+        raise ValueError(f"Unsupported method: {method}")
+    mode = method_info.get("mode")
+    if mode == "univariate":
+        return detect_outliers_feature_separate(data, method, hyperparameters)
+    elif mode == "multivariate":
+        return detect_outliers_feature_aggregate(data, method, hyperparameters)
+    elif method == "intersection":
+        pass  # TODO: Implement intersection method
+    else:
+        raise ValueError(f"Unsupported method: {method}")
+
+
+def detect_outliers_feature_separate(data, method, hyperparameters):
+    method_info = OUTLIER_METHODS.get(method)
+    if not method_info:
+        raise ValueError(f"Unsupported method: {method}")
+    func = globals()[method_info["function"]]
+
+    customer_records = []
+    for metric in METRICS_LIST:
+        for action in ACTIONS_LIST:
+            filtered_df = data[(data["Metric"] == metric) & (data["Action"] == action)]
+            customer_mean_df = filtered_df[["CustomerName", "mean"]].copy()
+            customer_mean_dict = customer_mean_df.set_index("CustomerName")[
+                "mean"
+            ].to_dict()
+            if not customer_mean_dict:
+                continue
+            detected_outliers = func(customer_mean_dict, **hyperparameters)
+            for cust in detected_outliers:
+                customer_records.append(
+                    {
+                        "CustomerName": cust,
+                        "Metric": metric,
+                        "Action": action,
+                    }
+                )
+
+    if not customer_records:
+        return [], [], 0
+
+    # Group by customer for output
+    customer_grouped = pd.DataFrame(customer_records)
+    grouped = (
+        customer_grouped.groupby(["CustomerName"])
+        .apply(lambda x: list(zip(x["Metric"], x["Action"])))
+        .reset_index(name="Metric_Action")
+    )
+    customer_records_out = grouped.to_dict(orient="records")
+
+    return (
+        [],
+        customer_records_out,
+        grouped[
+            "CustomerName"
+        ].nunique(),  # Amount of unique customers detected as outliers
+    )
+
+
+def detect_outliers_feature_aggregate(data, method, hyperparameters):
+    method_info = OUTLIER_METHODS.get(method)
+    if not method_info:
+        raise ValueError(f"Unsupported method: {method}")
+    func = globals()[method_info["function"]]
+    data["Metric_Action"] = data["Metric"] + "-" + data["Action"]
+    pivot_df = data.pivot_table(
+        index="CustomerName", columns="Metric_Action", values="mean", fill_value=0
+    )
+    customer_feature_dict = {k: list(v) for k, v in pivot_df.iterrows()}
+    detected_outliers = func(customer_feature_dict, method, hyperparameters)
+    return detected_outliers.values(), detected_outliers.keys(), len(detected_outliers)
 
 
 def detect_outliers_zscore(data, threshold):
@@ -14,32 +96,21 @@ def detect_outliers_zscore(data, threshold):
     Detects outliers in a dictionary of key-value pairs using Z-scores.
     Args:
         data (dict): A dictionary where keys are identifiers and values are numerical data.
-        threshold (float): The Z-score threshold to identify outliers (default is 3).
+        threshold (float): The Z-score threshold to identify outliers.
     Returns:
-        dict: A dictionary containing the outliers with their corresponding keys, values, and explanations.
+        list: A dictionary containing the outliers with their corresponding keys, values, and explanations.
     """
-    if not data:
-        return {}
-
-    # Extract values from the dictionary
     values = list(data.values())
 
-    # Calculate mean and standard deviation
     mean = np.mean(values)
     std_dev = np.std(values)
 
     if std_dev == 0:
-        return {}  # No outliers if all values are the same
+        return []
 
-    # Calculate Z-scores and find outliers with explanations
-    outliers = {
-        key: (
-            value,
-            f"For a mean of {mean} and a standard deviation of {std_dev}, value {value} is an outlier because its Z-score is {abs((value - mean) / std_dev):.2f}, which exceeds the threshold of {threshold}.",
-        )
-        for key, value in data.items()
-        if abs((value - mean) / std_dev) > threshold
-    }
+    outliers = [
+        key for key, value in data.items() if abs((value - mean) / std_dev) > threshold
+    ]
 
     return outliers
 
@@ -49,41 +120,26 @@ def detect_outliers_iqr(data, multiplier):
     Detects outliers in a dictionary of key-value pairs using the Interquartile Range (IQR) method.
     Args:
         data (dict): A dictionary where keys are identifiers and values are numerical data.
-        multiplier (float): The multiplier for the IQR to identify outliers (default is 1.5).
+        multiplier (float): The multiplier for the IQR to identify outliers.
     Returns:
         dict: A dictionary containing the outliers with their corresponding keys, values, and explanations.
     """
-    if not data:
-        return {}
-
-    # Extract values from the dictionary
     values = list(data.values())
 
-    # Calculate Q1 (25th percentile) and Q3 (75th percentile)
     q1 = np.percentile(values, 25)
     q3 = np.percentile(values, 75)
-
-    # Calculate IQR
     iqr = q3 - q1
-
-    # Define lower and upper bounds
     lower_bound = q1 - multiplier * iqr
     upper_bound = q3 + multiplier * iqr
 
-    # Find outliers with explanations
-    outliers = {
-        key: (
-            value,
-            f"For Q1 = {q1}, Q3 = {q3}, and IQR = {iqr}, value {value} is an outlier because it is {'below' if value < lower_bound else 'above'} the bounds [{lower_bound}, {upper_bound}].",
-        )
-        for key, value in data.items()
-        if value < lower_bound or value > upper_bound
-    }
+    outliers = [
+        key for key, value in data.items() if value < lower_bound or value > upper_bound
+    ]
 
     return outliers
 
 
-def detect_outliers_centroid_distance(data, n_clusters=3):
+def detect_outliers_centroid_distance(data, n_clusters):
     """
     Detects outliers in a dictionary of key-value pairs using the Centroid Distance between Clusters created by KMeans method.
     Args:
@@ -92,10 +148,6 @@ def detect_outliers_centroid_distance(data, n_clusters=3):
     Returns:
         dict: A dictionary containing the outliers with their corresponding keys, values, and explanations.
     """
-
-    if not data:
-        return {}
-
     # Convert the dictionary to a 2D NumPy array where rows are customers and columns are their data
     client_names = list(data.keys())  # List of customer names (keys)
     data_matrix = np.array(list(data.values())).reshape(-1, 1)
@@ -140,7 +192,7 @@ def detect_outliers_centroid_distance(data, n_clusters=3):
             )
             outlier_customers[customer_name] = (value, explanation)
 
-    return outlier_customers
+    return list(outlier_customers.keys())
 
 
 def detect_outliers_isolation_forest(data, contamination=0.1, random_state=42):
@@ -181,7 +233,7 @@ def detect_outliers_isolation_forest(data, contamination=0.1, random_state=42):
             )
             outliers[customer] = (value, explanation)
 
-    return outliers
+    return list(outliers.keys())
 
 
 def detect_outliers_svm(data, nu=0.1, kernel="rbf", gamma="scale"):
@@ -223,7 +275,7 @@ def detect_outliers_svm(data, nu=0.1, kernel="rbf", gamma="scale"):
             )
             outliers[customer] = (value, explanation)
 
-    return outliers
+    return list(outliers.keys())
 
 
 def detect_outliers_autoencoder(
@@ -377,108 +429,3 @@ def detect_outliers_intersection(data, selected_methods, params):
         combined_outliers[customer] = (value, "\n".join(explanations))
 
     return combined_outliers
-
-
-# Dictionary mapping method names to their required hyperparameters and descriptions
-OUTLIER_METHOD_HYPERPARAMETERS = {
-    "z-score": {
-        "threshold": {
-            "type": "float",
-            "default": 3.0,
-            "description": "The Z-score threshold to identify outliers.",
-        }
-    },
-    "iqr": {
-        "multiplier": {
-            "type": "float",
-            "default": 1.5,
-            "description": "The multiplier for the IQR to identify outliers.",
-        }
-    },
-    "centroid": {
-        "n_clusters": {
-            "type": "int",
-            "default": 3,
-            "description": "The number of clusters for KMeans.",
-        }
-    },
-    "isolation_forest": {
-        "contamination": {
-            "type": "float",
-            "default": 0.1,
-            "description": "The proportion of outliers in the data set.",
-        },
-        "random_state": {
-            "type": "int",
-            "default": 42,
-            "description": "Random seed for reproducibility.",
-        },
-    },
-    "svm": {
-        "nu": {
-            "type": "float",
-            "default": 0.1,
-            "description": "Upper bound on the fraction of training errors.",
-        },
-        "kernel": {
-            "type": "str",
-            "default": "rbf",
-            "description": "Specifies the kernel type to be used in the algorithm.",
-        },
-        "gamma": {
-            "type": "str or float",
-            "default": "scale",
-            "description": "Kernel coefficient.",
-        },
-    },
-    "autoencoder": {
-        "threshold": {
-            "type": "float",
-            "default": 2.0,
-            "description": "Reconstruction error threshold to identify outliers.",
-        },
-        "epochs": {
-            "type": "int",
-            "default": 100,
-            "description": "Number of training epochs for the autoencoder.",
-        },
-        "learning_rate": {
-            "type": "float",
-            "default": 0.01,
-            "description": "Learning rate for the optimizer.",
-        },
-        "hidden_dim": {
-            "type": "int",
-            "default": 2,
-            "description": "Number of hidden units in the autoencoder.",
-        },
-        "random_state": {
-            "type": "int",
-            "default": 42,
-            "description": "Random seed for reproducibility.",
-        },
-    },
-    "intersection": {
-        "selected_methods": {
-            "type": "list",
-            "default": ["z-score", "iqr"],
-            "description": "List of outlier detection methods to use for intersection.",
-        },
-        "params": {
-            "type": "dict",
-            "default": {},
-            "description": "Dictionary of hyperparameters for each method.",
-        },
-    },
-}
-
-
-def get_method_hyperparameters(method_name):
-    """
-    Returns the hyperparameter specification for a given outlier detection method.
-    Args:
-        method_name (str): The name of the outlier detection method.
-    Returns:
-        dict: Hyperparameter specification for the method.
-    """
-    return OUTLIER_METHOD_HYPERPARAMETERS.get(method_name, {})

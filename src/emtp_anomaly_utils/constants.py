@@ -114,28 +114,20 @@ OUTLIER_METHODS = {
                 "default": 2.0,
                 "description": "Reconstruction error threshold to identify outliers.",
             },
-            "epochs": {
-                "type": "int",
-                "default": 100,
-                "description": "Number of training epochs for the autoencoder.",
-            },
-            "learning_rate": {
-                "type": "float",
-                "default": 0.01,
-                "description": "Learning rate for the optimizer.",
-            },
-            "hidden_dim": {
-                "type": "int",
-                "default": 2,
-                "description": "Number of hidden units in the autoencoder.",
-            },
-            "random_state": {
-                "type": "int",
-                "default": 42,
-                "description": "Random seed for reproducibility.",
-            },
         },
         "description": "Detects outliers using an autoencoder neural network.",
+        "mode": "multivariate",
+    },
+    "mahalanobis": {
+        "function": "detect_outliers_mahalanobis",
+        "hyperparameters": {
+            "threshold": {
+                "type": "float",
+                "default": 3.0,
+                "description": "Mahalanobis distance threshold to identify outliers.",
+            }
+        },
+        "description": "Detects outliers using Mahalanobis distance (multivariate Z-score).",
         "mode": "multivariate",
     },
     "intersection": {
@@ -153,7 +145,7 @@ OUTLIER_METHODS = {
             },
         },
         "description": "Intersection of multiple outlier detection methods.",
-        "mode": "other",
+        "mode": "intersection",
     },
 }
 

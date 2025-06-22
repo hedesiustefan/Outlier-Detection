@@ -100,6 +100,14 @@ app = st.sidebar.selectbox(
     index=([""] + apps).index(default_app),
 )
 
+# Add option to select outlier grouping type
+outlier_group_type = st.sidebar.radio(
+    "Group Outlier Detection By",
+    ("Customer", "TimeRange"),
+    index=0,
+    help="Choose whether to detect outliers by customer or by time range.",
+)
+
 selected_method = st.sidebar.selectbox(
     "🔍 Select Outlier Detection Method",
     OUTLIER_DETECTION_METHODS,
@@ -176,7 +184,12 @@ else:
 def st_detect_outliers(params):
     method = params["method"]
     hyperparameters = params["hyperparameters"]
-    stats = pd.read_csv(os.path.join(data_dir, f"{app}.csv"))
+    # Select the correct stats file based on grouping type
+    if outlier_group_type == "Customer":
+        stats_file = os.path.join(data_dir, "by_customer", f"{app}.csv")
+    else:
+        stats_file = os.path.join(data_dir, "by_time", f"{app}.csv")
+    stats = pd.read_csv(stats_file)
     # If using autoencoder, add app_name to hyperparameters
     if method == "autoencoder":
         hyperparameters = dict(hyperparameters)

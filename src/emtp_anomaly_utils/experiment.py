@@ -2,7 +2,7 @@ import os
 import shutil
 import yaml
 import pandas as pd
-from emtp_anomaly_utils.constants import ACTIONS_LIST, METRICS_LIST
+from emtp_anomaly_utils.constants import ACTIONS_LIST, METRICS_LIST, EXPERIMENT_RESULT_DIR
 from sklearn.cluster import KMeans
 from sklearn.metrics import silhouette_score
 import numpy as np
@@ -13,11 +13,8 @@ from emtp_anomaly_utils.outlier_detection_methods import (
     detect_outliers_isolation_forest,
     detect_outliers_svm,
 )
-from emtp_anomaly_utils.outlier_utils import (
-    find_outliers,
-    find_outliers_feature_separate,
-    find_outliers_feature_aggregate,
-)
+from emtp_anomaly_utils.outlier_utils import find_outliers
+
 
 OUTLIER_DETECTION_METHODS = {
     "z-score": detect_outliers_zscore,
@@ -194,9 +191,8 @@ def run_experiment(experiment_params):
     hyperparameters = experiment_params["hyperparameters"]
     data_type = experiment_params["data"]
 
-    output_base_dir = "../experiment_results"
     dir_name = directory_name_from_config(experiment_params)
-    output_dir = os.path.join(output_base_dir, dir_name)
+    output_dir = os.path.join(EXPERIMENT_RESULT_DIR, dir_name)
 
     all_metric_action_records = []
     all_customer_records = []
@@ -210,7 +206,7 @@ def run_experiment(experiment_params):
                 app = os.path.splitext(file_name)[0]
                 stats = pd.read_csv(os.path.join(stats_dir, file_name))
                 metric_action_records, customer_records, total_outliers = (
-                    find_outliers_feature_separate(stats, method, hyperparameters, app)
+                    find_outliers(stats, method, hyperparameters, app)
                 )
                 if total_outliers > 0:
                     application_outlier_summary.append(
@@ -251,30 +247,3 @@ def run_experiment(experiment_params):
         if os.path.exists(output_dir):
             shutil.rmtree(output_dir)
         raise e
-
-
-def find_outliers(stats, method, hyperparameters, output_dir, app, experiment_params):
-    # Now imported from outlier_utils.py
-    from emtp_anomaly_utils.outlier_utils import find_outliers as _find_outliers
-
-    return _find_outliers(
-        stats, method, hyperparameters, output_dir, app, experiment_params
-    )
-
-
-def find_outliers_feature_separate(stats, method, hyperparameters, app):
-    # Now imported from outlier_utils.py
-    from emtp_anomaly_utils.outlier_utils import (
-        find_outliers_feature_separate as _find_outliers_feature_separate,
-    )
-
-    return _find_outliers_feature_separate(stats, method, hyperparameters, app)
-
-
-def find_outliers_feature_aggregate(stats, method, hyperparameters):
-    # Now imported from outlier_utils.py
-    from emtp_anomaly_utils.outlier_utils import (
-        find_outliers_feature_aggregate as _find_outliers_feature_aggregate,
-    )
-
-    return _find_outliers_feature_aggregate(stats, method, hyperparameters)

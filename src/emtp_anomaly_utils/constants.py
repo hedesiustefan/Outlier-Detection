@@ -1,3 +1,8 @@
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+EXPERIMENT_RESULT_DIR = PROJECT_ROOT / "experiment_results"
+
 METRICS_LIST = [
     "CallCount",
     "ExecutionTime",
@@ -25,15 +30,123 @@ ACTIONS_LIST = [
     "Worker",
 ]
 
-SEPARATE_METHODS = [
-    "z-score",
-    "iqr",
-    "centroid",
-    "isolation_forest",
-    "intersection",
-    "svm",
-]
+OUTLIER_METHODS = {
+    "z-score": {
+        "function": "detect_outliers_zscore",
+        "hyperparameters": {
+            "threshold": {
+                "type": "float",
+                "default": 3.0,
+                "description": "The Z-score threshold to identify outliers.",
+            }
+        },
+        "description": "Detects outliers using Z-score method.",
+        "mode": "univariate",
+    },
+    "iqr": {
+        "function": "detect_outliers_iqr",
+        "hyperparameters": {
+            "multiplier": {
+                "type": "float",
+                "default": 1.5,
+                "description": "The multiplier for the IQR to identify outliers.",
+            }
+        },
+        "description": "Detects outliers using IQR method.",
+        "mode": "univariate",
+    },
+    "centroid": {
+        "function": "detect_outliers_centroid_distance",
+        "hyperparameters": {
+            "n_clusters": {
+                "type": "int",
+                "default": 3,
+                "description": "The number of clusters for KMeans.",
+            }
+        },
+        "description": "Detects outliers using centroid distance (KMeans).",
+        "mode": "univariate",
+    },
+    "isolation_forest": {
+        "function": "detect_outliers_isolation_forest",
+        "hyperparameters": {
+            "contamination": {
+                "type": "float",
+                "default": 0.1,
+                "description": "The proportion of outliers in the data set.",
+            },
+            "random_state": {
+                "type": "int",
+                "default": 42,
+                "description": "Random seed for reproducibility.",
+            },
+        },
+        "description": "Detects outliers using Isolation Forest.",
+        "mode": "univariate",
+    },
+    "svm": {
+        "function": "detect_outliers_svm",
+        "hyperparameters": {
+            "nu": {
+                "type": "float",
+                "default": 0.1,
+                "description": "Upper bound on the fraction of training errors.",
+            },
+            "kernel": {
+                "type": "str",
+                "default": "rbf",
+                "description": "Specifies the kernel type to be used in the algorithm.",
+            },
+            "gamma": {
+                "type": "str or float",
+                "default": "scale",
+                "description": "Kernel coefficient.",
+            },
+        },
+        "description": "Detects outliers using One-Class SVM.",
+        "mode": "univariate",
+    },
+    "autoencoder": {
+        "function": "detect_outliers_autoencoder",
+        "hyperparameters": {
+            "threshold": {
+                "type": "float",
+                "default": 2.0,
+                "description": "Reconstruction error threshold to identify outliers.",
+            },
+        },
+        "description": "Detects outliers using an autoencoder neural network.",
+        "mode": "multivariate",
+    },
+    "mahalanobis": {
+        "function": "detect_outliers_mahalanobis",
+        "hyperparameters": {
+            "threshold": {
+                "type": "float",
+                "default": 3.0,
+                "description": "Mahalanobis distance threshold to identify outliers.",
+            }
+        },
+        "description": "Detects outliers using Mahalanobis distance (multivariate Z-score).",
+        "mode": "multivariate",
+    },
+    "intersection": {
+        "function": None,
+        "hyperparameters": {
+            "selected_methods": {
+                "type": "list",
+                "default": ["z-score", "iqr"],
+                "description": "List of outlier detection methods to use for intersection.",
+            },
+            "params": {
+                "type": "dict",
+                "default": {},
+                "description": "Dictionary of hyperparameters for each method.",
+            },
+        },
+        "description": "Intersection of multiple outlier detection methods.",
+        "mode": "intersection",
+    },
+}
 
-AGGREGATE_METHODS = [
-    "autoencoder",
-]
+OUTLIER_DETECTION_METHODS = list(OUTLIER_METHODS.keys())

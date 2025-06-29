@@ -162,7 +162,7 @@ if st.session_state.selected_method == "intersection":
     st.session_state.selected_method = st.sidebar.multiselect(
         "Select Methods for Intersection",
         selectable_methods,
-        default=["z-score", "iqr"],
+        default=["z-score", "autoencoder"],
         help="Select two or more detection methods. Only data points flagged as outliers by all selected methods will be shown."
     )
     # For each selected method, collect its hyperparameters as a nested dict
@@ -252,6 +252,102 @@ def st_detect_outliers(params):
 outliers = st_detect_outliers(params)
 
 # =====================================================================================
+#                                OUTLIER DISPLAY HELPERS
+# =====================================================================================
+def display_univariate_outliers(customer_to_reasons, app, expander=True, method=None):
+    """Display univariate outliers as metric-action buttons grouped by customer."""
+    sorted_customers = sorted(
+        customer_to_reasons.items(), key=lambda x: len(x[1]), reverse=True
+    )
+    for customer_name, reasons in sorted_customers:
+        metric_action_count = len(reasons)
+        if expander:
+            with st.expander(f"{customer_name} ({metric_action_count})"):
+                _display_univariate_buttons(customer_name, reasons, app, method=method)
+        else:
+            _display_univariate_buttons(customer_name, reasons, app, method=method)
+
+def _display_univariate_buttons(customer_name, reasons, app, method=None):
+    num_columns = 3
+    columns = st.columns(num_columns)
+    for idx, metric_action in enumerate(reasons):
+        col = columns[idx % num_columns]
+        metric = metric_action.split("-")[0]
+        action = metric_action.split("-")[1]
+        key = f"{customer_name}_{metric}_{action}"
+        if method is not None:
+            key = f"{customer_name}_{method}_{metric}_{action}"
+        with col:
+            if st.button(
+                f"{metric} - {action}",
+                key=key,
+            ):
+                st.session_state.application = app
+                st.session_state.customer = "All"
+                st.session_state.metric = metric
+                st.session_state.action = action
+                st.session_state.group_by = "CustomerName"
+                st.session_state.customer_to_highlight = customer_name
+                st.switch_page("pages/1_Data_Visualization.py")
+
+def display_multivariate_outliers(outliers_sorted):
+    """Display multivariate outliers as difference values grouped by customer."""
+    for record in outliers_sorted:
+        customer_name = record.CustomerName
+        dif = record.Reason
+        try:
+            dif_val = float(dif)
+            st.markdown(
+                f"**{customer_name}**: Difference between allowed and actual values: `{dif_val:.4f}`"
+            )
+        except Exception:
+            st.markdown(f"**{customer_name}**: {dif}")
+
+def display_intersection_outliers(outliers, app):
+    outliers_sorted = sorted(
+        outliers,
+        key=lambda r: len(r.Reason.split("; ")) if isinstance(r.Reason, str) else 0,
+        reverse=True,
+    )
+    for record in outliers_sorted:
+        customer_name = record.CustomerName
+        explanations = record.Reason
+        explanation_list = (
+            explanations.split("; ") if isinstance(explanations, str) else []
+        )
+        # Group explanations by method
+        method_to_explanations = {}
+        for explanation in explanation_list:
+            if ":" in explanation:
+                method, detail = explanation.split(":", 1)
+                method = method.strip()
+                detail = detail.strip()
+            else:
+                method = "Unknown"
+                detail = explanation.strip()
+            if method not in method_to_explanations:
+                method_to_explanations[method] = []
+            method_to_explanations[method].append(detail)
+        method_count = len(method_to_explanations)
+        with st.expander(f"{customer_name} ({method_count})"):
+            for method, details in method_to_explanations.items():
+                st.markdown(f"### {method}")
+                method_mode = OUTLIER_METHODS.get(method, {}).get("mode", "univariate")
+                if method_mode == "univariate":
+                    customer_to_reasons = {customer_name: details}
+                    display_univariate_outliers(customer_to_reasons, app, expander=False, method=method)
+                elif method_mode == "multivariate":
+                    class DummyRecord:
+                        def __init__(self, CustomerName, Reason):
+                            self.CustomerName = CustomerName
+                            self.Reason = Reason
+                    outliers_sorted_method = [DummyRecord(customer_name, d) for d in details]
+                    display_multivariate_outliers(outliers_sorted_method)
+                else:
+                    st.markdown(f"### {method}")
+                    for detail in details:
+                        st.markdown(f"- {detail}")
+# =====================================================================================
 #                                      DISPLAY RESULTS
 # =====================================================================================
 if not outliers:
@@ -262,109 +358,15 @@ else:
     st.subheader("Customer Outliers")
     if mode == "univariate":
         from collections import defaultdict
-
         customer_to_reasons = defaultdict(list)
         for record in outliers:
             customer_to_reasons[record.CustomerName].append(record.Reason)
-        # Sort by number of reasons
-        sorted_customers = sorted(
-            customer_to_reasons.items(), key=lambda x: len(x[1]), reverse=True
-        )
-        for customer_name, reasons in sorted_customers:
-            metric_action_count = len(reasons)
-            with st.expander(f"{customer_name} ({metric_action_count})"):
-                num_columns = 3
-                columns = st.columns(num_columns)
-                for idx, metric_action in enumerate(reasons):
-                    col = columns[idx % num_columns]
-                    metric = metric_action.split("-")[0]
-                    action = metric_action.split("-")[1]
-                    with col:
-                        if st.button(
-                            f"{metric} - {action}",
-                            key=f"{customer_name}_{metric}_{action}",
-                        ):
-                            st.session_state.application = app
-                            st.session_state.customer = "All"
-                            st.session_state.metric = metric
-                            st.session_state.action = action
-                            st.session_state.group_by = "CustomerName"
-                            st.session_state.customer_to_highlight = customer_name
-                            st.switch_page("pages/1_Data_Visualization.py")
+        display_univariate_outliers(customer_to_reasons, app)
     elif mode == "multivariate":
         outliers_sorted = sorted(outliers, key=lambda r: r.Reason, reverse=True)
-        st.markdown("---")
-        for record in outliers_sorted:
-            customer_name = record.CustomerName
-            dif = record.Reason
-            st.markdown(
-                f"**{customer_name}**: Difference between allowed and actual values: `{dif:.4f}`"
-            )
+        display_multivariate_outliers(outliers_sorted)
     elif mode == "intersection":
-        outliers_sorted = sorted(
-            outliers,
-            key=lambda r: len(r.Reason.split("; ")) if isinstance(r.Reason, str) else 0,
-            reverse=True,
-        )
-        for record in outliers_sorted:
-            customer_name = record.CustomerName
-            explanations = record.Reason
-            explanation_list = (
-                explanations.split("; ") if isinstance(explanations, str) else []
-            )
-            # Group explanations by method
-            method_to_explanations = {}
-            for explanation in explanation_list:
-                if ":" in explanation:
-                    method, detail = explanation.split(":", 1)
-                    method = method.strip()
-                    detail = detail.strip()
-                else:
-                    method = "Unknown"
-                    detail = explanation.strip()
-                if method not in method_to_explanations:
-                    method_to_explanations[method] = []
-                method_to_explanations[method].append(detail)
-            with st.expander(customer_name):
-                for method, details in method_to_explanations.items():
-                    method_mode = OUTLIER_METHODS.get(method, {}).get("mode", "univariate")
-                    if method_mode == "univariate":
-                        # Display as metric-action buttons (like above)
-                        st.markdown(f"### {method}")
-                        num_columns = 3
-                        columns = st.columns(num_columns)
-                        for idx, metric_action in enumerate(details):
-                            col = columns[idx % num_columns]
-                            if "-" in metric_action:
-                                metric, action = metric_action.split("-", 1)
-                            else:
-                                metric, action = metric_action, ""
-                            with col:
-                                if st.button(
-                                    f"{metric} - {action}",
-                                    key=f"{customer_name}_{method}_{metric}_{action}",
-                                ):
-                                    st.session_state.application = app
-                                    st.session_state.customer = "All"
-                                    st.session_state.metric = metric
-                                    st.session_state.action = action
-                                    st.session_state.group_by = "CustomerName"
-                                    st.session_state.customer_to_highlight = customer_name
-                                    st.switch_page("pages/1_Data_Visualization.py")
-                    elif method_mode == "multivariate":
-                        st.markdown(f"### {method}")
-                        for dif in details:
-                            try:
-                                dif_val = float(dif)
-                                st.markdown(
-                                    f"Difference between allowed and actual values: `{dif_val:.4f}`"
-                                )
-                            except Exception:
-                                st.markdown(f"{dif}")
-                    else:
-                        st.markdown(f"### {method}")
-                        for detail in details:
-                            st.markdown(f"- {detail}")
+        display_intersection_outliers(outliers, app)
     else:
         st.error(
             "Unsupported method for outlier detection. Please select a valid method."

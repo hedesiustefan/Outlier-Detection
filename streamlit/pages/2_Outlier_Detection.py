@@ -222,7 +222,9 @@ if show_info:
             - Autoencoder
             - Mahalanobis Distance
 
-        You can also select multiple methods to find the intersection of their outliers. This means that only data points flagged as outliers by all selected methods will be shown.
+        **Intersection: The Best of Both Worlds**  
+        You can also select multiple methods to find the intersection of their outliers. This means that only data points flagged as outliers by all selected methods will be shown.  
+        *By combining both univariate and multivariate methods in the intersection, you gain the traceability of univariate approaches and the comprehensive detection power of multivariate ones. This results in a robust, interpretable, and reliable set of outliers—offering the best of both worlds.*
 
         **Selected Method(s):**  
         *{st.session_state.selected_method}*: {method_description}
@@ -310,10 +312,59 @@ else:
             explanation_list = (
                 explanations.split("; ") if isinstance(explanations, str) else []
             )
-            explanation_count = len(explanation_list)
-            with st.expander(f"{customer_name} ({explanation_count})"):
-                for explanation in explanation_list:
-                    st.markdown(f"- {explanation}")
+            # Group explanations by method
+            method_to_explanations = {}
+            for explanation in explanation_list:
+                if ":" in explanation:
+                    method, detail = explanation.split(":", 1)
+                    method = method.strip()
+                    detail = detail.strip()
+                else:
+                    method = "Unknown"
+                    detail = explanation.strip()
+                if method not in method_to_explanations:
+                    method_to_explanations[method] = []
+                method_to_explanations[method].append(detail)
+            with st.expander(customer_name):
+                for method, details in method_to_explanations.items():
+                    method_mode = OUTLIER_METHODS.get(method, {}).get("mode", "univariate")
+                    if method_mode == "univariate":
+                        # Display as metric-action buttons (like above)
+                        st.markdown(f"### {method}")
+                        num_columns = 3
+                        columns = st.columns(num_columns)
+                        for idx, metric_action in enumerate(details):
+                            col = columns[idx % num_columns]
+                            if "-" in metric_action:
+                                metric, action = metric_action.split("-", 1)
+                            else:
+                                metric, action = metric_action, ""
+                            with col:
+                                if st.button(
+                                    f"{metric} - {action}",
+                                    key=f"{customer_name}_{method}_{metric}_{action}",
+                                ):
+                                    st.session_state.application = app
+                                    st.session_state.customer = "All"
+                                    st.session_state.metric = metric
+                                    st.session_state.action = action
+                                    st.session_state.group_by = "CustomerName"
+                                    st.session_state.customer_to_highlight = customer_name
+                                    st.switch_page("pages/1_Data_Visualization.py")
+                    elif method_mode == "multivariate":
+                        st.markdown(f"### {method}")
+                        for dif in details:
+                            try:
+                                dif_val = float(dif)
+                                st.markdown(
+                                    f"Difference between allowed and actual values: `{dif_val:.4f}`"
+                                )
+                            except Exception:
+                                st.markdown(f"{dif}")
+                    else:
+                        st.markdown(f"### {method}")
+                        for detail in details:
+                            st.markdown(f"- {detail}")
     else:
         st.error(
             "Unsupported method for outlier detection. Please select a valid method."

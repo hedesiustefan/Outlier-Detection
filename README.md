@@ -82,6 +82,7 @@ The app will be available at the URL printed in your terminal (streamlit typical
 Feel free to commit any experiments you do as long as they do not interfere with others.
 
 ## Data
+For a detailed explanation of the dataset structure, metrics, and data point types, please refer to the [Data Description PDF](./info_material/MTP25_Data_Description.pdf).
 
 The dataset consists of usage and operational metrics collected from various components of the osapiens HUB platform. Each data point typically includes the following metrics:
 
@@ -119,7 +120,8 @@ The project provides several statistical and machine learning methods to detect 
 - **SVM (Support Vector Machine)**: Uses a one-class SVM to separate outliers from normal data.
 - **Autoencoder**: Trains a neural network to reconstruct normal data; high reconstruction error indicates outliers (multivariate).
 - **Mahalanobis Distance**: Measures distance from the mean, accounting for correlations between variables (multivariate).
-- **Intersection**: Flags only those data points identified as outliers by all selected methods, increasing robustness.
+- **Intersection**: Flags only those data points identified as outliers by all selected methods, increasing robustness.  
+  *This approach allows you to combine both univariate and multivariate methods, leveraging the strengths of each: you get the traceability of univariate methods (knowing which metric-action pair is responsible) and the holistic view of multivariate methods (capturing complex relationships). By requiring consensus across methods, intersection provides a more reliable and interpretable set of outliers—offering the best of both worlds.*
 
 ### Modes
 
@@ -127,4 +129,5 @@ Outlier detection is performed on the metrics and data point types described in 
 
 - **Univariate Methods**: Analyze each metric-action pair independently (e.g., Z-Score, IQR, Centroid, Isolation Forest, SVM). These methods are fast and allow you to trace which metric-action pair (such as `CallCount` for `BO Create`) is responsible for an outlier.
 - **Multivariate Methods**: Consider all metrics together for a given data point type (e.g., Autoencoder, Mahalanobis). These can capture complex relationships between metrics like `ObjectSize`, `ExecutionTime`, etc., but are less traceable to individual metrics.
-- **Intersection**: Combines results from multiple methods, showing only data points flagged by all.
+- **Intersection**: Combines results from multiple methods, showing only data points flagged by all.  
+  *This enables you to harness both the detailed traceability of univariate methods and the comprehensive detection power of multivariate methods, resulting in a robust and interpretable outlier set.*

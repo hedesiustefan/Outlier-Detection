@@ -1,25 +1,23 @@
 # =====================================================================================
 #                                      IMPORTS & CONSTANTS
 # =====================================================================================
-import numpy as np
-from scipy.spatial import distance
-from sklearn.cluster import KMeans
-from sklearn.discriminant_analysis import StandardScaler
-from scipy.spatial.distance import cdist
-from sklearn.ensemble import IsolationForest
-from sklearn.svm import OneClassSVM
 import os
+from dataclasses import dataclass
+
+import numpy as np
+import pandas as pd
 import torch
 import torch.nn as nn
 import torch.optim as optim
-import pandas as pd
-from emtp_anomaly_utils.constants import (
-    METRICS_LIST,
-    ACTIONS_LIST,
-    OUTLIER_METHODS,
-    PROJECT_ROOT,
-)
-from dataclasses import dataclass
+from scipy.spatial import distance
+from scipy.spatial.distance import cdist
+from sklearn.cluster import KMeans
+from sklearn.discriminant_analysis import StandardScaler
+from sklearn.ensemble import IsolationForest
+from sklearn.svm import OneClassSVM
+
+from emtp_anomaly_utils.constants import (ACTIONS_LIST, METRICS_LIST,
+                                          OUTLIER_METHODS, PROJECT_ROOT)
 
 
 # =====================================================================================
@@ -231,16 +229,15 @@ def detect_outliers_autoencoder(
     learning_rate=0.001,
     hidden_dim=8,
     random_state=42,
-    model_path=None,
+    data_type=None,
     app_name=None,
 ):
     if not data:
         return []
-    if model_path is None:
-        if app_name is not None:
-            model_path = f"{PROJECT_ROOT}/models/autoencoder_{app_name}.pt"
-        else:
-            model_path = f"{PROJECT_ROOT}/models/autoencoder_model.pt"
+
+    model_path = f"{PROJECT_ROOT}/models/autoencoder_{data_type}_{app_name}.pt"
+
+    print(f"Using model path: {model_path}")
     torch.manual_seed(random_state)
     client_names = list(data.keys())
     values_list = list(data.values())

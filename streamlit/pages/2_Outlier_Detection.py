@@ -1,27 +1,36 @@
 # =====================================================================================
 #                                      IMPORTS & SETUP
 # =====================================================================================
-import streamlit as st
-import sqlite3
-import pandas as pd
 import os
+import sqlite3
 import sys
+
+import pandas as pd
+
+import streamlit as st
 
 sys.path.insert(
     0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../../src"))
 )
+from emtp_anomaly_utils.constants import (OUTLIER_DETECTION_METHODS,
+                                          OUTLIER_METHODS)
 from emtp_anomaly_utils.outlier_detection_methods import detect_outliers
-from emtp_anomaly_utils.constants import OUTLIER_METHODS, OUTLIER_DETECTION_METHODS
 
 st.set_page_config(page_title="🔎 Outlier Detection")
 st.title("🔎 Outlier Detection")
+
+# --- Info Section Toggle ---
+show_info = st.checkbox("ℹ️ Show Info about Outlier Detection", value=False)
 
 # =====================================================================================
 #                                      SIDEBAR FILTERS
 # =====================================================================================
 st.sidebar.header("Data Filters")
 st.session_state.data_type = st.sidebar.selectbox(
-    "💾 Select Data Type", ["prod", "demo"], index=0
+    "💾 Select Data Type",
+    ["prod", "demo"],
+    index=0,
+    help="Choose between production (real) or demo (sample) data for analysis."
 )
 DB_PATH = f"db/{st.session_state.data_type}_data.db"
 data_dir = f"data/{st.session_state.data_type}_data_stats"
@@ -57,6 +66,7 @@ group = st.sidebar.selectbox(
         if st.session_state.group in (["All"] + [str(g) for g in groups])
         else 0
     ),
+    help="Filter the data by a specific group. Select 'All' to include every group."
 )
 st.session_state.group = group
 
@@ -98,16 +108,18 @@ app = st.sidebar.selectbox(
     "📦 Select Application",
     [""] + apps,
     index=([""] + apps).index(default_app),
+    help="Pick the application dataset you want to analyze for outliers."
 )
 
-selected_method = st.sidebar.selectbox(
+st.session_state.selected_method = st.sidebar.selectbox(
     "🔍 Select Outlier Detection Method",
     OUTLIER_DETECTION_METHODS,
     index=0,
+    help="Choose the statistical or machine learning method to detect outliers."
 )
 
 hyperparameters = {}
-method_info = OUTLIER_METHODS[selected_method]
+method_info = OUTLIER_METHODS[st.session_state.selected_method]
 mode = method_info.get("mode")
 
 
@@ -145,28 +157,77 @@ def get_hyperparameters_sidebar(method, method_info, prefix=""):
     return params
 
 
-if selected_method == "intersection":
+if st.session_state.selected_method == "intersection":
     selectable_methods = [m for m in OUTLIER_DETECTION_METHODS if m != "intersection"]
-    selected_methods = st.sidebar.multiselect(
+    st.session_state.selected_method = st.sidebar.multiselect(
         "Select Methods for Intersection",
         selectable_methods,
         default=["z-score", "iqr"],
-        help="Select multiple methods to find common outliers.",
+        help="Select two or more detection methods. Only data points flagged as outliers by all selected methods will be shown."
     )
     # For each selected method, collect its hyperparameters as a nested dict
     method_params = {}
-    for method in selected_methods:
+    for method in st.session_state.selected_method:
         m_info = OUTLIER_METHODS[method]
         method_params[method] = get_hyperparameters_sidebar(
             method, m_info, prefix="intersection_"
         )
     params = {"method": "intersection", "hyperparameters": method_params}
 else:
-    hyperparameters = get_hyperparameters_sidebar(selected_method, method_info)
+    hyperparameters = get_hyperparameters_sidebar(st.session_state.selected_method, method_info)
     params = {
-        "method": selected_method,
+        "method": st.session_state.selected_method,
         "hyperparameters": hyperparameters,
     }
+
+# =====================================================================================
+#            MOVE INFO SECTION HERE, AFTER METHOD SELECTION
+# =====================================================================================
+
+if show_info:
+    # Handle intersection (multiselect) case for info box
+    if isinstance(st.session_state.selected_method, list):
+        selected_methods = st.session_state.selected_method
+        if selected_methods:
+            descriptions = [
+                f"*{m}* — {OUTLIER_METHODS[m]['description']}"
+                for m in selected_methods
+            ]
+            method_description = "<br>".join(descriptions)
+        else:
+            method_description = "No methods selected."
+    else:
+        method_description = OUTLIER_METHODS[st.session_state.selected_method]["description"]
+
+    st.info(
+        f"""
+        **Outlier Detection Page**
+        (For a more comprehensive overview of data and outlier detection methods, see the [README](https://github.com/AdrianHagen/emtp-osapiens-outlier) file.)
+
+        This page allows you to detect outliers using various statistical and machine learning methods.
+
+        There exists two general types of outlier detection methods:
+        - **Univariate**: Analyzes each metric-action pair independently. While this is faster and allows for better traceability
+        of outliers (the specific metric-action pair is highlighted and can be further looked at by clicking on it), it may miss 
+        outliers that are only visible when considering multiple metrics together because of its independence assumption.
+        - Methods that fall into this category include:
+            - Z-Score
+            - IQR (Interquartile Range)
+            - Centroid Distance
+            - Isolation Forest
+            - SVM (Support Vector Machine)
+        - **Multivariate**: Considers all metrics together, which can capture more complex relationships and dependencies between metrics.
+        However, it is slower and results are less traceable, as it simply highlights the customers that are outliers, without specifying which metric-action pair is responsible for the outlier.
+        - Methods that fall into this category include:
+            - Autoencoder
+            - Mahalanobis Distance
+
+        You can also select multiple methods to find the intersection of their outliers. This means that only data points flagged as outliers by all selected methods will be shown.
+
+        **Selected Method(s):**  
+        *{st.session_state.selected_method}*: {method_description}
+        """
+    )
 
 # =====================================================================================
 #                                      OUTLIER DETECTION
@@ -181,6 +242,7 @@ def st_detect_outliers(params):
     if method == "autoencoder":
         hyperparameters = dict(hyperparameters)
         hyperparameters["app_name"] = app
+        hyperparameters["data_type"] = st.session_state.data_type
     outliers = detect_outliers(stats, method, hyperparameters)
     return outliers
 

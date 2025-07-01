@@ -22,9 +22,7 @@ If you only want to view and use the Streamlit app (no development setup require
    docker run -p 8501:8501 ghcr.io/adrianhagen/emtp-osapiens-outlier:latest
    ```
 
-Access the app at: http://localhost:8501
-
----
+5. Access the app at: http://localhost:8501
 
 ## 🛠️ Development Setup
 
@@ -79,8 +77,57 @@ Or directly with Poetry:
 poetry run streamlit run streamlit/home.py
 ```
 
-The app will be available at the URL printed in your terminal (typically http://localhost:8501).
-
----
+The app will be available at the URL printed in your terminal (streamlit typically uses http://localhost:8501).
 
 Feel free to commit any experiments you do as long as they do not interfere with others.
+
+## Data
+For a detailed explanation of the dataset structure, metrics, and data point types, please refer to the [Data Description PDF](./info_material/MTP25_Data_Description.pdf).
+
+The dataset consists of usage and operational metrics collected from various components of the osapiens HUB platform. Each data point typically includes the following metrics:
+
+- **ObjectSize**: Size of the object or data processed (e.g., code length, file size).
+- **ExecutionTime**: Time taken to execute the operation.
+- **CallCount**: Number of times the operation was called.
+- **ObjectCount**: Number of objects affected or processed.
+
+### Data Point Types
+
+- **Script (execute)**: Metrics for dynamic scripts that define worker and integration behavior.
+- **Worker / CustomWorker (execute)**: Metrics for asynchronous or scheduled code execution.
+- **BO Create/Delete**: Operations on Business Objects, similar to database table entries.
+- **Blob Create/Delete**: File storage operations in Blob Storage.
+- **IntegrationIn/IntegrationOut**: Incoming and outgoing integrations with external systems.
+- **Queue Create/Load**: Operations related to queueing data for processing.
+- **Email Create**: Email creation events.
+- **Application Edit**: Application update events (release counts).
+- **Customer Edit**: Customer subscription or profile changes.
+- **Mobile Sync**: Synchronization events from the osapiens mobile app.
+- **Monitoring**: Monitoring message events.
+- **Portal Execution**: Portal client logon attempts and errors.
+- **User Session**: User login events.
+
+## Outlier Detection
+
+The project provides several statistical and machine learning methods to detect outliers in the osapiens HUB usage data. Outlier detection can be performed via the Streamlit app, allowing you to select the method and tune its parameters interactively.
+
+### Available Methods
+
+- **Z-Score**: Flags data points that are a specified number of standard deviations away from the mean. Best for normally distributed data.
+- **IQR (Interquartile Range)**: Identifies outliers outside the typical range between the 25th and 75th percentiles. Robust to non-normal data.
+- **Centroid Distance**: Uses KMeans clustering to flag points farthest from their cluster centroid.
+- **Isolation Forest**: An ensemble method that isolates anomalies by random partitioning.
+- **SVM (Support Vector Machine)**: Uses a one-class SVM to separate outliers from normal data.
+- **Autoencoder**: Trains a neural network to reconstruct normal data; high reconstruction error indicates outliers (multivariate).
+- **Mahalanobis Distance**: Measures distance from the mean, accounting for correlations between variables (multivariate).
+- **Intersection**: Flags only those data points identified as outliers by all selected methods, increasing robustness.  
+  *This approach allows you to combine both univariate and multivariate methods, leveraging the strengths of each: you get the traceability of univariate methods (knowing which metric-action pair is responsible) and the holistic view of multivariate methods (capturing complex relationships). By requiring consensus across methods, intersection provides a more reliable and interpretable set of outliers—offering the best of both worlds.*
+
+### Modes
+
+Outlier detection is performed on the metrics and data point types described in the [Data Description](#data-description) section above.
+
+- **Univariate Methods**: Analyze each metric-action pair independently (e.g., Z-Score, IQR, Centroid, Isolation Forest, SVM). These methods are fast and allow you to trace which metric-action pair (such as `CallCount` for `BO Create`) is responsible for an outlier.
+- **Multivariate Methods**: Consider all metrics together for a given data point type (e.g., Autoencoder, Mahalanobis). These can capture complex relationships between metrics like `ObjectSize`, `ExecutionTime`, etc., but are less traceable to individual metrics.
+- **Intersection**: Combines results from multiple methods, showing only data points flagged by all.  
+  *This enables you to harness both the detailed traceability of univariate methods and the comprehensive detection power of multivariate methods, resulting in a robust and interpretable outlier set.*

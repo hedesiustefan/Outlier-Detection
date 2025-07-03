@@ -40,7 +40,12 @@ OUTLIER_METHODS = {
                 "description": "The Z-score threshold to identify outliers.",
             }
         },
-        "description": "Detects outliers using Z-score method.",
+        "description": (
+            "Detects outliers using the Z-score method. This statistical technique measures how many standard deviations a data point "
+            "is from the mean. Data points with a Z-score above the specified threshold are considered outliers. "
+            "It is best suited for normally distributed data and is simple to interpret. "
+            "[Learn more on Wikipedia](https://en.wikipedia.org/wiki/Standard_score)."
+        ),
         "mode": "univariate",
     },
     "iqr": {
@@ -52,7 +57,12 @@ OUTLIER_METHODS = {
                 "description": "The multiplier for the IQR to identify outliers.",
             }
         },
-        "description": "Detects outliers using IQR method.",
+        "description": (
+            "Detects outliers using the Interquartile Range (IQR) method. This approach identifies outliers as data points that fall "
+            "below Q1 - (multiplier × IQR) or above Q3 + (multiplier × IQR), where IQR is the difference between the 75th and 25th percentiles. "
+            "It is robust to non-normal data and less sensitive to extreme values. "
+            "[Learn more on Wikipedia](https://en.wikipedia.org/wiki/Interquartile_range)."
+        ),
         "mode": "univariate",
     },
     "centroid": {
@@ -64,7 +74,12 @@ OUTLIER_METHODS = {
                 "description": "The number of clusters for KMeans.",
             }
         },
-        "description": "Detects outliers using centroid distance (KMeans).",
+        "description": (
+            "Detects outliers based on the distance from cluster centroids using KMeans clustering. "
+            "Data points that are farthest from their assigned cluster centroid are flagged as outliers. "
+            "This method is useful for identifying points that do not fit well into any cluster. "
+            "[Learn more on Wikipedia](https://en.wikipedia.org/wiki/K-means_clustering)."
+        ),
         "mode": "univariate",
     },
     "isolation_forest": {
@@ -81,7 +96,12 @@ OUTLIER_METHODS = {
                 "description": "Random seed for reproducibility.",
             },
         },
-        "description": "Detects outliers using Isolation Forest.",
+        "description": (
+            "Detects outliers using the Isolation Forest algorithm, which isolates anomalies instead of profiling normal data points. "
+            "It works by randomly partitioning data and measuring how many splits are required to isolate a point. "
+            "Fewer splits indicate a potential outlier. This method is efficient for high-dimensional datasets. "
+            "[Learn more on Wikipedia](https://en.wikipedia.org/wiki/Isolation_forest)."
+        ),
         "mode": "univariate",
     },
     "svm": {
@@ -103,7 +123,12 @@ OUTLIER_METHODS = {
                 "description": "Kernel coefficient.",
             },
         },
-        "description": "Detects outliers using One-Class SVM.",
+        "description": (
+            "Detects outliers using the One-Class Support Vector Machine (SVM) algorithm. "
+            "This method learns a decision function for outlier detection and is effective for high-dimensional data. "
+            "It separates the majority of data from the origin in feature space, flagging points that fall outside the learned boundary as outliers. "
+            "[Learn more on Wikipedia](https://en.wikipedia.org/wiki/Support_vector_machine#One-class_SVM)."
+        ),
         "mode": "univariate",
     },
     "autoencoder": {
@@ -115,7 +140,12 @@ OUTLIER_METHODS = {
                 "description": "Reconstruction error threshold to identify outliers.",
             },
         },
-        "description": "Detects outliers using an autoencoder neural network.",
+        "description": (
+            "Detects outliers using an autoencoder neural network. The autoencoder is trained to reconstruct normal data, "
+            "and data points with high reconstruction error (above the threshold) are considered outliers. "
+            "This method is powerful for capturing complex, non-linear relationships in multivariate data. "
+            "[Learn more on Wikipedia](https://en.wikipedia.org/wiki/Autoencoder)."
+        ),
         "mode": "multivariate",
     },
     "mahalanobis": {
@@ -127,7 +157,12 @@ OUTLIER_METHODS = {
                 "description": "Mahalanobis distance threshold to identify outliers.",
             }
         },
-        "description": "Detects outliers using Mahalanobis distance (multivariate Z-score).",
+        "description": (
+            "Detects outliers using the Mahalanobis distance, which measures the distance of a point from the mean of a multivariate distribution, "
+            "taking into account the correlations between variables. Points with a Mahalanobis distance above the threshold are flagged as outliers. "
+            "This method is suitable for multivariate normal data. "
+            "[Learn more on Wikipedia](https://en.wikipedia.org/wiki/Mahalanobis_distance)."
+        ),
         "mode": "multivariate",
     },
     "intersection": {
@@ -144,7 +179,12 @@ OUTLIER_METHODS = {
                 "description": "Dictionary of hyperparameters for each method.",
             },
         },
-        "description": "Intersection of multiple outlier detection methods.",
+        "description": (
+            "Detects outliers by finding the intersection of multiple selected outlier detection methods. "
+            "Only data points flagged as outliers by all chosen methods are considered final outliers. "
+            "This approach increases robustness by combining the strengths of different algorithms. "
+            "See [Outlier Detection](https://en.wikipedia.org/wiki/Anomaly_detection) for more information."
+        ),
         "mode": "intersection",
     },
 }

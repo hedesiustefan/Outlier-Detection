@@ -5,42 +5,20 @@ import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
 from scipy.stats import norm, poisson, lognorm, binom
-import plotly.express as px
 import os
 
 st.set_page_config(page_title="🔬 Deep Analysis", layout="wide")
-st.write("""
-# 🔬 Deep Analysis
-""")
+st.title("🔬 Deep Analysis")
 
-# Set project root and local DB paths
+# --- Setup ---
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LOCAL_PROD_DB = os.path.join(PROJECT_ROOT, os.getenv("LOCAL_PROD_DB", "db/prod.db"))
-LOCAL_DEMO_DB = os.path.join(PROJECT_ROOT, os.getenv("LOCAL_DEMO_DB", "db/demo.db"))
-REMOTE_PROD_DB = os.getenv("REMOTE_PROD_DB")
-REMOTE_DEMO_DB = os.getenv("REMOTE_DEMO_DB")
-SSH_HOST = os.getenv("SSH_HOST")
-SSH_USER = os.getenv("SSH_USER")
-SSH_PASSWORD = os.getenv("SSH_PASSWORD")
+DB_PATH = "db/prod_data.db" if st.sidebar.selectbox("💾 Select Data Type", ["prod", "demo"], index=0) == "prod" else "db/demo_data.db"
 
-# ------------------ SIDEBAR FILTERS ------------------
-st.sidebar.header("Data Filters")
-
-st.session_state.data_type = st.sidebar.selectbox(
-    "💾 Select Data Type", ["prod", "demo"], index=0
-)
-if st.session_state.data_type == "prod":
-    DB_PATH = "db/prod_data.db"
-    data_dir = "data/prod_data_stats"
-else:
-    DB_PATH = "db/demo_data.db"
-    data_dir = "data/demo_data_stats"
-
-# Initialize session state for group if not exists
 if "group" not in st.session_state:
     st.session_state.group = "All"
 
-@st.cache_data
+# --- Utility functions ---
+@st.cache_data(show_spinner=False)
 def get_application_names(DB_PATH):
     conn = sqlite3.connect(DB_PATH)
     df = pd.read_sql("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%';", conn)
@@ -52,202 +30,167 @@ def get_time_range(app, DB_PATH):
     conn = sqlite3.connect(DB_PATH)
     df = pd.read_sql(f"SELECT MIN(TimeRange) as min_time, MAX(TimeRange) as max_time FROM `{app}`", conn)
     conn.close()
-    min_time = int(df["min_time"].iloc[0].split("-")[0])
-    max_time = int(df["max_time"].iloc[0].split("-")[1])
+    try:
+        min_time = int(df["min_time"].iloc[0].split("-")[0])
+        max_time = int(df["max_time"].iloc[0].split("-")[1])
+    except:
+        return None, None
     return min_time, max_time
 
 @st.cache_data
-def get_customers_for_application(application, DB_PATH):
+def get_filtered_data(app, DB_PATH, customer="All", action="All", group="All", time_range=None):
     conn = sqlite3.connect(DB_PATH)
-    df = pd.read_sql(f"SELECT DISTINCT CustomerName FROM `{application}`", conn)
-    conn.close()
-    return sorted(df["CustomerName"].tolist())
-
-@st.cache_data
-def get_activities(application, DB_PATH, customer=None):
-    conn = sqlite3.connect(DB_PATH)
-    if customer and customer != "All":
-        query = f"SELECT DISTINCT Action FROM `{application}` WHERE CustomerName = ?"
-        df = pd.read_sql(query, conn, params=(customer,))
-    else:
-        df = pd.read_sql(f"SELECT DISTINCT Action FROM `{application}`", conn)
-    conn.close()
-    return sorted(df["Action"].tolist())
-
-@st.cache_data
-def load_filtered_data(application, DB_PATH, customer="All", activity="All", group="All", time_range=None):
-    conn = sqlite3.connect(DB_PATH)
-    query = f"SELECT * FROM `{application}` WHERE 1=1"
+    query = f"SELECT * FROM `{app}` WHERE 1=1"
     params = []
     if customer != "All":
         query += " AND CustomerName = ?"
         params.append(customer)
-    if activity != "All":
+    if action != "All":
         query += " AND Action = ?"
-        params.append(activity)
+        params.append(action)
     if group != "All":
-        query += " AND `Group` = ?"
+        query += '''
+        AND TimeRange LIKE '%-%'
+        AND CAST(SUBSTR(TimeRange, 1, INSTR(TimeRange, '-')-1) AS INTEGER) >= ?
+        AND CAST(SUBSTR(TimeRange, INSTR(TimeRange, '-')+1) AS INTEGER) <= ?'''
         params.append(group)
     if time_range:
         start_time, end_time = time_range
-        query += " AND CAST(SUBSTR(TimeRange, 1, INSTR(TimeRange, '-')-1) AS INTEGER) >= ? AND CAST(SUBSTR(TimeRange, INSTR(TimeRange, '-')+1) AS INTEGER) <= ?"
+        query += '''
+        AND CAST(SUBSTR(TimeRange, 1, INSTR(TimeRange, '-')-1) AS INTEGER) >= ?
+        AND CAST(SUBSTR(TimeRange, INSTR(TimeRange, '-')+1) AS INTEGER) <= ?'''
         params.extend([start_time, end_time])
     df = pd.read_sql(query, conn, params=params)
     conn.close()
     return df
 
 @st.cache_data
+def get_customers(app, DB_PATH):
+    conn = sqlite3.connect(DB_PATH)
+    df = pd.read_sql(f"SELECT DISTINCT CustomerName FROM `{app}`", conn)
+    conn.close()
+    return sorted(df.CustomerName.tolist())
+
+@st.cache_data
+def get_actions(app, DB_PATH):
+    conn = sqlite3.connect(DB_PATH)
+    df = pd.read_sql(f"SELECT DISTINCT Action FROM `{app}`", conn)
+    conn.close()
+    return sorted(df.Action.tolist())
+
+@st.cache_data
 def get_available_metrics(df):
     return [col for col in ["CallCount", "ExecutionTime", "ObjectCount", "ObjectSize"] if col in df.columns]
 
-# (Existing unchanged code above remains intact)
-
-# Load data and check before proceeding
+# --- Sidebar ---
 applications = get_application_names(DB_PATH)
 selected_app = st.sidebar.selectbox("📦 Select Application", [""] + applications)
 
 if selected_app:
     min_time, max_time = get_time_range(selected_app, DB_PATH)
-    min_date = pd.to_datetime(min_time, unit="ms")
-    max_date = pd.to_datetime(max_time, unit="ms")
-    time_range = st.sidebar.date_input("📅 Select Date Range", value=(min_date, max_date), min_value=min_date, max_value=max_date, help="Select a date range to filter the data")
-    time_range_filter = None
-    if len(time_range) == 2:
-        start_date, end_date = time_range
-        start_ms = int(pd.Timestamp(start_date).timestamp() * 1000)
-        end_ms = int(pd.Timestamp(end_date).timestamp() * 1000)
-        time_range_filter = (start_ms, end_ms)
+    if min_time and max_time:
+        min_date = pd.to_datetime(min_time, unit="ms")
+        max_date = pd.to_datetime(max_time, unit="ms")
+        date_range = st.sidebar.date_input("📅 Select Date Range", (min_date, max_date))
+        if len(date_range) == 2:
+            start_ms = int(pd.Timestamp(date_range[0]).timestamp() * 1000)
+            end_ms = int(pd.Timestamp(date_range[1]).timestamp() * 1000)
+            time_range = (start_ms, end_ms)
+        else:
+            time_range = None
 
-    customers = get_customers_for_application(selected_app, DB_PATH)
-    selected_customer = st.sidebar.selectbox("👤 Select Customer", ["All"] + customers)
+        customers = get_customers(selected_app, DB_PATH)
+        selected_customer = st.sidebar.selectbox("👤 Select Customer", ["All"] + customers)
 
-    activities = get_activities(selected_app, DB_PATH, selected_customer)
-    selected_activity = st.sidebar.selectbox("⚙️ Select Action", ["All"] + activities)
+        actions = get_actions(selected_app, DB_PATH)
+        selected_action = st.sidebar.selectbox("⚙️ Select Action", ["All"] + actions)
 
-    group = st.session_state.group
-    df = load_filtered_data(selected_app, DB_PATH, selected_customer, selected_activity, group, time_range_filter)
+        group = st.session_state.group
+        df = get_filtered_data(selected_app, DB_PATH, selected_customer, selected_action, group, time_range)
 
-    if not df.empty:
-        metrics = get_available_metrics(df)
-        if metrics:
+        if not df.empty:
+            metrics = get_available_metrics(df)
             selected_metric = st.sidebar.selectbox("📐 Select Metric", metrics)
 
             df[selected_metric] = pd.to_numeric(df[selected_metric], errors="coerce")
             df = df.dropna(subset=[selected_metric])
-            metric_data = df[selected_metric]
+            data = df[selected_metric]
 
-            # Optional: Use sample for faster plotting
-            #use_sample = st.sidebar.checkbox("⚡ Use sample for faster plotting", value=True, key="use_sample_checkbox")
-           # if use_sample and len(metric_data) > 1000:
-               # metric_data = metric_data.sample(1000, random_state=42)
+            mode = st.sidebar.selectbox("Mode", ["Basic", "Advanced"], index=0)
+            is_advanced = mode == "Advanced"
 
+            key_prefix = f"{selected_metric}_distribution"
 
-            if len(metric_data) > 0:
-                    # ============================
-                    # Basic vs. Advanced UI Toggle
-                    # ============================
-                    mode = st.sidebar.selectbox("Distribution Settings Mode", ["Basic", "Advanced"], index=0, key="distribution_mode")
-                    advanced_mode = mode == "Advanced"
+            remove_zeros = st.sidebar.checkbox("🚫 Exclude zero values", value=True, key=f"{key_prefix}_remove_zeros") if is_advanced else True
+            use_kde = st.sidebar.checkbox("📈 Use KDE", value=True, key=f"{key_prefix}_kde") if is_advanced else False
+            log_x = st.sidebar.checkbox("🔍 Log scale X", value=True, key=f"{key_prefix}_log_x") if is_advanced else False
 
-                    # Use metric name as key prefix to avoid duplicate keys
-                    key_prefix = f"{selected_metric}_distribution"
+            dist_choice = st.sidebar.selectbox(
+                "📊 Distribution Type",
+                ["Normal", "Exponential", "Poisson", "Log-Normal", "Binomial"],
+                index=0,
+                key=f"{key_prefix}_dist"
+            ) if is_advanced else {"CallCount": "Poisson", "ObjectCount": "Poisson", "ExecutionTime": "Log-Normal", "ObjectSize": "Log-Normal"}.get(selected_metric, "Normal")
 
-                    # === Default settings for basic mode ===
-                    use_sample = True
-                    remove_zeros = True
-                    use_kde = False
-                    log_x = False
-                    dist_choice = {
-                        "CallCount": "Poisson",
-                        "ObjectCount": "Poisson",
-                        "ExecutionTime": "Log-Normal",
-                        "ObjectSize": "Log-Normal"
-                    }.get(selected_metric, "Normal")
+            use_sample = st.sidebar.checkbox("⚡ Use sample", value=True, key=f"{key_prefix}_sample") if is_advanced else True
 
-                    # === Advanced mode: show all toggles (reordered) ===
-                    if advanced_mode:
-                        remove_zeros = st.sidebar.checkbox("🚫 Exclude zero values from plot", value=True, key=f"{key_prefix}_exclude_zeros")
-                        use_kde = st.sidebar.checkbox("📈 Use KDE (smooth curve)", value=True, key=f"{key_prefix}_use_kde")
-                        log_x = st.sidebar.checkbox("🔍 Log X-axis", value=True, key=f"{key_prefix}_log_x")
-                        dist_choice = st.sidebar.selectbox(
-                            "📊 Distribution Type",
-                            ["Normal", "Exponential", "Poisson", "Log-Normal", "Binomial"],
-                            index=["Normal", "Exponential", "Poisson", "Log-Normal", "Binomial"].index(dist_choice),
-                            key=f"{key_prefix}_dist_choice"
-                        )
-                        use_sample = st.sidebar.checkbox("⚡ Use sample for faster plotting", value=True, key=f"{key_prefix}_use_sample")
+            if remove_zeros:
+                data = data[data > 0]
 
+            sample_size = st.sidebar.number_input("🔢 Sample Size", min_value=100, max_value=len(data), value=min(1000, len(data)), step=100, key=f"{key_prefix}_sample_size")
+            if use_sample and len(data) > sample_size:
+                data = data.sample(sample_size, random_state=42)
 
-                    # === Prepare data ===
-                    plot_data = metric_data.copy()
-                    if remove_zeros:
-                        plot_data = plot_data[plot_data > 0]
+            mu, sigma = data.mean(), data.std()
 
-                    if use_sample and len(plot_data) > 1000:
-                        plot_data = plot_data.sample(1000, random_state=42)
+            clip_data = data.copy()
+            q_low, q_high = clip_data.quantile([0.01, 0.99])
+            clip_data = clip_data[(clip_data >= q_low) & (clip_data <= q_high)]
 
-                    mu, sigma = plot_data.mean(), plot_data.std()
+            fig_width = st.sidebar.number_input("📏 Figure Width", min_value=4, max_value=20, value=8, step=1, key="fig_width")
+            fig_height = st.sidebar.number_input("📐 Figure Height", min_value=2, max_value=10, value=4, step=1, key="fig_height")
+            fig, ax = plt.subplots(figsize=(fig_width, fig_height))
 
-                    # === Clip for plotting ===
-                    clip_data = plot_data.copy()
-                    q_low, q_high = clip_data.quantile([0.01, 0.99])
-                    clip_data = clip_data[(clip_data >= q_low) & (clip_data <= q_high)]
+            if use_kde:
+                sns.kdeplot(clip_data, ax=ax, fill=True, label="KDE")
+            else:
+                sns.histplot(clip_data, ax=ax, bins=30, stat="density", color="skyblue", label="Histogram")
 
-                    # === Plotting ===
-                    st.subheader("Distribution")
-                    fig, ax = plt.subplots(figsize=(8, 4))
+            if log_x:
+                ax.set_xscale("log")
 
-                    if use_kde:
-                        sns.kdeplot(clip_data, ax=ax, fill=True, color="skyblue", label="KDE")
-                    else:
-                        sns.histplot(clip_data, kde=False, ax=ax, bins=30, color="skyblue", stat="density", label="Histogram")
+            x = np.linspace(clip_data.min(), clip_data.max(), 200)
 
-                    if log_x:
-                        ax.set_xscale("log")
+            if dist_choice == "Normal":
+                y = norm.pdf(x, mu, sigma)
+                ax.plot(x, y, color="red", label=f"Normal (μ={mu:.2f}, σ={sigma:.2f})")
+            elif dist_choice == "Poisson":
+                lam = data.round().astype(int).mean()
+                x_p = np.arange(0, data.max() + 1)
+                y = poisson.pmf(x_p, lam)
+                ax.vlines(x_p, 0, y, colors="green", lw=2, label=f"Poisson (λ={lam:.2f})")
+            elif dist_choice == "Log-Normal":
+                positive_data = clip_data[clip_data > 0]
+                try:
+                    shape, loc, scale = lognorm.fit(positive_data, floc=0)
+                    y = lognorm.pdf(x, shape, loc=loc, scale=scale)
+                    ax.plot(x, y, color="orange", label=f"Log-Normal (σ={shape:.2f})")
+                except Exception as e:
+                    st.warning(f"Log-Normal fit failed: {e}")
+            elif dist_choice == "Binomial":
+                data_int = data.round().astype(int)
+                trials = min(int(data_int.max()), 100)
+                mean = data_int.mean()
+                p = min(mean / trials, 1.0) if trials > 0 else 0
+                x_b = np.arange(0, trials + 1)
+                y = binom.pmf(x_b, trials, p)
+                ax.vlines(x_b, 0, y, colors="blue", lw=2, label=f"Binomial (n={trials}, p={p:.2f})")
 
-                    x = np.linspace(clip_data.min(), clip_data.max(), 200)
-
-                    # === Distribution Overlays ===
-                    if dist_choice == "Normal":
-                        y = norm.pdf(x, mu, sigma)
-                        ax.plot(x, y, color="red", linewidth=2, label=f"Normal (μ={mu:.2f}, σ={sigma:.2f})")
-
-                    elif dist_choice == "Exponential":
-                        loc = clip_data.min()
-                        scale = max(mu - loc, 1e-6)
-                        y = (1 / scale) * np.exp(-(x - loc) / scale)
-                        y[x < loc] = 0
-                        ax.plot(x, y, color="green", linewidth=2, label=f"Exponential (λ={1/scale:.2f})")
-
-                    elif dist_choice == "Poisson":
-                        plot_data_int = plot_data.round().astype(int)
-                        lambda_poisson = plot_data_int.mean()
-                        x = np.arange(0, min(int(plot_data_int.max()), 500) + 1)
-                        y = poisson.pmf(x, mu=lambda_poisson)
-                        ax.vlines(x, 0, y, colors="purple", lw=2, label=f"Poisson (λ={lambda_poisson:.2f})")
-
-                    elif dist_choice == "Log-Normal":
-                        positive_data = clip_data[clip_data > 0]
-                        if len(positive_data) > 0:
-                            shape, loc, scale = lognorm.fit(positive_data, floc=0)
-                            x = np.linspace(positive_data.min(), positive_data.max(), 200)
-                            y = lognorm.pdf(x, shape, loc=loc, scale=scale)
-                            ax.plot(x, y, color="orange", linewidth=2, label=f"Log-Normal (σ={shape:.2f})")
-                        else:
-                            st.warning("Log-Normal requires strictly positive values.")
-
-                    elif dist_choice == "Binomial":
-                        plot_data_int = plot_data.round().astype(int)
-                        n_trials = int(plot_data_int.max())
-                        mean = plot_data_int.mean()
-                        p = min(mean / n_trials, 1.0) if n_trials > 0 else 0
-                        x = np.arange(0, n_trials + 1)
-                        y = binom.pmf(x, n_trials, p)
-                        ax.vlines(x, 0, y, colors="blue", lw=2, label=f"Binomial (n={n_trials}, p={p:.2f})")
-
-                    # Final styling
-                    ax.set_title(f"Distribution of {selected_metric}")
-                    ax.set_xlabel(selected_metric)
-                    ax.set_ylabel("Density")
-                    ax.legend()
-                    st.pyplot(fig)
+            filters_info = f"Customer={selected_customer}, Action={selected_action}"
+            ax.set_title(f"Distribution of {selected_metric} ({filters_info})")
+            ax.set_xlabel(selected_metric)
+            ax.set_ylabel("Density")
+            ax.legend()
+            st.pyplot(fig)
+        else:
+            st.warning("No data available with current filters.")

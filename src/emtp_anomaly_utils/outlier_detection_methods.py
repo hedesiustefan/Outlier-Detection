@@ -25,7 +25,7 @@ from emtp_anomaly_utils.constants import (ACTIONS_LIST, METRICS_LIST,
 # =====================================================================================
 @dataclass
 class OutlierRecord:
-    CustomerName: str
+    Outlier: str
     Reason: str
 
 
@@ -65,7 +65,7 @@ def detect_outliers_univariate(data, func, hyperparameters):
     Runs a univariate outlier detection function for each metric-action pair.
 
     Args:
-        data: DataFrame with columns ['Metric', 'Action', 'CustomerName', 'mean'].
+        data: DataFrame with columns ['Metric', 'Action', 'CustomerName or TimeRange', 'mean'].
         func: Univariate outlier detection function.
         hyperparameters: Dict of hyperparameters for the function.
 
@@ -73,22 +73,28 @@ def detect_outliers_univariate(data, func, hyperparameters):
         List of OutlierRecord for detected outliers.
     """
     outlier_records = []
+    # Determine the grouping column: 'CustomerName' or 'TimeRange'
+    if "CustomerName" in data.columns:
+        group_col = "CustomerName"
+    elif "TimeRange" in data.columns:
+        group_col = "TimeRange"
+    else:
+        raise ValueError("Data must contain either 'CustomerName' or 'TimeRange' column.")
+
     for metric in METRICS_LIST:
         for action in ACTIONS_LIST:
             metric_action_df = data[
                 (data["Metric"] == metric) & (data["Action"] == action)
             ]
-            customer_mean_values_df = metric_action_df[["CustomerName", "mean"]].copy()
-            customer_to_mean = customer_mean_values_df.set_index("CustomerName")[
-                "mean"
-            ].to_dict()
-            if not customer_to_mean:
+            group_mean_values_df = metric_action_df[[group_col, "mean"]].copy()
+            group_to_mean = group_mean_values_df.set_index(group_col)["mean"].to_dict()
+            if not group_to_mean:
                 continue
-            outlier_customers = func(customer_to_mean, **hyperparameters)
-            for customer_name in outlier_customers:
+            outlier_groups = func(group_to_mean, **hyperparameters)
+            for group_name in outlier_groups:
                 outlier_records.append(
                     OutlierRecord(
-                        CustomerName=customer_name, Reason=f"{metric}-{action}"
+                        Outlier=group_name, Reason=f"{metric}-{action}"
                     )
                 )
     return outlier_records
@@ -107,11 +113,18 @@ def detect_outliers_multivariate(data, func, hyperparameters):
         Output of the multivariate outlier detection function (typically a list of outlier keys or OutlierRecord).
     """
     data["Metric_Action"] = data["Metric"] + "-" + data["Action"]
+    # Determine the grouping column: 'CustomerName' or 'TimeRange'
+    if "CustomerName" in data.columns:
+        group_col = "CustomerName"
+    elif "TimeRange" in data.columns:
+        group_col = "TimeRange"
+    else:
+        raise ValueError("Data must contain either 'CustomerName' or 'TimeRange' column.")
     pivot_df = data.pivot_table(
-        index="CustomerName", columns="Metric_Action", values="mean", fill_value=0
+        index=group_col, columns="Metric_Action", values="mean", fill_value=0
     )
-    customer_feature_dict = {k: list(v) for k, v in pivot_df.iterrows()}
-    return func(customer_feature_dict, **hyperparameters)
+    group_feature_dict = {k: list(v) for k, v in pivot_df.iterrows()}
+    return func(group_feature_dict, **hyperparameters)
 
 
 def detect_outliers_intersection(data, params):
@@ -128,23 +141,24 @@ def detect_outliers_intersection(data, params):
     all_outliers = {}
     selected_methods = list(params.keys())
     outlier_sets = []
+    # For each method, collect the set of Outlier values (could be CustomerName or TimeRange)
     for method in selected_methods:
         outlier_records = detect_outliers(data, method, params[method])
         all_outliers[method] = outlier_records
-        outlier_sets.append(set(r.CustomerName for r in outlier_records))
+        outlier_sets.append(set(r.Outlier for r in outlier_records))
     if not outlier_sets:
         return []
     common_outliers = set.intersection(*outlier_sets)
     outliers = []
-    for customer in common_outliers:
+    for outlier_value in common_outliers:
         explanations = []
         for method in selected_methods:
             reasons = [
-                r.Reason for r in all_outliers[method] if r.CustomerName == customer
+                r.Reason for r in all_outliers[method] if r.Outlier == outlier_value
             ]
             explanations.extend([f"{method}: {reason}" for reason in reasons])
         outliers.append(
-            OutlierRecord(CustomerName=customer, Reason="; ".join(explanations))
+            OutlierRecord(Outlier=outlier_value, Reason="; ".join(explanations))
         )
     return outliers
 
@@ -239,8 +253,15 @@ def detect_outliers_autoencoder(
 
     print(f"Using model path: {model_path}")
     torch.manual_seed(random_state)
-    client_names = list(data.keys())
-    values_list = list(data.values())
+    # Support both dict and DataFrame input
+    if isinstance(data, dict):
+        group_keys = list(data.keys())
+        values_list = list(data.values())
+    elif isinstance(data, pd.DataFrame):
+        group_keys = list(data.index)
+        values_list = data.values.tolist()
+    else:
+        raise ValueError("Unsupported data type for autoencoder outlier detection")
     values = np.array(values_list)
     scaler = StandardScaler()
     scaled_values = scaler.fit_transform(values)
@@ -274,11 +295,17 @@ def detect_outliers_autoencoder(
     with torch.no_grad():
         reconstructed = model(X)
         errors = torch.mean((X - reconstructed) ** 2, dim=1).numpy()
-    return [
-        OutlierRecord(CustomerName=client_names[i], Reason=errors[i] - threshold)
-        for i, error in enumerate(errors)
-        if error > threshold
-    ]
+    outliers = []
+    for i, error in enumerate(errors):
+        if error > threshold:
+            # Try to use TimeRange or CustomerName as Outlier identifier
+            identifier = None
+            if isinstance(group_keys[i], (tuple, list)) and len(group_keys[i]) > 0:
+                identifier = group_keys[i][0]
+            else:
+                identifier = group_keys[i]
+            outliers.append(OutlierRecord(Outlier=str(identifier), Reason=error - threshold))
+    return outliers
 
 
 def detect_outliers_mahalanobis(data, threshold=3.0):
@@ -295,8 +322,8 @@ def detect_outliers_mahalanobis(data, threshold=3.0):
         cov += np.eye(cov.shape[0]) * 1e-6
         inv_covmat = np.linalg.inv(cov)
     dists = np.array([distance.mahalanobis(x, mean, inv_covmat) for x in X])
-    return [
-        OutlierRecord(CustomerName=data.index[i], Reason=dists[i] - threshold)
-        for i in range(len(dists))
-        if dists[i] > threshold
-    ]
+    outliers = []
+    for i in range(len(dists)):
+        identifier = data.index[i]
+        outliers.append(OutlierRecord(Outlier=str(identifier), Reason=dists[i] - threshold))
+    return [o for o in outliers if float(o.Reason) > 0]

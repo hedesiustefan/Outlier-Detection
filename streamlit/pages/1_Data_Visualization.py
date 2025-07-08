@@ -1,7 +1,9 @@
-import streamlit as st
 import sqlite3
-import pandas as pd
+
 import altair as alt
+import pandas as pd
+
+import streamlit as st
 
 st.set_page_config(page_title="📊 Data Visualization", layout="wide")
 st.title("📊 Data Visualization")
@@ -144,13 +146,9 @@ def load_grouped_data(
 
 
 def parse_date_range(date_range):
-    try:
-        start_ms, end_ms = map(int, date_range.split("-"))
-        start_date = pd.to_datetime(start_ms, unit="ms").strftime("%Y-%m-%d")
-        end_date = pd.to_datetime(end_ms, unit="ms").strftime("%Y-%m-%d")
-        return f"{start_date} to {end_date}"
-    except:
-        return date_range
+    start_ms, end_ms = map(int, date_range.split("-"))
+    end_date = pd.to_datetime(end_ms, unit="ms").strftime("%Y-%m-%d")
+    return end_date
 
 
 # ------------------ UI ------------------
@@ -321,14 +319,25 @@ if app:
         else:  # Descending Values
             grouped = grouped.sort_values(by=metric, ascending=False)
 
-        # Add a column to indicate whether the customer should be highlighted
-        grouped["Highlight"] = grouped[group_by].apply(
-            lambda x: (
-                "Highlighted"
-                if x == st.session_state.customer_to_highlight
-                else "Normal"
-            )
-        )
+        # Add a column to indicate whether the customer or time should be highlighted
+        def highlight_func(x):
+            if group_by == "TimeRange":
+                # x is already formatted as a date string (via parse_date_range)
+                # Compare with highlighted time, which may be a raw range or a date string
+                highlight_val = st.session_state.get("time_to_highlight", None)
+                if highlight_val:
+                    # Try to parse and compare as date string
+                    try:
+                        highlight_str = parse_date_range(str(highlight_val))
+                        if x == highlight_str:
+                            return "Highlighted"
+                    except Exception:
+                        pass
+            else:
+                if x == st.session_state.get("customer_to_highlight", ""):
+                    return "Highlighted"
+            return "Normal"
+        grouped["Highlight"] = grouped[group_by].apply(highlight_func)
 
         # Create an Altair chart to highlight the selected customer
         chart = (

@@ -22,6 +22,11 @@ st.title("🔎 Outlier Detection")
 # --- Info Section Toggle ---
 show_info = st.checkbox("ℹ️ Show Info about Outlier Detection", value=False)
 
+def parse_date_range(date_range):
+    start_ms, end_ms = map(int, date_range.split("-"))
+    end_date = pd.to_datetime(end_ms, unit="ms").strftime("%Y-%m-%d")
+    return end_date
+
 # =====================================================================================
 #                                      SIDEBAR FILTERS
 # =====================================================================================
@@ -93,6 +98,13 @@ def load_filtered_data(app, DB_PATH, customer=None, action=None, group=None):
 # =====================================================================================
 #                                      APP & METHOD SELECTION
 # =====================================================================================
+st.session_state.outlier_group_type = st.sidebar.selectbox(
+    "Outlier Detection Type",
+    ["Customer", "Time"],
+    index=0,
+    help="Choose how to group the outliers: by Customer or by Time."
+)
+
 apps = get_applications(DB_PATH)
 
 if "application" not in st.session_state:
@@ -239,7 +251,12 @@ if show_info:
 def st_detect_outliers(params):
     method = params["method"]
     hyperparameters = params["hyperparameters"]
-    stats = pd.read_csv(os.path.join(data_dir, f"{app}.csv"))
+    # Select the correct stats file based on grouping type
+    if st.session_state.outlier_group_type == "Customer":
+        stats_file = os.path.join(data_dir, "by_customer", f"{app}.csv")
+    else:
+        stats_file = os.path.join(data_dir, "by_time", f"{app}.csv")
+    stats = pd.read_csv(stats_file)
     # If using autoencoder, add app_name to hyperparameters
     if method == "autoencoder":
         hyperparameters = dict(hyperparameters)
@@ -255,53 +272,76 @@ outliers = st_detect_outliers(params)
 #                                OUTLIER DISPLAY HELPERS
 # =====================================================================================
 def display_univariate_outliers(customer_to_reasons, app, expander=True, method=None):
-    """Display univariate outliers as metric-action buttons grouped by customer."""
-    sorted_customers = sorted(
+    """Display univariate outliers as metric-action buttons grouped by customer or by time."""
+    sorted_keys = sorted(
         customer_to_reasons.items(), key=lambda x: len(x[1]), reverse=True
     )
-    for customer_name, reasons in sorted_customers:
+    # Determine grouping type: Customer or Time
+    group_type = st.session_state.get("outlier_group_type", "Customer")
+    for group_key, reasons in sorted_keys:
         metric_action_count = len(reasons)
-        if expander:
-            with st.expander(f"{customer_name} ({metric_action_count})"):
-                _display_univariate_buttons(customer_name, reasons, app, method=method)
+        if group_type == "Time":
+            # Use parse_date_range to display readable time
+            try:
+                display_key = parse_date_range(str(group_key))
+            except Exception:
+                display_key = str(group_key)
         else:
-            _display_univariate_buttons(customer_name, reasons, app, method=method)
+            display_key = str(group_key)
+        if expander:
+            with st.expander(f"{display_key} ({metric_action_count})"):
+                _display_univariate_buttons(group_key, reasons, app, method=method, group_type=group_type)
+        else:
+            _display_univariate_buttons(group_key, reasons, app, method=method, group_type=group_type)
 
-def _display_univariate_buttons(customer_name, reasons, app, method=None):
+def _display_univariate_buttons(group_key, reasons, app, method=None, group_type="Customer"):
     num_columns = 3
     columns = st.columns(num_columns)
     for idx, metric_action in enumerate(reasons):
         col = columns[idx % num_columns]
         metric = metric_action.split("-")[0]
         action = metric_action.split("-")[1]
-        key = f"{customer_name}_{metric}_{action}"
+        key = f"{group_key}_{metric}_{action}"
         if method is not None:
-            key = f"{customer_name}_{method}_{metric}_{action}"
+            key = f"{group_key}_{method}_{metric}_{action}"
         with col:
             if st.button(
                 f"{metric} - {action}",
                 key=key,
             ):
                 st.session_state.application = app
-                st.session_state.customer = "All"
                 st.session_state.metric = metric
                 st.session_state.action = action
-                st.session_state.group_by = "CustomerName"
-                st.session_state.customer_to_highlight = customer_name
+                if group_type == "Time":
+                    st.session_state.group_by = "TimeRange"
+                    st.session_state.time_to_highlight = group_key
+                else:
+                    st.session_state.customer = "All"
+                    st.session_state.group_by = "CustomerName"
+                    st.session_state.customer_to_highlight = group_key
                 st.switch_page("pages/1_Data_Visualization.py")
 
 def display_multivariate_outliers(outliers_sorted):
     """Display multivariate outliers as difference values grouped by customer."""
+    group_type = st.session_state.get("outlier_group_type", "Customer")
     for record in outliers_sorted:
-        customer_name = record.CustomerName
+        group_name = getattr(record, "Outlier", None)
+        if group_name is None:
+            group_name = getattr(record, "CustomerName", None)
+        display_key = str(group_name)
+        if group_type == "Time":
+            try:
+                display_key = parse_date_range(str(group_name))
+            except Exception:
+                display_key = str(group_name)
         dif = record.Reason
         try:
             dif_val = float(dif)
             st.markdown(
-                f"**{customer_name}**: Difference between allowed and actual values: `{dif_val:.4f}`"
+                f"**{display_key}**: Difference between allowed and actual values: `{dif_val:.4f}`"
             )
         except Exception:
-            st.markdown(f"**{customer_name}**: {dif}")
+            st.markdown(f"**{display_key}**: {dif}")
 
 def display_intersection_outliers(outliers, app):
     outliers_sorted = sorted(
@@ -309,8 +349,17 @@ def display_intersection_outliers(outliers, app):
         key=lambda r: len(r.Reason.split("; ")) if isinstance(r.Reason, str) else 0,
         reverse=True,
     )
+    group_type = st.session_state.get("outlier_group_type", "Customer")
     for record in outliers_sorted:
-        customer_name = record.CustomerName
+        group_name = getattr(record, "Outlier", None)
+        if group_name is None:
+            group_name = getattr(record, "CustomerName", None)
+        display_key = str(group_name)
+        if group_type == "Time":
+            try:
+                display_key = parse_date_range(str(group_name))
+            except Exception:
+                display_key = str(group_name)
         explanations = record.Reason
         explanation_list = (
             explanations.split("; ") if isinstance(explanations, str) else []
@@ -329,19 +378,19 @@ def display_intersection_outliers(outliers, app):
                 method_to_explanations[method] = []
             method_to_explanations[method].append(detail)
         method_count = len(method_to_explanations)
-        with st.expander(f"{customer_name} ({method_count})"):
+        with st.expander(f"{display_key} ({method_count})"):
             for method, details in method_to_explanations.items():
                 st.markdown(f"### {method}")
                 method_mode = OUTLIER_METHODS.get(method, {}).get("mode", "univariate")
                 if method_mode == "univariate":
-                    customer_to_reasons = {customer_name: details}
-                    display_univariate_outliers(customer_to_reasons, app, expander=False, method=method)
+                    group_to_reasons = {display_key: details}
+                    display_univariate_outliers(group_to_reasons, app, expander=False, method=method)
                 elif method_mode == "multivariate":
                     class DummyRecord:
-                        def __init__(self, CustomerName, Reason):
-                            self.CustomerName = CustomerName
+                        def __init__(self, Outlier, Reason):
+                            self.Outlier = Outlier
                             self.Reason = Reason
-                    outliers_sorted_method = [DummyRecord(customer_name, d) for d in details]
+                    outliers_sorted_method = [DummyRecord(display_key, d) for d in details]
                     display_multivariate_outliers(outliers_sorted_method)
                 else:
                     st.markdown(f"### {method}")
@@ -358,10 +407,10 @@ else:
     st.subheader("Customer Outliers")
     if mode == "univariate":
         from collections import defaultdict
-        customer_to_reasons = defaultdict(list)
+        group_to_reasons = defaultdict(list)
         for record in outliers:
-            customer_to_reasons[record.CustomerName].append(record.Reason)
-        display_univariate_outliers(customer_to_reasons, app)
+            group_to_reasons[getattr(record, "Outlier", None)].append(record.Reason)
+        display_univariate_outliers(group_to_reasons, app)
     elif mode == "multivariate":
         outliers_sorted = sorted(outliers, key=lambda r: r.Reason, reverse=True)
         display_multivariate_outliers(outliers_sorted)

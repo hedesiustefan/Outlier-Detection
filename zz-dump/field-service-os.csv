@@ -1,0 +1,154 @@
+CustomerName,Date,Action,CallCount,ExecutionTime,ObjectCount,ObjectSize
+atlascopco-pm-demo-field-service-os,01-01-2024,Application Edit,0,,,
+atlascopco-pm-demo-field-service-os,01-01-2024,BO Create,0,0,0,0
+atlascopco-pm-demo-field-service-os,01-01-2024,BO Delete,0,0,0,0
+atlascopco-pm-demo-field-service-os,01-01-2024,Blob Create,0,0,0,0
+atlascopco-pm-demo-field-service-os,01-01-2024,Blob Delete,0,0,0,0
+atlascopco-pm-demo-field-service-os,01-01-2024,Customer Edit,0,,,
+atlascopco-pm-demo-field-service-os,01-01-2024,Email Create,0,0,0,0
+atlascopco-pm-demo-field-service-os,01-01-2024,IntegrationIn,0,0,0,0
+atlascopco-pm-demo-field-service-os,01-01-2024,IntegrationOut,0,0,0,0
+atlascopco-pm-demo-field-service-os,01-01-2024,Mobile Sync,0,0,0,0
+atlascopco-pm-demo-field-service-os,01-01-2024,Monitoring,0,0,0,0
+atlascopco-pm-demo-field-service-os,01-01-2024,Portal Execution,0,0,,
+atlascopco-pm-demo-field-service-os,01-01-2024,Queue Create,0,0,0,0
+atlascopco-pm-demo-field-service-os,01-01-2024,Queue Load,0,0,0,0
+atlascopco-pm-demo-field-service-os,01-01-2024,Script,0,0,0,0
+atlascopco-pm-demo-field-service-os,01-01-2024,User session,0,,,
+atlascopco-pm-demo-field-service-os,01-01-2024,Worker,0,0,0,0
+atlascopco-pm-demo-field-service-os,02-01-2024,Application Edit,0,,,
+atlascopco-pm-demo-field-service-os,02-01-2024,BO Create,0,0,0,0
+atlascopco-pm-demo-field-service-os,02-01-2024,BO Delete,0,0,0,0
+atlascopco-pm-demo-field-service-os,02-01-2024,Blob Create,0,0,0,0
+atlascopco-pm-demo-field-service-os,02-01-2024,Blob Delete,0,0,0,0
+atlascopco-pm-demo-field-service-os,02-01-2024,Customer Edit,0,,,
+atlascopco-pm-demo-field-service-os,02-01-2024,Email Create,0,0,0,0
+atlascopco-pm-demo-field-service-os,02-01-2024,IntegrationIn,0,0,0,0
+atlascopco-pm-demo-field-service-os,02-01-2024,IntegrationOut,0,0,0,0
+atlascopco-pm-demo-field-service-os,02-01-2024,Mobile Sync,0,0,0,0
+atlascopco-pm-demo-field-service-os,02-01-2024,Monitoring,0,0,0,0
+atlascopco-pm-demo-field-service-os,02-01-2024,Portal Execution,0,0,,
+atlascopco-pm-demo-field-service-os,02-01-2024,Queue Create,0,0,0,0
+atlascopco-pm-demo-field-service-os,02-01-2024,Queue Load,0,0,0,0
+atlascopco-pm-demo-field-service-os,02-01-2024,Script,0,0,0,0
+atlascopco-pm-demo-field-service-os,02-01-2024,User session,0,,,
+atlascopco-pm-demo-field-service-os,02-01-2024,Worker,0,0,0,0
+atlascopco-pm-demo-field-service-os,03-01-2024,Application Edit,0,,,
+atlascopco-pm-demo-field-service-os,03-01-2024,BO Create,0,0,0,0
+atlascopco-pm-demo-field-service-os,03-01-2024,BO Delete,0,0,0,0
+atlascopco-pm-demo-field-service-os,03-01-2024,Blob Create,0,0,0,0
+atlascopco-pm-demo-field-service-os,03-01-2024,Blob Delete,0,0,0,0
+atlascopco-pm-demo-field-service-os,03-01-2024,Customer Edit,0,,,
+atlascopco-pm-demo-field-service-os,03-01-2024,Email Create,0,0,0,0
+atlascopco-pm-demo-field-service-os,03-01-2024,IntegrationIn,0,0,0,0
+atlascopco-pm-demo-field-service-os,03-01-2024,IntegrationOut,0,0,0,0
+atlascopco-pm-demo-field-service-os,03-01-2024,Mobile Sync,0,0,0,0
+atlascopco-pm-demo-field-service-os,03-01-2024,Monitoring,0,0,0,0
+atlascopco-pm-demo-field-service-os,03-01-2024,Portal Execution,0,0,,
+atlascopco-pm-demo-field-service-os,03-01-2024,Queue Create,0,0,0,0
+atlascopco-pm-demo-field-service-os,03-01-2024,Queue Load,0,0,0,0
+atlascopco-pm-demo-field-service-os,03-01-2024,Script,0,0,0,0
+atlascopco-pm-demo-field-service-os,03-01-2024,User session,0,,,
+atlascopco-pm-demo-field-service-os,03-01-2024,Worker,0,0,0,0
+bkw-pm-demo-field-service-os,01-01-2024,Application Edit,0,,,
+bkw-pm-demo-field-service-os,01-01-2024,BO Create,0,0,0,0
+bkw-pm-demo-field-service-os,01-01-2024,BO Delete,0,0,0,0
+bkw-pm-demo-field-service-os,01-01-2024,Blob Create,0,0,0,0
+bkw-pm-demo-field-service-os,01-01-2024,Blob Delete,0,0,0,0
+bkw-pm-demo-field-service-os,01-01-2024,Customer Edit,0,,,
+bkw-pm-demo-field-service-os,01-01-2024,Email Create,0,0,0,0
+bkw-pm-demo-field-service-os,01-01-2024,IntegrationIn,0,0,0,0
+bkw-pm-demo-field-service-os,01-01-2024,IntegrationOut,0,0,0,0
+bkw-pm-demo-field-service-os,01-01-2024,Mobile Sync,0,0,0,0
+bkw-pm-demo-field-service-os,01-01-2024,Monitoring,0,0,2,16
+bkw-pm-demo-field-service-os,01-01-2024,Portal Execution,0,0,,
+bkw-pm-demo-field-service-os,01-01-2024,Queue Create,0,0,0,0
+bkw-pm-demo-field-service-os,01-01-2024,Queue Load,0,0,0,0
+bkw-pm-demo-field-service-os,01-01-2024,Script,694981,844025,694977,340736423464
+bkw-pm-demo-field-service-os,01-01-2024,User session,0,,,
+bkw-pm-demo-field-service-os,01-01-2024,Worker,97140,2829592,0,0
+bkw-pm-demo-field-service-os,02-01-2024,Application Edit,0,,,
+bkw-pm-demo-field-service-os,02-01-2024,BO Create,0,0,0,0
+bkw-pm-demo-field-service-os,02-01-2024,BO Delete,0,0,0,0
+bkw-pm-demo-field-service-os,02-01-2024,Blob Create,0,0,0,0
+bkw-pm-demo-field-service-os,02-01-2024,Blob Delete,0,0,0,0
+bkw-pm-demo-field-service-os,02-01-2024,Customer Edit,0,,,
+bkw-pm-demo-field-service-os,02-01-2024,Email Create,0,0,0,0
+bkw-pm-demo-field-service-os,02-01-2024,IntegrationIn,0,0,0,0
+bkw-pm-demo-field-service-os,02-01-2024,IntegrationOut,0,0,0,0
+bkw-pm-demo-field-service-os,02-01-2024,Mobile Sync,0,0,0,0
+bkw-pm-demo-field-service-os,02-01-2024,Monitoring,0,0,3,24
+bkw-pm-demo-field-service-os,02-01-2024,Portal Execution,0,0,,
+bkw-pm-demo-field-service-os,02-01-2024,Queue Create,0,0,0,0
+bkw-pm-demo-field-service-os,02-01-2024,Queue Load,0,0,0,0
+bkw-pm-demo-field-service-os,02-01-2024,Script,695919,846462,695911,341101468384
+bkw-pm-demo-field-service-os,02-01-2024,User session,0,,,
+bkw-pm-demo-field-service-os,02-01-2024,Worker,97242,2834842,0,0
+bkw-pm-demo-field-service-os,1704236400000-1704322800000,Application Edit,0,,,
+bkw-pm-demo-field-service-os,1704236400000-1704322800000,BO Create,0,0,0,0
+bkw-pm-demo-field-service-os,1704236400000-1704322800000,BO Delete,0,0,0,0
+bkw-pm-demo-field-service-os,1704236400000-1704322800000,Blob Create,0,0,0,0
+bkw-pm-demo-field-service-os,1704236400000-1704322800000,Blob Delete,0,0,0,0
+bkw-pm-demo-field-service-os,1704236400000-1704322800000,Customer Edit,0,,,
+bkw-pm-demo-field-service-os,1704236400000-1704322800000,Email Create,0,0,0,0
+bkw-pm-demo-field-service-os,1704236400000-1704322800000,IntegrationIn,0,0,0,0
+bkw-pm-demo-field-service-os,1704236400000-1704322800000,IntegrationOut,0,0,0,0
+bkw-pm-demo-field-service-os,1704236400000-1704322800000,Mobile Sync,0,0,0,0
+bkw-pm-demo-field-service-os,1704236400000-1704322800000,Monitoring,0,0,1,8
+bkw-pm-demo-field-service-os,1704236400000-1704322800000,Portal Execution,0,0,,
+bkw-pm-demo-field-service-os,1704236400000-1704322800000,Queue Create,0,0,0,0
+bkw-pm-demo-field-service-os,1704236400000-1704322800000,Queue Load,0,0,0,0
+bkw-pm-demo-field-service-os,1704236400000-1704322800000,Script,696630,838346,696623,339915806384
+bkw-pm-demo-field-service-os,1704236400000-1704322800000,User session,0,,,
+bkw-pm-demo-field-service-os,1704236400000-1704322800000,Worker,97349,2815967,0,0
+behringer-pmcs-field-service-os,1704063600000-1704150000000,Application Edit,0,,,
+behringer-pmcs-field-service-os,1704063600000-1704150000000,BO Create,0,0,0,0
+behringer-pmcs-field-service-os,1704063600000-1704150000000,BO Delete,0,0,0,0
+behringer-pmcs-field-service-os,1704063600000-1704150000000,Blob Create,0,0,0,0
+behringer-pmcs-field-service-os,1704063600000-1704150000000,Blob Delete,0,0,0,0
+behringer-pmcs-field-service-os,1704063600000-1704150000000,Customer Edit,0,,,
+behringer-pmcs-field-service-os,1704063600000-1704150000000,Email Create,0,0,0,0
+behringer-pmcs-field-service-os,1704063600000-1704150000000,IntegrationIn,0,0,0,0
+behringer-pmcs-field-service-os,1704063600000-1704150000000,IntegrationOut,0,0,0,0
+behringer-pmcs-field-service-os,1704063600000-1704150000000,Mobile Sync,0,0,0,0
+behringer-pmcs-field-service-os,1704063600000-1704150000000,Monitoring,0,466,6002,438016
+behringer-pmcs-field-service-os,1704063600000-1704150000000,Portal Execution,0,0,,
+behringer-pmcs-field-service-os,1704063600000-1704150000000,Queue Create,0,0,0,0
+behringer-pmcs-field-service-os,1704063600000-1704150000000,Queue Load,6000,26242,0,0
+behringer-pmcs-field-service-os,1704063600000-1704150000000,Script,1265732,1267245,1265731,469519104320
+behringer-pmcs-field-service-os,1704063600000-1704150000000,User session,0,,,
+behringer-pmcs-field-service-os,1704063600000-1704150000000,Worker,118269,4224807,0,0
+behringer-pmcs-field-service-os,1704150000000-1704236400000,Application Edit,0,,,
+behringer-pmcs-field-service-os,1704150000000-1704236400000,BO Create,0,0,0,0
+behringer-pmcs-field-service-os,1704150000000-1704236400000,BO Delete,0,0,0,0
+behringer-pmcs-field-service-os,1704150000000-1704236400000,Blob Create,0,0,0,0
+behringer-pmcs-field-service-os,1704150000000-1704236400000,Blob Delete,0,0,0,0
+behringer-pmcs-field-service-os,1704150000000-1704236400000,Customer Edit,0,,,
+behringer-pmcs-field-service-os,1704150000000-1704236400000,Email Create,0,0,0,0
+behringer-pmcs-field-service-os,1704150000000-1704236400000,IntegrationIn,0,0,0,0
+behringer-pmcs-field-service-os,1704150000000-1704236400000,IntegrationOut,0,0,0,0
+behringer-pmcs-field-service-os,1704150000000-1704236400000,Mobile Sync,0,0,0,0
+behringer-pmcs-field-service-os,1704150000000-1704236400000,Monitoring,0,367,6003,438024
+behringer-pmcs-field-service-os,1704150000000-1704236400000,Portal Execution,0,0,,
+behringer-pmcs-field-service-os,1704150000000-1704236400000,Queue Create,0,0,0,0
+behringer-pmcs-field-service-os,1704150000000-1704236400000,Queue Load,6000,26073,0,0
+behringer-pmcs-field-service-os,1704150000000-1704236400000,Script,1264825,1258676,1264821,469091638592
+behringer-pmcs-field-service-os,1704150000000-1704236400000,User session,0,,,
+behringer-pmcs-field-service-os,1704150000000-1704236400000,Worker,118212,4200023,0,0
+behringer-pmcs-field-service-os,1704236400000-1704322800000,Application Edit,0,,,
+behringer-pmcs-field-service-os,1704236400000-1704322800000,BO Create,26,443,0,17986
+behringer-pmcs-field-service-os,1704236400000-1704322800000,BO Delete,0,0,0,0
+behringer-pmcs-field-service-os,1704236400000-1704322800000,Blob Create,0,0,0,0
+behringer-pmcs-field-service-os,1704236400000-1704322800000,Blob Delete,0,0,0,0
+behringer-pmcs-field-service-os,1704236400000-1704322800000,Customer Edit,0,,,
+behringer-pmcs-field-service-os,1704236400000-1704322800000,Email Create,0,0,0,0
+behringer-pmcs-field-service-os,1704236400000-1704322800000,IntegrationIn,97,7006,0,263724
+behringer-pmcs-field-service-os,1704236400000-1704322800000,IntegrationOut,0,0,0,0
+behringer-pmcs-field-service-os,1704236400000-1704322800000,Mobile Sync,0,0,0,0
+behringer-pmcs-field-service-os,1704236400000-1704322800000,Monitoring,0,413,6154,663915
+behringer-pmcs-field-service-os,1704236400000-1704322800000,Portal Execution,0,0,,
+behringer-pmcs-field-service-os,1704236400000-1704322800000,Queue Create,2,0,3,775
+behringer-pmcs-field-service-os,1704236400000-1704322800000,Queue Load,6000,28381,3,775
+behringer-pmcs-field-service-os,1704236400000-1704322800000,Script,1264055,1249934,1264044,466913229440
+behringer-pmcs-field-service-os,1704236400000-1704322800000,User session,6,,,
+behringer-pmcs-field-service-os,1704236400000-1704322800000,Worker,117955,4168493,44,0

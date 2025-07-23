@@ -10,7 +10,9 @@ import re
 import inspect
 import json
 import sqlite3
-from constants import METRICS_LIST, ACTIONS_LIST
+from emtp_anomaly_utils.constants import METRICS_LIST, ACTIONS_LIST
+import numpy as np
+from datetime import datetime
 
 
 # =====================================================================================
@@ -82,7 +84,7 @@ def run_preprocessing_steps(input_dir, output_dir, data_type, steps=None):
         lambda: group_data_by_application(
             input_dir, output_dir, data_type, application_dict
         ),
-        lambda: create_data_stats(data_type, application_dict),
+        lambda: create_data_stats(data_type, output_dir, application_dict),
         lambda: run_data_to_db(data_type),
         lambda: add_group_columns_to_all_dbs(),
     ]
@@ -121,16 +123,11 @@ def run_preprocessing_steps(input_dir, output_dir, data_type, steps=None):
 def group_data_by_application(input_dir, output_dir, data_type, application_dict):
     """
     Groups the customer usage data by application and saves the grouped data in separate files.
+    Also creates a CustomerID-to-CustomerName mapping file for each application.
     The data is saved in a flattened format where each row consists of:
     - CustomerID
-    - TimeRange
-    - Action
-    - CallCount
-    - ExecutionTime
-    - ObjectCount
-    - ObjectSize
-
-    The flattening is done to make it easier to analyze the data using pandas.
+    - Date (converted from timestamp)
+    - <Action>_<Metric> for all actions and metrics
     """
     if not os.path.exists(input_dir):
         raise FileNotFoundError(f"Input directory not found: {input_dir}")
@@ -139,57 +136,88 @@ def group_data_by_application(input_dir, output_dir, data_type, application_dict
         print(f"Data already grouped by application at {output_dir}")
         return output_dir
 
-    try:
-        os.makedirs(output_dir)
+    os.makedirs(output_dir)
 
-        def process_file(file_info, data_type, application_dict):
-            """
-            Processes a file based on the data type (demo or prod) and returns the application and flattened data.
-            """
-            dirpath, filename = file_info
-            for application in application_dict.keys():
-                if (data_type == "demo" and application in filename) or (
-                    data_type == "prod"
-                    and application == get_app_name_from_file(filename, data_type)
-                ):
-                    file_path = os.path.join(dirpath, filename)
-                    data = pd.read_json(file_path, convert_axes=False)
-                    customer_name = get_customer_name_from_file(
-                        filename, application, data_type
-                    )
-                    flattened_data = flatten_usage_data(data, customer_name)
-                    return application, flattened_data
-            return None, None
+    # Prepare output data structures
+    app_rows = {app: [] for app in application_dict.keys()}
+    custid_to_name = {app: {} for app in application_dict.keys()}
 
-        file_list = [
-            (dirpath, filename)
-            for dirpath, _, filenames in os.walk(input_dir)
-            for filename in filenames
-        ]
+    # Helper: extract CustomerName from filename
+    def extract_customer_name(filename, app):
+        # For demo: filename like Usage_Data_2024_CustomerIdatlascopco-pm-demo-field-service-os.json
+        match = re.search(r"CustomerId([^-]+(?:-[^-]+)*)-" + re.escape(app), filename)
+        if match:
+            return match.group(1)
+        # fallback: try between 'CustomerId' and '.json'
+        match = re.search(r"CustomerId(.*?)\.json", filename)
+        if match:
+            return match.group(1)
+        return ""
 
-        with ThreadPoolExecutor() as executor:
-            results = executor.map(
-                lambda file_info: process_file(file_info, data_type, application_dict),
-                file_list,
+    # Helper: convert ms timestamp range to date string (DD-MM-YYYY)
+    def ms_range_to_date(ms_range):
+        # Use the start timestamp
+        end_ms = ms_range.split("-")[1]
+        from datetime import timezone
+
+        dt = datetime.fromtimestamp(int(end_ms) / 1000, tz=timezone.utc)
+        return dt.strftime("%d-%m-%Y")
+
+    # Prepare columns for output
+    main_columns = ["CustomerName", "Date"]
+    for action in ACTIONS_LIST:
+        for metric in METRICS_LIST:
+            main_columns.append(f"{action}_" + metric)
+
+    # Process all files in input_dir
+    for filename in os.listdir(input_dir):
+        file_path = os.path.join(input_dir, filename)
+        for app in application_dict.keys():
+            if app in filename:
+                customer_name = get_customer_name_from_file(filename, app, data_type)
+                with open(file_path, "r") as f:
+                    data = json.load(f)
+                for customer_id, stats in data.items():
+                    custid_to_name[app][customer_id] = customer_name
+                    for usage_stat in stats["Usage_Stats"]:
+                        for ms_range, actions in usage_stat.items():
+                            row = {
+                                "CustomerName": customer_name,
+                                "Date": ms_range_to_date(ms_range),
+                            }
+                            # Fill all action_metric columns with 0 by default
+                            for action in ACTIONS_LIST:
+                                for metric in METRICS_LIST:
+                                    row[f"{action}_" + metric] = 0
+                            for action, metrics in actions.items():
+                                for metric in METRICS_LIST:
+                                    col = f"{action}_" + metric
+                                    if metric in metrics:
+                                        row[col] = metrics[metric]
+                            app_rows[app].append(row)
+
+    # Write main CSV and custid-to-name mapping for each app
+    for app, rows in app_rows.items():
+        if rows:
+            df = pd.DataFrame(rows)
+            df = df[main_columns]  # enforce column order
+            # Replace empty strings and NaN with 0.0, cast all except CustomerName and Date to float
+            to_cast = [col for col in df.columns if col not in ["CustomerName", "Date"]]
+            df.replace("", np.nan, inplace=True)
+            df.fillna(0.0, inplace=True)
+            df[to_cast] = df[to_cast].astype(float)
+            df.to_csv(os.path.join(output_dir, f"{app}.csv"), index=False)
+            # Write custid-to-name mapping
+            mapping = custid_to_name[app]
+            map_df = pd.DataFrame(
+                [{"CustomerID": k, "CustomerName": v} for k, v in mapping.items()]
+            )
+            map_df = map_df.sort_values("CustomerID")
+            map_df.to_csv(
+                os.path.join(output_dir, f"{app}-custid-to-name.csv"), index=False
             )
 
-        for application, flattened_data in results:
-            if application and flattened_data:
-                application_dict[application].extend(flattened_data)
-
-        for application, rows in application_dict.items():
-            if rows:
-                df = pd.DataFrame(rows)
-                output_file = os.path.join(output_dir, f"{application}.csv")
-                df.to_csv(output_file, index=False)
-
-        return output_dir
-
-    except Exception as e:
-        print(f"An error occurred: {e}")
-        traceback.print_exc()
-        shutil.rmtree(output_dir)
-        return None
+    return output_dir
 
 
 def flatten_usage_data(usage_data, customer_name):
@@ -339,90 +367,115 @@ def get_customer_name_from_file(filename, application, data_type):
 # =====================================================================================
 #                                 DATA AGGREGATION & STATS
 # =====================================================================================
-def create_data_stats(data_type, application_dict):
+def create_data_stats(data_type, output_dir, application_dict):
     """
-    Aggregates grouped data by customer, metric, and action, and saves stats to CSV.
-    Now also aggregates by time range, and places files in separate folders.
+    Aggregates grouped data by customer, metric, and action, and saves stats to wide-format CSVs.
+    - by_customer: rows are CustomerID, columns are Action_Metric
+    - by_time: rows are Date (DD-MM-YYYY), columns are Action_Metric
     """
+    import pandas as pd
+    from datetime import datetime
+    import os
 
-    def process_application(app, aggregation_type="mean"):
-        output_dir_customer = os.path.join(output_dir, "by_customer")
-        output_dir_time = os.path.join(output_dir, "by_time")
-        os.makedirs(output_dir_customer, exist_ok=True)
-        os.makedirs(output_dir_time, exist_ok=True)
-        input_file = f"data/{data_type}_data_grouped_by_app/{app}.csv"
-        output_file_customer = os.path.join(output_dir_customer, f"{app}.csv")
-        output_file_time = os.path.join(output_dir_time, f"{app}.csv")
-        print(f"Processing file: {input_file}")
-        try:
-            chunk_size = 10000
-            chunks = pd.read_csv(input_file, chunksize=chunk_size)
-            stats_customer_list = []
-            stats_time_list = []
-            for chunk_num, chunk in enumerate(chunks):
-                print(f"Processing chunk {chunk_num + 1} for {app}")
-                # Group by CustomerName, Action, and aggregate all metrics at once
-                grouped_customer = (
-                    chunk.groupby(["CustomerName", "Action"])[METRICS_LIST]
-                    .mean()
-                    .reset_index()
-                )
-                melted_customer = grouped_customer.melt(
-                    id_vars=["CustomerName", "Action"],
-                    value_vars=METRICS_LIST,
-                    var_name="Metric",
-                    value_name=aggregation_type,
-                )
-                stats_customer_list.append(melted_customer)
+    def timerange_to_date(timerange):
+        start_ms = int(str(timerange).split("-")[0])
+        dt = datetime.utcfromtimestamp(start_ms / 1000)
+        return dt.strftime("%d-%m-%Y")
 
-                # Group by TimeRange, Action, and aggregate all metrics at once
-                grouped_time = (
-                    chunk.groupby(["TimeRange", "Action"])[METRICS_LIST]
-                    .mean()
-                    .reset_index()
-                )
-                melted_time = grouped_time.melt(
-                    id_vars=["TimeRange", "Action"],
-                    value_vars=METRICS_LIST,
-                    var_name="Metric",
-                    value_name=aggregation_type,
-                )
-                stats_time_list.append(melted_time)
-            if stats_customer_list:
-                combined_stats_customer = pd.concat(
-                    stats_customer_list, ignore_index=True
-                )
-                combined_stats_customer = combined_stats_customer.dropna()
-                combined_stats_customer.to_csv(output_file_customer, index=False)
-            if stats_time_list:
-                combined_stats_time = pd.concat(stats_time_list, ignore_index=True)
-                combined_stats_time = combined_stats_time.dropna()
-                combined_stats_time.to_csv(output_file_time, index=False)
-            print(f"Successfully processed {app}")
-        except Exception as e:
-            print(f"Error processing {app}: {str(e)}")
-
-    output_dir = f"data/{data_type}_data_stats"
-    if os.path.exists(output_dir):
-        print(f"Output directory already exists: {output_dir}")
-        return output_dir
-    try:
-        os.makedirs(output_dir)
-        with ThreadPoolExecutor() as executor:
-            futures = [
-                executor.submit(process_application, app)
-                for app in application_dict.keys()
-            ]
-            for future in as_completed(futures):
-                # This will raise exceptions if any occurred in the threads
-                future.result()
-        return output_dir
-    except Exception as e:
-        print(f"An error occurred: {e}")
-        traceback.print_exc()
-        if os.path.exists(output_dir):
-            shutil.rmtree(output_dir)
+    def get_customer_id(name, mapping_df):
+        for _, row in mapping_df.iterrows():
+            if str(name).startswith(str(row["CustomerName"])):
+                return row["CustomerID"]
         return None
+
+    output_dir_customer = os.path.join(output_dir, "by_customer")
+    output_dir_time = os.path.join(output_dir, "by_time")
+    os.makedirs(output_dir_customer, exist_ok=True)
+    os.makedirs(output_dir_time, exist_ok=True)
+
+    for app in application_dict.keys():
+        input_file = os.path.join(
+            output_dir.replace("_stats", "_grouped_by_app"), f"{app}.csv"
+        )
+        mapping_file = os.path.join(
+            output_dir.replace("_stats", "_grouped_by_app"), f"{app}-custid-to-name.csv"
+        )
+        if not os.path.exists(input_file) or not os.path.exists(mapping_file):
+            continue
+        df = pd.read_csv(input_file)
+        mapping_df = pd.read_csv(mapping_file)
+
+        # by_customer
+        if "CustomerName" in df.columns:
+            customer_df = df.copy()
+            # Melt to long format for aggregation
+            id_vars = [
+                col for col in ["CustomerName", "Action"] if col in customer_df.columns
+            ]
+            value_vars = [
+                col
+                for col in customer_df.columns
+                if col not in id_vars + ["Date", "TimeRange"]
+            ]
+            melted = customer_df.melt(
+                id_vars=id_vars,
+                value_vars=value_vars,
+                var_name="Action_Metric",
+                value_name="value",
+            )
+            # Aggregate mean per CustomerName, Action_Metric
+            grouped = (
+                melted.groupby(["CustomerName", "Action_Metric"])
+                .agg({"value": "mean"})
+                .reset_index()
+            )
+            # Map CustomerName to CustomerID
+            grouped["CustomerID"] = grouped["CustomerName"].apply(
+                lambda x: get_customer_id(x, mapping_df)
+            )
+            grouped = grouped.dropna(subset=["CustomerID"])
+            # Pivot
+            wide = grouped.pivot_table(
+                index="CustomerID",
+                columns="Action_Metric",
+                values="value",
+                aggfunc="first",
+            )
+            wide = wide.reset_index()
+            # Save
+            wide.to_csv(os.path.join(output_dir_customer, f"{app}.csv"), index=False)
+
+        # by_time
+        if "Date" in df.columns or "TimeRange" in df.columns:
+            time_df = df.copy()
+            if "TimeRange" in time_df.columns:
+                time_df["Date"] = time_df["TimeRange"].apply(timerange_to_date)
+            # Melt to long format for aggregation
+            id_vars = [col for col in ["Date", "Action"] if col in time_df.columns]
+            value_vars = [
+                col
+                for col in time_df.columns
+                if col not in id_vars + ["CustomerName", "CustomerID", "TimeRange"]
+            ]
+            melted = time_df.melt(
+                id_vars=id_vars,
+                value_vars=value_vars,
+                var_name="Action_Metric",
+                value_name="value",
+            )
+            # Aggregate mean per Date, Action_Metric
+            grouped = (
+                melted.groupby(["Date", "Action_Metric"])
+                .agg({"value": "mean"})
+                .reset_index()
+            )
+            # Pivot
+            wide = grouped.pivot_table(
+                index="Date", columns="Action_Metric", values="value", aggfunc="first"
+            )
+            wide = wide.reset_index()
+            # Save
+            wide.to_csv(os.path.join(output_dir_time, f"{app}.csv"), index=False)
 
 
 # =====================================================================================

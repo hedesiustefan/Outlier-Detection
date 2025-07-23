@@ -2,7 +2,11 @@ import os
 import shutil
 import yaml
 import pandas as pd
-from emtp_anomaly_utils.constants import ACTIONS_LIST, METRICS_LIST, EXPERIMENT_RESULT_DIR
+from emtp_anomaly_utils.constants import (
+    ACTIONS_LIST,
+    METRICS_LIST,
+    EXPERIMENT_RESULT_DIR,
+)
 from sklearn.cluster import KMeans
 from sklearn.metrics import silhouette_score
 import numpy as np
@@ -205,8 +209,8 @@ def run_experiment(experiment_params):
             if file_name.endswith(".csv"):
                 app = os.path.splitext(file_name)[0]
                 stats = pd.read_csv(os.path.join(stats_dir, file_name))
-                metric_action_records, customer_records, total_outliers = (
-                    find_outliers(stats, method, hyperparameters, app)
+                metric_action_records, customer_records, total_outliers = find_outliers(
+                    stats, method, hyperparameters, app
                 )
                 if total_outliers > 0:
                     application_outlier_summary.append(

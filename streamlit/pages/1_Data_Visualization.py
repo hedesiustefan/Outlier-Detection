@@ -11,7 +11,6 @@ st.title("📊 Data Visualization")
 with st.sidebar:
     st.sidebar.header("Data Filters")
     data_type_options = ["prod", "demo"]
-    # Use session_state.data_type if present, else default to 0
     default_data_type = (
         data_type_options.index(st.session_state.data_type)
         if "data_type" in st.session_state
@@ -19,7 +18,7 @@ with st.sidebar:
         else 0
     )
     st.session_state.data_type = st.selectbox(
-        "💾 Select Data Type", data_type_options, index=default_data_type
+        "📂 Select Data Type", data_type_options, index=default_data_type
     )
 
 # ------------------ CACHED HELPERS ------------------
@@ -151,8 +150,7 @@ def parse_date_range(date_range):
         return f"{start_date} to {end_date}"
     except:
         return date_range
-
-
+    
 # ------------------ UI ------------------
 
 # Initialize session state for selectbox defaults
@@ -330,20 +328,58 @@ if app:
             )
         )
 
-        # Create an Altair chart to highlight the selected customer
+    # Create an Altair chart to highlight the selected customer
+    chart = (
+    alt.Chart(grouped)
+    .mark_bar()
+    .encode(
+        x=alt.X(group_by, title=group_by, sort=None),
+        y=alt.Y(metric, title=metric),
+        color=alt.condition(
+            alt.datum.Highlight == "Highlighted",
+            alt.value("orange"),  # Highlight-Farbe (z. B. orange)
+            alt.value("steelblue"),  # Standard-Farbe
+        ),
+        tooltip=[group_by, metric],
+    )
+    .properties(width="container", height=400)
+)
+    # Add top/bottom section
+    st.subheader("📈 Top/Bottom Analysis")
+    col1, col2 = st.columns(2)
+    with col1:
+        n_items = st.number_input(
+            "Number of items to show", min_value=1, max_value=50, value=10
+        )
+    with col2:
+        show_highest = st.radio(
+            "Show", ["Highest Values", "Lowest Values"], index=0
+        )
+
+    # Get top/bottom items
+    if group_by in ["CustomerName", "TimeRange"]:
+        sorted_df = grouped.sort_values(
+            by=metric, ascending=(show_highest == "Lowest Values")
+        )
+        top_items = sorted_df.head(n_items)
+
+        highlight_checkbox = st.checkbox("🔴 Highlight Top/Bottom in Chart")
+        if highlight_checkbox:
+            formatted_top_items = top_items.copy()
+            if group_by == "TimeRange":
+                formatted_top_items[group_by] = formatted_top_items[group_by].apply(parse_date_range)
+            highlight_items = set(formatted_top_items[group_by])
+            grouped["Highlight"] = grouped[group_by].apply(lambda x: "Highlighted" if x in highlight_items else "Normal")
+        else:
+            grouped["Highlight"] = "Normal"
+
         chart = (
             alt.Chart(grouped)
             .mark_bar()
             .encode(
-                x=alt.X(
-                    group_by, title=group_by, sort=None
-                ),  # Disable Altair's default sorting
+                x=alt.X(group_by, title=group_by, sort=None),
                 y=alt.Y(metric, title=metric),
-                color=alt.condition(
-                    alt.datum.Highlight == "Highlighted",
-                    alt.value("red"),  # Highlighted color
-                    alt.value("steelblue"),  # Default color
-                ),
+                color=alt.Color("Highlight:N", scale=alt.Scale(domain=["Highlighted", "Normal"], range=["red", "steelblue"])),
                 tooltip=[group_by, metric],
             )
             .properties(width="container", height=400)
@@ -351,41 +387,22 @@ if app:
 
         st.altair_chart(chart, use_container_width=True)
 
-        # Add top/bottom section
-        st.subheader("📈 Top/Bottom Analysis")
-        col1, col2 = st.columns(2)
-        with col1:
-            n_items = st.number_input(
-                "Number of items to show", min_value=1, max_value=50, value=10
-            )
-        with col2:
-            show_highest = st.radio(
-                "Show", ["Highest Values", "Lowest Values"], index=0
-            )
+        # Format the metric values for better readability
+        if metric in ["ExecutionTime", "ObjectSize"]:
+            top_items[metric] = top_items[metric].apply(lambda x: f"{x:,.2f}")
+        else:
+            top_items[metric] = top_items[metric].apply(lambda x: f"{x:,}")
 
-        # Get top/bottom items
-        if group_by in ["CustomerName", "TimeRange"]:
-            sorted_df = grouped.sort_values(
-                by=metric, ascending=(show_highest == "Lowest Values")
-            )
-            top_items = sorted_df.head(n_items)
+        # Display the table with appropriate title
+        table_title = (
+            "Top/Bottom Days" if group_by == "TimeRange" else "Top/Bottom Customers"
+        )
+        st.markdown(f"**{table_title}**")
+        st.dataframe(
+            top_items[[group_by, metric]], hide_index=True, use_container_width=True
+        )
 
-            # Format the metric values for better readability
-            if metric in ["ExecutionTime", "ObjectSize"]:
-                top_items[metric] = top_items[metric].apply(lambda x: f"{x:,.2f}")
-            else:
-                top_items[metric] = top_items[metric].apply(lambda x: f"{x:,}")
-
-            # Display the table with appropriate title
-            table_title = (
-                "Top/Bottom Days" if group_by == "TimeRange" else "Top/Bottom Customers"
-            )
-            st.markdown(f"**{table_title}**")
-            st.dataframe(
-                top_items[[group_by, metric]], hide_index=True, use_container_width=True
-            )
-
-        if st.checkbox("🔍 Show raw grouped data"):
-            st.dataframe(grouped)
-    else:
-        st.warning("No data available for selected filters.")
+    if st.checkbox("🔍 Show raw grouped data"):
+        st.dataframe(grouped)
+else:
+    st.warning("No data available for selected filters.")

@@ -16,8 +16,12 @@ from sklearn.discriminant_analysis import StandardScaler
 from sklearn.ensemble import IsolationForest
 from sklearn.svm import OneClassSVM
 
-from emtp_anomaly_utils.constants import (ACTIONS_LIST, METRICS_LIST,
-                                          OUTLIER_METHODS, PROJECT_ROOT)
+from emtp_anomaly_utils.constants import (
+    ACTIONS_LIST,
+    METRICS_LIST,
+    OUTLIER_METHODS,
+    PROJECT_ROOT,
+)
 
 
 # =====================================================================================
@@ -79,7 +83,9 @@ def detect_outliers_univariate(data, func, hyperparameters):
     elif "TimeRange" in data.columns:
         group_col = "TimeRange"
     else:
-        raise ValueError("Data must contain either 'CustomerName' or 'TimeRange' column.")
+        raise ValueError(
+            "Data must contain either 'CustomerName' or 'TimeRange' column."
+        )
 
     for metric in METRICS_LIST:
         for action in ACTIONS_LIST:
@@ -93,9 +99,7 @@ def detect_outliers_univariate(data, func, hyperparameters):
             outlier_groups = func(group_to_mean, **hyperparameters)
             for group_name in outlier_groups:
                 outlier_records.append(
-                    OutlierRecord(
-                        Outlier=group_name, Reason=f"{metric}-{action}"
-                    )
+                    OutlierRecord(Outlier=group_name, Reason=f"{metric}-{action}")
                 )
     return outlier_records
 
@@ -119,7 +123,9 @@ def detect_outliers_multivariate(data, func, hyperparameters):
     elif "TimeRange" in data.columns:
         group_col = "TimeRange"
     else:
-        raise ValueError("Data must contain either 'CustomerName' or 'TimeRange' column.")
+        raise ValueError(
+            "Data must contain either 'CustomerName' or 'TimeRange' column."
+        )
     pivot_df = data.pivot_table(
         index=group_col, columns="Metric_Action", values="mean", fill_value=0
     )
@@ -246,8 +252,10 @@ def detect_outliers_autoencoder(
     data_type=None,
     app_name=None,
 ):
-    if not data:
-        return []
+    if isinstance(data, dict):
+        data = pd.DataFrame.from_dict(data, orient="index")
+    else:
+        data = data.copy()
 
     model_path = f"{PROJECT_ROOT}/models/autoencoder_{data_type}_{app_name}.pt"
 
@@ -304,7 +312,9 @@ def detect_outliers_autoencoder(
                 identifier = group_keys[i][0]
             else:
                 identifier = group_keys[i]
-            outliers.append(OutlierRecord(Outlier=str(identifier), Reason=error - threshold))
+            outliers.append(
+                OutlierRecord(Outlier=str(identifier), Reason=error - threshold)
+            )
     return outliers
 
 
@@ -325,5 +335,7 @@ def detect_outliers_mahalanobis(data, threshold=3.0):
     outliers = []
     for i in range(len(dists)):
         identifier = data.index[i]
-        outliers.append(OutlierRecord(Outlier=str(identifier), Reason=dists[i] - threshold))
+        outliers.append(
+            OutlierRecord(Outlier=str(identifier), Reason=dists[i] - threshold)
+        )
     return [o for o in outliers if float(o.Reason) > 0]

@@ -6,15 +6,18 @@ import sqlite3
 import sys
 
 import pandas as pd
+from sklearn.preprocessing import StandardScaler
+
 
 import streamlit as st
+import matplotlib.pyplot as plt
 
 sys.path.insert(
     0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../../src"))
 )
-from emtp_anomaly_utils.constants import (OUTLIER_DETECTION_METHODS,
-                                          OUTLIER_METHODS)
+from emtp_anomaly_utils.constants import OUTLIER_DETECTION_METHODS, OUTLIER_METHODS
 from emtp_anomaly_utils.outlier_detection_methods import detect_outliers
+from emtp_anomaly_utils.dimensionality_reduction import reduce_data_pca
 
 st.set_page_config(page_title="🔎 Outlier Detection")
 st.title("🔎 Outlier Detection")
@@ -22,10 +25,12 @@ st.title("🔎 Outlier Detection")
 # --- Info Section Toggle ---
 show_info = st.checkbox("ℹ️ Show Info about Outlier Detection", value=False)
 
+
 def parse_date_range(date_range):
     start_ms, end_ms = map(int, date_range.split("-"))
     end_date = pd.to_datetime(end_ms, unit="ms").strftime("%Y-%m-%d")
     return end_date
+
 
 # =====================================================================================
 #                                      SIDEBAR FILTERS
@@ -35,7 +40,7 @@ st.session_state.data_type = st.sidebar.selectbox(
     "💾 Select Data Type",
     ["prod", "demo"],
     index=0,
-    help="Choose between production (real) or demo (sample) data for analysis."
+    help="Choose between production (real) or demo (sample) data for analysis.",
 )
 DB_PATH = f"db/{st.session_state.data_type}_data.db"
 data_dir = f"data/{st.session_state.data_type}_data_stats"
@@ -71,7 +76,7 @@ group = st.sidebar.selectbox(
         if st.session_state.group in (["All"] + [str(g) for g in groups])
         else 0
     ),
-    help="Filter the data by a specific group. Select 'All' to include every group."
+    help="Filter the data by a specific group. Select 'All' to include every group.",
 )
 st.session_state.group = group
 
@@ -102,7 +107,7 @@ st.session_state.outlier_group_type = st.sidebar.selectbox(
     "Outlier Detection Type",
     ["Customer", "Time"],
     index=0,
-    help="Choose how to group the outliers: by Customer or by Time."
+    help="Choose how to group the outliers: by Customer or by Time.",
 )
 
 apps = get_applications(DB_PATH)
@@ -120,14 +125,14 @@ app = st.sidebar.selectbox(
     "📦 Select Application",
     [""] + apps,
     index=([""] + apps).index(default_app),
-    help="Pick the application dataset you want to analyze for outliers."
+    help="Pick the application dataset you want to analyze for outliers.",
 )
 
 st.session_state.selected_method = st.sidebar.selectbox(
     "🔍 Select Outlier Detection Method",
     OUTLIER_DETECTION_METHODS,
     index=0,
-    help="Choose the statistical or machine learning method to detect outliers."
+    help="Choose the statistical or machine learning method to detect outliers.",
 )
 
 hyperparameters = {}
@@ -175,7 +180,7 @@ if st.session_state.selected_method == "intersection":
         "Select Methods for Intersection",
         selectable_methods,
         default=["z-score", "autoencoder"],
-        help="Select two or more detection methods. Only data points flagged as outliers by all selected methods will be shown."
+        help="Select two or more detection methods. Only data points flagged as outliers by all selected methods will be shown.",
     )
     # For each selected method, collect its hyperparameters as a nested dict
     method_params = {}
@@ -186,7 +191,9 @@ if st.session_state.selected_method == "intersection":
         )
     params = {"method": "intersection", "hyperparameters": method_params}
 else:
-    hyperparameters = get_hyperparameters_sidebar(st.session_state.selected_method, method_info)
+    hyperparameters = get_hyperparameters_sidebar(
+        st.session_state.selected_method, method_info
+    )
     params = {
         "method": st.session_state.selected_method,
         "hyperparameters": hyperparameters,
@@ -202,14 +209,15 @@ if show_info:
         selected_methods = st.session_state.selected_method
         if selected_methods:
             descriptions = [
-                f"*{m}* — {OUTLIER_METHODS[m]['description']}"
-                for m in selected_methods
+                f"*{m}* — {OUTLIER_METHODS[m]['description']}" for m in selected_methods
             ]
             method_description = "<br>".join(descriptions)
         else:
             method_description = "No methods selected."
     else:
-        method_description = OUTLIER_METHODS[st.session_state.selected_method]["description"]
+        method_description = OUTLIER_METHODS[st.session_state.selected_method][
+            "description"
+        ]
 
     st.info(
         f"""
@@ -247,6 +255,8 @@ if show_info:
 #                                      OUTLIER DETECTION
 # =====================================================================================
 
+st.session_state.stats = None
+
 
 def st_detect_outliers(params):
     method = params["method"]
@@ -257,6 +267,7 @@ def st_detect_outliers(params):
     else:
         stats_file = os.path.join(data_dir, "by_time", f"{app}.csv")
     stats = pd.read_csv(stats_file)
+    st.session_state.stats = stats
     # If using autoencoder, add app_name to hyperparameters
     if method == "autoencoder":
         hyperparameters = dict(hyperparameters)
@@ -267,6 +278,7 @@ def st_detect_outliers(params):
 
 
 outliers = st_detect_outliers(params)
+
 
 # =====================================================================================
 #                                OUTLIER DISPLAY HELPERS
@@ -290,11 +302,18 @@ def display_univariate_outliers(customer_to_reasons, app, expander=True, method=
             display_key = str(group_key)
         if expander:
             with st.expander(f"{display_key} ({metric_action_count})"):
-                _display_univariate_buttons(group_key, reasons, app, method=method, group_type=group_type)
+                _display_univariate_buttons(
+                    group_key, reasons, app, method=method, group_type=group_type
+                )
         else:
-            _display_univariate_buttons(group_key, reasons, app, method=method, group_type=group_type)
+            _display_univariate_buttons(
+                group_key, reasons, app, method=method, group_type=group_type
+            )
 
-def _display_univariate_buttons(group_key, reasons, app, method=None, group_type="Customer"):
+
+def _display_univariate_buttons(
+    group_key, reasons, app, method=None, group_type="Customer"
+):
     num_columns = 3
     columns = st.columns(num_columns)
     for idx, metric_action in enumerate(reasons):
@@ -321,8 +340,72 @@ def _display_univariate_buttons(group_key, reasons, app, method=None, group_type
                     st.session_state.customer_to_highlight = group_key
                 st.switch_page("pages/1_Data_Visualization.py")
 
+
+def normalize_and_reduce_data(stats):
+    pivot = stats.pivot_table(
+        index="CustomerName", columns=["Metric", "Action"], values="mean"
+    )
+    pivot_filled = pivot.fillna(0)
+    scaler = StandardScaler()
+    pivot_scaled = scaler.fit_transform(pivot_filled)
+    pivot_scaled_df = pd.DataFrame(
+        pivot_scaled, index=pivot_filled.index, columns=pivot_filled.columns
+    )
+    reduced_df = reduce_data_pca(pivot_scaled_df, n_components=2)
+    return reduced_df
+
+
+def visualize_multivariate_outliers(outliers_sorted, annotate=False):
+    outlier_names = [outlier.Outlier for outlier in outliers_sorted]
+
+    reduced_df = normalize_and_reduce_data(st.session_state.stats)
+    reduced_df = reduced_df.copy()
+    reduced_df["Outlier"] = reduced_df.index.isin(outlier_names)
+
+    highlight_mask = reduced_df["Outlier"]
+    other_mask = ~highlight_mask
+
+    fig, ax = plt.subplots(figsize=(10, 8))
+    x_col, y_col = reduced_df.columns[:2]
+
+    if annotate:
+        for custid, row in reduced_df[reduced_df["Outlier"]].iterrows():
+            ax.text(row[x_col], row[y_col], str(custid), fontsize=8, alpha=0.7)
+
+    # Plot non-highlighted customers in blue
+    ax.scatter(
+        reduced_df.loc[other_mask, x_col],
+        reduced_df.loc[other_mask, y_col],
+        color="blue",
+        label="Regular Customers",
+        alpha=0.7,
+    )
+
+    # Plot highlighted customers in red
+    ax.scatter(
+        reduced_df.loc[highlight_mask, x_col],
+        reduced_df.loc[highlight_mask, y_col],
+        color="red",
+        label="Outliers",
+        alpha=0.9,
+    )
+
+    ax.set_xlabel("PC 1")
+    ax.set_ylabel("PC 2")
+    ax.set_title("Scatter Plot of Customers")
+    ax.legend()
+    ax.grid(True)
+
+    st.pyplot(fig)
+
+
 def display_multivariate_outliers(outliers_sorted):
     """Display multivariate outliers as difference values grouped by customer."""
+    st.text(
+        f"Out of {len(st.session_state.stats.groupby('CustomerName').count())} customers, {len(outliers_sorted)} are considered outliers by your current settings."
+    )
+    visualize_multivariate_outliers(outliers_sorted, annotate=True)
+
     group_type = st.session_state.get("outlier_group_type", "Customer")
     for record in outliers_sorted:
         group_name = getattr(record, "Outlier", None)
@@ -342,6 +425,7 @@ def display_multivariate_outliers(outliers_sorted):
             )
         except Exception:
             st.markdown(f"**{display_key}**: {dif}")
+
 
 def display_intersection_outliers(outliers, app):
     outliers_sorted = sorted(
@@ -384,18 +468,26 @@ def display_intersection_outliers(outliers, app):
                 method_mode = OUTLIER_METHODS.get(method, {}).get("mode", "univariate")
                 if method_mode == "univariate":
                     group_to_reasons = {display_key: details}
-                    display_univariate_outliers(group_to_reasons, app, expander=False, method=method)
+                    display_univariate_outliers(
+                        group_to_reasons, app, expander=False, method=method
+                    )
                 elif method_mode == "multivariate":
+
                     class DummyRecord:
                         def __init__(self, Outlier, Reason):
                             self.Outlier = Outlier
                             self.Reason = Reason
-                    outliers_sorted_method = [DummyRecord(display_key, d) for d in details]
+
+                    outliers_sorted_method = [
+                        DummyRecord(display_key, d) for d in details
+                    ]
                     display_multivariate_outliers(outliers_sorted_method)
                 else:
                     st.markdown(f"### {method}")
                     for detail in details:
                         st.markdown(f"- {detail}")
+
+
 # =====================================================================================
 #                                      DISPLAY RESULTS
 # =====================================================================================
@@ -407,6 +499,7 @@ else:
     st.subheader("Customer Outliers")
     if mode == "univariate":
         from collections import defaultdict
+
         group_to_reasons = defaultdict(list)
         for record in outliers:
             group_to_reasons[getattr(record, "Outlier", None)].append(record.Reason)

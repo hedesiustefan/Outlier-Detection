@@ -4,13 +4,11 @@
 import os
 import sqlite3
 import sys
-
+import altair as alt
 import pandas as pd
 from sklearn.preprocessing import StandardScaler
 
-
 import streamlit as st
-import matplotlib.pyplot as plt
 
 sys.path.insert(
     0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../../src"))
@@ -357,46 +355,25 @@ def normalize_and_reduce_data(stats):
 
 def visualize_multivariate_outliers(outliers_sorted, annotate=False):
     outlier_names = [outlier.Outlier for outlier in outliers_sorted]
-
     reduced_df = normalize_and_reduce_data(st.session_state.stats)
     reduced_df = reduced_df.copy()
     reduced_df["Outlier"] = reduced_df.index.isin(outlier_names)
-
-    highlight_mask = reduced_df["Outlier"]
-    other_mask = ~highlight_mask
-
-    fig, ax = plt.subplots(figsize=(10, 8))
-    x_col, y_col = reduced_df.columns[:2]
-
-    if annotate:
-        for custid, row in reduced_df[reduced_df["Outlier"]].iterrows():
-            ax.text(row[x_col], row[y_col], str(custid), fontsize=8, alpha=0.7)
-
-    # Plot non-highlighted customers in blue
-    ax.scatter(
-        reduced_df.loc[other_mask, x_col],
-        reduced_df.loc[other_mask, y_col],
-        color="blue",
-        label="Regular Customers",
-        alpha=0.7,
+    reduced_df = reduced_df.rename(
+        columns={reduced_df.columns[0]: "PC1", reduced_df.columns[1]: "PC2"}
     )
 
-    # Plot highlighted customers in red
-    ax.scatter(
-        reduced_df.loc[highlight_mask, x_col],
-        reduced_df.loc[highlight_mask, y_col],
-        color="red",
-        label="Outliers",
-        alpha=0.9,
+    chart = (
+        alt.Chart(reduced_df.reset_index())
+        .mark_circle(size=60)
+        .encode(
+            x="PC1",
+            y="PC2",
+            color=alt.condition("datum.Outlier", alt.value("red"), alt.value("blue")),
+            tooltip=["CustomerName", "PC1", "PC2", "Outlier"],
+        )
+        .properties(width=600, height=400)
     )
-
-    ax.set_xlabel("PC 1")
-    ax.set_ylabel("PC 2")
-    ax.set_title("Scatter Plot of Customers")
-    ax.legend()
-    ax.grid(True)
-
-    st.pyplot(fig)
+    st.altair_chart(chart, use_container_width=True)
 
 
 def display_multivariate_outliers(outliers_sorted):
@@ -404,7 +381,7 @@ def display_multivariate_outliers(outliers_sorted):
     st.text(
         f"Out of {len(st.session_state.stats.groupby('CustomerName').count())} customers, {len(outliers_sorted)} are considered outliers by your current settings."
     )
-    visualize_multivariate_outliers(outliers_sorted, annotate=True)
+    visualize_multivariate_outliers(outliers_sorted)
 
     group_type = st.session_state.get("outlier_group_type", "Customer")
     for record in outliers_sorted:

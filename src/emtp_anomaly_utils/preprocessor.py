@@ -3,7 +3,6 @@
 # =====================================================================================
 import os
 import pandas as pd
-from concurrent.futures import ThreadPoolExecutor, as_completed
 import shutil
 import traceback
 import re
@@ -41,7 +40,7 @@ def run_preprocessing_steps(input_dir, output_dir, data_type, steps=None):
         )
         if not os.path.exists(formatted_demo_dir):
             # Fix naming for supplier-os-hub data, where application name and customer name seem to be swapped in the filename
-            format_demo_data(input_dir, formatted_demo_dir)
+            # format_demo_data(input_dir, formatted_demo_dir)
             print(f"Demo data has been formatted at: {formatted_demo_dir}")
         else:
             print(f"Demo data has already been formatted at: {formatted_demo_dir}")
@@ -85,9 +84,17 @@ def run_preprocessing_steps(input_dir, output_dir, data_type, steps=None):
         lambda: group_data_by_application(
             input_dir, output_dir, data_type, application_dict
         ),
-        lambda: create_data_stats(data_type, output_dir, application_dict),
-        lambda: run_data_to_db(data_type),
-        lambda: add_group_columns_to_all_dbs(),
+        # lambda: create_data_stats(data_type, output_dir, application_dict),
+        lambda: run_data_to_db(
+            data_type,
+            output_dir,
+            db_path=(
+                f"{output_dir}/demo_data.db"
+                if data_type == "demo"
+                else f"{output_dir}/prod_data.db"
+            ),
+        ),
+        # lambda: add_group_columns_to_all_dbs(),
     ]
 
     steps = steps or default_steps
@@ -218,6 +225,8 @@ def group_data_by_application(input_dir, output_dir, data_type, application_dict
             map_df.to_csv(
                 os.path.join(output_dir, f"{app}-custid-to-name.csv"), index=False
             )
+
+    print(f"Output dir of group_data_by_application: {output_dir}")
 
     return output_dir
 

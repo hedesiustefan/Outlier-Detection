@@ -5,11 +5,9 @@ import pandas as pd
 import pytest
 
 from emtp_anomaly_utils.preprocessor import (
-    create_data_stats,
     run_data_to_db,
     group_data_by_application,
     run_preprocessing_steps,
-    format_demo_data,
 )
 
 TMP_PATH = "tests/tmp"
@@ -76,7 +74,7 @@ def test_group_data_by_application():
     and their content matches the expected target files.
     """
     group_data_by_application(
-        "tests/test_data/demo_customer_usage_data_test",
+        "tests/test_data/demo_customer_usage_data",
         TMP_PATH,
         "demo",
         APPLICATION_DICT,
@@ -136,61 +134,6 @@ def test_group_data_by_application():
     )
 
 
-# def test_create_data_stats():
-#     """
-#     Test the creation of data statistics. Passes if the output files are created
-#     and their content matches the expected target files.
-#     """
-#     create_data_stats(
-#         "tests/test_data/demo_data_grouped_by_app", TMP_PATH, APPLICATION_DICT
-#     )
-
-#     # Check if the output files are created
-#     supplier_stats_file_time = f"{TMP_PATH}/by_time/supplier-os-hub.csv"
-#     supplier_stats_file_customer = f"{TMP_PATH}/by_customer/supplier-os-hub.csv"
-#     field_service_stats_file_time = f"{TMP_PATH}/by_time/field-service-os.csv"
-#     field_service_stats_file_customer = f"{TMP_PATH}/by_customer/field-service-os.csv"
-
-#     assert os.path.exists(supplier_stats_file_time)
-#     assert os.path.exists(supplier_stats_file_customer)
-#     assert os.path.exists(field_service_stats_file_time)
-#     assert os.path.exists(field_service_stats_file_customer)
-
-#     # Compare with target files
-#     target_supplier_stats_file_time = (
-#         "tests/test_data/demo_data_stats/by_time/supplier-os-hub.csv"
-#     )
-#     target_supplier_stats_customer = (
-#         "tests/test_data/demo_data_stats/by_customer/supplier-os-hub.csv"
-#     )
-#     target_field_service_stats_file_time = (
-#         "tests/test_data/demo_data_stats/by_time/field-service-os.csv"
-#     )
-#     target_field_service_stats_customer = (
-#         "tests/test_data/demo_data_stats/by_customer/field-service-os.csv"
-#     )
-
-#     assert compare_csv_length(supplier_stats_file_time, target_supplier_stats_file_time)
-#     assert compare_csv_length(supplier_stats_customer, target_supplier_stats_customer)
-#     assert compare_csv_length(
-#         field_service_stats_file_time, target_field_service_stats_file_time
-#     )
-#     assert compare_csv_length(
-#         field_service_stats_customer, target_field_service_stats_customer
-#     )
-
-#     assert compare_csv_content(
-#         supplier_stats_file_time, target_supplier_stats_file_time
-#     )
-#     assert compare_csv_content(supplier_stats_customer, target_supplier_stats_customer)
-#     assert compare_csv_content(
-#         field_service_stats_file_time, target_field_service_stats_file_time
-#     )
-#     assert compare_csv_content(
-#         field_service_stats_customer, target_field_service_stats_customer
-#     )
-
-
 def get_column_names(db_path, table_name):
     """
     Get the column names of a table in a SQLite database.
@@ -218,7 +161,7 @@ def get_row_count(db_path, table_name):
 def test_data_to_db():
     """
     Test the data_to_db function. Passes if the output database files are created
-    and contain the expected column names and row counts.
+    and contain the expected column names, row counts, and exact same values as CSV files.
     """
     os.makedirs(TMP_PATH, exist_ok=True)
     demo_data_db_file = f"{TMP_PATH}/demo_data.db"
@@ -304,9 +247,6 @@ def test_data_to_db():
     actual_column_names_soh = get_column_names(demo_data_db_file, "supplier-os-hub")
     actual_column_names_fso = get_column_names(demo_data_db_file, "field-service-os")
 
-    print(f"Actual column names soh: {actual_column_names_soh}")
-    print(f"Actual column names fso: {actual_column_names_fso}")
-
     assert set(target_column_names).issubset(set(actual_column_names_soh))
     assert set(target_column_names).issubset(set(actual_column_names_fso))
 
@@ -325,6 +265,7 @@ def test_data_to_db():
         set(actual_column_names_ctn_fso)
     )
 
+    # Test row counts
     target_row_count_fso = len(
         pd.read_csv("tests/test_data/demo_data_grouped_by_app/field-service-os.csv")
     )
@@ -344,3 +285,146 @@ def test_data_to_db():
     assert (
         actual_row_count_fso_ctn == target_row_count_fso_ctn
     ), f"Row count mismatch for field-service-os-custid-to-name: expected {target_row_count_fso_ctn}, got {actual_row_count_fso_ctn}"
+
+    # Test exact content comparison
+    print("\n" + "=" * 50)
+    print("Testing exact content comparison between CSV files and database tables...")
+
+    # Compare field-service-os table with CSV
+    csv_fso = pd.read_csv(
+        "tests/test_data/demo_data_grouped_by_app/field-service-os.csv"
+    )
+    db_fso = pd.read_sql(
+        "SELECT * FROM `field-service-os`", sqlite3.connect(demo_data_db_file)
+    )
+    db_fso.drop("id", axis=1, inplace=True)
+
+    print(f"CSV shape: {csv_fso.shape}, DB shape: {db_fso.shape}")
+
+    # Sort both dataframes by the same columns for comparison
+    sort_columns = ["CustomerName", "Date"]
+    csv_fso_sorted = csv_fso.sort_values(sort_columns).reset_index(drop=True)
+    db_fso_sorted = db_fso.sort_values(sort_columns).reset_index(drop=True)
+
+    # Fill NaN values with 0 for comparison
+    csv_fso_sorted = csv_fso_sorted.fillna(0)
+    db_fso_sorted = db_fso_sorted.fillna(0)
+
+    # Convert both dataframes to the same data types for comparison
+    # First, identify numeric columns (excluding CustomerName and Date)
+    numeric_columns = [
+        col for col in csv_fso_sorted.columns if col not in ["CustomerName", "Date"]
+    ]
+
+    # Convert numeric columns to float64 in both dataframes
+    for col in numeric_columns:
+        csv_fso_sorted[col] = csv_fso_sorted[col].astype("float64")
+        db_fso_sorted[col] = db_fso_sorted[col].astype("float64")
+
+    # Compare the dataframes with check_dtype=False to ignore data type differences
+    pd.testing.assert_frame_equal(
+        csv_fso_sorted,
+        db_fso_sorted,
+        check_dtype=False,
+        rtol=1e-10,  # Relative tolerance for floating point comparisons
+        atol=1e-10,  # Absolute tolerance for floating point comparisons
+    )
+    print("✓ field-service-os content matches!")
+
+    # Compare supplier-os-hub table with CSV
+    csv_soh = pd.read_csv(
+        "tests/test_data/demo_data_grouped_by_app/supplier-os-hub.csv"
+    )
+    db_soh = pd.read_sql(
+        "SELECT * FROM `supplier-os-hub`", sqlite3.connect(demo_data_db_file)
+    )
+    db_soh.drop("id", axis=1, inplace=True)
+
+    csv_soh_sorted = csv_soh.sort_values(sort_columns).reset_index(drop=True)
+    db_soh_sorted = db_soh.sort_values(sort_columns).reset_index(drop=True)
+
+    csv_soh_sorted = csv_soh_sorted.fillna(0)
+    db_soh_sorted = db_soh_sorted.fillna(0)
+
+    # Convert both dataframes to the same data types for comparison
+    for col in numeric_columns:
+        csv_soh_sorted[col] = csv_soh_sorted[col].astype("float64")
+        db_soh_sorted[col] = db_soh_sorted[col].astype("float64")
+
+    pd.testing.assert_frame_equal(
+        csv_soh_sorted,
+        db_soh_sorted,
+        check_dtype=False,
+        rtol=1e-10,  # Relative tolerance for floating point comparisons
+        atol=1e-10,  # Absolute tolerance for floating point comparisons
+    )
+    print("✓ supplier-os-hub content matches!")
+
+    # Compare customer ID to name mapping tables
+    csv_fso_ctn = pd.read_csv(
+        "tests/test_data/demo_data_grouped_by_app/field-service-os-custid-to-name.csv"
+    )
+    db_fso_ctn = pd.read_sql(
+        "SELECT * FROM `field-service-os-custid-to-name`",
+        sqlite3.connect(demo_data_db_file),
+    )
+    db_fso_ctn.drop("id", axis=1, inplace=True)
+
+    csv_fso_ctn_sorted = csv_fso_ctn.sort_values(["CustomerName"]).reset_index(
+        drop=True
+    )
+    db_fso_ctn_sorted = db_fso_ctn.sort_values(["CustomerName"]).reset_index(drop=True)
+
+    # Convert CustomerID to string in both dataframes for consistent comparison
+    csv_fso_ctn_sorted["CustomerID"] = csv_fso_ctn_sorted["CustomerID"].astype(str)
+    db_fso_ctn_sorted["CustomerID"] = db_fso_ctn_sorted["CustomerID"].astype(str)
+
+    print(f"csv: {csv_fso_ctn_sorted}")
+    print(f"db: {db_fso_ctn_sorted}")
+
+    pd.testing.assert_frame_equal(
+        csv_fso_ctn_sorted,
+        db_fso_ctn_sorted,
+        check_dtype=False,
+        check_like=True,
+    )
+    print("✓ field-service-os-custid-to-name content matches exactly!")
+
+    csv_soh_ctn = pd.read_csv(
+        "tests/test_data/demo_data_grouped_by_app/supplier-os-hub-custid-to-name.csv"
+    )
+    db_soh_ctn = pd.read_sql(
+        "SELECT * FROM `supplier-os-hub-custid-to-name`",
+        sqlite3.connect(demo_data_db_file),
+    )
+    db_soh_ctn.drop("id", axis=1, inplace=True)
+
+    csv_soh_ctn_sorted = csv_soh_ctn.sort_values(["CustomerID"]).reset_index(drop=True)
+    db_soh_ctn_sorted = db_soh_ctn.sort_values(["CustomerID"]).reset_index(drop=True)
+
+    # Convert CustomerID to string in both dataframes for consistent comparison
+    csv_soh_ctn_sorted["CustomerID"] = csv_soh_ctn_sorted["CustomerID"].astype(str)
+    db_soh_ctn_sorted["CustomerID"] = db_soh_ctn_sorted["CustomerID"].astype(str)
+
+    pd.testing.assert_frame_equal(
+        csv_soh_ctn_sorted,
+        db_soh_ctn_sorted,
+        check_dtype=False,
+        check_like=True,
+    )
+    print("✓ supplier-os-hub-custid-to-name content matches exactly!")
+
+    print("=" * 50)
+    print(
+        "All content comparisons passed! Database contains exact same values as CSV files."
+    )
+
+
+def tests_run_preprocessing_steps():
+    """Test the entire preprocessing pipeline all at once"""
+    INPUT_DIR = "tests/test_data/demo_customer_usage_data"
+    run_preprocessing_steps(INPUT_DIR, TMP_PATH, "demo")
+
+    print(f"Contents of tmp: {os.listdir(TMP_PATH)}")
+
+    assert os.path.exists(f"{TMP_PATH}/demo_data.db")

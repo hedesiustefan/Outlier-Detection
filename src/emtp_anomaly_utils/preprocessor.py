@@ -42,6 +42,7 @@ def run_preprocessing_steps(input_dir, output_dir, data_type, steps=None):
         if not os.path.exists(formatted_demo_dir):
             # Fix naming for supplier-os-hub data, where application name and customer name seem to be swapped in the filename
             format_demo_data(input_dir, formatted_demo_dir)
+            print(f"Demo data has been formatted at: {formatted_demo_dir}")
         else:
             print(f"Demo data has already been formatted at: {formatted_demo_dir}")
 
@@ -188,7 +189,7 @@ def group_data_by_application(input_dir, output_dir, data_type, application_dict
                             # Fill all action_metric columns with 0 by default
                             for action in ACTIONS_LIST:
                                 for metric in METRICS_LIST:
-                                    row[f"{action}_" + metric] = 0
+                                    row[f"{action}_" + metric] = 0.0
                             for action, metrics in actions.items():
                                 for metric in METRICS_LIST:
                                     col = f"{action}_" + metric
@@ -201,11 +202,12 @@ def group_data_by_application(input_dir, output_dir, data_type, application_dict
         if rows:
             df = pd.DataFrame(rows)
             df = df[main_columns]  # enforce column order
-            # Replace empty strings and NaN with 0.0, cast all except CustomerName and Date to float
+            # Replace empty strings with NaN, but don't fill NaN values to keep empty cells
             to_cast = [col for col in df.columns if col not in ["CustomerName", "Date"]]
             df.replace("", np.nan, inplace=True)
-            df.fillna(0.0, inplace=True)
-            df[to_cast] = df[to_cast].astype(float)
+            # Only convert non-NaN values to float, leaving NaN as empty cells
+            for col in to_cast:
+                df[col] = pd.to_numeric(df[col], errors="coerce").astype("float64")
             df.to_csv(os.path.join(output_dir, f"{app}.csv"), index=False)
             # Write custid-to-name mapping
             mapping = custid_to_name[app]
@@ -359,9 +361,31 @@ def get_app_name_from_file(filename, data_type):
 
 def get_customer_name_from_file(filename, application, data_type):
     if data_type == "demo":
-        return filename.split("CustomerId")[1].split(application)[0].rsplit("-", 1)[0]
+        if filename.count(application) == 2:
+            print(
+                f"customername: {split_at_second_occurrence(filename.split("CustomerId")[1], application).rsplit("-", 1)[0]}"
+            )
+            return split_at_second_occurrence(
+                filename.split("CustomerId")[1], application
+            ).rsplit("-", 1)[0]
+        else:
+            return (
+                filename.split("CustomerId")[1].split(application)[0].rsplit("-", 1)[0]
+            )
     else:
         return filename.split("CustomerId:")[1].split("~")[0].strip()
+
+
+def split_at_second_occurrence(text, substring):
+    first_pos = text.find(substring)
+    if first_pos == -1:
+        return text  # substring not found
+
+    second_pos = text.find(substring, first_pos + 1)
+    if second_pos == -1:
+        return text  # only one occurrence found
+
+    return text[:second_pos]  # Return everything before second occurrence
 
 
 # =====================================================================================
@@ -373,9 +397,6 @@ def create_data_stats(data_type, output_dir, application_dict):
     - by_customer: rows are CustomerID, columns are Action_Metric
     - by_time: rows are Date (DD-MM-YYYY), columns are Action_Metric
     """
-    import pandas as pd
-    from datetime import datetime
-    import os
 
     def timerange_to_date(timerange):
         start_ms = int(str(timerange).split("-")[0])
@@ -504,7 +525,7 @@ def process_all_csvs(data_folder, db_path):
             try:
                 table_name = filename.replace(".csv", "")
                 cursor.execute(
-                    f"SELECT name FROM sqlite_master WHERE type='table' AND name='{table_name}'"
+                    f'SELECT name FROM sqlite_master WHERE type="table" AND name="{table_name}"'
                 )
                 if cursor.fetchone():
                     print(f"🔁 Skipping duplicate table: {table_name}")
@@ -527,7 +548,7 @@ def process_all_csvs(data_folder, db_path):
                     placeholders = ", ".join("?" for _ in range(len(values)))
                     cursor.execute(
                         f"""
-                        INSERT INTO "{table_name}" ({', '.join(first_chunk.columns)}) 
+                        INSERT INTO "{table_name}" ({', '.join([f'"{col}"' for col in first_chunk.columns])}) 
                         VALUES ({placeholders})
                         """,
                         values,
@@ -540,7 +561,7 @@ def process_all_csvs(data_folder, db_path):
                         placeholders = ", ".join("?" for _ in range(len(values)))
                         cursor.execute(
                             f"""
-                            INSERT INTO "{table_name}" ({', '.join(chunk.columns)}) 
+                            INSERT INTO "{table_name}" ({', '.join([f'"{col}"' for col in chunk.columns])}) 
                             VALUES ({placeholders})
                             """,
                             values,
@@ -553,19 +574,12 @@ def process_all_csvs(data_folder, db_path):
     conn.close()
 
 
-def run_data_to_db(data_type):
+def run_data_to_db(data_type, data_folder=None, db_path=None):
     """
     Loads processed CSVs into the SQLite database (was previously running data_to_db.py as a subprocess).
     """
-    # Map data_type to folder and db path
-    data_folder, db_path = get_paths(data_type)
-    # The grouped CSVs are in e.g. demo_data_grouped_by_app or prod_data_grouped_by_app
-    if data_type == "demo":
-        data_folder = "data/demo_data_grouped_by_app"
-    elif data_type == "prod":
-        data_folder = "data/prod_data_grouped_by_app"
-    else:
-        raise ValueError("data_type must be 'demo' or 'prod'")
+    if data_folder == None and db_path == None:
+        data_folder, db_path = get_paths(data_type)
     process_all_csvs(data_folder, db_path)
     return "Database updated successfully."
 

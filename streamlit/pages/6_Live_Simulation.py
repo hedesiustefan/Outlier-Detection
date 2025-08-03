@@ -375,19 +375,13 @@ with st.sidebar:
                 st.session_state.simulation_days_added = 0
                 st.session_state.last_update_time = None
                 st.session_state["alerted_outlier_days"] = set()  # Reset outlier alerts for new simulation
-                if hasattr(st, "experimental_rerun"):
-                    st.experimental_rerun()
-                elif hasattr(st, "_rerun"):
-                    st._rerun()
+                st.rerun()
         with col2:
             if st.button("⏹️ Stop Simulation", disabled=not st.session_state.simulation_running):
                 st.session_state.simulation_running = False
                 st.session_state.simulation_days_added = 0
                 st.session_state.last_update_time = None
-                if hasattr(st, "experimental_rerun"):
-                    st.experimental_rerun()
-                elif hasattr(st, "_rerun"):
-                    st._rerun()
+                st.rerun()
         st.sidebar.write(f"Simulation running: {st.session_state.simulation_running}")
         st.sidebar.write(f"Days added: {st.session_state.simulation_days_added}")
         simulation_end_date = max_date - pd.Timedelta(days=days_to_remove)

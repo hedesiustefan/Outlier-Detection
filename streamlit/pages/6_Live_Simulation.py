@@ -400,10 +400,7 @@ with st.sidebar:
             if current_time - st.session_state.last_update_time >= simulation_interval - 0.5:
                 st.session_state.simulation_days_added += 1
                 st.session_state.last_update_time = current_time
-                if hasattr(st, "experimental_rerun"):
-                    st.experimental_rerun()
-                elif hasattr(st, "_rerun"):
-                    st._rerun()
+                st.rerun()
         # Customer filter
         customers = get_customers(app, DB_PATH)
         customer = st.selectbox(

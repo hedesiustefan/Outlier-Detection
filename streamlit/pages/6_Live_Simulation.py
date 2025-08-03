@@ -469,37 +469,6 @@ with st.sidebar:
             help="Choose the statistical or machine learning method to detect outliers."
         )
         method_info = OUTLIER_METHODS[selected_method]
-        def get_hyperparameters_sidebar(method, method_info, prefix=""):
-            params = {}
-            for param, param_info in method_info["hyperparameters"].items():
-                param_label = (
-                    f"{param_info['description']} for {method}"
-                    if prefix
-                    else param_info["description"]
-                )
-                key = f"{prefix}{method}_{param}_{param_info['type']}" if prefix else None
-                if param_info["type"] == "float":
-                    value = st.number_input(
-                        param_label,
-                        min_value=0.0,
-                        value=param_info["default"],
-                        step=0.1,
-                        key=key,
-                    )
-                elif param_info["type"] == "int":
-                    value = st.number_input(
-                        param_label,
-                        min_value=1,
-                        value=param_info["default"],
-                        step=1,
-                        key=key,
-                    )
-                elif param_info["type"] == "str":
-                    value = st.selectbox(param_label, [param_info["default"]], key=key)
-                else:
-                    value = param_info["default"]
-                params[param] = value
-            return params
         if selected_method == "intersection":
             selectable_methods = [m for m in OUTLIER_DETECTION_METHODS if m != "intersection"]
             selected_methods = st.multiselect(

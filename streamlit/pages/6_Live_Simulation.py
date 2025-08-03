@@ -565,7 +565,7 @@ if st.session_state.application:
     if not grouped.empty:
         # Process time ranges
         grouped["TimeRange"] = grouped["TimeRange"].apply(parse_date_range)
-        grouped["sort_key"] = grouped["TimeRange"].apply(lambda x: x.split(" to ")[0])
+        grouped["sort_key"] = grouped["TimeRange"].apply(lambda x: x.split(" to ")[0] if " to " in x else x)
         grouped = grouped.sort_values(by="sort_key").drop(columns=["sort_key"])
 
         # Outlier detection

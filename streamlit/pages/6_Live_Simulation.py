@@ -167,96 +167,6 @@ def detect_outliers_for_plot(stats_data, method, hyperparameters, app):
     outliers = detect_outliers(stats_data, method, hyperparameters)
     return outliers
 
-def detect_outliers_for_simulation(grouped, app, outlier_params, detection_method):
-    """Consolidated outlier detection for simulation"""
-    if not outlier_params:
-        return set()
-    
-    data_dir = f"data/{st.session_state.data_type}_data_stats"
-    customer = st.session_state.customer
-    action = st.session_state.action
-    metric = st.session_state.metric
-    
-    # Load stats data
-    if customer != "All":
-        stats_file = os.path.join(data_dir, "by_customer", f"{app}.csv")
-        if os.path.exists(stats_file):
-            stats_data = pd.read_csv(stats_file)
-            stats_data = stats_data[stats_data["CustomerName"] == customer]
-            if action != "All":
-                stats_data = stats_data[stats_data["Action"] == action]
-            stats_data = stats_data[stats_data["Metric"] == metric]
-        else:
-            stats_data = pd.DataFrame()
-    else:
-        stats_file = os.path.join(data_dir, "by_time", f"{app}.csv")
-        if os.path.exists(stats_file):
-            stats_data = pd.read_csv(stats_file)
-            if action != "All":
-                stats_data = stats_data[stats_data["Action"] == action]
-            stats_data = stats_data[stats_data["Metric"] == metric]
-        else:
-            stats_data = pd.DataFrame()
-
-    if stats_data.empty or "TimeRange" not in stats_data.columns:
-        return set()
-
-    # Process data
-    stats_data = stats_data.copy()
-    stats_data["ParsedTime"] = stats_data["TimeRange"].apply(parse_date_range)
-    stats_data["ParsedTime_dt"] = pd.to_datetime(stats_data["ParsedTime"])
-    simulation_days = grouped["TimeRange"].tolist()
-    outlier_days = set()
-    
-    # Get window size for sliding window method
-    window_size = st.session_state.get("window_size", 7) if detection_method == "Sliding Window" else None
-    
-    if detection_method == "Entire Dataset (Historical)":
-        for day in simulation_days:
-            day_dt = pd.to_datetime(day)
-            historical_data = stats_data[stats_data["ParsedTime_dt"] <= day_dt]
-            if not historical_data.empty:
-                data_count = len(historical_data)
-                _, has_sufficient_data = check_data_sufficiency(
-                    data_count, outlier_params["method"], detection_method, outlier_params
-                )
-                if has_sufficient_data:
-                    outliers = detect_outliers(historical_data, outlier_params["method"], outlier_params["hyperparameters"])
-                    for outlier in outliers:
-                        if hasattr(outlier, "Outlier") and parse_date_range(str(outlier.Outlier)) == day:
-                            outlier_days.add(day)
-    
-    elif detection_method == "Entire Dataset (Complete)":
-        data_count = len(stats_data)
-        _, has_sufficient_data = check_data_sufficiency(
-            data_count, outlier_params["method"], detection_method, outlier_params
-        )
-        if has_sufficient_data:
-            outliers = detect_outliers(stats_data, outlier_params["method"], outlier_params["hyperparameters"])
-            for outlier in outliers:
-                if hasattr(outlier, "Outlier"):
-                    outlier_day = parse_date_range(str(outlier.Outlier))
-                    if outlier_day in simulation_days:
-                        outlier_days.add(outlier_day)
-    
-    else:  # Sliding Window
-        for day in simulation_days:
-            day_dt = pd.to_datetime(day)
-            window_start = day_dt - pd.Timedelta(days=window_size-1)
-            subset = stats_data[(stats_data["ParsedTime_dt"] >= window_start) & (stats_data["ParsedTime_dt"] <= day_dt)]
-            if not subset.empty:
-                data_count = len(subset)
-                _, has_sufficient_data = check_data_sufficiency(
-                    data_count, outlier_params["method"], detection_method, outlier_params
-                )
-                if has_sufficient_data:
-                    outliers = detect_outliers(subset, outlier_params["method"], outlier_params["hyperparameters"])
-                    for outlier in outliers:
-                        if hasattr(outlier, "Outlier") and parse_date_range(str(outlier.Outlier)) == day:
-                            outlier_days.add(day)
-    
-    return outlier_days
-
 def get_minimum_days_required(method):
     """Get the minimum number of days required for reliable outlier detection."""
     minimum_requirements = {
@@ -302,7 +212,6 @@ def check_data_sufficiency(data_count, method, detection_method, outlier_params=
 
 # ------------------ UI ------------------
 
-# Initialize session state
 if "application" not in st.session_state:
     st.session_state.application = ""
 if "customer" not in st.session_state:
@@ -315,12 +224,24 @@ if "time_range" not in st.session_state:
     st.session_state.time_range = None
 if "metric" not in st.session_state:
     st.session_state.metric = "CallCount"
+if "group_by" not in st.session_state:
+    st.session_state.group_by = "TimeRange"
+if "customer_to_highlight" not in st.session_state:
+    st.session_state.customer_to_highlight = ""
+if "sort_order" not in st.session_state:
+    st.session_state.sort_order = "Time"
 if "simulation_running" not in st.session_state:
     st.session_state.simulation_running = False
 if "simulation_days_added" not in st.session_state:
     st.session_state.simulation_days_added = 0
 if "last_update_time" not in st.session_state:
     st.session_state.last_update_time = None
+if "window_size" not in st.session_state:
+    st.session_state.window_size = 7
+
+# Fixed values for this page
+st.session_state.group_by = "TimeRange"
+st.session_state.sort_order = "Time"
 
 with st.sidebar:
     st.sidebar.header("Data Filters")
@@ -375,13 +296,19 @@ with st.sidebar:
                 st.session_state.simulation_days_added = 0
                 st.session_state.last_update_time = None
                 st.session_state["alerted_outlier_days"] = set()  # Reset outlier alerts for new simulation
-                st.rerun()
+                if hasattr(st, "experimental_rerun"):
+                    st.experimental_rerun()
+                elif hasattr(st, "_rerun"):
+                    st._rerun()
         with col2:
             if st.button("⏹️ Stop Simulation", disabled=not st.session_state.simulation_running):
                 st.session_state.simulation_running = False
                 st.session_state.simulation_days_added = 0
                 st.session_state.last_update_time = None
-                st.rerun()
+                if hasattr(st, "experimental_rerun"):
+                    st.experimental_rerun()
+                elif hasattr(st, "_rerun"):
+                    st._rerun()
         st.sidebar.write(f"Simulation running: {st.session_state.simulation_running}")
         st.sidebar.write(f"Days added: {st.session_state.simulation_days_added}")
         simulation_end_date = max_date - pd.Timedelta(days=days_to_remove)
@@ -400,7 +327,10 @@ with st.sidebar:
             if current_time - st.session_state.last_update_time >= simulation_interval - 0.5:
                 st.session_state.simulation_days_added += 1
                 st.session_state.last_update_time = current_time
-                st.rerun()
+                if hasattr(st, "experimental_rerun"):
+                    st.experimental_rerun()
+                elif hasattr(st, "_rerun"):
+                    st._rerun()
         # Customer filter
         customers = get_customers(app, DB_PATH)
         customer = st.selectbox(
@@ -449,9 +379,10 @@ with st.sidebar:
                 "Sliding Window Size (days)",
                 min_value=3,
                 max_value=30,
-                value=7,
+                value=st.session_state.window_size,
                 help="Number of days to include in the sliding window for outlier detection. A larger window provides more context but may miss recent trends."
             )
+            st.session_state.window_size = window_size # Update session state
         
         selected_method = st.selectbox(
             "Select Outlier Detection Method",
@@ -460,6 +391,7 @@ with st.sidebar:
             help="Choose the statistical or machine learning method to detect outliers."
         )
         method_info = OUTLIER_METHODS[selected_method]
+        
         if selected_method == "intersection":
             selectable_methods = [m for m in OUTLIER_DETECTION_METHODS if m != "intersection"]
             selected_methods = st.multiselect(
@@ -537,76 +469,189 @@ with st.sidebar:
     else:
         outlier_params = None
 
-# ------------------ MAIN APPLICATION LOGIC ------------------
+# ------------------ UI: Data Type Selection ------------------
+
+# ------------------ HELPERS ------------------
+
+def get_db_path():
+    data_type = st.session_state.get("data_type", "prod")
+    # group_by is always TimeRange for this page
+    return f"db/{data_type}_stats_time.db"
+
+# Sidebar filters remain in the sidebar
+# Main plot and analysis are shown in the main area
 
 if st.session_state.application:
-    # Load and process data
+    group = st.session_state.group
+    customer = st.session_state.customer
+    action = st.session_state.action
+    metric = st.session_state.metric
+    group_by = "TimeRange"  # Fixed
+    sort_order = "Time"      # Fixed
     with st.spinner("Loading data..."):
         grouped = load_grouped_data(
             st.session_state.application,
-            st.session_state.metric,
-            "TimeRange",  # Fixed for this page
+            metric,
+            group_by,
             DB_PATH,
-            customer=st.session_state.customer,
-            action=st.session_state.action,
-            group=st.session_state.group,
+            customer=customer,
+            action=action,
+            group=group,
             time_range=st.session_state.time_range,
         )
 
     if not grouped.empty:
-        # Process time ranges
         grouped["TimeRange"] = grouped["TimeRange"].apply(parse_date_range)
-        grouped["sort_key"] = grouped["TimeRange"].apply(lambda x: x.split(" to ")[0] if " to " in x else x)
-        grouped = grouped.sort_values(by="sort_key").drop(columns=["sort_key"])
+        grouped["sort_key"] = grouped["TimeRange"].apply(lambda x: x.split(" to ")[0])
+        grouped = grouped.sort_values(by="sort_key")
+        grouped = grouped.drop(columns=["sort_key"])
 
-        # Outlier detection
+        # Detect outliers if enabled
         outlier_days = set()
         if show_outliers and st.session_state.application:
-            outlier_days = detect_outliers_for_simulation(
-                grouped, st.session_state.application, outlier_params, outlier_detection_method
-            )
+            data_dir = f"data/{st.session_state.data_type}_data_stats"
+            if customer != "All":
+                stats_file = os.path.join(data_dir, "by_customer", f"{app}.csv")
+                if os.path.exists(stats_file):
+                    stats_data = pd.read_csv(stats_file)
+                    stats_data = stats_data[stats_data["CustomerName"] == customer]
+                    if action != "All":
+                        stats_data = stats_data[stats_data["Action"] == action]
+                    stats_data = stats_data[stats_data["Metric"] == metric]
+                else:
+                    stats_data = pd.DataFrame()
+            else:
+                stats_file = os.path.join(data_dir, "by_time", f"{app}.csv")
+                if os.path.exists(stats_file):
+                    stats_data = pd.read_csv(stats_file)
+                    if action != "All":
+                        stats_data = stats_data[stats_data["Action"] == action]
+                    stats_data = stats_data[stats_data["Metric"] == metric]
+                else:
+                    stats_data = pd.DataFrame()
 
-        # Outlier alert logic
+            # Only proceed if TimeRange is present
+            if not stats_data.empty and "TimeRange" in stats_data.columns:
+                stats_data = stats_data.copy()
+                stats_data["ParsedTime"] = stats_data["TimeRange"].apply(parse_date_range)
+                # Convert ParsedTime to datetime for windowing
+                stats_data["ParsedTime_dt"] = pd.to_datetime(stats_data["ParsedTime"])
+                simulation_days = grouped["TimeRange"].tolist()
+                outlier_days = set()
+                
+                if outlier_detection_method == "Entire Dataset (Historical)":
+                    # Use data up to each simulation day for outlier detection
+                    for day in simulation_days:
+                        day_dt = pd.to_datetime(day)
+                        # Filter data to only include historical data up to this day
+                        historical_data = stats_data[stats_data["ParsedTime_dt"] <= day_dt]
+                        if not historical_data.empty:
+                            # Check data sufficiency
+                            data_count = len(historical_data)
+                            warnings, has_sufficient_data = check_data_sufficiency(data_count, outlier_params["method"], outlier_detection_method, outlier_params)
+                            if warnings:
+                                st.warning(warnings[0])
+                            
+                            if has_sufficient_data:
+                                outliers = detect_outliers(historical_data, outlier_params["method"], outlier_params["hyperparameters"])
+                                for outlier in outliers:
+                                    if hasattr(outlier, "Outlier") and parse_date_range(str(outlier.Outlier)) == day:
+                                        outlier_days.add(day)
+                elif outlier_detection_method == "Entire Dataset (Complete)":
+                    # Use the full dataset for outlier detection
+                    # Check data sufficiency
+                    data_count = len(stats_data)
+                    warnings, has_sufficient_data = check_data_sufficiency(data_count, outlier_params["method"], outlier_detection_method, outlier_params)
+                    if warnings:
+                        st.warning(warnings[0])
+                    
+                    if has_sufficient_data:
+                        outliers = detect_outliers(stats_data, outlier_params["method"], outlier_params["hyperparameters"])
+                        for outlier in outliers:
+                            if hasattr(outlier, "Outlier"):
+                                outlier_day = parse_date_range(str(outlier.Outlier))
+                                if outlier_day in simulation_days:
+                                    outlier_days.add(outlier_day)
+                else:
+                    # Use sliding window approach
+                    for day in simulation_days:
+                        day_dt = pd.to_datetime(day)
+                        window_start = day_dt - pd.Timedelta(days=window_size-1)
+                        subset = stats_data[(stats_data["ParsedTime_dt"] >= window_start) & (stats_data["ParsedTime_dt"] <= day_dt)]
+                        if not subset.empty:
+                            # Check data sufficiency for sliding window
+                            data_count = len(subset)
+                            warnings, has_sufficient_data = check_data_sufficiency(data_count, outlier_params["method"], outlier_detection_method, outlier_params)
+                            if warnings:
+                                st.warning(warnings[0])
+                            
+                            if has_sufficient_data:
+                                outliers = detect_outliers(subset, outlier_params["method"], outlier_params["hyperparameters"])
+                                for outlier in outliers:
+                                    if hasattr(outlier, "Outlier") and parse_date_range(str(outlier.Outlier)) == day:
+                                        outlier_days.add(day)
+            else:
+                outlier_days = set()
+        else:
+            outlier_days = set()
+
+        # --- Outlier popup alert logic ---
+        # Track which outlier days have already been alerted
         if "alerted_outlier_days" not in st.session_state:
             st.session_state["alerted_outlier_days"] = set()
-        
+        # Find the most recent day in the simulation
         if len(grouped) > 0:
             latest_day = grouped["TimeRange"].iloc[-1]
+            # If the latest day is an outlier and hasn't been alerted, show a popup
             if latest_day in outlier_days and latest_day not in st.session_state["alerted_outlier_days"]:
                 st.toast(f"🚨 Outlier detected: {latest_day} is recognized as an outlier!", icon="🚨")
                 st.session_state["alerted_outlier_days"].add(latest_day)
 
-        # Create visualization
-        grouped["Highlight"] = grouped["TimeRange"].apply(
-            lambda x: "Outlier" if x in outlier_days else "Normal"
-        )
+        def highlight_func(x):
+            # Check if this date is an outlier
+            if x in outlier_days:
+                return "Outlier"
+            # Check if this date should be highlighted
+            highlight_val = st.session_state.get("time_to_highlight", None)
+            if highlight_val:
+                try:
+                    highlight_str = parse_date_range(str(highlight_val))
+                    if x == highlight_str:
+                        return "Highlighted"
+                except Exception:
+                    pass
+            return "Normal"
+        
+        grouped["Highlight"] = grouped["TimeRange"].apply(highlight_func)
 
-        # Display chart
-        st.subheader(f"{st.session_state.metric} over Time")
+        # --- MAIN PAGE: Show the plot and analysis ---
+        st.subheader(f"{metric} over Time")
         chart = (
             alt.Chart(grouped)
             .mark_bar()
             .encode(
-                x=alt.X("TimeRange", title="TimeRange", sort=None),
-                y=alt.Y(st.session_state.metric, title=st.session_state.metric),
+                x=alt.X(
+                    "TimeRange", title="TimeRange", sort=None
+                ),
+                y=alt.Y(metric, title=metric),
                 color=alt.Color(
                     "Highlight:N",
-                    scale=alt.Scale(domain=["Outlier", "Normal"],
-                                    range=["red", "steelblue"]),
+                    scale=alt.Scale(domain=["Outlier", "Highlighted", "Normal"],
+                                    range=["red", "orange", "steelblue"]),
                     legend=None
                 ),
-                tooltip=["TimeRange", st.session_state.metric, "Highlight"],
+                tooltip=["TimeRange", metric, "Highlight"],
             )
             .properties(width="container", height=400)
         )
         st.altair_chart(chart, use_container_width=True)
 
-        # Show outlier information
+        # Show outlier information if outliers are detected
         if show_outliers and outlier_days:
             st.subheader("🔍 Detected Outliers")
             outlier_df = grouped[grouped["TimeRange"].isin(outlier_days)]
             st.dataframe(
-                outlier_df[["TimeRange", st.session_state.metric]], 
+                outlier_df[["TimeRange", metric]], 
                 hide_index=True, 
                 use_container_width=True
             )

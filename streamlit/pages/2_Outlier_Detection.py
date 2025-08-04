@@ -1,32 +1,47 @@
-import streamlit as st
-import sqlite3
-import pandas as pd
+# =====================================================================================
+#                                      IMPORTS & SETUP
+# =====================================================================================
 import os
+import sqlite3
 import sys
+import altair as alt
+import pandas as pd
+from sklearn.preprocessing import StandardScaler
+
+import streamlit as st
 
 sys.path.insert(
     0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../../src"))
 )
-
-from emtp_anomaly_utils.outlier_utils import OUTLIER_DETECTION_METHODS, find_outliers
-from emtp_anomaly_utils.constants import SEPARATE_METHODS, AGGREGATE_METHODS
+from emtp_anomaly_utils.constants import OUTLIER_DETECTION_METHODS, OUTLIER_METHODS
+from emtp_anomaly_utils.outlier_detection_methods import detect_outliers
+from emtp_anomaly_utils.dimensionality_reduction import reduce_data_pca
 
 st.set_page_config(page_title="🔎 Outlier Detection")
 st.title("🔎 Outlier Detection")
 
-# ------------------ SIDEBAR FILTERS ------------------
-st.sidebar.header("Data Filters")
+# --- Info Section Toggle ---
+show_info = st.checkbox("ℹ️ Show Info about Outlier Detection", value=False)
 
-# Select data type
+
+def parse_date_range(date_range):
+    start_ms, end_ms = map(int, date_range.split("-"))
+    end_date = pd.to_datetime(end_ms, unit="ms").strftime("%Y-%m-%d")
+    return end_date
+
+
+# =====================================================================================
+#                                      SIDEBAR FILTERS
+# =====================================================================================
+st.sidebar.header("Data Filters")
 st.session_state.data_type = st.sidebar.selectbox(
-    "💾 Select Data Type", ["prod", "demo"], index=0
+    "💾 Select Data Type",
+    ["prod", "demo"],
+    index=0,
+    help="Choose between production (real) or demo (sample) data for analysis.",
 )
-if st.session_state.data_type == "prod":
-    DB_PATH = "db/prod_data.db"
-    data_dir = "data/prod_data_stats"
-else:
-    DB_PATH = "db/demo_data.db"
-    data_dir = "data/demo_data_stats"
+DB_PATH = f"db/{st.session_state.data_type}_data.db"
+data_dir = f"data/{st.session_state.data_type}_data_stats"
 
 
 @st.cache_data
@@ -40,11 +55,9 @@ def get_applications(DB_PATH):
     return sorted(df["name"].tolist())
 
 
-# Initialize session state for group if not exists
 if "group" not in st.session_state:
     st.session_state.group = "All"
 
-# Get all groups from all applications
 conn = sqlite3.connect(DB_PATH)
 all_groups = set()
 for app in get_applications(DB_PATH):
@@ -61,16 +74,9 @@ group = st.sidebar.selectbox(
         if st.session_state.group in (["All"] + [str(g) for g in groups])
         else 0
     ),
+    help="Filter the data by a specific group. Select 'All' to include every group.",
 )
 st.session_state.group = group
-
-
-@st.cache_data
-def get_groups(app, DB_PATH):
-    conn = sqlite3.connect(DB_PATH)
-    df = pd.read_sql(f"SELECT DISTINCT `Group` FROM `{app}` ORDER BY `Group`", conn)
-    conn.close()
-    return sorted(df["Group"].tolist())
 
 
 @st.cache_data
@@ -92,13 +98,21 @@ def load_filtered_data(app, DB_PATH, customer=None, action=None, group=None):
     return df
 
 
+# =====================================================================================
+#                                      APP & METHOD SELECTION
+# =====================================================================================
+st.session_state.outlier_group_type = st.sidebar.selectbox(
+    "Outlier Detection Type",
+    ["Customer", "Time"],
+    index=0,
+    help="Choose how to group the outliers: by Customer or by Time.",
+)
+
 apps = get_applications(DB_PATH)
 
-# Initialize st.session_state.application if it doesn't exist
 if "application" not in st.session_state:
     st.session_state.application = "carbon-border-adjustment-mechanism"
 
-# Select application
 default_app = (
     st.session_state.application
     if st.session_state.application in apps
@@ -109,281 +123,369 @@ app = st.sidebar.selectbox(
     "📦 Select Application",
     [""] + apps,
     index=([""] + apps).index(default_app),
+    help="Pick the application dataset you want to analyze for outliers.",
 )
 
-if app:
-    # Remove the group selection from here since it's now at the top
-    pass
-
-# Select method
-selected_method = st.sidebar.selectbox(
+st.session_state.selected_method = st.sidebar.selectbox(
     "🔍 Select Outlier Detection Method",
-    list(OUTLIER_DETECTION_METHODS.keys()),
-    index=0,  # Default to the first method
+    OUTLIER_DETECTION_METHODS,
+    index=0,
+    help="Choose the statistical or machine learning method to detect outliers.",
 )
 
-# Dynamically display hyperparameter fields based on the selected method
 hyperparameters = {}
-if selected_method == "z-score":
-    threshold = st.sidebar.number_input(
-        "Threshold (z-score)",
-        min_value=0.0,
-        value=3.0,
-        step=0.5,
-        help="Higher values result in fewer outliers being detected, as only more extreme deviations are flagged.",
-    )
-    hyperparameters["threshold"] = threshold
+method_info = OUTLIER_METHODS[st.session_state.selected_method]
+mode = method_info.get("mode")
 
-elif selected_method == "iqr":
-    multiplier = st.sidebar.number_input(
-        "Multiplier (Interquartile Range)",
-        min_value=0.0,
-        value=3.0,
-        step=0.5,
-        help="A higher multiplier increases the IQR range, reducing the number of outliers detected.",
-    )
-    hyperparameters["multiplier"] = multiplier
 
-elif selected_method == "centroid":
-    n_clusters = int(
-        st.sidebar.number_input(
-            "N_Clusters (Centroid Distance)",
-            min_value=1.0,
-            value=3.0,
-            step=1.0,
-            help="More clusters allow finer separation of groups, which can reduce false positives but may overfit.",
+def get_hyperparameters_sidebar(method, method_info, prefix=""):
+    """Helper function to consolidate sidebar hyperparameter input logic"""
+    params = {}
+    for param, param_info in method_info["hyperparameters"].items():
+        param_label = (
+            f"{param_info['description']} for {method}"
+            if prefix
+            else param_info["description"]
         )
-    )
-    hyperparameters["n_clusters"] = n_clusters
+        key = f"{prefix}{method}_{param}_{param_info['type']}" if prefix else None
+        if param_info["type"] == "float":
+            value = st.sidebar.number_input(
+                param_label,
+                min_value=0.0,
+                value=param_info["default"],
+                step=0.1,
+                key=key,
+            )
+        elif param_info["type"] == "int":
+            value = st.sidebar.number_input(
+                param_label,
+                min_value=1,
+                value=param_info["default"],
+                step=1,
+                key=key,
+            )
+        elif param_info["type"] == "str":
+            value = st.sidebar.selectbox(param_label, [param_info["default"]], key=key)
+        else:
+            value = param_info["default"]
+        params[param] = value
+    return params
 
-elif selected_method == "isolation_forest":
-    contamination = st.sidebar.number_input(
-        "Contamination",
-        min_value=0.0,
-        value=0.1,
-        step=0.01,
-        help="Higher values classify more data points as outliers. Represents the expected proportion of anomalies.",
-    )
-    hyperparameters["contamination"] = contamination
 
-elif selected_method == "svm":
-    nu = st.sidebar.number_input(
-        "Nu (SVM)",
-        min_value=0.0,
-        value=0.5,
-        step=0.01,
-        help="Controls the trade-off between false positives and missed outliers. Higher values detect more outliers.",
-    )
-    kernel = st.sidebar.selectbox(
-        "Kernel",
-        ["linear", "poly", "rbf", "sigmoid"],
-        index=2,
-        help="Defines the shape of the decision boundary. 'rbf' is effective for non-linear patterns in the data.",
-    )
-    hyperparameters["nu"] = nu
-    hyperparameters["kernel"] = kernel
-
-elif selected_method == "autoencoder":
-    threshold = st.sidebar.number_input(
-        f"Reconstruction Error Threshold",
-        min_value=0.0,
-        value=2.0,
-        step=0.01,
-        help="Higher values result in fewer outliers being detected by the autoencoder.",
-    )
-    hyperparameters["threshold"] = threshold
-
-elif selected_method == "intersection":
-    # Get the selected methods for intersection
-    selected_methods = st.sidebar.multiselect(
+if st.session_state.selected_method == "intersection":
+    selectable_methods = [m for m in OUTLIER_DETECTION_METHODS if m != "intersection"]
+    st.session_state.selected_method = st.sidebar.multiselect(
         "Select Methods for Intersection",
-        list(OUTLIER_DETECTION_METHODS.keys()),
-        default=["z-score", "iqr"],
-        help="Select multiple methods to find common outliers.",
+        selectable_methods,
+        default=["z-score", "autoencoder"],
+        help="Select two or more detection methods. Only data points flagged as outliers by all selected methods will be shown.",
     )
-    hyperparameters["selected_methods"] = selected_methods
-
-    # Collect hyperparameters for each selected method
+    # For each selected method, collect its hyperparameters as a nested dict
     method_params = {}
-    for method in selected_methods:
-        if method == "z-score":
-            method_params[method] = {
-                "threshold": st.sidebar.number_input(
-                    f"Threshold (z-score) for {method}",
-                    min_value=0.0,
-                    value=3.0,
-                    step=0.5,
-                    help="Higher values result in fewer outliers being detected.",
-                )
-            }
-        elif method == "iqr":
-            method_params[method] = {
-                "multiplier": st.sidebar.number_input(
-                    f"Multiplier (IQR) for {method}",
-                    min_value=0.0,
-                    value=3.0,
-                    step=0.5,
-                    help="A higher multiplier increases the IQR range.",
-                )
-            }
-        elif method == "centroid":
-            method_params[method] = {
-                "n_clusters": int(
-                    st.sidebar.number_input(
-                        f"N_Clusters for {method}",
-                        min_value=1.0,
-                        value=3.0,
-                        step=1.0,
-                        help="More clusters allow finer separation of groups.",
-                    )
-                )
-            }
-        elif method == "isolation_forest":
-            method_params[method] = {
-                "contamination": st.sidebar.number_input(
-                    f"Contamination for {method}",
-                    min_value=0.0,
-                    value=0.1,
-                    step=0.01,
-                    help="Higher values classify more data points as outliers.",
-                )
-            }
-        elif method == "svm":
-            method_params[method] = {
-                "nu": st.sidebar.number_input(
-                    f"Nu (SVM) for {method}",
-                    min_value=0.0,
-                    value=0.5,
-                    step=0.01,
-                    help="Controls the trade-off between false positives and missed outliers.",
-                ),
-                "kernel": st.sidebar.selectbox(
-                    f"Kernel for {method}",
-                    ["linear", "poly", "rbf", "sigmoid"],
-                    index=2,
-                    help="Defines the shape of the decision boundary.",
-                ),
-            }
-        elif method == "autoencoder":
-            method_params[method] = {
-                "threshold": st.sidebar.number_input(
-                    f"Reconstruction Error Threshold for {method}",
-                    min_value=0.0,
-                    value=2.0,
-                    step=0.01,
-                    help="Higher values result in fewer outliers being detected by the autoencoder.",
-                ),
-                "epochs": st.sidebar.number_input(
-                    f"Epochs for {method}",
-                    min_value=1,
-                    value=100,
-                    step=1,
-                    help="Number of training epochs for the autoencoder.",
-                ),
-                "learning_rate": st.sidebar.number_input(
-                    f"Learning Rate for {method}",
-                    min_value=0.0001,
-                    value=0.01,
-                    step=0.0001,
-                    format="%.4f",
-                    help="Learning rate for the optimizer.",
-                ),
-                "hidden_dim": st.sidebar.number_input(
-                    f"Hidden Dimension for {method}",
-                    min_value=1,
-                    value=8,
-                    step=1,
-                    help="Number of hidden units in the autoencoder.",
-                ),
-            }
-    hyperparameters["method_params"] = method_params
+    for method in st.session_state.selected_method:
+        m_info = OUTLIER_METHODS[method]
+        method_params[method] = get_hyperparameters_sidebar(
+            method, m_info, prefix="intersection_"
+        )
+    params = {"method": "intersection", "hyperparameters": method_params}
+else:
+    hyperparameters = get_hyperparameters_sidebar(
+        st.session_state.selected_method, method_info
+    )
+    params = {
+        "method": st.session_state.selected_method,
+        "hyperparameters": hyperparameters,
+    }
 
-params = {
-    "method": selected_method,
-    "hyperparameters": hyperparameters,
-}
+# =====================================================================================
+#            MOVE INFO SECTION HERE, AFTER METHOD SELECTION
+# =====================================================================================
 
-# ------------------ OUTLIER DETECTION ------------------
+if show_info:
+    # Handle intersection (multiselect) case for info box
+    if isinstance(st.session_state.selected_method, list):
+        selected_methods = st.session_state.selected_method
+        if selected_methods:
+            descriptions = [
+                f"*{m}* — {OUTLIER_METHODS[m]['description']}" for m in selected_methods
+            ]
+            method_description = "<br>".join(descriptions)
+        else:
+            method_description = "No methods selected."
+    else:
+        method_description = OUTLIER_METHODS[st.session_state.selected_method][
+            "description"
+        ]
+
+    st.info(
+        f"""
+        **Outlier Detection Page**
+        (For a more comprehensive overview of data and outlier detection methods, see the [README](https://github.com/AdrianHagen/emtp-osapiens-outlier) file.)
+
+        This page allows you to detect outliers using various statistical and machine learning methods.
+
+        There exists two general types of outlier detection methods:
+        - **Univariate**: Analyzes each metric-action pair independently. While this is faster and allows for better traceability
+        of outliers (the specific metric-action pair is highlighted and can be further looked at by clicking on it), it may miss 
+        outliers that are only visible when considering multiple metrics together because of its independence assumption.
+        - Methods that fall into this category include:
+            - Z-Score
+            - IQR (Interquartile Range)
+            - Centroid Distance
+            - Isolation Forest
+            - SVM (Support Vector Machine)
+        - **Multivariate**: Considers all metrics together, which can capture more complex relationships and dependencies between metrics.
+        However, it is slower and results are less traceable, as it simply highlights the customers that are outliers, without specifying which metric-action pair is responsible for the outlier.
+        - Methods that fall into this category include:
+            - Autoencoder
+            - Mahalanobis Distance
+
+        **Intersection: The Best of Both Worlds**  
+        You can also select multiple methods to find the intersection of their outliers. This means that only data points flagged as outliers by all selected methods will be shown.  
+        *By combining both univariate and multivariate methods in the intersection, you gain the traceability of univariate approaches and the comprehensive detection power of multivariate ones. This results in a robust, interpretable, and reliable set of outliers—offering the best of both worlds.*
+
+        **Selected Method(s):**  
+        *{st.session_state.selected_method}*: {method_description}
+        """
+    )
+
+# =====================================================================================
+#                                      OUTLIER DETECTION
+# =====================================================================================
+
+st.session_state.stats = None
 
 
-def detect_outliers(params):
+def st_detect_outliers(params):
     method = params["method"]
     hyperparameters = params["hyperparameters"]
-    stats = pd.read_csv(os.path.join(data_dir, f"{app}.csv"))
-    reasons, customer_records, _ = find_outliers(
-        stats, method, hyperparameters, None, app, None
+    # Select the correct stats file based on grouping type
+    if st.session_state.outlier_group_type == "Customer":
+        stats_file = os.path.join(data_dir, "by_customer", f"{app}.csv")
+    else:
+        stats_file = os.path.join(data_dir, "by_time", f"{app}.csv")
+    stats = pd.read_csv(stats_file)
+    st.session_state.stats = stats
+    # If using autoencoder, add app_name to hyperparameters
+    if method == "autoencoder":
+        hyperparameters = dict(hyperparameters)
+        hyperparameters["app_name"] = app
+        hyperparameters["data_type"] = st.session_state.data_type
+    outliers = detect_outliers(stats, method, hyperparameters)
+    return outliers
+
+
+outliers = st_detect_outliers(params)
+
+
+# =====================================================================================
+#                                OUTLIER DISPLAY HELPERS
+# =====================================================================================
+def display_univariate_outliers(customer_to_reasons, app, expander=True, method=None):
+    """Display univariate outliers as metric-action buttons grouped by customer or by time."""
+    sorted_keys = sorted(
+        customer_to_reasons.items(), key=lambda x: len(x[1]), reverse=True
     )
-    if not customer_records:
-        # Always return a tuple of DataFrames
-        return (
-            pd.DataFrame(columns=["CustomerName", "Metric and Action causing Outlier"]),
-            pd.DataFrame(),
+    # Determine grouping type: Customer or Time
+    group_type = st.session_state.get("outlier_group_type", "Customer")
+    for group_key, reasons in sorted_keys:
+        metric_action_count = len(reasons)
+        if group_type == "Time":
+            # Use parse_date_range to display readable time
+            try:
+                display_key = parse_date_range(str(group_key))
+            except Exception:
+                display_key = str(group_key)
+        else:
+            display_key = str(group_key)
+        if expander:
+            with st.expander(f"{display_key} ({metric_action_count})"):
+                _display_univariate_buttons(
+                    group_key, reasons, app, method=method, group_type=group_type
+                )
+        else:
+            _display_univariate_buttons(
+                group_key, reasons, app, method=method, group_type=group_type
+            )
+
+
+def _display_univariate_buttons(
+    group_key, reasons, app, method=None, group_type="Customer"
+):
+    num_columns = 3
+    columns = st.columns(num_columns)
+    for idx, metric_action in enumerate(reasons):
+        col = columns[idx % num_columns]
+        metric = metric_action.split("-")[0]
+        action = metric_action.split("-")[1]
+        key = f"{group_key}_{metric}_{action}"
+        if method is not None:
+            key = f"{group_key}_{method}_{metric}_{action}"
+        with col:
+            if st.button(
+                f"{metric} - {action}",
+                key=key,
+            ):
+                st.session_state.application = app
+                st.session_state.metric = metric
+                st.session_state.action = action
+                if group_type == "Time":
+                    st.session_state.group_by = "TimeRange"
+                    st.session_state.time_to_highlight = group_key
+                else:
+                    st.session_state.customer = "All"
+                    st.session_state.group_by = "CustomerName"
+                    st.session_state.customer_to_highlight = group_key
+                st.switch_page("pages/1_Data_Visualization.py")
+
+
+def normalize_and_reduce_data(stats):
+    pivot = stats.pivot_table(
+        index="CustomerName", columns=["Metric", "Action"], values="mean"
+    )
+    pivot_filled = pivot.fillna(0)
+    scaler = StandardScaler()
+    pivot_scaled = scaler.fit_transform(pivot_filled)
+    pivot_scaled_df = pd.DataFrame(
+        pivot_scaled, index=pivot_filled.index, columns=pivot_filled.columns
+    )
+    reduced_df = reduce_data_pca(pivot_scaled_df, n_components=2)
+    return reduced_df
+
+
+def visualize_multivariate_outliers(outliers_sorted, annotate=False):
+    outlier_names = [outlier.Outlier for outlier in outliers_sorted]
+    reduced_df = normalize_and_reduce_data(st.session_state.stats)
+    reduced_df = reduced_df.copy()
+    reduced_df["Outlier"] = reduced_df.index.isin(outlier_names)
+    reduced_df = reduced_df.rename(
+        columns={reduced_df.columns[0]: "PC1", reduced_df.columns[1]: "PC2"}
+    )
+
+    chart = (
+        alt.Chart(reduced_df.reset_index())
+        .mark_circle(size=60)
+        .encode(
+            x="PC1",
+            y="PC2",
+            color=alt.condition("datum.Outlier", alt.value("red"), alt.value("blue")),
+            tooltip=["CustomerName", "PC1", "PC2", "Outlier"],
         )
-    return pd.DataFrame(reasons), pd.DataFrame(customer_records)
+        .properties(width=600, height=400)
+    )
+    st.altair_chart(chart, use_container_width=True)
 
 
-params = {
-    "method": selected_method,
-    "hyperparameters": hyperparameters,
-}
+def display_multivariate_outliers(outliers_sorted):
+    """Display multivariate outliers as difference values grouped by customer."""
+    st.text(
+        f"Out of {len(st.session_state.stats.groupby('CustomerName').count())} customers, {len(outliers_sorted)} are considered outliers by your current settings."
+    )
+    visualize_multivariate_outliers(outliers_sorted)
 
-reasons, grouped_outliers = detect_outliers(params)
+    group_type = st.session_state.get("outlier_group_type", "Customer")
+    for record in outliers_sorted:
+        group_name = getattr(record, "Outlier", None)
+        if group_name is None:
+            group_name = getattr(record, "CustomerName", None)
+        display_key = str(group_name)
+        if group_type == "Time":
+            try:
+                display_key = parse_date_range(str(group_name))
+            except Exception:
+                display_key = str(group_name)
+        dif = record.Reason
+        try:
+            dif_val = float(dif)
+            st.markdown(
+                f"**{display_key}**: Difference between allowed and actual values: `{dif_val:.4f}`"
+            )
+        except Exception:
+            st.markdown(f"**{display_key}**: {dif}")
 
-# Check if there are any outliers
-if grouped_outliers.empty:
+
+def display_intersection_outliers(outliers, app):
+    outliers_sorted = sorted(
+        outliers,
+        key=lambda r: len(r.Reason.split("; ")) if isinstance(r.Reason, str) else 0,
+        reverse=True,
+    )
+    group_type = st.session_state.get("outlier_group_type", "Customer")
+    for record in outliers_sorted:
+        group_name = getattr(record, "Outlier", None)
+        if group_name is None:
+            group_name = getattr(record, "CustomerName", None)
+        display_key = str(group_name)
+        if group_type == "Time":
+            try:
+                display_key = parse_date_range(str(group_name))
+            except Exception:
+                display_key = str(group_name)
+        explanations = record.Reason
+        explanation_list = (
+            explanations.split("; ") if isinstance(explanations, str) else []
+        )
+        # Group explanations by method
+        method_to_explanations = {}
+        for explanation in explanation_list:
+            if ":" in explanation:
+                method, detail = explanation.split(":", 1)
+                method = method.strip()
+                detail = detail.strip()
+            else:
+                method = "Unknown"
+                detail = explanation.strip()
+            if method not in method_to_explanations:
+                method_to_explanations[method] = []
+            method_to_explanations[method].append(detail)
+        method_count = len(method_to_explanations)
+        with st.expander(f"{display_key} ({method_count})"):
+            for method, details in method_to_explanations.items():
+                st.markdown(f"### {method}")
+                method_mode = OUTLIER_METHODS.get(method, {}).get("mode", "univariate")
+                if method_mode == "univariate":
+                    group_to_reasons = {display_key: details}
+                    display_univariate_outliers(
+                        group_to_reasons, app, expander=False, method=method
+                    )
+                elif method_mode == "multivariate":
+
+                    class DummyRecord:
+                        def __init__(self, Outlier, Reason):
+                            self.Outlier = Outlier
+                            self.Reason = Reason
+
+                    outliers_sorted_method = [
+                        DummyRecord(display_key, d) for d in details
+                    ]
+                    display_multivariate_outliers(outliers_sorted_method)
+                else:
+                    st.markdown(f"### {method}")
+                    for detail in details:
+                        st.markdown(f"- {detail}")
+
+
+# =====================================================================================
+#                                      DISPLAY RESULTS
+# =====================================================================================
+if not outliers:
     st.info(
         "No outliers detected with the current parameters. Try adjusting the detection method or its parameters."
     )
 else:
     st.subheader("Customer Outliers")
-    if selected_method in SEPARATE_METHODS:
-        # Add a column to count the number of metric_action pairs for each customer
-        grouped_outliers["Metric_Action_Count"] = grouped_outliers[
-            "Metric_Action"
-        ].apply(len)
+    if mode == "univariate":
+        from collections import defaultdict
 
-        grouped_outliers = grouped_outliers.sort_values(
-            by="Metric_Action_Count", ascending=False
-        )
-
-        for _, row in grouped_outliers.iterrows():
-            customer_name = row["CustomerName"]
-            metrics_actions = row["Metric_Action"]
-            metric_action_count = len(metrics_actions)
-
-            with st.expander(f"{customer_name} ({metric_action_count})"):
-                num_columns = 3
-                columns = st.columns(num_columns)
-
-                for idx, (metric, action) in enumerate(metrics_actions):
-                    col = columns[idx % num_columns]
-                    with col:
-                        if st.button(
-                            f"{metric} - {action}",
-                            key=f"{customer_name}_{metric}_{action}",
-                        ):
-                            st.session_state.application = app
-                            st.session_state.customer = "All"
-                            st.session_state.metric = metric
-                            st.session_state.action = action
-                            st.session_state.group_by = "CustomerName"
-                            st.session_state.customer_to_highlight = customer_name
-                            st.switch_page("pages/1_Data_Visualization.py")
-    elif selected_method in AGGREGATE_METHODS:
-        # Calculate the difference between reconstruction error and threshold
-        differences = reasons.iloc[:, 0] - reasons.iloc[:, 1]
-        sorted_indices = differences.argsort()[::-1]  # Descending order
-        st.markdown("---")
-        for i in sorted_indices:
-            row = grouped_outliers.iloc[i]
-            rec_error = float(reasons.iloc[i][0])
-            threshold = float(reasons.iloc[i][1])
-            diff = rec_error - threshold
-            st.markdown(f"### {row[0]}")
-            st.markdown(f"**Reconstruction Error:** `{rec_error:.4f}`")
-            st.markdown(f"**Threshold:** `{threshold:.4f}`")
-            st.markdown(f"**Difference:** `{diff:.4f}`")
-            st.markdown("---")
+        group_to_reasons = defaultdict(list)
+        for record in outliers:
+            group_to_reasons[getattr(record, "Outlier", None)].append(record.Reason)
+        display_univariate_outliers(group_to_reasons, app)
+    elif mode == "multivariate":
+        outliers_sorted = sorted(outliers, key=lambda r: r.Reason, reverse=True)
+        display_multivariate_outliers(outliers_sorted)
+    elif mode == "intersection":
+        display_intersection_outliers(outliers, app)
     else:
         st.error(
             "Unsupported method for outlier detection. Please select a valid method."

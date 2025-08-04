@@ -1,14 +1,21 @@
+# =====================================================================================
+#                                      IMPORTS & CONSTANTS
+# =====================================================================================
 import os
 import pandas as pd
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import shutil
 import traceback
 import re
+import inspect
 import json
 import sqlite3
 from constants import METRICS_LIST, ACTIONS_LIST
 
 
+# =====================================================================================
+#                                 PREPROCESSING PIPELINE
+# =====================================================================================
 def run_preprocessing_steps(input_dir, output_dir, data_type, steps=None):
     """
     Runs configurable preprocessing steps. By default, it runs group_data_by_application and create_data_stats.
@@ -71,7 +78,6 @@ def run_preprocessing_steps(input_dir, output_dir, data_type, steps=None):
         print(f"Applications found in prod data: {list(application_dict.keys())}")
         print(f"Amount of applications found in prod data: {len(application_dict)}")
 
-    # Default preprocessing steps
     default_steps = [
         lambda: group_data_by_application(
             input_dir, output_dir, data_type, application_dict
@@ -81,7 +87,6 @@ def run_preprocessing_steps(input_dir, output_dir, data_type, steps=None):
         lambda: add_group_columns_to_all_dbs(),
     ]
 
-    # Use default steps if none are provided
     steps = steps or default_steps
 
     results = {}
@@ -90,13 +95,9 @@ def run_preprocessing_steps(input_dir, output_dir, data_type, steps=None):
         step_name = getattr(step, "__name__", None)
         if step_name == "<lambda>":
             # Try to extract the function being called inside the lambda
-            import inspect
-
             try:
                 source = inspect.getsource(step)
                 # Try to extract the function name from the lambda source
-                import re
-
                 match = re.search(r"lambda.*?:\s*([\w_]+)\(", source)
                 if match:
                     step_name = match.group(1)
@@ -114,6 +115,9 @@ def run_preprocessing_steps(input_dir, output_dir, data_type, steps=None):
     return results
 
 
+# =====================================================================================
+#                              DATA GROUPING & FORMATTING
+# =====================================================================================
 def group_data_by_application(input_dir, output_dir, data_type, application_dict):
     """
     Groups the customer usage data by application and saves the grouped data in separate files.
@@ -128,14 +132,11 @@ def group_data_by_application(input_dir, output_dir, data_type, application_dict
 
     The flattening is done to make it easier to analyze the data using pandas.
     """
-    if data_type not in ["demo", "prod"]:
-        raise ValueError("Invalid data type specified. Use 'demo' or 'prod'.")
-
     if not os.path.exists(input_dir):
         raise FileNotFoundError(f"Input directory not found: {input_dir}")
 
     if os.path.exists(output_dir):
-        print(f"Output directory already exists: {output_dir}")
+        print(f"Data already grouped by application at {output_dir}")
         return output_dir
 
     try:
@@ -218,6 +219,9 @@ def flatten_usage_data(usage_data, customer_name):
     return rows
 
 
+# -------------------------------------------------------------------------------------
+#                                DATA FORMATTING HELPERS
+# -------------------------------------------------------------------------------------
 def format_prod_data(input_dir, formatted_dir):
     """
     The prod data is not in a valid JSON format. This function formats the prod data to be valid JSON.
@@ -263,7 +267,6 @@ def format_prod_data(input_dir, formatted_dir):
                     print(f"Error parsing JSON in file {filename}: {e}")
                     formatted_text = text  # Return best-effort raw text if invalid
 
-                # Write the processed content to the formatted directory
                 with open(output_file_path, "w") as outfile:
                     outfile.write(formatted_text)
 
@@ -273,90 +276,6 @@ def format_prod_data(input_dir, formatted_dir):
     shutil.rmtree(input_dir)
     print(f"Removed input directory: {input_dir}")
     return formatted_dir
-
-
-def get_app_name_from_file(filename, data_type):
-    if data_type == "demo":
-        raise NotImplementedError(
-            "get_app_name_from_file is not implemented for demo data type, because for demo data there is a predfined list of applications."
-        )
-    elif data_type == "prod":
-        app_name = filename.split("~")[1].replace(".json", "")
-        return app_name
-    else:
-        raise ValueError("Invalid data type specified. Use 'demo' or 'prod'.")
-
-
-def get_customer_name_from_file(filename, application, data_type):
-    if data_type == "demo":
-        return filename.split("CustomerId")[1].split(application)[0].rsplit("-", 1)[0]
-    else:
-        return filename.split("CustomerId:")[1].split("~")[0].strip()
-
-
-def create_data_stats(data_type, application_dict):
-    def create_stats(data, metric, action, aggregation_type="mean"):
-        data_grouped_by_customer = data.groupby("CustomerName")
-        data_grouped_by_customer = data_grouped_by_customer.agg(
-            {
-                metric: aggregation_type,
-            }
-        ).reset_index()
-        data_grouped_by_customer.rename(
-            columns={metric: aggregation_type}, inplace=True
-        )
-        data_grouped_by_customer["Metric"] = metric
-        data_grouped_by_customer["Action"] = action
-        return data_grouped_by_customer
-
-    output_dir = f"data/{data_type}_data_stats"
-    if os.path.exists(output_dir):
-        print(f"Output directory already exists: {output_dir}")
-        return output_dir
-
-    try:
-        os.makedirs(output_dir)
-
-        for app in application_dict.keys():
-            input_file = f"data/{data_type}_data_grouped_by_app/{app}.csv"
-            output_file = os.path.join(output_dir, f"{app}.csv")
-            
-            print(f"Processing file: {input_file}")
-            
-            try:
-                # Read the file in chunks with a smaller chunk size
-                chunk_size = 10000  # Reduced chunk size
-                chunks = pd.read_csv(input_file, chunksize=chunk_size)
-                
-                combined_stats = pd.DataFrame()
-                
-                for chunk_num, chunk in enumerate(chunks):
-                    print(f"Processing chunk {chunk_num + 1} for {app}")
-                    
-                    for metric in METRICS_LIST:
-                        for action in ACTIONS_LIST:
-                            stats = create_stats(chunk[chunk["Action"] == action], metric, action)
-                            
-                            if combined_stats.empty:
-                                combined_stats = stats
-                            else:
-                                combined_stats = pd.concat([combined_stats, stats], ignore_index=True)
-                
-                combined_stats = combined_stats.dropna()
-                combined_stats.to_csv(output_file)
-                print(f"Successfully processed {app}")
-                
-            except Exception as e:
-                print(f"Error processing {app}: {str(e)}")
-                continue
-
-        return output_dir
-    except Exception as e:
-        print(f"An error occurred: {e}")
-        traceback.print_exc()
-        if os.path.exists(output_dir):
-            shutil.rmtree(output_dir)
-        return None
 
 
 def format_demo_data(input_dir, formatted_dir):
@@ -395,6 +314,120 @@ def format_demo_data(input_dir, formatted_dir):
     return formatted_dir
 
 
+# -------------------------------------------------------------------------------------
+#                                 FILE NAME PARSING HELPERS
+# -------------------------------------------------------------------------------------
+def get_app_name_from_file(filename, data_type):
+    if data_type == "demo":
+        raise NotImplementedError(
+            "get_app_name_from_file is not implemented for demo data type, because for demo data there is a predfined list of applications."
+        )
+    elif data_type == "prod":
+        app_name = filename.split("~")[1].replace(".json", "")
+        return app_name
+    else:
+        raise ValueError("Invalid data type specified. Use 'demo' or 'prod'.")
+
+
+def get_customer_name_from_file(filename, application, data_type):
+    if data_type == "demo":
+        return filename.split("CustomerId")[1].split(application)[0].rsplit("-", 1)[0]
+    else:
+        return filename.split("CustomerId:")[1].split("~")[0].strip()
+
+
+# =====================================================================================
+#                                 DATA AGGREGATION & STATS
+# =====================================================================================
+def create_data_stats(data_type, application_dict):
+    """
+    Aggregates grouped data by customer, metric, and action, and saves stats to CSV.
+    Now also aggregates by time range, and places files in separate folders.
+    """
+
+    def process_application(app, aggregation_type="mean"):
+        output_dir_customer = os.path.join(output_dir, "by_customer")
+        output_dir_time = os.path.join(output_dir, "by_time")
+        os.makedirs(output_dir_customer, exist_ok=True)
+        os.makedirs(output_dir_time, exist_ok=True)
+        input_file = f"data/{data_type}_data_grouped_by_app/{app}.csv"
+        output_file_customer = os.path.join(output_dir_customer, f"{app}.csv")
+        output_file_time = os.path.join(output_dir_time, f"{app}.csv")
+        print(f"Processing file: {input_file}")
+        try:
+            chunk_size = 10000
+            chunks = pd.read_csv(input_file, chunksize=chunk_size)
+            stats_customer_list = []
+            stats_time_list = []
+            for chunk_num, chunk in enumerate(chunks):
+                print(f"Processing chunk {chunk_num + 1} for {app}")
+                # Group by CustomerName, Action, and aggregate all metrics at once
+                grouped_customer = (
+                    chunk.groupby(["CustomerName", "Action"])[METRICS_LIST]
+                    .mean()
+                    .reset_index()
+                )
+                melted_customer = grouped_customer.melt(
+                    id_vars=["CustomerName", "Action"],
+                    value_vars=METRICS_LIST,
+                    var_name="Metric",
+                    value_name=aggregation_type,
+                )
+                stats_customer_list.append(melted_customer)
+
+                # Group by TimeRange, Action, and aggregate all metrics at once
+                grouped_time = (
+                    chunk.groupby(["TimeRange", "Action"])[METRICS_LIST]
+                    .mean()
+                    .reset_index()
+                )
+                melted_time = grouped_time.melt(
+                    id_vars=["TimeRange", "Action"],
+                    value_vars=METRICS_LIST,
+                    var_name="Metric",
+                    value_name=aggregation_type,
+                )
+                stats_time_list.append(melted_time)
+            if stats_customer_list:
+                combined_stats_customer = pd.concat(
+                    stats_customer_list, ignore_index=True
+                )
+                combined_stats_customer = combined_stats_customer.dropna()
+                combined_stats_customer.to_csv(output_file_customer, index=False)
+            if stats_time_list:
+                combined_stats_time = pd.concat(stats_time_list, ignore_index=True)
+                combined_stats_time = combined_stats_time.dropna()
+                combined_stats_time.to_csv(output_file_time, index=False)
+            print(f"Successfully processed {app}")
+        except Exception as e:
+            print(f"Error processing {app}: {str(e)}")
+
+    output_dir = f"data/{data_type}_data_stats"
+    if os.path.exists(output_dir):
+        print(f"Output directory already exists: {output_dir}")
+        return output_dir
+    try:
+        os.makedirs(output_dir)
+        with ThreadPoolExecutor() as executor:
+            futures = [
+                executor.submit(process_application, app)
+                for app in application_dict.keys()
+            ]
+            for future in as_completed(futures):
+                # This will raise exceptions if any occurred in the threads
+                future.result()
+        return output_dir
+    except Exception as e:
+        print(f"An error occurred: {e}")
+        traceback.print_exc()
+        if os.path.exists(output_dir):
+            shutil.rmtree(output_dir)
+        return None
+
+
+# =====================================================================================
+#                                 DATABASE OPERATIONS
+# =====================================================================================
 def get_paths(env):
     """Return data folder and db path based on environment."""
     if env == "prod":
@@ -411,14 +444,11 @@ def get_paths(env):
 def process_all_csvs(data_folder, db_path):
     conn = sqlite3.connect(db_path)
     cursor = conn.cursor()
-    
     for filename in os.listdir(data_folder):
         if filename.endswith(".csv"):
             file_path = os.path.join(data_folder, filename)
             print(f"Processing file: {filename}")
-            
             try:
-                # Check if a table already exists with the same name
                 table_name = filename.replace(".csv", "")
                 cursor.execute(
                     f"SELECT name FROM sqlite_master WHERE type='table' AND name='{table_name}'"
@@ -426,12 +456,8 @@ def process_all_csvs(data_folder, db_path):
                 if cursor.fetchone():
                     print(f"🔁 Skipping duplicate table: {table_name}")
                     continue
-
-                # Read the file in chunks
                 chunk_size = 10000
                 chunks = pd.read_csv(file_path, chunksize=chunk_size)
-                
-                # Create the table with columns matching the CSV headers
                 first_chunk = next(chunks)
                 columns = ", ".join([f'"{col}" TEXT' for col in first_chunk.columns])
                 cursor.execute(
@@ -443,8 +469,6 @@ def process_all_csvs(data_folder, db_path):
                     """
                 )
                 conn.commit()
-
-                # Process the first chunk
                 for _, row in first_chunk.iterrows():
                     values = tuple(row)
                     placeholders = ", ".join("?" for _ in range(len(values)))
@@ -456,8 +480,6 @@ def process_all_csvs(data_folder, db_path):
                         values,
                     )
                 conn.commit()
-
-                # Process remaining chunks
                 for chunk_num, chunk in enumerate(chunks):
                     print(f"Processing chunk {chunk_num + 2} for {filename}")
                     for _, row in chunk.iterrows():
@@ -471,13 +493,10 @@ def process_all_csvs(data_folder, db_path):
                             values,
                         )
                     conn.commit()
-
                 print(f"✅ Added data from: {filename}")
-                
             except Exception as e:
                 print(f"Error processing {filename}: {str(e)}")
                 continue
-                
     conn.close()
 
 

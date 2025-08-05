@@ -49,6 +49,7 @@ def compare_csv_columns(file1, file2):
     df1 = pd.read_csv(file1)
     df2 = pd.read_csv(file2)
     print(f"Comparing columns ...")
+    print(f"Columns of df1: {df1.columns}, df2: {df2.columns}")
     return set(df1.columns) == set(df2.columns)
 
 
@@ -76,7 +77,6 @@ def test_group_data_by_application():
     group_data_by_application(
         "tests/test_data/demo_customer_usage_data",
         TMP_PATH,
-        "demo",
         APPLICATION_DICT,
     )
 
@@ -174,74 +174,11 @@ def test_data_to_db():
     target_column_names = [
         "CustomerName",
         "Date",
-        "Application Edit_CallCount",
-        "Application Edit_ExecutionTime",
-        "Application Edit_ObjectCount",
-        "Application Edit_ObjectSize",
-        "BO Create_CallCount",
-        "BO Create_ExecutionTime",
-        "BO Create_ObjectCount",
-        "BO Create_ObjectSize",
-        "BO Delete_CallCount",
-        "BO Delete_ExecutionTime",
-        "BO Delete_ObjectCount",
-        "BO Delete_ObjectSize",
-        "Blob Create_CallCount",
-        "Blob Create_ExecutionTime",
-        "Blob Create_ObjectCount",
-        "Blob Create_ObjectSize",
-        "Blob Delete_CallCount",
-        "Blob Delete_ExecutionTime",
-        "Blob Delete_ObjectCount",
-        "Blob Delete_ObjectSize",
-        "Customer Edit_CallCount",
-        "Customer Edit_ExecutionTime",
-        "Customer Edit_ObjectCount",
-        "Customer Edit_ObjectSize",
-        "Email Create_CallCount",
-        "Email Create_ExecutionTime",
-        "Email Create_ObjectCount",
-        "Email Create_ObjectSize",
-        "IntegrationIn_CallCount",
-        "IntegrationIn_ExecutionTime",
-        "IntegrationIn_ObjectCount",
-        "IntegrationIn_ObjectSize",
-        "IntegrationOut_CallCount",
-        "IntegrationOut_ExecutionTime",
-        "IntegrationOut_ObjectCount",
-        "IntegrationOut_ObjectSize",
-        "Mobile Sync_CallCount",
-        "Mobile Sync_ExecutionTime",
-        "Mobile Sync_ObjectCount",
-        "Mobile Sync_ObjectSize",
-        "Monitoring_CallCount",
-        "Monitoring_ExecutionTime",
-        "Monitoring_ObjectCount",
-        "Monitoring_ObjectSize",
-        "Portal Execution_CallCount",
-        "Portal Execution_ExecutionTime",
-        "Portal Execution_ObjectCount",
-        "Portal Execution_ObjectSize",
-        "Queue Create_CallCount",
-        "Queue Create_ExecutionTime",
-        "Queue Create_ObjectCount",
-        "Queue Create_ObjectSize",
-        "Queue Load_CallCount",
-        "Queue Load_ExecutionTime",
-        "Queue Load_ObjectCount",
-        "Queue Load_ObjectSize",
-        "Script_CallCount",
-        "Script_ExecutionTime",
-        "Script_ObjectCount",
-        "Script_ObjectSize",
-        "User session_CallCount",
-        "User session_ExecutionTime",
-        "User session_ObjectCount",
-        "User session_ObjectSize",
-        "Worker_CallCount",
-        "Worker_ExecutionTime",
-        "Worker_ObjectCount",
-        "Worker_ObjectSize",
+        "Action",
+        "CallCount",
+        "ExecutionTime",
+        "ObjectCount",
+        "ObjectSize",
     ]
 
     actual_column_names_soh = get_column_names(demo_data_db_file, "supplier-os-hub")
@@ -313,7 +250,9 @@ def test_data_to_db():
     # Convert both dataframes to the same data types for comparison
     # First, identify numeric columns (excluding CustomerName and Date)
     numeric_columns = [
-        col for col in csv_fso_sorted.columns if col not in ["CustomerName", "Date"]
+        col
+        for col in csv_fso_sorted.columns
+        if col not in ["CustomerName", "Date", "Action"]
     ]
 
     # Convert numeric columns to float64 in both dataframes

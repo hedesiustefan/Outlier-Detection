@@ -11,7 +11,7 @@ import json
 import sqlite3
 from emtp_anomaly_utils.constants import METRICS_LIST, ACTIONS_LIST
 import numpy as np
-from datetime import datetime
+from datetime import datetime, timezone
 
 
 # =====================================================================================
@@ -94,7 +94,7 @@ def run_preprocessing_steps(input_dir, output_dir, data_type, steps=None):
                 else f"{output_dir}/prod_data.db"
             ),
         ),
-        # lambda: add_group_columns_to_all_dbs(),
+        lambda: add_group_columns_to_all_dbs(),
     ]
 
     steps = steps or default_steps
@@ -128,14 +128,34 @@ def run_preprocessing_steps(input_dir, output_dir, data_type, steps=None):
 # =====================================================================================
 #                              DATA GROUPING & FORMATTING
 # =====================================================================================
-def group_data_by_application(input_dir, output_dir, data_type, application_dict):
+def ms_range_to_date(ms_range):
+    """Convert ms timestamp range to DD-MM-YYYY (using end timestamp)."""
+    end_ms = ms_range.split("-")[1]
+    dt = datetime.fromtimestamp(int(end_ms) / 1000, tz=timezone.utc)
+    return dt.strftime("%d-%m-%Y")
+
+
+def extract_customer_name(filename, app):
+    """Extract customer name from filename."""
+    match = re.search(r"CustomerId([^-]+(?:-[^-]+)*)-" + re.escape(app), filename)
+    if match:
+        return match.group(1)
+    match = re.search(r"CustomerId(.*?)\.json", filename)
+    if match:
+        return match.group(1)
+    return ""
+
+
+def group_data_by_application(input_dir, output_dir, application_dict):
     """
-    Groups the customer usage data by application and saves the grouped data in separate files.
-    Also creates a CustomerID-to-CustomerName mapping file for each application.
-    The data is saved in a flattened format where each row consists of:
-    - CustomerID
-    - Date (converted from timestamp)
-    - <Action>_<Metric> for all actions and metrics
+    Groups the customer usage data by application and saves the grouped data with the following columns:
+    - CustomerName
+    - Date
+    - Action
+    - CallCount
+    - ExecutionTime
+    - ObjectCount
+    - ObjectSize
     """
     if not os.path.exists(input_dir):
         raise FileNotFoundError(f"Input directory not found: {input_dir}")
@@ -146,88 +166,53 @@ def group_data_by_application(input_dir, output_dir, data_type, application_dict
 
     os.makedirs(output_dir)
 
-    # Prepare output data structures
     app_rows = {app: [] for app in application_dict.keys()}
     custid_to_name = {app: {} for app in application_dict.keys()}
 
-    # Helper: extract CustomerName from filename
-    def extract_customer_name(filename, app):
-        # For demo: filename like Usage_Data_2024_CustomerIdatlascopco-pm-demo-field-service-os.json
-        match = re.search(r"CustomerId([^-]+(?:-[^-]+)*)-" + re.escape(app), filename)
-        if match:
-            return match.group(1)
-        # fallback: try between 'CustomerId' and '.json'
-        match = re.search(r"CustomerId(.*?)\.json", filename)
-        if match:
-            return match.group(1)
-        return ""
-
-    # Helper: convert ms timestamp range to date string (DD-MM-YYYY)
-    def ms_range_to_date(ms_range):
-        # Use the start timestamp
-        end_ms = ms_range.split("-")[1]
-        from datetime import timezone
-
-        dt = datetime.fromtimestamp(int(end_ms) / 1000, tz=timezone.utc)
-        return dt.strftime("%d-%m-%Y")
-
-    # Prepare columns for output
-    main_columns = ["CustomerName", "Date"]
-    for action in ACTIONS_LIST:
-        for metric in METRICS_LIST:
-            main_columns.append(f"{action}_" + metric)
-
-    # Process all files in input_dir
     for filename in os.listdir(input_dir):
         file_path = os.path.join(input_dir, filename)
         for app in application_dict.keys():
             if app in filename:
-                customer_name = get_customer_name_from_file(filename, app, data_type)
+                customer_name = extract_customer_name(filename, app)
                 with open(file_path, "r") as f:
-                    data = json.load(f)
-                for customer_id, stats in data.items():
-                    custid_to_name[app][customer_id] = customer_name
-                    for usage_stat in stats["Usage_Stats"]:
-                        for ms_range, actions in usage_stat.items():
-                            row = {
-                                "CustomerName": customer_name,
-                                "Date": ms_range_to_date(ms_range),
-                            }
-                            # Fill all action_metric columns with 0 by default
-                            for action in ACTIONS_LIST:
-                                for metric in METRICS_LIST:
-                                    row[f"{action}_" + metric] = 0.0
-                            for action, metrics in actions.items():
-                                for metric in METRICS_LIST:
-                                    col = f"{action}_" + metric
-                                    if metric in metrics:
-                                        row[col] = metrics[metric]
-                            app_rows[app].append(row)
+                    usage_data = json.load(f)
 
-    # Write main CSV and custid-to-name mapping for each app
+                # Flatten using helper
+                flat_rows = flatten_usage_data(usage_data, customer_name)
+
+                for row in flat_rows:
+                    custid_to_name[app][row["CustomerID"]] = customer_name
+                    app_rows[app].append(
+                        {
+                            "CustomerName": row["CustomerName"],
+                            "Date": ms_range_to_date(row["TimeRange"]),
+                            "Action": row["Action"],
+                            "CallCount": row.get("CallCount", 0.0),
+                            "ExecutionTime": row.get("ExecutionTime", 0.0),
+                            "ObjectCount": row.get("ObjectCount", 0.0),
+                            "ObjectSize": row.get("ObjectSize", 0.0),
+                        }
+                    )
+
+    # Save results
     for app, rows in app_rows.items():
         if rows:
             df = pd.DataFrame(rows)
-            df = df[main_columns]  # enforce column order
-            # Replace empty strings with NaN, but don't fill NaN values to keep empty cells
-            to_cast = [col for col in df.columns if col not in ["CustomerName", "Date"]]
             df.replace("", np.nan, inplace=True)
-            # Only convert non-NaN values to float, leaving NaN as empty cells
-            for col in to_cast:
+            for col in ["CallCount", "ExecutionTime", "ObjectCount", "ObjectSize"]:
                 df[col] = pd.to_numeric(df[col], errors="coerce").astype("float64")
             df.to_csv(os.path.join(output_dir, f"{app}.csv"), index=False)
-            # Write custid-to-name mapping
+
+            # Save mapping
             mapping = custid_to_name[app]
             map_df = pd.DataFrame(
                 [{"CustomerID": k, "CustomerName": v} for k, v in mapping.items()]
-            )
-            map_df = map_df.sort_values("CustomerID")
+            ).sort_values("CustomerID")
             map_df.to_csv(
                 os.path.join(output_dir, f"{app}-custid-to-name.csv"), index=False
             )
 
-    print(f"Output dir of group_data_by_application: {output_dir}")
-
+    print(f"Output dir of group_data_by_application (new schema): {output_dir}")
     return output_dir
 
 
@@ -372,7 +357,7 @@ def get_customer_name_from_file(filename, application, data_type):
     if data_type == "demo":
         if filename.count(application) == 2:
             print(
-                f"customername: {split_at_second_occurrence(filename.split("CustomerId")[1], application).rsplit("-", 1)[0]}"
+                f"customername: {split_at_second_occurrence(filename.split('CustomerId')[1], application).rsplit('-', 1)[0]}"
             )
             return split_at_second_occurrence(
                 filename.split("CustomerId")[1], application

@@ -6,17 +6,17 @@ DB_PATH = "tests/test_db/demo_data.db"
 
 
 @pytest.fixture
-def client():
+def client() -> SqliteDBClient:
     return SqliteDBClient(DB_PATH)
 
 
-def test_get_applications(client):
+def test_get_applications(client: SqliteDBClient):
     apps = client.get_applications()
     target_apps = ["field-service-os", "supplier-os-hub"]
     assert apps == target_apps
 
 
-def test_get_min_max_date(client):
+def test_get_min_max_date(client: SqliteDBClient):
     min_date_fso, max_date_fso = client.get_min_max_date("field-service-os")
     assert min_date_fso == "01-01-2024"
     assert max_date_fso == "03-01-2024"
@@ -26,7 +26,7 @@ def test_get_min_max_date(client):
     assert max_date_soh == "03-01-2024"
 
 
-def test_get_customers(client):
+def test_get_customers(client: SqliteDBClient):
     customers_fso = client.get_customers("field-service-os")
     target_customers_fso = ["atlascopco-pm-demo", "behringer-pmcs", "bkw-pm-demo"]
     assert customers_fso == target_customers_fso
@@ -40,14 +40,14 @@ def test_get_customers(client):
     assert customers_soh == target_customers_soh
 
 
-def test_get_groups(client):
+def test_get_groups(client: SqliteDBClient):
     groups_fso = client.get_groups("field-service-os")
     assert isinstance(groups_fso, list)
     groups_soh = client.get_groups("supplier-os-hub")
     assert isinstance(groups_soh, list)
 
 
-def test_load_grouped_data_cust_1_action_1_cust(client):
+def test_load_grouped_data_cust_1_action_1_cust(client: SqliteDBClient):
     df = client.load_grouped_data(
         app="field-service-os",
         metric="ExecutionTime",
@@ -61,7 +61,7 @@ def test_load_grouped_data_cust_1_action_1_cust(client):
     pd.testing.assert_frame_equal(df, expected_df)
 
 
-def test_load_grouped_data_cust_all_actions_1_cust(client):
+def test_load_grouped_data_cust_all_actions_1_cust(client: SqliteDBClient):
     df = client.load_grouped_data(
         app="field-service-os",
         metric="ExecutionTime",
@@ -74,7 +74,7 @@ def test_load_grouped_data_cust_all_actions_1_cust(client):
     pd.testing.assert_frame_equal(df, expected_df)
 
 
-def test_load_grouped_data_cust_1_action_all_cust(client):
+def test_load_grouped_data_cust_1_action_all_cust(client: SqliteDBClient):
     df = client.load_grouped_data(
         app="field-service-os",
         metric="ExecutionTime",
@@ -90,7 +90,7 @@ def test_load_grouped_data_cust_1_action_all_cust(client):
     pd.testing.assert_frame_equal(df, expected_df)
 
 
-def test_load_grouped_data_cust_timerange(client):
+def test_load_grouped_data_cust_timerange(client: SqliteDBClient):
     df = client.load_grouped_data(
         app="field-service-os",
         metric="ExecutionTime",
@@ -124,7 +124,7 @@ def test_load_grouped_data_cust_timerange(client):
     pd.testing.assert_frame_equal(df, expected_df)
 
 
-def test_load_grouped_data_date(client):
+def test_load_grouped_data_date(client: SqliteDBClient):
     df = client.load_grouped_data(
         app="field-service-os",
         metric="ExecutionTime",
@@ -138,3 +138,15 @@ def test_load_grouped_data_date(client):
         }
     )
     pd.testing.assert_frame_equal(df, expected_df)
+
+
+def test_aggregate_data_generic(client: SqliteDBClient):
+    agg_cust = client.aggregate_data(
+        app="field-service-os", aggregate_by="CustomerName", aggregation_type="mean"
+    )
+    assert list(agg_cust.columns) == ["CustomerName", "Action_Metric", "mean"]
+
+    agg_time = client.aggregate_data(
+        app="field-service-os", aggregate_by="Date", aggregation_type="mean"
+    )
+    assert list(agg_time.columns) == ["Date", "Action_Metric", "mean"]

@@ -90,3 +90,37 @@ class SqliteDBClient:
 
         df = pd.read_sql(query, conn)
         return df
+
+    @with_db_connection
+    def aggregate_data(
+        self,
+        app: str,
+        aggregate_by: str = "CustomerName",
+        aggregation_type: str = "mean",
+        conn=None,
+    ) -> pd.DataFrame:
+        df = pd.read_sql(f"SELECT * FROM `{app}`", conn)
+
+        id_vars = [aggregate_by, "Action"]
+        value_vars = ["CallCount", "ExecutionTime", "ObjectCount", "ObjectSize"]
+
+        melted = df.melt(
+            id_vars=id_vars,
+            value_vars=value_vars,
+            var_name="Metric",
+            value_name=aggregation_type,
+        )
+        melted[aggregation_type] = pd.to_numeric(
+            melted[aggregation_type], errors="coerce"
+        )
+        melted["Action_Metric"] = melted["Action"] + "_" + melted["Metric"]
+
+        grouped = (
+            melted.groupby([aggregate_by, "Action_Metric"])
+            .agg({aggregation_type: aggregation_type})
+            .reset_index()
+        )
+
+        print(grouped)
+
+        return grouped

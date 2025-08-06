@@ -14,7 +14,7 @@ def with_db_connection(method):
     return wrapper
 
 
-class SqliteDBClient:
+class SqliteApplicationClient:
     def __init__(self, db_path):
         self.db_path = db_path
 
@@ -70,11 +70,11 @@ class SqliteDBClient:
         """
         where_clauses = []
 
-        if customer is not None:
+        if customer is not None and customer != "All":
             where_clauses.append(f"CustomerName = '{customer}'")
-        if action is not None:
+        if action is not None and action != "All":
             where_clauses.append(f"Action = '{action}'")
-        if group is not None:
+        if group is not None and group != "All":
             where_clauses.append(f"\"Group\" = '{group}'")
         if time_range is not None:
             start_date, end_date = time_range
@@ -83,12 +83,13 @@ class SqliteDBClient:
         where_sql = f"WHERE {' AND '.join(where_clauses)}" if where_clauses else ""
 
         query = (
-            f"SELECT {group_by}, SUM({metric}) "
-            f"FROM `{app}` {where_sql} "
+            f"SELECT {group_by}, SUM({metric}) AS {metric} "
+            f'FROM "{app}" {where_sql} '
             f"GROUP BY {group_by}"
         )
 
         df = pd.read_sql(query, conn)
+
         return df
 
     @with_db_connection
@@ -120,7 +121,5 @@ class SqliteDBClient:
             .agg({aggregation_type: aggregation_type})
             .reset_index()
         )
-
-        print(grouped)
 
         return grouped

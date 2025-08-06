@@ -5,6 +5,9 @@ import pandas as pd
 
 import streamlit as st
 
+from emtp_anomaly_utils import db_client
+from emtp_anomaly_utils.constants import ACTIONS_LIST
+
 st.set_page_config(page_title="📊 Data Visualization", layout="wide")
 st.title("📊 Data Visualization")
 
@@ -24,125 +27,13 @@ with st.sidebar:
         "💾 Select Data Type", data_type_options, index=default_data_type
     )
 
-# ------------------ CACHED HELPERS ------------------
-
+# ------------------ DATABASE CLIENT ------------------
 if st.session_state.data_type == "prod":
     DB_PATH = "db/prod_data.db"
 else:
     DB_PATH = "db/demo_data.db"
 
-
-@st.cache_data
-def get_applications(DB_PATH):
-    conn = sqlite3.connect(DB_PATH)
-    df = pd.read_sql(
-        "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%';",
-        conn,
-    )
-    conn.close()
-    return sorted(df["name"].tolist())
-
-
-@st.cache_data
-def get_time_range(app, DB_PATH):
-    conn = sqlite3.connect(DB_PATH)
-    df = pd.read_sql(
-        f"SELECT MIN(TimeRange) as min_time, MAX(TimeRange) as max_time FROM `{app}`",
-        conn,
-    )
-    conn.close()
-    min_time = int(df["min_time"].iloc[0].split("-")[0])
-    max_time = int(df["max_time"].iloc[0].split("-")[1])
-    return min_time, max_time
-
-
-@st.cache_data
-def get_customers(app, DB_PATH):
-    conn = sqlite3.connect(DB_PATH)
-    df = pd.read_sql(f"SELECT DISTINCT CustomerName FROM `{app}`", conn)
-    conn.close()
-    return sorted(df["CustomerName"].dropna().tolist())
-
-
-@st.cache_data
-def get_actions(app, DB_PATH, customer=None):
-    conn = sqlite3.connect(DB_PATH)
-    if customer and customer != "All":
-        df = pd.read_sql(
-            f"SELECT DISTINCT Action FROM `{app}` WHERE CustomerName = ?",
-            conn,
-            params=(customer,),
-        )
-    else:
-        df = pd.read_sql(f"SELECT DISTINCT Action FROM `{app}`", conn)
-    conn.close()
-    return sorted(df["Action"].dropna().tolist())
-
-
-@st.cache_data
-def get_groups(app, DB_PATH):
-    conn = sqlite3.connect(DB_PATH)
-    df = pd.read_sql(f"SELECT DISTINCT `Group` FROM `{app}` ORDER BY `Group`", conn)
-    conn.close()
-    return sorted(df["Group"].tolist())
-
-
-@st.cache_data
-def load_filtered_data(
-    app, DB_PATH, customer=None, action=None, group=None, time_range=None
-):
-    conn = sqlite3.connect(DB_PATH)
-    query = f"SELECT * FROM `{app}` WHERE 1=1"
-    params = []
-    if customer and customer != "All":
-        query += " AND CustomerName = ?"
-        params.append(customer)
-    if action and action != "All":
-        query += " AND Action = ?"
-        params.append(action)
-    if group is not None and group != "All":
-        query += " AND `Group` = ?"
-        params.append(group)
-    if time_range:
-        start_time, end_time = time_range
-        query += " AND CAST(SUBSTR(TimeRange, 1, INSTR(TimeRange, '-')-1) AS INTEGER) >= ? AND CAST(SUBSTR(TimeRange, INSTR(TimeRange, '-')+1) AS INTEGER) <= ?"
-        params.extend([start_time, end_time])
-    df = pd.read_sql(query, conn, params=params)
-    conn.close()
-    return df
-
-
-@st.cache_data
-def load_grouped_data(
-    app,
-    metric,
-    group_by,
-    DB_PATH,
-    customer=None,
-    action=None,
-    group=None,
-    time_range=None,
-):
-    conn = sqlite3.connect(DB_PATH)
-    query = f"SELECT {group_by}, SUM(CAST({metric} AS REAL)) AS metric_sum FROM `{app}` WHERE 1=1"
-    params = []
-    if customer and customer != "All":
-        query += " AND CustomerName = ?"
-        params.append(customer)
-    if action and action != "All":
-        query += " AND Action = ?"
-        params.append(action)
-    if group is not None and group != "All":
-        query += " AND `Group` = ?"
-        params.append(group)
-    if time_range:
-        start_time, end_time = time_range
-        query += " AND CAST(SUBSTR(TimeRange, 1, INSTR(TimeRange, '-')-1) AS INTEGER) >= ? AND CAST(SUBSTR(TimeRange, INSTR(TimeRange, '-')+1) AS INTEGER) <= ?"
-        params.extend([start_time, end_time])
-    query += f" GROUP BY {group_by} ORDER BY {group_by}"
-    df = pd.read_sql(query, conn, params=params)
-    conn.close()
-    return df.rename(columns={"metric_sum": metric})
+db_client = db_client.SqliteApplicationClient(DB_PATH)
 
 
 def parse_date_range(date_range):
@@ -177,7 +68,7 @@ with st.sidebar:
     # Get all groups from all applications
     conn = sqlite3.connect(DB_PATH)
     all_groups = set()
-    for app in get_applications(DB_PATH):
+    for app in db_client.get_applications():
         df = pd.read_sql(f"SELECT DISTINCT `Group` FROM `{app}` ORDER BY `Group`", conn)
         all_groups.update(df["Group"].tolist())
     conn.close()
@@ -194,7 +85,7 @@ with st.sidebar:
     )
     st.session_state.group = group
 
-    apps = get_applications(DB_PATH)
+    apps = db_client.get_applications()
     app = st.selectbox(
         "📦 Select Application",
         [""] + apps,
@@ -208,16 +99,22 @@ with st.sidebar:
     if app:
         st.session_state.application = app
 
-        # Add time range filter
-        min_time, max_time = get_time_range(app, DB_PATH)
-        min_date = pd.to_datetime(min_time, unit="ms")
-        max_date = pd.to_datetime(max_time, unit="ms")
+        st.session_state.min_date_str, st.session_state.max_date_str = (
+            db_client.get_min_max_date(app)
+        )
+        # Parse 'dd-mm-yyyy' to pandas Timestamp
+        st.session_state.min_date = pd.to_datetime(
+            st.session_state.min_date_str, format="%d-%m-%Y"
+        )
+        st.session_state.max_date = pd.to_datetime(
+            st.session_state.max_date_str, format="%d-%m-%Y"
+        )
 
         time_range = st.date_input(
             "📅 Select Date Range",
-            value=(min_date, max_date),
-            min_value=min_date,
-            max_value=max_date,
+            value=(st.session_state.min_date, st.session_state.max_date),
+            min_value=st.session_state.min_date,
+            max_value=st.session_state.max_date,
             help="Select a date range to filter the data",
         )
 
@@ -229,7 +126,7 @@ with st.sidebar:
         else:
             st.session_state.time_range = None
 
-        customers = get_customers(app, DB_PATH)
+        customers = db_client.get_customers(app)
         customer = st.selectbox(
             "👤 Select Customer",
             ["All"] + customers,
@@ -241,7 +138,7 @@ with st.sidebar:
         )
         st.session_state.customer = customer
 
-        actions = get_actions(app, DB_PATH, customer)
+        actions = ACTIONS_LIST
         action = st.selectbox(
             "⚙️ Select Action",
             ["All"] + actions,
@@ -261,14 +158,14 @@ with st.sidebar:
 
         group_by = st.selectbox(
             "🧩 Group By",
-            ["CustomerName", "TimeRange"],
-            index=["CustomerName", "TimeRange"].index(st.session_state.group_by),
+            ["CustomerName", "Date"],
+            index=["CustomerName", "Date"].index(st.session_state.group_by),
         )
         st.session_state.group_by = group_by
 
         # Update sort order options based on group_by
         sort_options = ["Alphabetical", "Ascending Values", "Descending Values"]
-        if group_by == "TimeRange":
+        if group_by == "Date":
             sort_options = ["Time Order", "Ascending Values", "Descending Values"]
             if st.session_state.sort_order not in sort_options:
                 st.session_state.sort_order = "Time Order"
@@ -285,33 +182,27 @@ with st.sidebar:
 
 if app:
     with st.spinner("Loading data..."):
-        if group_by in ["CustomerName", "TimeRange"]:
-            grouped = load_grouped_data(
-                app,
-                metric,
-                group_by,
-                DB_PATH,
-                customer,
-                action,
-                group,
-                st.session_state.time_range,
+        if group_by in ["CustomerName", "Date"]:
+            grouped = db_client.load_grouped_data(
+                app=app,
+                metric=metric,
+                group_by=group_by,
+                customer=customer,
+                action=action,
+                group=group,
+                time_range=(
+                    st.session_state.min_date_str,
+                    st.session_state.max_date_str,
+                ),
             )
         else:
+            print("ERROR: Group by must be either CustomerName or Date")
             grouped = pd.DataFrame()
 
     if not grouped.empty:
-        # Optional: Format time range for x-axis
-        if group_by == "TimeRange":
-            grouped["TimeRange"] = grouped["TimeRange"].apply(parse_date_range)
-
         # Sort the data based on the selected sort order
-        if group_by == "TimeRange" and st.session_state.sort_order == "Time Order":
-            # For TimeRange, extract the start date and sort by it
-            grouped["sort_key"] = grouped["TimeRange"].apply(
-                lambda x: x.split(" to ")[0]
-            )
-            grouped = grouped.sort_values(by="sort_key")
-            grouped = grouped.drop(columns=["sort_key"])
+        if group_by == "Date" and st.session_state.sort_order == "Time Order":
+            grouped = grouped.sort_values(by="Date")
         elif st.session_state.sort_order == "Alphabetical":
             grouped = grouped.sort_values(by=group_by)
         elif st.session_state.sort_order == "Ascending Values":
@@ -321,9 +212,7 @@ if app:
 
         # Add a column to indicate whether the customer or time should be highlighted
         def highlight_func(x):
-            if group_by == "TimeRange":
-                # x is already formatted as a date string (via parse_date_range)
-                # Compare with highlighted time, which may be a raw range or a date string
+            if group_by == "Date":
                 highlight_val = st.session_state.get("time_to_highlight", None)
                 if highlight_val:
                     # Try to parse and compare as date string
@@ -337,6 +226,7 @@ if app:
                 if x == st.session_state.get("customer_to_highlight", ""):
                     return "Highlighted"
             return "Normal"
+
         grouped["Highlight"] = grouped[group_by].apply(highlight_func)
 
         # Create an Altair chart to highlight the selected customer
@@ -373,7 +263,7 @@ if app:
             )
 
         # Get top/bottom items
-        if group_by in ["CustomerName", "TimeRange"]:
+        if group_by in ["CustomerName", "Date"]:
             sorted_df = grouped.sort_values(
                 by=metric, ascending=(show_highest == "Lowest Values")
             )
@@ -387,7 +277,7 @@ if app:
 
             # Display the table with appropriate title
             table_title = (
-                "Top/Bottom Days" if group_by == "TimeRange" else "Top/Bottom Customers"
+                "Top/Bottom Days" if group_by == "Date" else "Top/Bottom Customers"
             )
             st.markdown(f"**{table_title}**")
             st.dataframe(

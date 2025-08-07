@@ -1,4 +1,52 @@
-Date,Application Edit_CallCount,Application Edit_ExecutionTime,Application Edit_ObjectCount,Application Edit_ObjectSize,BO Create_CallCount,BO Create_ExecutionTime,BO Create_ObjectCount,BO Create_ObjectSize,BO Delete_CallCount,BO Delete_ExecutionTime,BO Delete_ObjectCount,BO Delete_ObjectSize,Blob Create_CallCount,Blob Create_ExecutionTime,Blob Create_ObjectCount,Blob Create_ObjectSize,Blob Delete_CallCount,Blob Delete_ExecutionTime,Blob Delete_ObjectCount,Blob Delete_ObjectSize,Customer Edit_CallCount,Customer Edit_ExecutionTime,Customer Edit_ObjectCount,Customer Edit_ObjectSize,Email Create_CallCount,Email Create_ExecutionTime,Email Create_ObjectCount,Email Create_ObjectSize,IntegrationIn_CallCount,IntegrationIn_ExecutionTime,IntegrationIn_ObjectCount,IntegrationIn_ObjectSize,IntegrationOut_CallCount,IntegrationOut_ExecutionTime,IntegrationOut_ObjectCount,IntegrationOut_ObjectSize,Mobile Sync_CallCount,Mobile Sync_ExecutionTime,Mobile Sync_ObjectCount,Mobile Sync_ObjectSize,Monitoring_CallCount,Monitoring_ExecutionTime,Monitoring_ObjectCount,Monitoring_ObjectSize,Portal Execution_CallCount,Portal Execution_ExecutionTime,Portal Execution_ObjectCount,Portal Execution_ObjectSize,Queue Create_CallCount,Queue Create_ExecutionTime,Queue Create_ObjectCount,Queue Create_ObjectSize,Queue Load_CallCount,Queue Load_ExecutionTime,Queue Load_ObjectCount,Queue Load_ObjectSize,Script_CallCount,Script_ExecutionTime,Script_ObjectCount,Script_ObjectSize,User session_CallCount,User session_ExecutionTime,User session_ObjectCount,User session_ObjectSize,Worker_CallCount,Worker_ExecutionTime,Worker_ObjectCount,Worker_ObjectSize
-01-01-2024,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,32.333333333333336,2335.3333333333335,0.0,87908.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,260.0,2394.6666666666665,146682.66666666666,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4000.0,26157.5,0.0,0.0,741189.6666666666,784794.6666666666,741184.3333333334,270096369658.6667,0.0,0.0,0.0,0.0,77865.33333333333,2414957.3333333335,0.0,0.0
-02-01-2024,0.0,0.0,0.0,0.0,8.666666666666666,147.66666666666666,0.0,5995.333333333333,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,32.333333333333336,2335.3333333333335,0.0,87908.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,273.0,3070.0,354649.0,0.0,0.0,0.0,0.0,0.6666666666666666,0.0,1.0,258.3333333333333,4000.0,14190.5,1.0,258.3333333333333,741563.3333333334,749638.0,741563.0,268609488607.33337,2.0,0.0,0.0,0.0,77816.0,2330453.3333333335,14.666666666666666,0.0
-31-12-2023,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,155.33333333333334,2001.3333333333333,146677.33333333334,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2000.0,8747.333333333334,0.0,0.0,654237.6666666666,703423.3333333334,654236.0,269085509261.3333,0.0,0.0,0.0,0.0,77836.33333333333,2352466.0,0.0,0.0
+Date,Action,CallCount,ExecutionTime,ObjectCount,ObjectSize
+01-01-2024,Application Edit,0.0,0.0,0.0,0.0
+01-01-2024,BO Create,0.0,0.0,0.0,0.0
+01-01-2024,BO Delete,0.0,0.0,0.0,0.0
+01-01-2024,Blob Create,0.0,0.0,0.0,0.0
+01-01-2024,Blob Delete,0.0,0.0,0.0,0.0
+01-01-2024,Customer Edit,0.0,0.0,0.0,0.0
+01-01-2024,Email Create,0.0,0.0,0.0,0.0
+01-01-2024,IntegrationIn,0.0,0.0,0.0,0.0
+01-01-2024,IntegrationOut,0.0,0.0,0.0,0.0
+01-01-2024,Mobile Sync,0.0,0.0,0.0,0.0
+01-01-2024,Monitoring,0.0,155.33333333333334,2001.3333333333333,146010.66666666666
+01-01-2024,Portal Execution,0.0,0.0,0.0,0.0
+01-01-2024,Queue Create,0.0,0.0,0.0,0.0
+01-01-2024,Queue Load,2000.0,8747.333333333334,0.0,0.0
+01-01-2024,Script,653571.0,703756.6666666666,653569.3333333334,270085175928.0
+01-01-2024,User session,0.0,0.0,0.0,0.0
+01-01-2024,Worker,71803.0,2351466.3333333335,0.0,0.0
+02-01-2024,Application Edit,0.0,0.0,0.0,0.0
+02-01-2024,BO Create,0.0,0.0,0.0,0.0
+02-01-2024,BO Delete,0.0,0.0,0.0,0.0
+02-01-2024,Blob Create,0.0,0.0,0.0,0.0
+02-01-2024,Blob Delete,0.0,0.0,0.0,0.0
+02-01-2024,Customer Edit,0.0,0.0,0.0,0.0
+02-01-2024,Email Create,0.0,0.0,0.0,0.0
+02-01-2024,IntegrationIn,0.0,0.0,0.0,0.0
+02-01-2024,IntegrationOut,0.0,0.0,0.0,0.0
+02-01-2024,Mobile Sync,0.0,0.0,0.0,0.0
+02-01-2024,Monitoring,0.0,122.33333333333333,2002.0,146016.0
+02-01-2024,Portal Execution,0.0,0.0,0.0,0.0
+02-01-2024,Queue Create,0.0,0.0,0.0,0.0
+02-01-2024,Queue Load,2000.0,8691.0,0.0,0.0
+02-01-2024,Script,653581.3333333334,701712.6666666666,653577.3333333334,270064368992.0
+02-01-2024,User session,0.0,0.0,0.0,0.0
+02-01-2024,Worker,71818.0,2344955.0,0.0,0.0
+03-01-2024,Application Edit,0.0,0.0,0.0,0.0
+03-01-2024,BO Create,8.666666666666666,147.66666666666666,0.0,5995.333333333333
+03-01-2024,BO Delete,0.0,0.0,0.0,0.0
+03-01-2024,Blob Create,0.0,0.0,0.0,0.0
+03-01-2024,Blob Delete,0.0,0.0,0.0,0.0
+03-01-2024,Customer Edit,0.0,0.0,0.0,0.0
+03-01-2024,Email Create,0.0,0.0,0.0,0.0
+03-01-2024,IntegrationIn,32.333333333333336,2335.3333333333335,0.0,87908.0
+03-01-2024,IntegrationOut,0.0,0.0,0.0,0.0
+03-01-2024,Mobile Sync,0.0,0.0,0.0,0.0
+03-01-2024,Monitoring,0.0,137.66666666666666,2051.6666666666665,221307.66666666666
+03-01-2024,Portal Execution,0.0,0.0,0.0,0.0
+03-01-2024,Queue Create,0.6666666666666666,0.0,1.0,258.3333333333333
+03-01-2024,Queue Load,2000.0,9460.333333333334,1.0,258.3333333333333
+03-01-2024,Script,653561.6666666666,696093.3333333334,653555.6666666666,268943011941.33334
+03-01-2024,User session,2.0,0.0,0.0,0.0
+03-01-2024,Worker,71768.0,2328153.3333333335,14.666666666666666,0.0

@@ -1,8 +1,35 @@
+"""
+Constants and configuration for the EMTP outlier detection project.
+
+This module contains all the constant values, dictionaries, and configuration
+parameters used throughout the project for preprocessing, outlier detection,
+and analysis of customer usage data.
+"""
+
 from pathlib import Path
 
+# Project structure constants
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 EXPERIMENT_RESULT_DIR = PROJECT_ROOT / "experiment_results"
 
+# Demo data application dictionary - predefined list of applications for demo dataset
+DEMO_APPLICATION_DICT = {
+    "supplier-os-client": [],
+    "supplier-os-hub": [],
+    "landing-page": [],
+    "double-materiality-assessment": [],
+    "corporate-sustainability-reporting-directive": [],
+    "carbon-border-adjustment-mechanism": [],
+    "corporate-carbon-footprint": [],
+    "cross-application": [],
+    "eu-deforestation-regulation": [],
+    "eu-taxonomy": [],
+    "field-service-os": [],
+    "tpd": [],
+    "traceability": [],
+}
+
+# Metrics available in the customer usage data
 METRICS_LIST = [
     "CallCount",
     "ExecutionTime",
@@ -10,6 +37,7 @@ METRICS_LIST = [
     "ObjectSize",
 ]
 
+# Available action types in the customer usage data
 ACTIONS_LIST = [
     "Application Edit",
     "BO Create",
@@ -30,6 +58,8 @@ ACTIONS_LIST = [
     "Worker",
 ]
 
+# Outlier detection methods configuration
+# Each method includes its function name, hyperparameters, description, and mode
 OUTLIER_METHODS = {
     "z-score": {
         "function": "detect_outliers_zscore",
@@ -189,4 +219,5 @@ OUTLIER_METHODS = {
     },
 }
 
+# List of all available outlier detection method names
 OUTLIER_DETECTION_METHODS = list(OUTLIER_METHODS.keys())

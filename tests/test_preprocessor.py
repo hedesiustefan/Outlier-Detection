@@ -4,13 +4,21 @@ import sqlite3
 import pandas as pd
 import pytest
 
-from emtp_anomaly_utils.preprocessor import (
-    run_data_to_db,
-    group_data_by_application,
+from emtp_anomaly_utils.preprocessing_steps.group_data_by_application import (
+    GroupDataByApplication,
+)
+from emtp_anomaly_utils.preprocessing_steps.create_data_stats import CreateDataStats
+from emtp_anomaly_utils.preprocessing_steps.data_to_db import DataToDb
+from emtp_anomaly_utils.preprocessing_steps.add_group_column_to_db import (
+    AddGroupColumnToDb,
+)
+
+from emtp_anomaly_utils.run_preprocessor import (
     run_preprocessing_steps,
 )
 
 TMP_PATH = "tests/tmp"
+DATA_TYPE = "demo"
 APPLICATION_DICT = {
     "field-service-os": [],
     "supplier-os-hub": [],
@@ -27,7 +35,8 @@ def test_wrapper():
     yield
     # Code to run after each test
     print("[TEST TEARDOWN] Test finished.")
-    shutil.rmtree(TMP_PATH)
+    if os.path.exists(TMP_PATH):
+        shutil.rmtree(TMP_PATH)
 
 
 def compare_csv_length(file1, file2):
@@ -74,19 +83,25 @@ def test_group_data_by_application():
     Test the grouping of data by application. Passes if the output files are created
     and their content matches the expected target files.
     """
-    group_data_by_application(
-        "tests/test_data/demo_customer_usage_data",
-        TMP_PATH,
-        APPLICATION_DICT,
+    group_data_by_application = GroupDataByApplication()
+    group_data_by_application.step(
+        input_dir="tests/test_data/demo_customer_usage_data",
+        data_type=DATA_TYPE,
+        output_base_dir=TMP_PATH,
+        application_dict=APPLICATION_DICT,
     )
 
     # Check if the output files are created
-    supplier_file = f"{TMP_PATH}/supplier-os-hub.csv"
-    supplier_custid_to_name_file = f"{TMP_PATH}/supplier-os-hub-custid-to-name.csv"
-    field_service_file = f"{TMP_PATH}/field-service-os.csv"
-    field_service_custid_to_name_file = (
-        f"{TMP_PATH}/field-service-os-custid-to-name.csv"
+    supplier_file = f"{TMP_PATH}/{DATA_TYPE}_data_grouped_by_app/supplier-os-hub.csv"
+    supplier_custid_to_name_file = (
+        f"{TMP_PATH}/{DATA_TYPE}_data_grouped_by_app/supplier-os-hub-custid-to-name.csv"
     )
+    field_service_file = (
+        f"{TMP_PATH}/{DATA_TYPE}_data_grouped_by_app/field-service-os.csv"
+    )
+    field_service_custid_to_name_file = f"{TMP_PATH}/{DATA_TYPE}_data_grouped_by_app/field-service-os-custid-to-name.csv"
+
+    print(f"Supplier file: {supplier_file}")
     assert os.path.exists(supplier_file)
     assert os.path.exists(supplier_custid_to_name_file)
     assert os.path.exists(field_service_file)
@@ -134,6 +149,56 @@ def test_group_data_by_application():
     )
 
 
+def test_create_data_stats():
+    create_data_stats = CreateDataStats()
+    create_data_stats.step(
+        input_dir="tests/test_data/demo_data_grouped_by_app",
+        data_type=DATA_TYPE,
+        output_base_dir=TMP_PATH,
+        application_dict=APPLICATION_DICT,
+    )
+    soh_stats_file_cust = f"{TMP_PATH}/demo_data_stats/by_customer/supplier-os-hub.csv"
+    soh_stats_file_time = f"{TMP_PATH}/demo_data_stats/by_time/supplier-os-hub.csv"
+    fso_stats_file_cust = f"{TMP_PATH}/demo_data_stats/by_customer/field-service-os.csv"
+    fso_stats_file_time = f"{TMP_PATH}/demo_data_stats/by_time/field-service-os.csv"
+
+    assert os.path.exists(soh_stats_file_cust)
+    assert os.path.exists(soh_stats_file_time)
+    assert os.path.exists(fso_stats_file_cust)
+    assert os.path.exists(fso_stats_file_time)
+
+    target_soh_stats_file_cust = (
+        "tests/test_data/demo_data_stats/by_customer/supplier-os-hub.csv"
+    )
+    target_soh_stats_file_time = (
+        "tests/test_data/demo_data_stats/by_time/supplier-os-hub.csv"
+    )
+    target_fso_stats_file_cust = (
+        "tests/test_data/demo_data_stats/by_customer/field-service-os.csv"
+    )
+    target_fso_stats_file_time = (
+        "tests/test_data/demo_data_stats/by_time/field-service-os.csv"
+    )
+
+    # Check file lengths
+    assert compare_csv_length(soh_stats_file_cust, target_soh_stats_file_cust)
+    assert compare_csv_length(soh_stats_file_time, target_soh_stats_file_time)
+    assert compare_csv_length(fso_stats_file_cust, target_fso_stats_file_cust)
+    assert compare_csv_length(fso_stats_file_time, target_fso_stats_file_time)
+
+    # Check file columns
+    assert compare_csv_columns(soh_stats_file_cust, target_soh_stats_file_cust)
+    assert compare_csv_columns(soh_stats_file_time, target_soh_stats_file_time)
+    assert compare_csv_columns(fso_stats_file_cust, target_fso_stats_file_cust)
+    assert compare_csv_columns(fso_stats_file_time, target_fso_stats_file_time)
+
+    # Check file content
+    assert compare_csv_content(soh_stats_file_cust, target_soh_stats_file_cust)
+    assert compare_csv_content(soh_stats_file_time, target_soh_stats_file_time)
+    assert compare_csv_content(fso_stats_file_cust, target_fso_stats_file_cust)
+    assert compare_csv_content(fso_stats_file_time, target_fso_stats_file_time)
+
+
 def get_column_names(db_path, table_name):
     """
     Get the column names of a table in a SQLite database.
@@ -164,11 +229,14 @@ def test_data_to_db():
     and contain the expected column names, row counts, and exact same values as CSV files.
     """
     os.makedirs(TMP_PATH, exist_ok=True)
-    demo_data_db_file = f"{TMP_PATH}/demo_data.db"
-    run_data_to_db(
-        "demo", "tests/test_data/demo_data_grouped_by_app", demo_data_db_file
+    data_to_db = DataToDb()
+    data_to_db.step(
+        input_dir="tests/test_data/demo_data_grouped_by_app",
+        data_type=DATA_TYPE,
+        output_base_dir=TMP_PATH,
     )
 
+    demo_data_db_file = f"{TMP_PATH}/demo_data.db"
     assert os.path.exists(demo_data_db_file)
 
     target_column_names = [
@@ -359,11 +427,32 @@ def test_data_to_db():
     )
 
 
+def test_add_group_column_to_db():
+    os.makedirs(TMP_PATH, exist_ok=True)
+    add_group_column_to_db = AddGroupColumnToDb()
+    add_group_column_to_db.step(
+        input_dir="tests/test_db",
+        data_type=DATA_TYPE,
+        output_base_dir=TMP_PATH,
+    )
+
+    db_path = f"{TMP_PATH}/{DATA_TYPE}_data.db"
+    assert os.path.exists(db_path)
+
+    df_soh = pd.read_sql('SELECT * FROM "supplier-os-hub"', sqlite3.connect(db_path))
+    assert "Group" in df_soh.columns
+
+    df_fso = pd.read_sql('SELECT * FROM "field-service-os"', sqlite3.connect(db_path))
+    assert "Group" in df_fso.columns
+
+
 def tests_run_preprocessing_steps():
     """Test the entire preprocessing pipeline all at once"""
     INPUT_DIR = "tests/test_data/demo_customer_usage_data"
-    run_preprocessing_steps(INPUT_DIR, TMP_PATH, "demo")
+    final_output_dir = run_preprocessing_steps(INPUT_DIR, "demo")
 
-    print(f"Contents of tmp: {os.listdir(TMP_PATH)}")
+    print(f"Final output directory: {final_output_dir}")
 
-    assert os.path.exists(f"{TMP_PATH}/demo_data.db")
+    # Check if the database was created in the expected location
+    expected_db_path = "db/demo_data.db"
+    assert os.path.exists(expected_db_path), f"Database not found at {expected_db_path}"

@@ -14,7 +14,7 @@ def with_db_connection(method):
     return wrapper
 
 
-class SqliteApplicationClient:
+class SqliteDbClient:
     def __init__(self, db_path):
         self.db_path = db_path
 

@@ -33,7 +33,7 @@ if st.session_state.data_type == "prod":
 else:
     DB_PATH = "db/demo_data.db"
 
-db_client = db_client.SqliteApplicationClient(DB_PATH)
+db_client = db_client.SqliteDbClient(DB_PATH)
 
 
 def parse_date_range(date_range):

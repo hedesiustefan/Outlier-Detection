@@ -13,9 +13,9 @@ Usage:
 The preprocessing pipeline includes:
 1. FormatData: Formats raw data files to consistent structure
 2. GroupDataByApplication: Groups data by application type
-3. CreateDataStats: Generates statistical summaries
-4. DataToDb: Converts CSV files to SQLite database
-5. AddGroupColumnToDb: Adds grouping column for analysis
+3. CreateDataStats: Generates statistical summaries (depends on GroupDataByApplication)
+4. DataToDb: Converts CSV files to SQLite database (depends on GroupDataByApplication)
+5. AddGroupColumnToDb: Adds grouping column for analysis (depends on DataToDb)
 """
 
 import argparse
@@ -52,12 +52,16 @@ def run_preprocessing_steps(input_dir: str, data_type: Literal["prod", "demo"]) 
     # Create and configure the preprocessing pipeline
     pipeline = PreprocessorPipeline(data_type)
 
-    # Add all preprocessing steps in the correct order
-    pipeline.add_step(FormatData())
-    pipeline.add_step(GroupDataByApplication())
-    pipeline.add_step(CreateDataStats())
-    pipeline.add_step(DataToDb())
-    pipeline.add_step(AddGroupColumnToDb())
+    # Add all preprocessing steps with proper dependencies
+    pipeline.add_step(FormatData())  # No dependencies (uses initial input)
+    pipeline.add_step(GroupDataByApplication(), depends_on="FormatData")
+
+    # Both CreateDataStats and DataToDb depend on GroupDataByApplication
+    pipeline.add_step(CreateDataStats(), depends_on="GroupDataByApplication")
+    pipeline.add_step(DataToDb(), depends_on="GroupDataByApplication")
+
+    # AddGroupColumnToDb depends on DataToDb
+    pipeline.add_step(AddGroupColumnToDb(), depends_on="DataToDb")
 
     # Execute the pipeline
     return pipeline.run(input_dir)

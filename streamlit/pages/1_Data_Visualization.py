@@ -65,26 +65,6 @@ if "sort_order" not in st.session_state:
     st.session_state.sort_order = "Alphabetical"
 
 with st.sidebar:
-    # Get all groups from all applications
-    conn = sqlite3.connect(DB_PATH)
-    all_groups = set()
-    for app in db_client.get_applications():
-        df = pd.read_sql(f"SELECT DISTINCT `Group` FROM `{app}` ORDER BY `Group`", conn)
-        all_groups.update(df["Group"].tolist())
-    conn.close()
-    groups = sorted(list(all_groups))
-
-    group = st.selectbox(
-        "🏷️ Select Group",
-        ["All"] + [str(g) for g in groups],
-        index=(
-            (["All"] + [str(g) for g in groups]).index(st.session_state.group)
-            if st.session_state.group in (["All"] + [str(g) for g in groups])
-            else 0
-        ),
-    )
-    st.session_state.group = group
-
     apps = db_client.get_applications()
     app = st.selectbox(
         "📦 Select Application",
@@ -98,6 +78,19 @@ with st.sidebar:
 
     if app:
         st.session_state.application = app
+
+        # Use get_groups for the selected application
+        groups = db_client.get_groups(app)
+        group = st.selectbox(
+            "🏷️ Select Group",
+            ["All"] + [str(g) for g in groups],
+            index=(
+                (["All"] + [str(g) for g in groups]).index(st.session_state.group)
+                if st.session_state.group in (["All"] + [str(g) for g in groups])
+                else 0
+            ),
+        )
+        st.session_state.group = group
 
         st.session_state.min_date_str, st.session_state.max_date_str = (
             db_client.get_min_max_date(app)

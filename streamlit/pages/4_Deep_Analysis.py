@@ -1,11 +1,15 @@
 import streamlit as st
-import sqlite3
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
 from scipy.stats import norm, poisson, lognorm, binom
 import os
+import sys
+
+# Add src to path for imports
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../../src")))
+from emtp_anomaly_utils.db_client import SqliteDbClient
 
 st.set_page_config(page_title="🔬 Deep Analysis", layout="wide")
 st.title("🔬 Deep Analysis")
@@ -13,81 +17,22 @@ st.title("🔬 Deep Analysis")
 # --- Setup ---
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB_PATH = "db/prod_data.db" if st.sidebar.selectbox("💾 Select Data Type", ["prod", "demo"], index=0) == "prod" else "db/demo_data.db"
+db_client = SqliteDbClient(DB_PATH)
 
 if "group" not in st.session_state:
     st.session_state.group = "All"
 
 # --- Utility functions ---
-@st.cache_data(show_spinner=False)
-def get_application_names(DB_PATH):
-    conn = sqlite3.connect(DB_PATH)
-    df = pd.read_sql("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%';", conn)
-    conn.close()
-    return sorted(df["name"].tolist())
-
-@st.cache_data
-def get_time_range(app, DB_PATH):
-    conn = sqlite3.connect(DB_PATH)
-    df = pd.read_sql(f"SELECT MIN(TimeRange) as min_time, MAX(TimeRange) as max_time FROM `{app}`", conn)
-    conn.close()
-    try:
-        min_time = int(df["min_time"].iloc[0].split("-")[0])
-        max_time = int(df["max_time"].iloc[0].split("-")[1])
-    except:
-        return None, None
-    return min_time, max_time
-
-@st.cache_data
-def get_filtered_data(app, DB_PATH, customer="All", action="All", group="All", time_range=None):
-    conn = sqlite3.connect(DB_PATH)
-    query = f"SELECT * FROM `{app}` WHERE 1=1"
-    params = []
-    if customer != "All":
-        query += " AND CustomerName = ?"
-        params.append(customer)
-    if action != "All":
-        query += " AND Action = ?"
-        params.append(action)
-    if group != "All":
-        query += '''
-        AND TimeRange LIKE '%-%'
-        AND CAST(SUBSTR(TimeRange, 1, INSTR(TimeRange, '-')-1) AS INTEGER) >= ?
-        AND CAST(SUBSTR(TimeRange, INSTR(TimeRange, '-')+1) AS INTEGER) <= ?'''
-        params.append(group)
-    if time_range:
-        start_time, end_time = time_range
-        query += '''
-        AND CAST(SUBSTR(TimeRange, 1, INSTR(TimeRange, '-')-1) AS INTEGER) >= ?
-        AND CAST(SUBSTR(TimeRange, INSTR(TimeRange, '-')+1) AS INTEGER) <= ?'''
-        params.extend([start_time, end_time])
-    df = pd.read_sql(query, conn, params=params)
-    conn.close()
-    return df
-
-@st.cache_data
-def get_customers(app, DB_PATH):
-    conn = sqlite3.connect(DB_PATH)
-    df = pd.read_sql(f"SELECT DISTINCT CustomerName FROM `{app}`", conn)
-    conn.close()
-    return sorted(df.CustomerName.tolist())
-
-@st.cache_data
-def get_actions(app, DB_PATH):
-    conn = sqlite3.connect(DB_PATH)
-    df = pd.read_sql(f"SELECT DISTINCT Action FROM `{app}`", conn)
-    conn.close()
-    return sorted(df.Action.tolist())
-
 @st.cache_data
 def get_available_metrics(df):
     return [col for col in ["CallCount", "ExecutionTime", "ObjectCount", "ObjectSize"] if col in df.columns]
 
 # --- Sidebar ---
-applications = get_application_names(DB_PATH)
+applications = db_client.get_applications()
 selected_app = st.sidebar.selectbox("📦 Select Application", [""] + applications)
 
 if selected_app:
-    min_time, max_time = get_time_range(selected_app, DB_PATH)
+    min_time, max_time = db_client.get_time_range(selected_app)
     if min_time and max_time:
         min_date = pd.to_datetime(min_time, unit="ms")
         max_date = pd.to_datetime(max_time, unit="ms")
@@ -99,14 +44,16 @@ if selected_app:
         else:
             time_range = None
 
-        customers = get_customers(selected_app, DB_PATH)
+        customers = db_client.get_customers(selected_app)
         selected_customer = st.sidebar.selectbox("👤 Select Customer", ["All"] + customers)
 
-        actions = get_actions(selected_app, DB_PATH)
+        actions = db_client.get_actions(selected_app, selected_customer)
         selected_action = st.sidebar.selectbox("⚙️ Select Action", ["All"] + actions)
 
         group = st.session_state.group
-        df = get_filtered_data(selected_app, DB_PATH, selected_customer, selected_action, group, time_range)
+        df = db_client.get_filtered_data_with_time_range(
+            selected_app, selected_customer, selected_action, group, time_range
+        )
 
         if not df.empty:
             metrics = get_available_metrics(df)

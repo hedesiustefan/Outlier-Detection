@@ -1,6 +1,11 @@
 import streamlit as st
-import sqlite3
 import pandas as pd
+import os
+import sys
+
+# Add src to path for imports
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../../src")))
+from emtp_anomaly_utils.db_client import SqliteDbClient
 
 st.set_page_config(page_title="👥 Group Management", layout="wide")
 st.title("👥 Group Management")
@@ -19,88 +24,7 @@ else:
     DB_PATH = "db/demo_data.db"
     data_dir = "data/demo_data_stats"
 
-
-@st.cache_data
-def get_applications(DB_PATH):
-    with sqlite3.connect(DB_PATH) as conn:
-        df = pd.read_sql(
-            "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%';",
-            conn,
-        )
-    return sorted(df["name"].tolist())
-
-
-@st.cache_data
-def get_customers(app, DB_PATH):
-    with sqlite3.connect(DB_PATH) as conn:
-        df = pd.read_sql(f"SELECT DISTINCT CustomerName FROM `{app}`", conn)
-    return sorted(df["CustomerName"].dropna().tolist())
-
-
-@st.cache_data
-def get_actions(app, DB_PATH, customer=None):
-    with sqlite3.connect(DB_PATH) as conn:
-        if customer and customer != "All":
-            df = pd.read_sql(
-                f"SELECT DISTINCT Action FROM `{app}` WHERE CustomerName = ?",
-                conn,
-                params=(customer,),
-            )
-        else:
-            df = pd.read_sql(f"SELECT DISTINCT Action FROM `{app}`", conn)
-    return sorted(df["Action"].dropna().tolist())
-
-
-@st.cache_data
-def load_filtered_data(app, DB_PATH, customer=None, action=None):
-    with sqlite3.connect(DB_PATH) as conn:
-        query = f"SELECT * FROM `{app}` WHERE 1=1"
-        params = []
-        if customer and customer != "All":
-            query += " AND CustomerName = ?"
-            params.append(customer)
-        if action and action != "All":
-            query += " AND Action = ?"
-            params.append(action)
-        df = pd.read_sql(query, conn, params=params)
-    return df
-
-
-def update_group(app, DB_PATH, row_id, new_group):
-    try:
-        with sqlite3.connect(DB_PATH) as conn:
-            cursor = conn.cursor()
-            # First verify the row exists
-            cursor.execute(f"SELECT id FROM `{app}` WHERE id = ?", (row_id,))
-            if cursor.fetchone():
-                cursor.execute(
-                    f"UPDATE `{app}` SET `Group` = ? WHERE id = ?",
-                    (int(new_group), row_id),
-                )
-                conn.commit()
-    except Exception as e:
-        raise Exception(f"Error updating group for row {row_id}: {str(e)}")
-
-
-def update_multiple_groups(app, DB_PATH, row_ids, new_group):
-    try:
-        with sqlite3.connect(DB_PATH) as conn:
-            cursor = conn.cursor()
-            # First verify the rows exist
-            placeholders = ",".join("?" * len(row_ids))
-            cursor.execute(
-                f"SELECT id FROM `{app}` WHERE id IN ({placeholders})", row_ids
-            )
-            existing_ids = [row[0] for row in cursor.fetchall()]
-            if existing_ids:
-                cursor.execute(
-                    f"UPDATE `{app}` SET `Group` = ? WHERE id IN ({placeholders})",
-                    [int(new_group)] + existing_ids,
-                )
-                conn.commit()
-    except Exception as e:
-        raise Exception(f"Error updating groups for multiple rows: {str(e)}")
-
+db_client = SqliteDbClient(DB_PATH)
 
 # ------------------ UI ------------------
 
@@ -115,7 +39,7 @@ if "edited_df" not in st.session_state:
     st.session_state.edited_df = None
 
 with st.sidebar:
-    apps = get_applications(DB_PATH)
+    apps = db_client.get_applications()
     app = st.selectbox(
         "📦 Select Application",
         [""] + apps,
@@ -128,7 +52,7 @@ with st.sidebar:
 
     if app:
         st.session_state.application = app
-        customers = get_customers(app, DB_PATH)
+        customers = db_client.get_customers(app)
         customer = st.selectbox(
             "👤 Select Customer",
             ["All"] + customers,
@@ -140,7 +64,7 @@ with st.sidebar:
         )
         st.session_state.customer = customer
 
-        actions = get_actions(app, DB_PATH, customer)
+        actions = db_client.get_actions(app, customer)
         action = st.selectbox(
             "⚙️ Select Action",
             ["All"] + actions,
@@ -154,7 +78,7 @@ with st.sidebar:
 
 # Main content area
 if app:
-    df = load_filtered_data(app, DB_PATH, customer, action)
+    df = db_client.load_filtered_data(app, customer, action)
 
     if not df.empty:
         # Display current group distribution
@@ -222,7 +146,7 @@ if app:
                 selected_rows = edited_df[edited_df["selected"] == True]
                 if not selected_rows.empty:
                     row_ids = selected_rows["id"].tolist()
-                    update_multiple_groups(app, DB_PATH, row_ids, new_group)
+                    db_client.update_multiple_groups(app, row_ids, new_group)
                     st.success(
                         f"✅ Updated group to {new_group} for {len(row_ids)} selected entries"
                     )
@@ -232,7 +156,7 @@ if app:
                 if edited_df["Group"].ne(df["Group"]).any():
                     changed_rows = edited_df[edited_df["Group"] != df["Group"]]
                     for _, row in changed_rows.iterrows():
-                        update_group(app, DB_PATH, row["id"], int(row["Group"]))
+                        db_client.update_group(app, row["id"], int(row["Group"]))
                     st.success(
                         f"✅ Updated groups for {len(changed_rows)} individual entries"
                     )

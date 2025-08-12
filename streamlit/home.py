@@ -1,8 +1,13 @@
 import streamlit as st
 import pandas as pd
-import sqlite3
 import json
 import re
+import os
+import sys
+
+# Add src to path for imports
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../src")))
+from emtp_anomaly_utils.db_client import SqliteDbClient
 
 demo_app_list = [
     "supplier-os-client",
@@ -127,19 +132,14 @@ def append_to_database(df, application, data_type, db_path=None):
     if db_path is None:
         db_path = f"db/{data_type}_data.db"
 
-    conn = sqlite3.connect(db_path)
-
+    db_client = SqliteDbClient(db_path)
     key_cols = ["CustomerID", "TimeRange", "Action"]
-    existing_query = f"""
-        SELECT CustomerID, TimeRange, Action FROM `{application}`
-    """
 
     try:
-        existing_df = pd.read_sql(existing_query, conn)
+        existing_df = db_client.get_existing_keys(application, key_cols)
     except Exception:
         # Table doesn't exist yet → insert all data
-        df.to_sql(application, conn, if_exists="append", index=False)
-        conn.close()
+        db_client.insert_data(df, application)
         st.success(f"✅ Inserted all {len(df)} rows (new table created).")
         return True  # Indicates new data was added
 
@@ -148,15 +148,13 @@ def append_to_database(df, application, data_type, db_path=None):
     new_rows = merged[merged["_merge"] == "left_only"].drop(columns=["_merge"])
 
     if not new_rows.empty:
-        new_rows.to_sql(application, conn, if_exists="append", index=False)
+        db_client.insert_data(new_rows, application)
         st.success(f"✅ Uploaded {len(new_rows)} new row(s) to '{application}' table.")
         if len(new_rows) < len(df):
             st.warning(f"⚠️ {len(df) - len(new_rows)} duplicate row(s) were skipped.")
-        conn.close()
         return True
     else:
         st.info("ℹ️ All rows already exist in the database. No new data was added.")
-        conn.close()
         return False
 
 

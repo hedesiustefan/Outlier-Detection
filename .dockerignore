@@ -1,6 +1,30 @@
+# Data directories (keep only stats)
 data/*
 !data/demo_data_stats/
 !data/prod_data_stats/
+
+# Development and build artifacts
 .venv/
+.git/
+.gitignore
+.DS_Store
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Documentation and development files
 info_material/
 notebooks/
+presentation_material/
+experiment_results/
+README.md
+Makefile
+
+# IDE files
+.idea/
+.vscode/
+
+# Test files
+tests/

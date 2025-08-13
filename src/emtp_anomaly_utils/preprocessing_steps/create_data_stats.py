@@ -1,5 +1,6 @@
 import os
 import pandas as pd
+import polars as pl
 from typing import Literal, Dict, Any
 
 from emtp_anomaly_utils.preprocessing_steps.preprocessing_step import PreprocessingStep
@@ -19,79 +20,83 @@ class CreateDataStats(PreprocessingStep):
 
     def __init__(self) -> None:
         """Initialize the CreateDataStats preprocessing step."""
-        pass
+        super().__init__()
 
-    def _clean_numeric_data(self, df: pd.DataFrame) -> pd.DataFrame:
+    def _clean_numeric_data(self, df: pl.DataFrame) -> pl.DataFrame:
         """
         Clean and convert numeric columns to proper types.
 
         Args:
-            df (pd.DataFrame): Input DataFrame with potentially messy numeric data
+            df (pl.DataFrame): Input DataFrame with potentially messy numeric data
 
         Returns:
-            pd.DataFrame: DataFrame with cleaned numeric columns
+            pl.DataFrame: DataFrame with cleaned numeric columns
         """
         numeric_columns = ["CallCount", "ExecutionTime", "ObjectCount", "ObjectSize"]
 
         for col in numeric_columns:
             if col in df.columns:
-                # Replace empty strings and None with 0
-                df[col] = df[col].fillna(0)
-                df[col] = df[col].replace("", 0)
-                # Convert to numeric, coercing errors to 0
-                df[col] = pd.to_numeric(df[col], errors="coerce").fillna(0)
+                # Replace empty strings and None with 0, then convert to numeric
+                df = df.with_columns(
+                    pl.col(col)
+                    .fill_null(0)
+                    .map_elements(
+                        lambda x: 0 if x == "" else x, return_dtype=pl.Float64
+                    )
+                    .cast(pl.Float64, strict=False)
+                    .fill_null(0)
+                    .alias(col)
+                )
 
         return df
 
-    def _calculate_customer_averages(self, df: pd.DataFrame) -> pd.DataFrame:
+    def _calculate_customer_averages(self, df: pl.DataFrame) -> pd.DataFrame:
         """
         Calculate averages by customer across all days.
 
         Args:
-            df (pd.DataFrame): Input DataFrame with Date, CustomerName, and Action columns
+            df (pl.DataFrame): Input DataFrame with Date, CustomerName, and Action columns
 
         Returns:
             pd.DataFrame: DataFrame with customer averages (excludes Date column)
         """
         # Group by CustomerName and Action, calculate mean of numeric columns
         numeric_columns = ["CallCount", "ExecutionTime", "ObjectCount", "ObjectSize"]
-        agg_dict = {col: "mean" for col in numeric_columns if col in df.columns}
+        available_numeric_cols = [col for col in numeric_columns if col in df.columns]
 
-        customer_avg = (
-            df.groupby(["CustomerName", "Action"]).agg(agg_dict).reset_index()
+        customer_avg = df.group_by(["CustomerName", "Action"]).agg(
+            [pl.col(col).mean() for col in available_numeric_cols]
         )
 
         # Reorder columns to match original format (minus Date)
-        column_order = ["CustomerName", "Action"] + [
-            col for col in numeric_columns if col in df.columns
-        ]
-        customer_avg = customer_avg[column_order]
+        column_order = ["CustomerName", "Action"] + available_numeric_cols
+        customer_avg = customer_avg.select(column_order)
 
-        return customer_avg
+        return customer_avg.to_pandas()
 
-    def _calculate_daily_averages(self, df: pd.DataFrame) -> pd.DataFrame:
+    def _calculate_daily_averages(self, df: pl.DataFrame) -> pd.DataFrame:
         """
         Calculate averages by day across all customers.
 
         Args:
-            df (pd.DataFrame): Input DataFrame with Date, CustomerName, and Action columns
+            df (pl.DataFrame): Input DataFrame with Date, CustomerName, and Action columns
 
         Returns:
             pd.DataFrame: DataFrame with daily averages (excludes CustomerName column)
         """
         # Group by Date and Action, calculate mean of numeric columns
         numeric_columns = ["CallCount", "ExecutionTime", "ObjectCount", "ObjectSize"]
-        agg_dict = {col: "mean" for col in numeric_columns if col in df.columns}
+        available_numeric_cols = [col for col in numeric_columns if col in df.columns]
 
-        daily_avg = df.groupby(["Date", "Action"]).agg(agg_dict).reset_index()
+        daily_avg = df.group_by(["Date", "Action"]).agg(
+            [pl.col(col).mean() for col in available_numeric_cols]
+        )
 
         # Reorder columns to match original format (minus CustomerName)
-        column_order = ["Date", "Action"] + [
-            col for col in numeric_columns if col in df.columns
-        ]
-        daily_avg = daily_avg[column_order]
+        column_order = ["Date", "Action"] + available_numeric_cols
+        daily_avg = daily_avg.select(column_order)
 
-        return daily_avg
+        return daily_avg.to_pandas()
 
     def step(
         self,
@@ -152,7 +157,8 @@ class CreateDataStats(PreprocessingStep):
             app = file.split(".csv")[0]
 
             try:
-                df = pd.read_csv(file_path)
+                # Read CSV using polars for better performance
+                df = pl.read_csv(file_path)
             except Exception as e:
                 print(f"❌ Error reading {file}: {e}")
                 continue

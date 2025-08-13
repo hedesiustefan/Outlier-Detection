@@ -1,4 +1,5 @@
 import pandas as pd
+import polars as pl
 import os
 import sqlite3
 from typing import Literal, Dict, Any
@@ -17,7 +18,7 @@ class DataToDb(PreprocessingStep):
 
     def __init__(self) -> None:
         """Initialize the DataToDb preprocessing step."""
-        pass
+        super().__init__()
 
     def step(
         self,
@@ -27,7 +28,7 @@ class DataToDb(PreprocessingStep):
         application_dict: Dict[str, Any] = None,
     ) -> str:
         """
-        Convert CSV files to SQLite database tables.
+        Convert CSV files to SQLite database tables using polars for better performance.
 
         Args:
             input_dir (str): Directory containing CSV files to convert
@@ -63,54 +64,23 @@ class DataToDb(PreprocessingStep):
                         print(f"🔁 Skipping duplicate table: {table_name}")
                         continue
 
-                    # Process file in chunks for memory efficiency
-                    chunk_size = 10000
-                    chunks = pd.read_csv(file_path, chunksize=chunk_size)
-                    first_chunk = next(chunks)
+                    # Read CSV using polars for better performance
+                    df = pl.read_csv(file_path)
 
-                    # Create table based on first chunk columns
-                    columns = ", ".join(
-                        [f'"{col}" TEXT' for col in first_chunk.columns]
+                    # Convert to pandas for SQLite compatibility
+                    df_pandas = df.to_pandas()
+
+                    # Create table and insert data using pandas' to_sql method
+                    # This is more efficient than manual row-by-row insertion
+                    df_pandas.to_sql(
+                        table_name,
+                        conn,
+                        if_exists="replace",
+                        index=True,
+                        index_label="id",
                     )
-                    cursor.execute(
-                        f"""
-                        CREATE TABLE IF NOT EXISTS "{table_name}" (
-                            id INTEGER PRIMARY KEY AUTOINCREMENT,
-                            {columns}
-                        )
-                        """
-                    )
-                    conn.commit()
 
-                    # Insert first chunk data
-                    for _, row in first_chunk.iterrows():
-                        values = tuple(row)
-                        placeholders = ", ".join("?" for _ in range(len(values)))
-                        cursor.execute(
-                            f"""
-                            INSERT INTO "{table_name}" ({', '.join([f'"{col}"' for col in first_chunk.columns])}) 
-                            VALUES ({placeholders})
-                            """,
-                            values,
-                        )
-                    conn.commit()
-
-                    # Process remaining chunks
-                    for chunk_num, chunk in enumerate(chunks):
-                        print(f"Processing chunk {chunk_num + 2} for {filename}")
-                        for _, row in chunk.iterrows():
-                            values = tuple(row)
-                            placeholders = ", ".join("?" for _ in range(len(values)))
-                            cursor.execute(
-                                f"""
-                                INSERT INTO "{table_name}" ({', '.join([f'"{col}"' for col in chunk.columns])}) 
-                                VALUES ({placeholders})
-                                """,
-                                values,
-                            )
-                        conn.commit()
-
-                    print(f"✅ Added data from: {filename}")
+                    print(f"✅ Added data from: {filename} ({len(df)} rows)")
 
                 except Exception as e:
                     print(f"❌ Error processing {filename}: {str(e)}")

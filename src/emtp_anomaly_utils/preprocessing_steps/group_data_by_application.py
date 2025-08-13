@@ -1,9 +1,9 @@
 import os
 import pandas as pd
+import polars as pl
 import numpy as np
 import json
 from typing import Literal, Dict, List, Any, Tuple
-import re
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from functools import lru_cache
 import logging
@@ -32,6 +32,7 @@ class GroupDataByApplication(PreprocessingStep):
         Args:
             max_workers: Number of threads to use for parallel file processing
         """
+        super().__init__()
         self.max_workers = max_workers
         self._app_patterns = {}  # Cache for compiled regex patterns
 
@@ -288,42 +289,43 @@ class GroupDataByApplication(PreprocessingStep):
                 print(f"Warning: No data found for application '{app}'")
                 continue
 
-            # Create DataFrame more efficiently
-            df = pd.DataFrame(rows)
+            # Create DataFrame using polars for better performance
+            df = pl.DataFrame(rows)
 
-            # Optimize data types and cleaning in one pass
-            df = df.replace("", np.nan)
+            # Optimize data types and cleaning in one pass using polars
+            df = df.with_columns(
+                [
+                    pl.col("CustomerName").fill_null(""),
+                    pl.col("Date").fill_null(""),
+                    pl.col("Action").fill_null(""),
+                    # Convert numeric columns to proper types more efficiently
+                    pl.col("CallCount").cast(pl.Float64, strict=False).fill_null(0.0),
+                    pl.col("ExecutionTime")
+                    .cast(pl.Float64, strict=False)
+                    .fill_null(0.0),
+                    pl.col("ObjectCount").cast(pl.Float64, strict=False).fill_null(0.0),
+                    pl.col("ObjectSize").cast(pl.Float64, strict=False).fill_null(0.0),
+                ]
+            )
 
-            # Convert numeric columns to proper types more efficiently
-            numeric_columns = [
-                "CallCount",
-                "ExecutionTime",
-                "ObjectCount",
-                "ObjectSize",
-            ]
-
-            # Vectorized conversion for better performance
-            for col in numeric_columns:
-                df[col] = (
-                    pd.to_numeric(df[col], errors="coerce")
-                    .fillna(0.0)
-                    .astype("float64")
-                )
+            # Convert to pandas for final output
+            df_pandas = df.to_pandas()
 
             # Save main data CSV
             output_file = os.path.join(output_dir, f"{app}.csv")
-            df.to_csv(output_file, index=False)
+            df_pandas.to_csv(output_file, index=False)
             print(f"Saved {len(df)} rows for {app} to {output_file}")
 
             # Save customer ID to name mapping
             mapping = custid_to_name[app]
             if mapping:
-                map_df = pd.DataFrame(
+                # Use polars for mapping DataFrame creation as well
+                map_df = pl.DataFrame(
                     [{"CustomerID": k, "CustomerName": v} for k, v in mapping.items()]
-                ).sort_values("CustomerID")
+                ).sort("CustomerID")
 
                 mapping_file = os.path.join(output_dir, f"{app}-custid-to-name.csv")
-                map_df.to_csv(mapping_file, index=False)
+                map_df.to_pandas().to_csv(mapping_file, index=False)
 
         print(f"Output directory of group_data_by_application: {output_dir}")
         return output_dir

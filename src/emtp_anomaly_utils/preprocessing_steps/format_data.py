@@ -20,7 +20,7 @@ class FormatData(PreprocessingStep):
 
     def __init__(self) -> None:
         """Initialize the FormatData preprocessing step."""
-        pass
+        super().__init__()
 
     def step(
         self,

@@ -16,7 +16,7 @@ class AddGroupColumnToDb(PreprocessingStep):
 
     def __init__(self) -> None:
         """Initialize the AddGroupColumnToDb preprocessing step."""
-        pass
+        super().__init__()
 
     def step(
         self,

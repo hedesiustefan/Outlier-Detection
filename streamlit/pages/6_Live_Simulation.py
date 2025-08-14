@@ -388,7 +388,7 @@ with st.sidebar:
             "Select Outlier Detection Method",
             OUTLIER_DETECTION_METHODS,
             index=0,
-            help="Choose the statistical or machine learning method to detect outliers."
+            help="Choose the statistical or machine learning method to detect outliers. Note: Multivariate methods (autoencoder, mahalanobis) require multiple actions or metrics."
         )
         method_info = OUTLIER_METHODS[selected_method]
         
@@ -509,18 +509,31 @@ if st.session_state.application:
         # Detect outliers if enabled
         outlier_days = set()
         if show_outliers and st.session_state.application:
-            data_dir = f"data/{st.session_state.data_type}_data_stats"
+            # For customer-specific data, load directly from the raw database
+            # since the by_customer stats files don't have TimeRange information
             if customer != "All":
-                stats_file = os.path.join(data_dir, "by_customer", f"{app}.csv")
-                if os.path.exists(stats_file):
-                    stats_data = pd.read_csv(stats_file)
-                    stats_data = stats_data[stats_data["CustomerName"] == customer]
-                    if action != "All":
-                        stats_data = stats_data[stats_data["Action"] == action]
-                    stats_data = stats_data[stats_data["Metric"] == metric]
-                else:
-                    stats_data = pd.DataFrame()
+                # Load raw data from database and aggregate it for outlier detection
+                conn = sqlite3.connect(DB_PATH)
+                query = f"SELECT TimeRange, SUM(CAST({metric} AS REAL)) AS metric_sum FROM `{app}` WHERE CustomerName = ?"
+                params = [customer]
+                if action != "All":
+                    query += " AND Action = ?"
+                    params.append(action)
+                if st.session_state.time_range:
+                    start_time, end_time = st.session_state.time_range
+                    query += " AND CAST(SUBSTR(TimeRange, 1, INSTR(TimeRange, '-')-1) AS INTEGER) >= ? AND CAST(SUBSTR(TimeRange, INSTR(TimeRange, '-')+1) AS INTEGER) <= ?"
+                    params.extend([start_time, end_time])
+                query += " GROUP BY TimeRange ORDER BY TimeRange"
+                stats_data = pd.read_sql(query, conn, params=params)
+                conn.close()
+                if not stats_data.empty:
+                    stats_data = stats_data.rename(columns={"metric_sum": "mean"})
+                    # Add required columns for compatibility with outlier detection
+                    stats_data["Action"] = action if action != "All" else "All"
+                    stats_data["Metric"] = metric
             else:
+                # For "All" customers, use the pre-aggregated by_time stats
+                data_dir = f"data/{st.session_state.data_type}_data_stats"
                 stats_file = os.path.join(data_dir, "by_time", f"{app}.csv")
                 if os.path.exists(stats_file):
                     stats_data = pd.read_csv(stats_file)
@@ -539,7 +552,28 @@ if st.session_state.application:
                 simulation_days = grouped["TimeRange"].tolist()
                 outlier_days = set()
                 
-                if outlier_detection_method == "Entire Dataset (Historical)":
+                # Validate data for the selected outlier detection method
+                method_info = OUTLIER_METHODS[outlier_params["method"]]
+                is_multivariate = method_info.get("mode") == "multivariate"
+                
+                # For multivariate methods, check if we have sufficient feature diversity
+                if is_multivariate:
+                    unique_actions = stats_data["Action"].nunique()
+                    unique_metrics = stats_data["Metric"].nunique()
+                    feature_count = unique_actions * unique_metrics
+                    
+                    if feature_count < 2:
+                        st.warning(f"⚠️ {outlier_params['method']} requires multiple features (metrics/actions) but only {feature_count} feature(s) available. Try selecting 'All' actions or using a univariate method like z-score or IQR.")
+                        outlier_days = set()
+                        continue_outlier_detection = False
+                    else:
+                        continue_outlier_detection = True
+                else:
+                    continue_outlier_detection = True
+                
+                if not continue_outlier_detection:
+                    outlier_days = set()
+                elif outlier_detection_method == "Entire Dataset (Historical)":
                     # Use data up to each simulation day for outlier detection
                     for day in simulation_days:
                         day_dt = pd.to_datetime(day)
@@ -553,10 +587,13 @@ if st.session_state.application:
                                 st.warning(warnings[0])
                             
                             if has_sufficient_data:
-                                outliers = detect_outliers(historical_data, outlier_params["method"], outlier_params["hyperparameters"])
-                                for outlier in outliers:
-                                    if hasattr(outlier, "Outlier") and parse_date_range(str(outlier.Outlier)) == day:
-                                        outlier_days.add(day)
+                                try:
+                                    outliers = detect_outliers(historical_data, outlier_params["method"], outlier_params["hyperparameters"])
+                                    for outlier in outliers:
+                                        if hasattr(outlier, "Outlier") and parse_date_range(str(outlier.Outlier)) == day:
+                                            outlier_days.add(day)
+                                except Exception as e:
+                                    st.error(f"Outlier detection failed for {day}: {str(e)}. Try using a different method or parameters.")
                 elif outlier_detection_method == "Entire Dataset (Complete)":
                     # Use the full dataset for outlier detection
                     # Check data sufficiency
@@ -566,12 +603,15 @@ if st.session_state.application:
                         st.warning(warnings[0])
                     
                     if has_sufficient_data:
-                        outliers = detect_outliers(stats_data, outlier_params["method"], outlier_params["hyperparameters"])
-                        for outlier in outliers:
-                            if hasattr(outlier, "Outlier"):
-                                outlier_day = parse_date_range(str(outlier.Outlier))
-                                if outlier_day in simulation_days:
-                                    outlier_days.add(outlier_day)
+                        try:
+                            outliers = detect_outliers(stats_data, outlier_params["method"], outlier_params["hyperparameters"])
+                            for outlier in outliers:
+                                if hasattr(outlier, "Outlier"):
+                                    outlier_day = parse_date_range(str(outlier.Outlier))
+                                    if outlier_day in simulation_days:
+                                        outlier_days.add(outlier_day)
+                        except Exception as e:
+                            st.error(f"Outlier detection failed: {str(e)}. Try using a different method or parameters.")
                 else:
                     # Use sliding window approach
                     for day in simulation_days:
@@ -586,10 +626,13 @@ if st.session_state.application:
                                 st.warning(warnings[0])
                             
                             if has_sufficient_data:
-                                outliers = detect_outliers(subset, outlier_params["method"], outlier_params["hyperparameters"])
-                                for outlier in outliers:
-                                    if hasattr(outlier, "Outlier") and parse_date_range(str(outlier.Outlier)) == day:
-                                        outlier_days.add(day)
+                                try:
+                                    outliers = detect_outliers(subset, outlier_params["method"], outlier_params["hyperparameters"])
+                                    for outlier in outliers:
+                                        if hasattr(outlier, "Outlier") and parse_date_range(str(outlier.Outlier)) == day:
+                                            outlier_days.add(day)
+                                except Exception as e:
+                                    st.error(f"Outlier detection failed for {day}: {str(e)}. Try using a different method or parameters.")
             else:
                 outlier_days = set()
         else:

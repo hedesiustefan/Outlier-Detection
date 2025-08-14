@@ -257,11 +257,7 @@ def detect_outliers_autoencoder(
     else:
         data = data.copy()
 
-    model_path = f"{PROJECT_ROOT}/models/autoencoder_{data_type}_{app_name}.pt"
-
-    print(f"Using model path: {model_path}")
-    torch.manual_seed(random_state)
-    # Support both dict and DataFrame input
+    # First pass to determine input dimension for model path
     if isinstance(data, dict):
         group_keys = list(data.keys())
         values_list = list(data.values())
@@ -270,7 +266,16 @@ def detect_outliers_autoencoder(
         values_list = data.values.tolist()
     else:
         raise ValueError("Unsupported data type for autoencoder outlier detection")
+    
     values = np.array(values_list)
+    input_dim = values.shape[1]
+    
+    # Include input dimension in model path to avoid conflicts
+    model_path = f"{PROJECT_ROOT}/models/autoencoder_{data_type}_{app_name}_dim{input_dim}.pt"
+
+    print(f"Using model path: {model_path}")
+    torch.manual_seed(random_state)
+    
     scaler = StandardScaler()
     scaled_values = scaler.fit_transform(values)
     X = torch.tensor(scaled_values, dtype=torch.float32)
@@ -286,13 +291,33 @@ def detect_outliers_autoencoder(
             return self.decoder(encoded)
 
     input_dim = X.shape[1]
+    
+    # Check if we have enough features for autoencoder
+    if input_dim < 2:
+        return []  # Autoencoder needs multiple features
+    
     model = SimpleAutoencoder(input_dim, hidden_dim)
     criterion = nn.MSELoss()
     optimizer = optim.Adam(model.parameters(), lr=learning_rate)
+    
+    # Check if model exists and has compatible dimensions
+    model_compatible = False
     if os.path.exists(model_path):
-        model.load_state_dict(torch.load(model_path))
-        model.eval()
-    else:
+        try:
+            checkpoint = torch.load(model_path)
+            # Check if the saved model has the same input dimension
+            if 'encoder.weight' in checkpoint:
+                saved_input_dim = checkpoint['encoder.weight'].shape[1]
+                if saved_input_dim == input_dim:
+                    model.load_state_dict(checkpoint)
+                    model.eval()
+                    model_compatible = True
+                else:
+                    print(f"Model dimension mismatch: saved={saved_input_dim}, current={input_dim}. Retraining...")
+        except Exception as e:
+            print(f"Failed to load model: {e}. Retraining...")
+    
+    if not model_compatible:
         for _ in range(epochs):
             optimizer.zero_grad()
             outputs = model(X)
@@ -324,13 +349,33 @@ def detect_outliers_mahalanobis(data, threshold=3.0):
     else:
         data = data.copy()
     X = data.values
+    
+    # Check if we have enough data and dimensions
+    if X.shape[0] < 2:
+        return []  # Need at least 2 samples
+    if X.shape[1] < 2:
+        return []  # Need at least 2 features for multivariate analysis
+    
     mean = np.mean(X, axis=0)
     cov = np.cov(X, rowvar=False)
+    
+    # Handle scalar covariance (1D case)
+    if np.isscalar(cov) or cov.ndim == 0:
+        return []
+    
     try:
         inv_covmat = np.linalg.inv(cov)
     except np.linalg.LinAlgError:
-        cov += np.eye(cov.shape[0]) * 1e-6
-        inv_covmat = np.linalg.inv(cov)
+        # Add regularization for singular matrices
+        if cov.ndim == 2:
+            cov += np.eye(cov.shape[0]) * 1e-6
+            try:
+                inv_covmat = np.linalg.inv(cov)
+            except np.linalg.LinAlgError:
+                return []  # Still singular, return no outliers
+        else:
+            return []
+    
     dists = np.array([distance.mahalanobis(x, mean, inv_covmat) for x in X])
     outliers = []
     for i in range(len(dists)):

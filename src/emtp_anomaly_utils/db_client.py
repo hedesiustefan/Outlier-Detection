@@ -1,6 +1,7 @@
 import sqlite3
+from typing import List, Optional, Tuple
+
 import pandas as pd
-from typing import List, Tuple, Optional
 
 
 def with_db_connection(method):
@@ -56,7 +57,9 @@ class SqliteDbClient:
         """Get all unique groups across all applications."""
         all_groups = set()
         for app in self.get_applications():
-            df = pd.read_sql(f'SELECT DISTINCT "Group" FROM "{app}" ORDER BY "Group"', conn)
+            df = pd.read_sql(
+                f'SELECT DISTINCT "Group" FROM "{app}" ORDER BY "Group"', conn
+            )
             all_groups.update(df["Group"].dropna().tolist())
         return sorted(list(all_groups))
 
@@ -151,19 +154,24 @@ class SqliteDbClient:
         if action is not None and action != "All":
             where_clauses.append(f"Action = '{action}'")
         if group is not None and group != "All":
-            where_clauses.append(f'"Group" = \'{group}\'')
+            where_clauses.append(f"\"Group\" = '{group}'")
 
         where_sql = f"WHERE {' AND '.join(where_clauses)}" if where_clauses else ""
         query = f'SELECT * FROM "{app}" {where_sql}'
-        
+
         df = pd.read_sql(query, conn)
         return df
 
     @with_db_connection
-    def get_time_range(self, app: str, conn=None) -> Tuple[Optional[int], Optional[int]]:
+    def get_time_range(
+        self, app: str, conn=None
+    ) -> Tuple[Optional[int], Optional[int]]:
         """Get the min and max time range for a given app from TimeRange column."""
         try:
-            df = pd.read_sql(f"SELECT MIN(TimeRange) as min_time, MAX(TimeRange) as max_time FROM `{app}`", conn)
+            df = pd.read_sql(
+                f"SELECT MIN(TimeRange) as min_time, MAX(TimeRange) as max_time FROM `{app}`",
+                conn,
+            )
             min_time = int(df["min_time"].iloc[0].split("-")[0])
             max_time = int(df["max_time"].iloc[0].split("-")[1])
             return min_time, max_time
@@ -207,16 +215,16 @@ class SqliteDbClient:
             query += " AND Action = ?"
             params.append(action)
         if group != "All":
-            query += '''
+            query += """
             AND TimeRange LIKE '%-%'
             AND CAST(SUBSTR(TimeRange, 1, INSTR(TimeRange, '-')-1) AS INTEGER) >= ?
-            AND CAST(SUBSTR(TimeRange, INSTR(TimeRange, '-')+1) AS INTEGER) <= ?'''
+            AND CAST(SUBSTR(TimeRange, INSTR(TimeRange, '-')+1) AS INTEGER) <= ?"""
             params.append(group)
         if time_range:
             start_time, end_time = time_range
-            query += '''
+            query += """
             AND CAST(SUBSTR(TimeRange, 1, INSTR(TimeRange, '-')-1) AS INTEGER) >= ?
-            AND CAST(SUBSTR(TimeRange, INSTR(TimeRange, '-')+1) AS INTEGER) <= ?'''
+            AND CAST(SUBSTR(TimeRange, INSTR(TimeRange, '-')+1) AS INTEGER) <= ?"""
             params.extend([start_time, end_time])
 
         df = pd.read_sql(query, conn, params=params)
@@ -238,14 +246,14 @@ class SqliteDbClient:
             raise ValueError(f"Row with id {row_id} not found in table {app}")
 
     @with_db_connection
-    def update_multiple_groups(self, app: str, row_ids: List[int], new_group: int, conn=None) -> None:
+    def update_multiple_groups(
+        self, app: str, row_ids: List[int], new_group: int, conn=None
+    ) -> None:
         """Update the group for multiple rows in the database."""
         cursor = conn.cursor()
         # First verify the rows exist
         placeholders = ",".join("?" * len(row_ids))
-        cursor.execute(
-            f"SELECT id FROM `{app}` WHERE id IN ({placeholders})", row_ids
-        )
+        cursor.execute(f"SELECT id FROM `{app}` WHERE id IN ({placeholders})", row_ids)
         existing_ids = [row[0] for row in cursor.fetchall()]
         if existing_ids:
             cursor.execute(
@@ -257,7 +265,9 @@ class SqliteDbClient:
             raise ValueError(f"None of the specified row IDs found in table {app}")
 
     @with_db_connection
-    def get_existing_keys(self, app: str, key_cols: List[str], conn=None) -> pd.DataFrame:
+    def get_existing_keys(
+        self, app: str, key_cols: List[str], conn=None
+    ) -> pd.DataFrame:
         """Get existing key combinations from a table."""
         try:
             key_cols_str = ", ".join(key_cols)

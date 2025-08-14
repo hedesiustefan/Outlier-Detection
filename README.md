@@ -1,4 +1,5 @@
 # EMTP Osapiens Outlier
+___
 
 ## 🚀 Quick Start: View the Streamlit App with Docker
 
@@ -22,7 +23,9 @@ If you only want to view and use the Streamlit app (no development setup require
    docker run -p 8501:8501 ghcr.io/adrianhagen/emtp-osapiens-outlier:latest
    ```
 
-5. Access the app at: http://localhost:8501
+5. **Access the app** at: http://localhost:8501
+
+___
 
 ## 🛠️ Development Setup
 
@@ -61,6 +64,11 @@ If you want to develop and experiment follow these steps:
   /data/prod_data_grouped_by_app/all_prod_apps_as_csv_files
   /data/prod_data_stats/all_prod_apps_as_csv_files
   ```
+- You should also see a `db` folder which contains these files:
+    ```
+    db/demo_data.db
+    db/prod_data.db
+    ```
 - Note that you can remove the `/data/demo_customer_usage_data/` and the `/data/prod_customer_usage_data/` directories if you like as they are not needed anywhere in the project.
 
 ### 3. Running the Streamlit App (Development)
@@ -79,9 +87,9 @@ poetry run streamlit run streamlit/home.py
 
 The app will be available at the URL printed in your terminal (streamlit typically uses http://localhost:8501).
 
-Feel free to commit any experiments you do as long as they do not interfere with others.
+___
 
-## Data
+## 📊 Data
 For a detailed explanation of the dataset structure, metrics, and data point types, please refer to the [Data Description PDF](./info_material/MTP25_Data_Description.pdf).
 
 The dataset consists of usage and operational metrics collected from various components of the osapiens HUB platform. Each data point typically includes the following metrics:
@@ -107,7 +115,9 @@ The dataset consists of usage and operational metrics collected from various com
 - **Portal Execution**: Portal client logon attempts and errors.
 - **User Session**: User login events.
 
-## Outlier Detection
+___
+
+## 🕵️‍♀️ Outlier Detection
 
 The project provides several statistical and machine learning methods to detect outliers in the osapiens HUB usage data. Outlier detection can be performed via the Streamlit app, allowing you to select the method and tune its parameters interactively.
 

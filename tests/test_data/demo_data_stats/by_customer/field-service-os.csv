@@ -1,0 +1,52 @@
+CustomerName,Action,CallCount,ExecutionTime,ObjectCount,ObjectSize
+atlascopco-pm-demo,Application Edit,0.0,0.0,0.0,0.0
+atlascopco-pm-demo,BO Create,0.0,0.0,0.0,0.0
+atlascopco-pm-demo,BO Delete,0.0,0.0,0.0,0.0
+atlascopco-pm-demo,Blob Create,0.0,0.0,0.0,0.0
+atlascopco-pm-demo,Blob Delete,0.0,0.0,0.0,0.0
+atlascopco-pm-demo,Customer Edit,0.0,0.0,0.0,0.0
+atlascopco-pm-demo,Email Create,0.0,0.0,0.0,0.0
+atlascopco-pm-demo,IntegrationIn,0.0,0.0,0.0,0.0
+atlascopco-pm-demo,IntegrationOut,0.0,0.0,0.0,0.0
+atlascopco-pm-demo,Mobile Sync,0.0,0.0,0.0,0.0
+atlascopco-pm-demo,Monitoring,0.0,0.0,0.0,0.0
+atlascopco-pm-demo,Portal Execution,0.0,0.0,0.0,0.0
+atlascopco-pm-demo,Queue Create,0.0,0.0,0.0,0.0
+atlascopco-pm-demo,Queue Load,0.0,0.0,0.0,0.0
+atlascopco-pm-demo,Script,0.0,0.0,0.0,0.0
+atlascopco-pm-demo,User session,0.0,0.0,0.0,0.0
+atlascopco-pm-demo,Worker,0.0,0.0,0.0,0.0
+behringer-pmcs,Application Edit,0.0,0.0,0.0,0.0
+behringer-pmcs,BO Create,8.666666666666666,147.66666666666666,0.0,5995.333333333333
+behringer-pmcs,BO Delete,0.0,0.0,0.0,0.0
+behringer-pmcs,Blob Create,0.0,0.0,0.0,0.0
+behringer-pmcs,Blob Delete,0.0,0.0,0.0,0.0
+behringer-pmcs,Customer Edit,0.0,0.0,0.0,0.0
+behringer-pmcs,Email Create,0.0,0.0,0.0,0.0
+behringer-pmcs,IntegrationIn,32.333333333333336,2335.3333333333335,0.0,87908.0
+behringer-pmcs,IntegrationOut,0.0,0.0,0.0,0.0
+behringer-pmcs,Mobile Sync,0.0,0.0,0.0,0.0
+behringer-pmcs,Monitoring,0.0,415.3333333333333,6053.0,513318.3333333333
+behringer-pmcs,Portal Execution,0.0,0.0,0.0,0.0
+behringer-pmcs,Queue Create,0.6666666666666666,0.0,1.0,258.3333333333333
+behringer-pmcs,Queue Load,6000.0,26898.666666666668,1.0,258.3333333333333
+behringer-pmcs,Script,1264870.6666666667,1258618.3333333333,1264865.3333333333,468507990784.0
+behringer-pmcs,User session,2.0,0.0,0.0,0.0
+behringer-pmcs,Worker,118145.33333333333,4197774.333333333,14.666666666666666,0.0
+bkw-pm-demo,Application Edit,0.0,0.0,0.0,0.0
+bkw-pm-demo,BO Create,0.0,0.0,0.0,0.0
+bkw-pm-demo,BO Delete,0.0,0.0,0.0,0.0
+bkw-pm-demo,Blob Create,0.0,0.0,0.0,0.0
+bkw-pm-demo,Blob Delete,0.0,0.0,0.0,0.0
+bkw-pm-demo,Customer Edit,0.0,0.0,0.0,0.0
+bkw-pm-demo,Email Create,0.0,0.0,0.0,0.0
+bkw-pm-demo,IntegrationIn,0.0,0.0,0.0,0.0
+bkw-pm-demo,IntegrationOut,0.0,0.0,0.0,0.0
+bkw-pm-demo,Mobile Sync,0.0,0.0,0.0,0.0
+bkw-pm-demo,Monitoring,0.0,0.0,2.0,16.0
+bkw-pm-demo,Portal Execution,0.0,0.0,0.0,0.0
+bkw-pm-demo,Queue Create,0.0,0.0,0.0,0.0
+bkw-pm-demo,Queue Load,0.0,0.0,0.0,0.0
+bkw-pm-demo,Script,695843.3333333334,842944.3333333334,695837.0,340584566077.3333
+bkw-pm-demo,User session,0.0,0.0,0.0,0.0
+bkw-pm-demo,Worker,97243.66666666667,2826800.3333333335,0.0,0.0

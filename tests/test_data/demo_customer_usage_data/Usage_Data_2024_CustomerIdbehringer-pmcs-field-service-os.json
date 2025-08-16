@@ -1,0 +1,291 @@
+{
+    "1751512279": {
+        "Usage_Stats": [
+            {
+                "1704063600000-1704150000000": {
+                    "Application Edit": {
+                        "CallCount": 0
+                    },
+                    "BO Create": {
+                        "CallCount": 0,
+                        "ExecutionTime": 0,
+                        "ObjectCount": 0,
+                        "ObjectSize": 0
+                    },
+                    "BO Delete": {
+                        "CallCount": 0,
+                        "ExecutionTime": 0,
+                        "ObjectCount": 0,
+                        "ObjectSize": 0
+                    },
+                    "Blob Create": {
+                        "CallCount": 0,
+                        "ExecutionTime": 0,
+                        "ObjectCount": 0,
+                        "ObjectSize": 0
+                    },
+                    "Blob Delete": {
+                        "CallCount": 0,
+                        "ExecutionTime": 0,
+                        "ObjectCount": 0,
+                        "ObjectSize": 0
+                    },
+                    "Customer Edit": {
+                        "CallCount": 0
+                    },
+                    "Email Create": {
+                        "CallCount": 0,
+                        "ExecutionTime": 0,
+                        "ObjectCount": 0,
+                        "ObjectSize": 0
+                    },
+                    "IntegrationIn": {
+                        "CallCount": 0,
+                        "ExecutionTime": 0,
+                        "ObjectCount": 0,
+                        "ObjectSize": 0
+                    },
+                    "IntegrationOut": {
+                        "CallCount": 0,
+                        "ExecutionTime": 0,
+                        "ObjectCount": 0,
+                        "ObjectSize": 0
+                    },
+                    "Mobile Sync": {
+                        "CallCount": 0,
+                        "ExecutionTime": 0,
+                        "ObjectCount": 0,
+                        "ObjectSize": 0
+                    },
+                    "Monitoring": {
+                        "CallCount": 0,
+                        "ExecutionTime": 466,
+                        "ObjectCount": 6002,
+                        "ObjectSize": 438016
+                    },
+                    "Portal Execution": {
+                        "CallCount": 0,
+                        "ExecutionTime": 0
+                    },
+                    "Queue Create": {
+                        "CallCount": 0,
+                        "ExecutionTime": 0,
+                        "ObjectCount": 0,
+                        "ObjectSize": 0
+                    },
+                    "Queue Load": {
+                        "CallCount": 6000,
+                        "ExecutionTime": 26242,
+                        "ObjectCount": 0,
+                        "ObjectSize": 0
+                    },
+                    "Script": {
+                        "CallCount": 1265732,
+                        "ExecutionTime": 1267245,
+                        "ObjectCount": 1265731,
+                        "ObjectSize": 469519104320
+                    },
+                    "User session": {
+                        "CallCount": 0
+                    },
+                    "Worker": {
+                        "CallCount": 118269,
+                        "ExecutionTime": 4224807,
+                        "ObjectCount": 0,
+                        "ObjectSize": 0
+                    }
+                }
+            },
+            {
+                "1704150000000-1704236400000": {
+                    "Application Edit": {
+                        "CallCount": 0
+                    },
+                    "BO Create": {
+                        "CallCount": 0,
+                        "ExecutionTime": 0,
+                        "ObjectCount": 0,
+                        "ObjectSize": 0
+                    },
+                    "BO Delete": {
+                        "CallCount": 0,
+                        "ExecutionTime": 0,
+                        "ObjectCount": 0,
+                        "ObjectSize": 0
+                    },
+                    "Blob Create": {
+                        "CallCount": 0,
+                        "ExecutionTime": 0,
+                        "ObjectCount": 0,
+                        "ObjectSize": 0
+                    },
+                    "Blob Delete": {
+                        "CallCount": 0,
+                        "ExecutionTime": 0,
+                        "ObjectCount": 0,
+                        "ObjectSize": 0
+                    },
+                    "Customer Edit": {
+                        "CallCount": 0
+                    },
+                    "Email Create": {
+                        "CallCount": 0,
+                        "ExecutionTime": 0,
+                        "ObjectCount": 0,
+                        "ObjectSize": 0
+                    },
+                    "IntegrationIn": {
+                        "CallCount": 0,
+                        "ExecutionTime": 0,
+                        "ObjectCount": 0,
+                        "ObjectSize": 0
+                    },
+                    "IntegrationOut": {
+                        "CallCount": 0,
+                        "ExecutionTime": 0,
+                        "ObjectCount": 0,
+                        "ObjectSize": 0
+                    },
+                    "Mobile Sync": {
+                        "CallCount": 0,
+                        "ExecutionTime": 0,
+                        "ObjectCount": 0,
+                        "ObjectSize": 0
+                    },
+                    "Monitoring": {
+                        "CallCount": 0,
+                        "ExecutionTime": 367,
+                        "ObjectCount": 6003,
+                        "ObjectSize": 438024
+                    },
+                    "Portal Execution": {
+                        "CallCount": 0,
+                        "ExecutionTime": 0
+                    },
+                    "Queue Create": {
+                        "CallCount": 0,
+                        "ExecutionTime": 0,
+                        "ObjectCount": 0,
+                        "ObjectSize": 0
+                    },
+                    "Queue Load": {
+                        "CallCount": 6000,
+                        "ExecutionTime": 26073,
+                        "ObjectCount": 0,
+                        "ObjectSize": 0
+                    },
+                    "Script": {
+                        "CallCount": 1264825,
+                        "ExecutionTime": 1258676,
+                        "ObjectCount": 1264821,
+                        "ObjectSize": 469091638592
+                    },
+                    "User session": {
+                        "CallCount": 0
+                    },
+                    "Worker": {
+                        "CallCount": 118212,
+                        "ExecutionTime": 4200023,
+                        "ObjectCount": 0,
+                        "ObjectSize": 0
+                    }
+                }
+            },
+            {
+                "1704236400000-1704322800000": {
+                    "Application Edit": {
+                        "CallCount": 0
+                    },
+                    "BO Create": {
+                        "CallCount": 26,
+                        "ExecutionTime": 443,
+                        "ObjectCount": 0,
+                        "ObjectSize": 17986
+                    },
+                    "BO Delete": {
+                        "CallCount": 0,
+                        "ExecutionTime": 0,
+                        "ObjectCount": 0,
+                        "ObjectSize": 0
+                    },
+                    "Blob Create": {
+                        "CallCount": 0,
+                        "ExecutionTime": 0,
+                        "ObjectCount": 0,
+                        "ObjectSize": 0
+                    },
+                    "Blob Delete": {
+                        "CallCount": 0,
+                        "ExecutionTime": 0,
+                        "ObjectCount": 0,
+                        "ObjectSize": 0
+                    },
+                    "Customer Edit": {
+                        "CallCount": 0
+                    },
+                    "Email Create": {
+                        "CallCount": 0,
+                        "ExecutionTime": 0,
+                        "ObjectCount": 0,
+                        "ObjectSize": 0
+                    },
+                    "IntegrationIn": {
+                        "CallCount": 97,
+                        "ExecutionTime": 7006,
+                        "ObjectCount": 0,
+                        "ObjectSize": 263724
+                    },
+                    "IntegrationOut": {
+                        "CallCount": 0,
+                        "ExecutionTime": 0,
+                        "ObjectCount": 0,
+                        "ObjectSize": 0
+                    },
+                    "Mobile Sync": {
+                        "CallCount": 0,
+                        "ExecutionTime": 0,
+                        "ObjectCount": 0,
+                        "ObjectSize": 0
+                    },
+                    "Monitoring": {
+                        "CallCount": 0,
+                        "ExecutionTime": 413,
+                        "ObjectCount": 6154,
+                        "ObjectSize": 663915
+                    },
+                    "Portal Execution": {
+                        "CallCount": 0,
+                        "ExecutionTime": 0
+                    },
+                    "Queue Create": {
+                        "CallCount": 2,
+                        "ExecutionTime": 0,
+                        "ObjectCount": 3,
+                        "ObjectSize": 775
+                    },
+                    "Queue Load": {
+                        "CallCount": 6000,
+                        "ExecutionTime": 28381,
+                        "ObjectCount": 3,
+                        "ObjectSize": 775
+                    },
+                    "Script": {
+                        "CallCount": 1264055,
+                        "ExecutionTime": 1249934,
+                        "ObjectCount": 1264044,
+                        "ObjectSize": 466913229440
+                    },
+                    "User session": {
+                        "CallCount": 6
+                    },
+                    "Worker": {
+                        "CallCount": 117955,
+                        "ExecutionTime": 4168493,
+                        "ObjectCount": 44,
+                        "ObjectSize": 0
+                    }
+                }
+            }
+        ]
+    }
+}

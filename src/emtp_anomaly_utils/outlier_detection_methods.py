@@ -16,12 +16,8 @@ from sklearn.discriminant_analysis import StandardScaler
 from sklearn.ensemble import IsolationForest
 from sklearn.svm import OneClassSVM
 
-from emtp_anomaly_utils.constants import (
-    ACTIONS_LIST,
-    METRICS_LIST,
-    OUTLIER_METHODS,
-    PROJECT_ROOT,
-)
+from emtp_anomaly_utils.constants import (ACTIONS_LIST, METRICS_LIST,
+                                          OUTLIER_METHODS, PROJECT_ROOT)
 
 
 # =====================================================================================
@@ -69,7 +65,7 @@ def detect_outliers_univariate(data, func, hyperparameters):
     Runs a univariate outlier detection function for each metric-action pair.
 
     Args:
-        data: DataFrame with columns ['Metric', 'Action', 'CustomerName or TimeRange', 'mean'].
+        data: DataFrame with columns ['Metric', 'Action', 'CustomerName or Date', 'mean'].
         func: Univariate outlier detection function.
         hyperparameters: Dict of hyperparameters for the function.
 
@@ -77,14 +73,14 @@ def detect_outliers_univariate(data, func, hyperparameters):
         List of OutlierRecord for detected outliers.
     """
     outlier_records = []
-    # Determine the grouping column: 'CustomerName' or 'TimeRange'
+    # Determine the grouping column: 'CustomerName' or 'Date'
     if "CustomerName" in data.columns:
         group_col = "CustomerName"
-    elif "TimeRange" in data.columns:
-        group_col = "TimeRange"
+    elif "Date" in data.columns:
+        group_col = "Date"
     else:
         raise ValueError(
-            "Data must contain either 'CustomerName' or 'TimeRange' column."
+            "Data must contain either 'CustomerName' or 'Date' column."
         )
 
     for metric in METRICS_LIST:
@@ -117,14 +113,14 @@ def detect_outliers_multivariate(data, func, hyperparameters):
         Output of the multivariate outlier detection function (typically a list of outlier keys or OutlierRecord).
     """
     data["Metric_Action"] = data["Metric"] + "-" + data["Action"]
-    # Determine the grouping column: 'CustomerName' or 'TimeRange'
+    # Determine the grouping column: 'CustomerName' or 'Date'
     if "CustomerName" in data.columns:
         group_col = "CustomerName"
-    elif "TimeRange" in data.columns:
-        group_col = "TimeRange"
+    elif "Date" in data.columns:
+        group_col = "Date"
     else:
         raise ValueError(
-            "Data must contain either 'CustomerName' or 'TimeRange' column."
+            "Data must contain either 'CustomerName' or 'Date' column."
         )
     pivot_df = data.pivot_table(
         index=group_col, columns="Metric_Action", values="mean", fill_value=0
@@ -147,7 +143,7 @@ def detect_outliers_intersection(data, params):
     all_outliers = {}
     selected_methods = list(params.keys())
     outlier_sets = []
-    # For each method, collect the set of Outlier values (could be CustomerName or TimeRange)
+    # For each method, collect the set of Outlier values (could be CustomerName or Date)
     for method in selected_methods:
         outlier_records = detect_outliers(data, method, params[method])
         all_outliers[method] = outlier_records
@@ -331,7 +327,7 @@ def detect_outliers_autoencoder(
     outliers = []
     for i, error in enumerate(errors):
         if error > threshold:
-            # Try to use TimeRange or CustomerName as Outlier identifier
+            # Try to use Date or CustomerName as Outlier identifier
             identifier = None
             if isinstance(group_keys[i], (tuple, list)) and len(group_keys[i]) > 0:
                 identifier = group_keys[i][0]

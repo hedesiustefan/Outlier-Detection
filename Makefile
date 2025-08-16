@@ -4,5 +4,11 @@ run-preprocessor:
 streamlit-app:
 	poetry run streamlit run streamlit/home.py
 
+docker-local:
+	docker build -t emtp-osapiens-outlier:latest .
+
+docker-run:
+	docker run -p 8501:8501 emtp-osapiens-outlier:latest
+
 docker:
 	docker buildx build --platform linux/amd64,linux/arm64 -t ghcr.io/adrianhagen/emtp-osapiens-outlier:latest --push .

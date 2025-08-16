@@ -2,20 +2,22 @@
 #                                      IMPORTS & SETUP
 # =====================================================================================
 import os
-import sqlite3
 import sys
+
 import altair as alt
 import pandas as pd
 from sklearn.preprocessing import StandardScaler
 
 import streamlit as st
+from emtp_anomaly_utils import db_client
 
 sys.path.insert(
     0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../../src"))
 )
-from emtp_anomaly_utils.constants import OUTLIER_DETECTION_METHODS, OUTLIER_METHODS
-from emtp_anomaly_utils.outlier_detection_methods import detect_outliers
+from emtp_anomaly_utils.constants import (OUTLIER_DETECTION_METHODS,
+                                          OUTLIER_METHODS)
 from emtp_anomaly_utils.dimensionality_reduction import reduce_data_pca
+from emtp_anomaly_utils.outlier_detection_methods import detect_outliers
 
 st.set_page_config(page_title="🔎 Outlier Detection")
 st.title("🔎 Outlier Detection")
@@ -41,30 +43,15 @@ st.session_state.data_type = st.sidebar.selectbox(
     help="Choose between production (real) or demo (sample) data for analysis.",
 )
 DB_PATH = f"db/{st.session_state.data_type}_data.db"
+db_client = db_client.SqliteDbClient(DB_PATH)
 data_dir = f"data/{st.session_state.data_type}_data_stats"
-
-
-@st.cache_data
-def get_applications(DB_PATH):
-    conn = sqlite3.connect(DB_PATH)
-    df = pd.read_sql(
-        "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%';",
-        conn,
-    )
-    conn.close()
-    return sorted(df["name"].tolist())
 
 
 if "group" not in st.session_state:
     st.session_state.group = "All"
 
-conn = sqlite3.connect(DB_PATH)
-all_groups = set()
-for app in get_applications(DB_PATH):
-    df = pd.read_sql(f"SELECT DISTINCT `Group` FROM `{app}` ORDER BY `Group`", conn)
-    all_groups.update(df["Group"].tolist())
-conn.close()
-groups = sorted(list(all_groups))
+# Use db_client method instead of direct database connection
+groups = db_client.get_all_groups()
 
 group = st.sidebar.selectbox(
     "🏷️ Select Group",
@@ -79,25 +66,6 @@ group = st.sidebar.selectbox(
 st.session_state.group = group
 
 
-@st.cache_data
-def load_filtered_data(app, DB_PATH, customer=None, action=None, group=None):
-    conn = sqlite3.connect(DB_PATH)
-    query = f"SELECT * FROM `{app}` WHERE 1=1"
-    params = []
-    if customer and customer != "All":
-        query += " AND CustomerName = ?"
-        params.append(customer)
-    if action and action != "All":
-        query += " AND Action = ?"
-        params.append(action)
-    if group is not None and group != "All":
-        query += " AND `Group` = ?"
-        params.append(group)
-    df = pd.read_sql(query, conn, params=params)
-    conn.close()
-    return df
-
-
 # =====================================================================================
 #                                      APP & METHOD SELECTION
 # =====================================================================================
@@ -108,7 +76,7 @@ st.session_state.outlier_group_type = st.sidebar.selectbox(
     help="Choose how to group the outliers: by Customer or by Time.",
 )
 
-apps = get_applications(DB_PATH)
+apps = db_client.get_applications()
 
 if "application" not in st.session_state:
     st.session_state.application = "carbon-border-adjustment-mechanism"
@@ -265,13 +233,44 @@ def st_detect_outliers(params):
     else:
         stats_file = os.path.join(data_dir, "by_time", f"{app}.csv")
     stats = pd.read_csv(stats_file)
-    st.session_state.stats = stats
+
+    # Transform data from wide format to long format
+    # Determine the grouping column: 'CustomerName' or 'Date'
+    if st.session_state.outlier_group_type == "Customer":
+        id_vars = ["CustomerName", "Action"]
+        group_col = "CustomerName"
+    else:
+        id_vars = ["Date", "Action"]
+        group_col = "Date"
+
+    # Check if the required grouping column exists, if not use available columns
+    if group_col not in stats.columns:
+        if "CustomerName" in stats.columns:
+            id_vars = ["CustomerName", "Action"]
+        elif "Date" in stats.columns:
+            id_vars = ["Date", "Action"]
+        else:
+            raise ValueError(
+                f"Expected column '{group_col}' not found in data. Available columns: {list(stats.columns)}"
+            )
+
+    # Melt the dataframe to convert metrics from columns to rows
+    value_vars = ["CallCount", "ExecutionTime", "ObjectCount", "ObjectSize"]
+    stats_long = pd.melt(
+        stats,
+        id_vars=id_vars,
+        value_vars=value_vars,
+        var_name="Metric",
+        value_name="mean",
+    )
+
+    st.session_state.stats = stats_long
     # If using autoencoder, add app_name to hyperparameters
     if method == "autoencoder":
         hyperparameters = dict(hyperparameters)
         hyperparameters["app_name"] = app
         hyperparameters["data_type"] = st.session_state.data_type
-    outliers = detect_outliers(stats, method, hyperparameters)
+    outliers = detect_outliers(stats_long, method, hyperparameters)
     return outliers
 
 
@@ -330,7 +329,7 @@ def _display_univariate_buttons(
                 st.session_state.metric = metric
                 st.session_state.action = action
                 if group_type == "Time":
-                    st.session_state.group_by = "TimeRange"
+                    st.session_state.group_by = "Date"
                     st.session_state.time_to_highlight = group_key
                 else:
                     st.session_state.customer = "All"

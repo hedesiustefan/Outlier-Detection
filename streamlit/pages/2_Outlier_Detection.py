@@ -3,20 +3,21 @@
 # =====================================================================================
 import os
 import sys
+
 import altair as alt
 import pandas as pd
 from sklearn.preprocessing import StandardScaler
 
 import streamlit as st
-
 from emtp_anomaly_utils import db_client
 
 sys.path.insert(
     0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../../src"))
 )
-from emtp_anomaly_utils.constants import OUTLIER_DETECTION_METHODS, OUTLIER_METHODS
-from emtp_anomaly_utils.outlier_detection_methods import detect_outliers
+from emtp_anomaly_utils.constants import (OUTLIER_DETECTION_METHODS,
+                                          OUTLIER_METHODS)
 from emtp_anomaly_utils.dimensionality_reduction import reduce_data_pca
+from emtp_anomaly_utils.outlier_detection_methods import detect_outliers
 
 st.set_page_config(page_title="🔎 Outlier Detection")
 st.title("🔎 Outlier Detection")
@@ -234,22 +235,24 @@ def st_detect_outliers(params):
     stats = pd.read_csv(stats_file)
 
     # Transform data from wide format to long format
-    # Determine the grouping column: 'CustomerName' or 'TimeRange'
+    # Determine the grouping column: 'CustomerName' or 'Date'
     if st.session_state.outlier_group_type == "Customer":
         id_vars = ["CustomerName", "Action"]
         group_col = "CustomerName"
     else:
-        id_vars = ["TimeRange", "Action"]
-        group_col = "TimeRange"
+        id_vars = ["Date", "Action"]
+        group_col = "Date"
 
     # Check if the required grouping column exists, if not use available columns
     if group_col not in stats.columns:
         if "CustomerName" in stats.columns:
             id_vars = ["CustomerName", "Action"]
-        elif "TimeRange" in stats.columns:
-            id_vars = ["TimeRange", "Action"]
+        elif "Date" in stats.columns:
+            id_vars = ["Date", "Action"]
         else:
-            raise ValueError(f"Expected column '{group_col}' not found in data. Available columns: {list(stats.columns)}")
+            raise ValueError(
+                f"Expected column '{group_col}' not found in data. Available columns: {list(stats.columns)}"
+            )
 
     # Melt the dataframe to convert metrics from columns to rows
     value_vars = ["CallCount", "ExecutionTime", "ObjectCount", "ObjectSize"]
@@ -258,7 +261,7 @@ def st_detect_outliers(params):
         id_vars=id_vars,
         value_vars=value_vars,
         var_name="Metric",
-        value_name="mean"
+        value_name="mean",
     )
 
     st.session_state.stats = stats_long
@@ -326,7 +329,7 @@ def _display_univariate_buttons(
                 st.session_state.metric = metric
                 st.session_state.action = action
                 if group_type == "Time":
-                    st.session_state.group_by = "TimeRange"
+                    st.session_state.group_by = "Date"
                     st.session_state.time_to_highlight = group_key
                 else:
                     st.session_state.customer = "All"

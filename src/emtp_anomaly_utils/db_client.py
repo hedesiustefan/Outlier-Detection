@@ -15,7 +15,7 @@ def with_db_connection(method):
 
 
 class SqliteDbClient:
-    def __init__(self, db_path):
+    def __init__(self, db_path: str):
         self.db_path = db_path
 
     @with_db_connection
@@ -42,7 +42,7 @@ class SqliteDbClient:
 
     @with_db_connection
     def get_customers(self, app: str, conn=None) -> List[str]:
-        """Get all customers that use the given app."""
+        """Get all customers that use the given app. Will return them in a sorted fashion."""
         df = pd.read_sql(f"SELECT DISTINCT CustomerName FROM `{app}`", conn)
         return sorted(df["CustomerName"].dropna().tolist())
 
@@ -73,7 +73,7 @@ class SqliteDbClient:
         action: str = None,
         group: str = None,
         time_range: Tuple[str, str] = None,
-        conn=None,
+        conn: object = None,
     ) -> pd.DataFrame:
         """
         Load grouped data for a given app, summing the metric per the specified group_by column.
@@ -89,18 +89,37 @@ class SqliteDbClient:
             where_clauses.append(f"\"Group\" = '{group}'")
         if time_range is not None:
             start_date, end_date = time_range
-            where_clauses.append(f"Date >= '{start_date}' AND Date <= '{end_date}'")
+            # Convert date strings to YYYY-MM-DD format for proper comparison
+            start_date_converted = pd.to_datetime(
+                start_date, format="%d-%m-%Y"
+            ).strftime("%Y-%m-%d")
+            end_date_converted = pd.to_datetime(end_date, format="%d-%m-%Y").strftime(
+                "%Y-%m-%d"
+            )
+            where_clauses.append(
+                f"date(substr(Date, 7, 4) || '-' || substr(Date, 4, 2) || '-' || substr(Date, 1, 2)) "
+                f"BETWEEN '{start_date_converted}' AND '{end_date_converted}'"
+            )
 
         where_sql = f"WHERE {' AND '.join(where_clauses)}" if where_clauses else ""
 
+        # Map TimeRange to Date for the database query
+        db_group_by = "Date" if group_by == "TimeRange" else group_by
+
+        # Add ORDER BY clause to sort dates chronologically
+        if db_group_by == "Date":
+            order_by_sql = "ORDER BY date(substr(Date, 7, 4) || '-' || substr(Date, 4, 2) || '-' || substr(Date, 1, 2))"
+        else:
+            order_by_sql = f"ORDER BY {db_group_by}"
+
         query = (
-            f"SELECT {group_by}, SUM({metric}) AS {metric} "
+            f"SELECT {db_group_by}, SUM({metric}) AS {metric} "
             f'FROM "{app}" {where_sql} '
-            f"GROUP BY {group_by}"
+            f"GROUP BY {db_group_by} "
+            f"{order_by_sql}"
         )
 
         df = pd.read_sql(query, conn)
-
         return df
 
     @with_db_connection
@@ -163,22 +182,6 @@ class SqliteDbClient:
         return df
 
     @with_db_connection
-    def get_time_range(
-        self, app: str, conn=None
-    ) -> Tuple[Optional[int], Optional[int]]:
-        """Get the min and max time range for a given app from TimeRange column."""
-        try:
-            df = pd.read_sql(
-                f"SELECT MIN(TimeRange) as min_time, MAX(TimeRange) as max_time FROM `{app}`",
-                conn,
-            )
-            min_time = int(df["min_time"].iloc[0].split("-")[0])
-            max_time = int(df["max_time"].iloc[0].split("-")[1])
-            return min_time, max_time
-        except:
-            return None, None
-
-    @with_db_connection
     def get_actions(self, app: str, customer: str = None, conn=None) -> List[str]:
         """Get all actions for a given app, optionally filtered by customer."""
         if customer and customer != "All":
@@ -198,12 +201,12 @@ class SqliteDbClient:
         customer: str = "All",
         action: str = "All",
         group: str = "All",
-        time_range: Tuple[int, int] = None,
+        time_range: Tuple[str, str] = None,
         conn=None,
     ) -> pd.DataFrame:
         """
-        Load filtered data with time range filtering based on TimeRange column.
-        This method handles the specific time range filtering logic from Deep_Analysis.py
+        Load filtered data with time range filtering based on Date column.
+        This method handles filtering with date strings in 'dd-mm-yyyy' format.
         """
         query = f"SELECT * FROM `{app}` WHERE 1=1"
         params = []
@@ -215,17 +218,12 @@ class SqliteDbClient:
             query += " AND Action = ?"
             params.append(action)
         if group != "All":
-            query += """
-            AND TimeRange LIKE '%-%'
-            AND CAST(SUBSTR(TimeRange, 1, INSTR(TimeRange, '-')-1) AS INTEGER) >= ?
-            AND CAST(SUBSTR(TimeRange, INSTR(TimeRange, '-')+1) AS INTEGER) <= ?"""
+            query += ' AND "Group" = ?'
             params.append(group)
         if time_range:
-            start_time, end_time = time_range
-            query += """
-            AND CAST(SUBSTR(TimeRange, 1, INSTR(TimeRange, '-')-1) AS INTEGER) >= ?
-            AND CAST(SUBSTR(TimeRange, INSTR(TimeRange, '-')+1) AS INTEGER) <= ?"""
-            params.extend([start_time, end_time])
+            start_date, end_date = time_range
+            query += " AND Date >= ? AND Date <= ?"
+            params.extend([start_date, end_date])
 
         df = pd.read_sql(query, conn, params=params)
         return df

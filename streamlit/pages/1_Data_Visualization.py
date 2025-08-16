@@ -4,7 +4,6 @@ import altair as alt
 import pandas as pd
 
 import streamlit as st
-
 from emtp_anomaly_utils import db_client
 from emtp_anomaly_utils.constants import ACTIONS_LIST
 
@@ -33,13 +32,6 @@ else:
     DB_PATH = "db/demo_data.db"
 
 db_client = db_client.SqliteDbClient(DB_PATH)
-
-
-def parse_date_range(date_range):
-    start_ms, end_ms = map(int, date_range.split("-"))
-    end_date = pd.to_datetime(end_ms, unit="ms").strftime("%Y-%m-%d")
-    return end_date
-
 
 # ------------------ UI ------------------
 
@@ -209,7 +201,7 @@ if app:
                 if highlight_val:
                     # Try to parse and compare as date string
                     try:
-                        highlight_str = parse_date_range(str(highlight_val))
+                        highlight_str = highlight_val.strftime()
                         if x == highlight_str:
                             return "Highlighted"
                     except Exception:
@@ -257,10 +249,6 @@ if app:
         highlight_checkbox = st.checkbox("🔴 Highlight Top/Bottom in Chart")
         if highlight_checkbox:
             formatted_top_items = top_items.copy()
-            if group_by == "Date":
-                formatted_top_items[group_by] = formatted_top_items[group_by].apply(
-                    parse_date_range
-                )
             highlight_items = set(formatted_top_items[group_by])
             grouped["Highlight"] = grouped[group_by].apply(
                 lambda x: "Highlighted" if x in highlight_items else "Normal"

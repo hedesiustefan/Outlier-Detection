@@ -339,9 +339,8 @@ def _display_univariate_buttons(
 
 
 def normalize_and_reduce_data(stats):
-    pivot = stats.pivot_table(
-        index="CustomerName", columns=["Metric", "Action"], values="mean"
-    )
+    idx = "Date" if st.session_state.outlier_group_type == "Time" else "CustomerName"
+    pivot = stats.pivot_table(index=idx, columns=["Metric", "Action"], values="mean")
     pivot_filled = pivot.fillna(0)
     scaler = StandardScaler()
     pivot_scaled = scaler.fit_transform(pivot_filled)
@@ -361,14 +360,23 @@ def visualize_multivariate_outliers(outliers_sorted, annotate=False):
         columns={reduced_df.columns[0]: "PC1", reduced_df.columns[1]: "PC2"}
     )
 
+    # Determine the correct index column name based on grouping type
+    index_col = (
+        "Date" if st.session_state.outlier_group_type == "Time" else "CustomerName"
+    )
+
+    # Reset index to make it a column and rename appropriately
+    reduced_df = reduced_df.reset_index()
+    reduced_df = reduced_df.rename(columns={reduced_df.columns[0]: index_col})
+
     chart = (
-        alt.Chart(reduced_df.reset_index())
+        alt.Chart(reduced_df)
         .mark_circle(size=60)
         .encode(
             x="PC1",
             y="PC2",
             color=alt.condition("datum.Outlier", alt.value("red"), alt.value("blue")),
-            tooltip=["CustomerName", "PC1", "PC2", "Outlier"],
+            tooltip=[index_col, "PC1", "PC2", "Outlier"],
         )
         .properties(width=600, height=400)
     )
@@ -377,12 +385,13 @@ def visualize_multivariate_outliers(outliers_sorted, annotate=False):
 
 def display_multivariate_outliers(outliers_sorted):
     """Display multivariate outliers as difference values grouped by customer."""
+    group_type = st.session_state.get("outlier_group_type", "Customer")
+
+    group_type_display = "CustomerName" if group_type == "Customer" else "Date"
     st.text(
-        f"Out of {len(st.session_state.stats.groupby('CustomerName').count())} customers, {len(outliers_sorted)} are considered outliers by your current settings."
+        f"Out of {len(st.session_state.stats.groupby(group_type_display).count())} customers, {len(outliers_sorted)} are considered outliers by your current settings."
     )
     visualize_multivariate_outliers(outliers_sorted)
-
-    group_type = st.session_state.get("outlier_group_type", "Customer")
     for record in outliers_sorted:
         group_name = getattr(record, "Outlier", None)
         if group_name is None:

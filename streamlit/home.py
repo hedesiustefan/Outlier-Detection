@@ -10,76 +10,22 @@ import streamlit as st
 # Add src to path for imports
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../src")))
 from emtp_anomaly_utils.db_client import SqliteDbClient
+from emtp_anomaly_utils.preprocessing_steps.group_data_by_application import \
+    GroupDataByApplication
 
-demo_app_list = [
-    "supplier-os-client",
-    "supplier-os-hub",
-    "landing-page",
-    "double-materiality-assessment",
-    "corporate-sustainability-reporting-directive",
-    "carbon-border-adjustment-mechanism",
-    "corporate-carbon-footprint",
-    "cross-application",
-    "eu-deforestation-regulation",
-    "eu-taxonomy",
-    "field-service-os",
-    "tpd",
-    "traceability",
-    "product-compliance-browser",
-]
+# Create a helper instance to reuse methods from GroupDataByApplication
+group_processor = GroupDataByApplication()
 
-prod_app_list = [
-    "BrandOS",
-    "Data-Hub",
-    "DigitalRoadSigns",
-    "Last-Mile-Distribution",
-    "bat-support",
-    "bat_support",
-    "carbon-border-adjustment-mechanism",
-    "clearing",
-    "cmms",
-    "cmms-starter-test",
-    "corporate-carbon-footprint",
-    "corporate-sustainability-reporting-directive",
-    "cross-application",
-    "double-materiality-assessment",
-    "eu-deforestation-regulation",
-    "eu-taxonomy",
-    "field-service-os",
-    "field-service-os-ecc",
-    "field-service-os-sa",
-    "fso-n-gew",
-    "fso-n-grz",
-    "fso-n-gwh",
-    "fso-n-nar",
-    "fso-n-sbh",
-    "fso-n-sho",
-    "fso-n-smh",
-    "fso-n-swh",
-    "fso-n-vis",
-    "fso-s-ems",
-    "fso-s-hen",
-    "fso-s-sng",
-    "fso-s-then",
-    "landing-page",
-    "launcher",
-    "product-compliance-browser",
-    "satellite-plotanalysis",
-    "supplier-os-canda-public-complaint",
-    "supplier-os-client",
-    "supplier-os-hub",
-    "supplier-os-static-content",
-    "tpd",
-    "tpd-admin",
-    "tpd-deployment-test",
-    "tpd-go-tool",
-    "tpd-pipelines-test",
-    "tpd-template",
-    "tpd-test",
-]
+demo_db_path = "db/demo_data.db"
+demo_db_client = SqliteDbClient(demo_db_path)
 
-# Merge and deduplicate
-app_list = list(dict.fromkeys(demo_app_list + prod_app_list))
+prod_db_path = "db/prod_data.db"
+prod_db_client = SqliteDbClient(prod_db_path)
+
+demo_app_list = demo_db_client.get_applications()
+prod_app_list = prod_db_client.get_applications()
+
+app_list = demo_app_list + prod_app_list
 
 
 def parse_prod_data(content):
@@ -113,21 +59,31 @@ def parse_prod_data(content):
 
 
 def flatten_usage_data(usage_data, customer_name, group=0):
-    rows = [
-        {
-            "CustomerID": customer_id,
-            "CustomerName": customer_name,
-            "TimeRange": time_range,
-            "Action": action,
-            "Group": group,
-            **metrics,
-        }
-        for customer_id, stats in usage_data.items()
-        for usage_stat in stats["Usage_Stats"]
-        for time_range, actions in usage_stat.items()
-        for action, metrics in actions.items()
-    ]
-    return pd.DataFrame(rows)
+    """
+    Enhanced flatten_usage_data using the optimized method from GroupDataByApplication.
+    """
+    # Use the optimized flattening method from GroupDataByApplication
+    rows = group_processor._flatten_usage_data_optimized(usage_data, customer_name)
+
+    # Add the group column and convert TimeRange to proper Date format
+    for row in rows:
+        row["Group"] = group
+        # Convert TimeRange to Date in DD-MM-YYYY format using the helper method
+        if "TimeRange" in row:
+            row["Date"] = group_processor._ms_range_to_date(row.pop("TimeRange"))
+
+    df = pd.DataFrame(rows)
+
+    # Remove CustomerID column to match existing database schema
+    if "CustomerID" in df.columns:
+        df = df.drop("CustomerID", axis=1)
+
+    # Ensure the DataFrame columns are in the correct order for database insertion
+    # The database expects: id (auto-increment), CustomerName, Date, Action, CallCount, ExecutionTime, ObjectCount, ObjectSize, Group
+    column_order = ["CustomerName", "Date", "Action", "CallCount", "ExecutionTime", "ObjectCount", "ObjectSize", "Group"]
+    df = df.reindex(columns=[col for col in column_order if col in df.columns])
+
+    return df
 
 
 def append_to_database(df, application, data_type, db_path=None):
@@ -135,18 +91,46 @@ def append_to_database(df, application, data_type, db_path=None):
         db_path = f"db/{data_type}_data.db"
 
     db_client = SqliteDbClient(db_path)
-    key_cols = ["CustomerID", "TimeRange", "Action"]
+    # Update key columns to match the existing database schema (Date instead of TimeRange)
+    key_cols = ["CustomerName", "Date", "Action"]
 
     try:
         existing_df = db_client.get_existing_keys(application, key_cols)
-    except Exception:
-        # Table doesn't exist yet → insert all data
+
+        # Check if we actually got data back
+        if existing_df.empty or len(existing_df.columns) == 0:
+            # No existing data - insert all data
+            st.info(f"No existing data found for {application}, inserting all data")
+            db_client.insert_data(df, application)
+            st.success(f"✅ Inserted all {len(df)} rows (new table created).")
+            return True
+
+        # Debug: Check what columns we actually have
+        st.write("Debug - DataFrame columns:", df.columns.tolist())
+        st.write("Debug - Existing DB columns:", existing_df.columns.tolist())
+
+    except Exception as e:
+        # Table doesn't exist yet or other error → insert all data
+        st.info(f"Creating new table for {application} (error: {str(e)})")
         db_client.insert_data(df, application)
         st.success(f"✅ Inserted all {len(df)} rows (new table created).")
         return True  # Indicates new data was added
 
-    # Merge to detect new rows
-    merged = df.merge(existing_df, on=key_cols, how="left", indicator=True)
+    # Merge to detect new rows - only use columns that exist in both DataFrames
+    common_cols = [
+        col for col in key_cols if col in df.columns and col in existing_df.columns
+    ]
+
+    if not common_cols:
+        st.error(
+            f"No common columns found between new data and existing data. New columns: {df.columns.tolist()}, Existing columns: {existing_df.columns.tolist()}"
+        )
+        st.info("Inserting all data as new since no common merge keys found")
+        db_client.insert_data(df, application)
+        st.success(f"✅ Inserted all {len(df)} rows.")
+        return True
+
+    merged = df.merge(existing_df, on=common_cols, how="left", indicator=True)
     new_rows = merged[merged["_merge"] == "left_only"].drop(columns=["_merge"])
 
     if not new_rows.empty:
@@ -160,56 +144,41 @@ def append_to_database(df, application, data_type, db_path=None):
         return False
 
 
-def detect_data_type(filename):
-    # Check if the filename contains the prod data pattern (CustomerId/)
+def detect_data_type(filename: str) -> str:
+    """Detects the data type for the given file name. Returns either 'prod' or 'demo'.
+    Raises an Exception if the filename does not correspond to prod or demo.
+    """
     if "~" in filename:
         return "prod"
-    # Check if the filename contains the demo data pattern (CustomerId without /)
     elif "CustomerId" in filename:
         return "demo"
     else:
-        return None
+        raise Exception(f"Unknown file type: {filename}")
 
 
 def extract_customer_name(filename, data_type):
+    """
+    Enhanced customer name extraction using the robust method from GroupDataByApplication.
+    """
+    # First, find the application that matches the filename
     for application in app_list:
         if application in filename:
-            try:
-                if data_type == "demo":
-                    # Demo data format: Usage_Data_2024_CustomerIdalnatura-eu-deforestation-regulation.json
-                    return (
-                        filename.split("CustomerId")[1]
-                        .split(application)[0]
-                        .rsplit("-", 1)[0]
-                    )
-                else:
-                    # Prod data format: Usage_Data_2024_CustomerId/alnatura~eu-deforestation-regulation.json
-                    return filename.split("CustomerId:")[1].split("~")[0]
-            except:
-                return "Unknown"
+            # Use the more robust extraction method from GroupDataByApplication
+            return group_processor._extract_customer_name(
+                filename, application, data_type
+            )
+
+    # Fallback to "Unknown" if no application matches
     return "Unknown"
 
 
 def extract_application_name(filename, data_type):
-    # For demo: Usage_Data_2024_CustomerIdalnatura-eu-deforestation-regulation.json
-    # For prod: Usage_Data_2024_CustomerId/alnatura~eu-deforestation-regulation.json
-    if data_type == "demo":
-        # Find the app name as the last part after the last '-' and before '.json'
-        base = filename.split("CustomerId")[-1]
-        if base.endswith(".json"):
-            base = base[:-5]
-        if "-" in base:
-            return base.split("-")[-1]
-        return base
-    elif data_type == "prod":
-        # Find the app name after the '~' and before '.json'
-        if "~" in filename:
-            app = filename.split("~")[-1]
-            if app.endswith(".json"):
-                app = app[:-5]
-            return app
-        return "Unknown"
-    return "Unknown"
+    """
+    Enhanced application name extraction using cached method from GroupDataByApplication.
+    """
+    # Use the cached application matching method from GroupDataByApplication
+    apps_tuple = tuple(app_list)  # Convert to tuple for caching compatibility
+    return group_processor._get_app_from_filename(filename, apps_tuple)
 
 
 # Streamlit page config
@@ -251,49 +220,38 @@ if uploaded_file is not None:
     filename = uploaded_file.name
     data_type = detect_data_type(filename)
 
-    if data_type is None:
-        st.error(
-            "❌ Could not determine data type from filename. Please ensure the file follows the correct naming convention."
-        )
-    else:
-        st.info(f"📊 Detected data type: {data_type.upper()}")
-        application = extract_application_name(filename, data_type)
-        st.info(f"📦 Detected application: {application}")
+    st.info(f"📊 Detected data type: {data_type.upper()}")
+    application = extract_application_name(filename, data_type)
+    st.info(f"📦 Detected application: {application}")
 
-        # Add group selection
-        group = st.number_input(
-            "Select Group (default: 0)", min_value=0, value=0, step=1
-        )
+    # Add group selection
+    group = st.number_input("Select Group (default: 0)", min_value=0, value=0, step=1)
 
-        if st.button("Process and Import"):
-            try:
-                customer_name = extract_customer_name(filename, data_type)
+    if st.button("Process and Import"):
+        customer_name = extract_customer_name(filename, data_type)
 
-                # Read file content
-                content = uploaded_file.getvalue().decode("utf-8")
+        # Read file content
+        content = uploaded_file.getvalue().decode("utf-8")
 
-                # Parse data based on type
-                if data_type == "prod":
-                    usage_data = parse_prod_data(content)
-                else:
-                    usage_data = json.loads(content)
+        # Parse data based on type
+        if data_type == "prod":
+            usage_data = parse_prod_data(content)
+        else:
+            usage_data = json.loads(content)
 
-                df = flatten_usage_data(usage_data, customer_name, group)
-                imported = append_to_database(df, application, data_type)
-                if imported:
-                    st.success(
-                        f"✅ Successfully imported data into '{application}' table for customer '{customer_name}' with group {group}."
-                    )
-                st.dataframe(df.head())
+        df = flatten_usage_data(usage_data, customer_name, group)
+        imported = append_to_database(df, application, data_type)
+        if imported:
+            st.success(
+                f"✅ Successfully imported data into '{application}' table for customer '{customer_name}' with group {group}."
+            )
+        st.dataframe(df.head())
 
-                # Store parameters for visualization
-                st.session_state.customer_name = customer_name
-                st.session_state.selected_app = application
-                st.session_state.data_type = data_type
-                st.session_state.import_done = True
-
-            except Exception as e:
-                st.error(f"❌ Error processing file: {e}")
+        # Store parameters for visualization
+        st.session_state.customer_name = customer_name
+        st.session_state.selected_app = application
+        st.session_state.data_type = data_type
+        st.session_state.import_done = True
 
 # Visualization button after import
 if st.session_state.import_done:
@@ -305,5 +263,5 @@ if st.session_state.import_done:
         st.session_state["customer"] = st.session_state.customer_name
         st.session_state["action"] = "All"
         st.session_state["metric"] = "CallCount"
-        st.session_state["group_by"] = "TimeRange"
+        st.session_state["group_by"] = "Date"
         st.switch_page("pages/1_Data_Visualization.py")

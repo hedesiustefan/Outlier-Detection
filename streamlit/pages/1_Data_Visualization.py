@@ -186,7 +186,10 @@ if app:
     if not grouped.empty:
         # Sort the data based on the selected sort order
         if group_by == "Date" and st.session_state.sort_order == "Time Order":
-            grouped = grouped.sort_values(by="Date")
+            grouped["Date_parsed"] = pd.to_datetime(grouped["Date"], format="%d-%m-%Y")
+            grouped = grouped.sort_values(by="Date_parsed").drop(
+                columns=["Date_parsed"]
+            )
         elif st.session_state.sort_order == "Alphabetical":
             grouped = grouped.sort_values(by=group_by)
         elif st.session_state.sort_order == "Ascending Values":

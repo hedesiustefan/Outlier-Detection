@@ -1,6 +1,8 @@
 # EMTP Osapiens Outlier
 ___
 
+This project implements various machine learning methods for detecting outliers and anomalies in customer usage data from Osapiens applications. It provides a Streamlit web interface for visualizing and analyzing usage patterns across different applications using techniques like autoencoders, isolation forests, clustering, and SVM.
+
 ## 🚀 Quick Start: View the Streamlit App with Docker
 
 If you only want to view and use the Streamlit app (no development setup required), you can use the pre-built Docker image by following these steps:

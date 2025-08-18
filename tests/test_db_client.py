@@ -1,6 +1,7 @@
-from emtp_anomaly_utils.db_client import SqliteDbClient
-import pytest
 import pandas as pd
+import pytest
+
+from emtp_anomaly_utils.db_client import SqliteDbClient
 
 DB_PATH = "tests/test_db/demo_data.db"
 

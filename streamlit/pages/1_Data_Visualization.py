@@ -1,7 +1,8 @@
-import sqlite3
+import time
+from datetime import datetime
 
 import altair as alt
-import pandas as pd
+import polars as pl
 
 import streamlit as st
 from emtp_anomaly_utils import db_client
@@ -26,12 +27,22 @@ with st.sidebar:
     )
 
 # ------------------ DATABASE CLIENT ------------------
+print(
+    f"[{datetime.now().strftime('%H:%M:%S')}] Starting database client initialization..."
+)
+start_time = time.time()
+
 if st.session_state.data_type == "prod":
     DB_PATH = "db/prod_data.db"
 else:
     DB_PATH = "db/demo_data.db"
 
 db_client = db_client.SqliteDbClient(DB_PATH)
+
+end_time = time.time()
+print(
+    f"[{datetime.now().strftime('%H:%M:%S')}] Database client initialization completed in {end_time - start_time:.2f}s"
+)
 
 # ------------------ UI ------------------
 
@@ -56,7 +67,14 @@ if "sort_order" not in st.session_state:
     st.session_state.sort_order = "Alphabetical"
 
 with st.sidebar:
+    print(f"[{datetime.now().strftime('%H:%M:%S')}] Getting applications...")
+    start_time = time.time()
     apps = db_client.get_applications()
+    end_time = time.time()
+    print(
+        f"[{datetime.now().strftime('%H:%M:%S')}] Got {len(apps)} applications in {end_time - start_time:.2f}s"
+    )
+
     app = st.selectbox(
         "📦 Select Application",
         [""] + apps,
@@ -71,7 +89,16 @@ with st.sidebar:
         st.session_state.application = app
 
         # Use get_groups for the selected application
+        print(
+            f"[{datetime.now().strftime('%H:%M:%S')}] Getting groups for app: {app}..."
+        )
+        start_time = time.time()
         groups = db_client.get_groups(app)
+        end_time = time.time()
+        print(
+            f"[{datetime.now().strftime('%H:%M:%S')}] Got {len(groups)} groups in {end_time - start_time:.2f}s"
+        )
+
         group = st.selectbox(
             "🏷️ Select Group",
             ["All"] + [str(g) for g in groups],
@@ -83,15 +110,23 @@ with st.sidebar:
         )
         st.session_state.group = group
 
+        print(
+            f"[{datetime.now().strftime('%H:%M:%S')}] Getting date range for app: {app}..."
+        )
+        start_time = time.time()
         st.session_state.min_date_str, st.session_state.max_date_str = (
             db_client.get_min_max_date(app)
         )
-        # Parse 'dd-mm-yyyy' to pandas Timestamp
-        st.session_state.min_date = pd.to_datetime(
-            st.session_state.min_date_str, format="%d-%m-%Y"
+        # Parse 'dd-mm-yyyy' to datetime
+        st.session_state.min_date = datetime.strptime(
+            st.session_state.min_date_str, "%d-%m-%Y"
         )
-        st.session_state.max_date = pd.to_datetime(
-            st.session_state.max_date_str, format="%d-%m-%Y"
+        st.session_state.max_date = datetime.strptime(
+            st.session_state.max_date_str, "%d-%m-%Y"
+        )
+        end_time = time.time()
+        print(
+            f"[{datetime.now().strftime('%H:%M:%S')}] Got date range ({st.session_state.min_date_str} to {st.session_state.max_date_str}) in {end_time - start_time:.2f}s"
         )
 
         time_range = st.date_input(
@@ -104,13 +139,26 @@ with st.sidebar:
 
         if len(time_range) == 2:
             start_date, end_date = time_range
-            start_ms = int(pd.Timestamp(start_date).timestamp() * 1000)
-            end_ms = int(pd.Timestamp(end_date).timestamp() * 1000)
+            start_ms = int(
+                datetime.combine(start_date, datetime.min.time()).timestamp() * 1000
+            )
+            end_ms = int(
+                datetime.combine(end_date, datetime.min.time()).timestamp() * 1000
+            )
             st.session_state.time_range = (start_ms, end_ms)
         else:
             st.session_state.time_range = None
 
+        print(
+            f"[{datetime.now().strftime('%H:%M:%S')}] Getting customers for app: {app}..."
+        )
+        start_time = time.time()
         customers = db_client.get_customers(app)
+        end_time = time.time()
+        print(
+            f"[{datetime.now().strftime('%H:%M:%S')}] Got {len(customers)} customers in {end_time - start_time:.2f}s"
+        )
+
         customer = st.selectbox(
             "👤 Select Customer",
             ["All"] + customers,
@@ -165,37 +213,60 @@ with st.sidebar:
         st.session_state.sort_order = sort_order
 
 if app:
+    # Convert time_range from timestamps to date strings if needed
+    time_range_for_db = None
+    if st.session_state.time_range:
+        start_ms, end_ms = st.session_state.time_range
+        start_date = datetime.fromtimestamp(start_ms / 1000).strftime("%d-%m-%Y")
+        end_date = datetime.fromtimestamp(end_ms / 1000).strftime("%d-%m-%Y")
+        time_range_for_db = (start_date, end_date)
+
+    # Data loading with simple timing
+    print(f"[{datetime.now().strftime('%H:%M:%S')}] Starting data loading...")
+    start_time = time.time()
     with st.spinner("Loading data..."):
         if group_by in ["CustomerName", "Date"]:
-            grouped = db_client.load_grouped_data(
+            grouped = db_client.load_data(
                 app=app,
                 metric=metric,
                 group_by=group_by,
                 customer=customer,
                 action=action,
                 group=group,
-                time_range=(
-                    st.session_state.min_date_str,
-                    st.session_state.max_date_str,
-                ),
+                time_range=time_range_for_db,
             )
         else:
             print("ERROR: Group by must be either CustomerName or Date")
-            grouped = pd.DataFrame()
+            grouped = pl.DataFrame()
+    end_time = time.time()
+    print(
+        f"[{datetime.now().strftime('%H:%M:%S')}] Data loading completed in {end_time - start_time:.2f}s. Loaded {len(grouped)} rows."
+    )
 
-    if not grouped.empty:
+    if not grouped.is_empty():
+        # Data processing with simple timing
+        print(
+            f"[{datetime.now().strftime('%H:%M:%S')}] Starting data sorting and highlighting..."
+        )
+        start_time = time.time()
+
         # Sort the data based on the selected sort order
         if group_by == "Date" and st.session_state.sort_order == "Time Order":
-            grouped["Date_parsed"] = pd.to_datetime(grouped["Date"], format="%d-%m-%Y")
-            grouped = grouped.sort_values(by="Date_parsed").drop(
-                columns=["Date_parsed"]
+            grouped = (
+                grouped.with_columns(
+                    pl.col("Date")
+                    .str.strptime(pl.Date, "%d-%m-%Y")
+                    .alias("Date_parsed")
+                )
+                .sort("Date_parsed")
+                .drop("Date_parsed")
             )
         elif st.session_state.sort_order == "Alphabetical":
-            grouped = grouped.sort_values(by=group_by)
+            grouped = grouped.sort(group_by)
         elif st.session_state.sort_order == "Ascending Values":
-            grouped = grouped.sort_values(by=metric)
+            grouped = grouped.sort(metric)
         else:  # Descending Values
-            grouped = grouped.sort_values(by=metric, ascending=False)
+            grouped = grouped.sort(metric, descending=True)
 
         # Add a column to indicate whether the customer or time should be highlighted
         def highlight_func(x):
@@ -214,75 +285,128 @@ if app:
                     return "Highlighted"
             return "Normal"
 
-        grouped["Highlight"] = grouped[group_by].apply(highlight_func)
-
-    # Create an Altair chart to highlight the selected customer
-    chart = (
-        alt.Chart(grouped)
-        .mark_bar()
-        .encode(
-            x=alt.X(group_by, title=group_by, sort=None),
-            y=alt.Y(metric, title=metric),
-            color=alt.condition(
-                alt.datum.Highlight == "Highlighted",
-                alt.value("orange"),  # Highlight-Farbe (z. B. orange)
-                alt.value("steelblue"),  # Standard-Farbe
-            ),
-            tooltip=[group_by, metric],
+        grouped = grouped.with_columns(
+            pl.col(group_by)
+            .map_elements(highlight_func, return_dtype=pl.String)
+            .alias("Highlight")
         )
-        .properties(width="container", height=400)
-    )
-    # Add top/bottom section
-    st.subheader("📈 Top/Bottom Analysis")
-    col1, col2 = st.columns(2)
-    with col1:
-        n_items = st.number_input(
-            "Number of items to show", min_value=1, max_value=50, value=10
+
+        end_time = time.time()
+        print(
+            f"[{datetime.now().strftime('%H:%M:%S')}] Data sorting and highlighting completed in {end_time - start_time:.2f}s"
         )
-    with col2:
-        show_highest = st.radio("Show", ["Highest Values", "Lowest Values"], index=0)
 
-    # Get top/bottom items
-    if group_by in ["CustomerName", "Date"]:
-        sorted_df = grouped.sort_values(
-            by=metric, ascending=(show_highest == "Lowest Values")
-        )
-        top_items = sorted_df.head(n_items)
+        # Chart creation with simple timing
+        print(f"[{datetime.now().strftime('%H:%M:%S')}] Creating chart...")
+        start_time = time.time()
 
-        highlight_checkbox = st.checkbox("🔴 Highlight Top/Bottom in Chart")
-        if highlight_checkbox:
-            formatted_top_items = top_items.copy()
-            highlight_items = set(formatted_top_items[group_by])
-            grouped["Highlight"] = grouped[group_by].apply(
-                lambda x: "Highlighted" if x in highlight_items else "Normal"
-            )
-        else:
-            grouped["Highlight"] = "Normal"
-
+        # Create an Altair chart to highlight the selected customer
         chart = (
-            alt.Chart(grouped)
+            alt.Chart(grouped.to_pandas())
             .mark_bar()
             .encode(
                 x=alt.X(group_by, title=group_by, sort=None),
                 y=alt.Y(metric, title=metric),
-                color=alt.Color(
-                    "Highlight:N",
-                    scale=alt.Scale(
-                        domain=["Highlighted", "Normal"], range=["red", "steelblue"]
-                    ),
+                color=alt.condition(
+                    alt.datum.Highlight == "Highlighted",
+                    alt.value("orange"),  # Highlight-Farbe (z. B. orange)
+                    alt.value("steelblue"),  # Standard-Farbe
                 ),
                 tooltip=[group_by, metric],
             )
             .properties(width="container", height=400)
         )
 
+        end_time = time.time()
+        print(
+            f"[{datetime.now().strftime('%H:%M:%S')}] Chart creation completed in {end_time - start_time:.2f}s"
+        )
+
+        # Add top/bottom section
+        st.subheader("📈 Top/Bottom Analysis")
+        col1, col2 = st.columns(2)
+        with col1:
+            n_items = st.number_input(
+                "Number of items to show", min_value=1, max_value=50, value=10
+            )
+        with col2:
+            show_highest = st.radio(
+                "Show", ["Highest Values", "Lowest Values"], index=0
+            )
+
+        print(
+            f"[{datetime.now().strftime('%H:%M:%S')}] Processing top/bottom analysis..."
+        )
+        start_time = time.time()
+
+        # Get top/bottom items
+        if group_by in ["CustomerName", "Date"]:
+            sorted_df = grouped.sort(
+                metric, descending=(show_highest == "Highest Values")
+            )
+            top_items = sorted_df.head(n_items)
+
+            highlight_checkbox = st.checkbox("🔴 Highlight Top/Bottom in Chart")
+            if highlight_checkbox:
+                formatted_top_items = top_items.clone()
+                highlight_items = set(formatted_top_items[group_by].to_list())
+                grouped = grouped.with_columns(
+                    pl.col(group_by)
+                    .map_elements(
+                        lambda x: "Highlighted" if x in highlight_items else "Normal",
+                        return_dtype=pl.String,
+                    )
+                    .alias("Highlight")
+                )
+            else:
+                grouped = grouped.with_columns(pl.lit("Normal").alias("Highlight"))
+
+            chart = (
+                alt.Chart(grouped.to_pandas())
+                .mark_bar()
+                .encode(
+                    x=alt.X(group_by, title=group_by, sort=None),
+                    y=alt.Y(metric, title=metric),
+                    color=alt.Color(
+                        "Highlight:N",
+                        scale=alt.Scale(
+                            domain=["Highlighted", "Normal"], range=["red", "steelblue"]
+                        ),
+                    ),
+                    tooltip=[group_by, metric],
+                )
+                .properties(width="container", height=400)
+            )
+
+        end_time = time.time()
+        print(
+            f"[{datetime.now().strftime('%H:%M:%S')}] Top/bottom analysis completed in {end_time - start_time:.2f}s"
+        )
+
+        print(f"[{datetime.now().strftime('%H:%M:%S')}] Rendering chart...")
+        start_time = time.time()
         st.altair_chart(chart, use_container_width=True)
+        end_time = time.time()
+        print(
+            f"[{datetime.now().strftime('%H:%M:%S')}] Chart rendering completed in {end_time - start_time:.2f}s"
+        )
+
+        print(
+            f"[{datetime.now().strftime('%H:%M:%S')}] Formatting and displaying table..."
+        )
+        start_time = time.time()
 
         # Format the metric values for better readability
         if metric in ["ExecutionTime", "ObjectSize"]:
-            top_items[metric] = top_items[metric].apply(lambda x: f"{x:,.2f}")
+            top_items = top_items.with_columns(
+                pl.col(metric).map_elements(
+                    lambda x: f"{x:,.2f}", return_dtype=pl.String
+                )
+            )
         else:
-            top_items[metric] = top_items[metric].apply(lambda x: f"{x:,}")
+            top_items = top_items.with_columns(
+                pl.col(metric).map_elements(lambda x: f"{x:,}", return_dtype=pl.String)
+            )
 
         # Display the table with appropriate title
         table_title = (
@@ -290,10 +414,18 @@ if app:
         )
         st.markdown(f"**{table_title}**")
         st.dataframe(
-            top_items[[group_by, metric]], hide_index=True, use_container_width=True
+            top_items.select([group_by, metric]),
+            hide_index=True,
+            use_container_width=True,
         )
 
-    if st.checkbox("🔍 Show raw grouped data"):
-        st.dataframe(grouped)
+        end_time = time.time()
+        print(
+            f"[{datetime.now().strftime('%H:%M:%S')}] Table formatting and display completed in {end_time - start_time:.2f}s"
+        )
+
+        if st.checkbox("🔍 Show raw grouped data"):
+            st.dataframe(grouped)
+
 else:
     st.warning("No data available for selected filters.")

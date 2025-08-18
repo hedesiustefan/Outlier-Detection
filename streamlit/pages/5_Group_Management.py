@@ -1,10 +1,15 @@
-import streamlit as st
-import pandas as pd
 import os
 import sys
 
+import pandas as pd
+
+import streamlit as st
+
 # Add src to path for imports
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../../src")))
+sys.path.insert(
+    0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../../src"))
+)
+from emtp_anomaly_utils.constants import ACTIONS_LIST
 from emtp_anomaly_utils.db_client import SqliteDbClient
 
 st.set_page_config(page_title="👥 Group Management", layout="wide")
@@ -64,7 +69,7 @@ with st.sidebar:
         )
         st.session_state.customer = customer
 
-        actions = db_client.get_actions(app, customer)
+        actions = ACTIONS_LIST
         action = st.selectbox(
             "⚙️ Select Action",
             ["All"] + actions,
@@ -78,7 +83,7 @@ with st.sidebar:
 
 # Main content area
 if app:
-    df = db_client.load_filtered_data(app, customer, action)
+    df = db_client.load_data(app, customer, action)
 
     if not df.empty:
         # Display current group distribution

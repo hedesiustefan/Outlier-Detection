@@ -476,7 +476,7 @@ if st.session_state.application:
             end_date = pd.to_datetime(end_ms, unit="ms").strftime("%d-%m-%Y")
             time_range_for_db = (start_date, end_date)
 
-        grouped = db_client.load_grouped_data(
+        grouped = db_client.load_data(
             app=st.session_state.application,
             metric=metric,
             group_by=group_by,

@@ -90,11 +90,7 @@ with st.sidebar:
         group = st.selectbox(
             "🏷️ Select Group",
             ["All"] + [str(g) for g in groups],
-            index=(
-                (["All"] + [str(g) for g in groups]).index(st.session_state.group)
-                if st.session_state.group in (["All"] + [str(g) for g in groups])
-                else 0
-            ),
+            key="group_selector"
         )
         st.session_state.group = group
 
@@ -135,11 +131,7 @@ with st.sidebar:
         customer = st.selectbox(
             "👤 Select Customer",
             ["All"] + customers,
-            index=(
-                (["All"] + customers).index(st.session_state.customer)
-                if st.session_state.customer in (["All"] + customers)
-                else 0
-            ),
+            key="customer_selector"
         )
         st.session_state.customer = customer
 
@@ -147,24 +139,22 @@ with st.sidebar:
         action = st.selectbox(
             "⚙️ Select Action",
             ["All"] + actions,
-            index=(
-                (["All"] + actions).index(st.session_state.action)
-                if st.session_state.action in (["All"] + actions)
-                else 0
-            ),
+            key="action_selector"
         )
         st.session_state.action = action
 
         metrics = ["CallCount", "ExecutionTime", "ObjectCount", "ObjectSize"]
         metric = st.selectbox(
-            "📐 Select Metric", metrics, index=metrics.index(st.session_state.metric)
+            "📐 Select Metric",
+            metrics,
+            key="metric_selector"
         )
         st.session_state.metric = metric
 
         group_by = st.selectbox(
             "🧩 Group By",
             ["CustomerName", "Date"],
-            index=["CustomerName", "Date"].index(st.session_state.group_by),
+            key="group_by_selector"
         )
         st.session_state.group_by = group_by
 
@@ -181,7 +171,7 @@ with st.sidebar:
         sort_order = st.selectbox(
             "📊 Sort Order",
             sort_options,
-            index=sort_options.index(st.session_state.sort_order),
+            key="sort_order_selector"
         )
         st.session_state.sort_order = sort_order
 

@@ -27,22 +27,13 @@ with st.sidebar:
     )
 
 # ------------------ DATABASE CLIENT ------------------
-print(
-    f"[{datetime.now().strftime('%H:%M:%S')}] Starting database client initialization..."
-)
-start_time = time.time()
-
+# Removed completion time logging
 if st.session_state.data_type == "prod":
     DB_PATH = "db/prod_data.db"
 else:
     DB_PATH = "db/demo_data.db"
 
 db_client = db_client.SqliteDbClient(DB_PATH)
-
-end_time = time.time()
-print(
-    f"[{datetime.now().strftime('%H:%M:%S')}] Database client initialization completed in {end_time - start_time:.2f}s"
-)
 
 # ------------------ UI ------------------
 
@@ -67,13 +58,7 @@ if "sort_order" not in st.session_state:
     st.session_state.sort_order = "Alphabetical"
 
 with st.sidebar:
-    print(f"[{datetime.now().strftime('%H:%M:%S')}] Getting applications...")
-    start_time = time.time()
     apps = db_client.get_applications()
-    end_time = time.time()
-    print(
-        f"[{datetime.now().strftime('%H:%M:%S')}] Got {len(apps)} applications in {end_time - start_time:.2f}s"
-    )
 
     app = st.selectbox(
         "📦 Select Application",
@@ -89,15 +74,7 @@ with st.sidebar:
         st.session_state.application = app
 
         # Use get_groups for the selected application
-        print(
-            f"[{datetime.now().strftime('%H:%M:%S')}] Getting groups for app: {app}..."
-        )
-        start_time = time.time()
         groups = db_client.get_groups(app)
-        end_time = time.time()
-        print(
-            f"[{datetime.now().strftime('%H:%M:%S')}] Got {len(groups)} groups in {end_time - start_time:.2f}s"
-        )
 
         group = st.selectbox(
             "🏷️ Select Group",
@@ -110,10 +87,6 @@ with st.sidebar:
         )
         st.session_state.group = group
 
-        print(
-            f"[{datetime.now().strftime('%H:%M:%S')}] Getting date range for app: {app}..."
-        )
-        start_time = time.time()
         st.session_state.min_date_str, st.session_state.max_date_str = (
             db_client.get_min_max_date(app)
         )
@@ -123,10 +96,6 @@ with st.sidebar:
         )
         st.session_state.max_date = datetime.strptime(
             st.session_state.max_date_str, "%d-%m-%Y"
-        )
-        end_time = time.time()
-        print(
-            f"[{datetime.now().strftime('%H:%M:%S')}] Got date range ({st.session_state.min_date_str} to {st.session_state.max_date_str}) in {end_time - start_time:.2f}s"
         )
 
         time_range = st.date_input(
@@ -149,15 +118,8 @@ with st.sidebar:
         else:
             st.session_state.time_range = None
 
-        print(
-            f"[{datetime.now().strftime('%H:%M:%S')}] Getting customers for app: {app}..."
-        )
-        start_time = time.time()
+        # Removed completion time logging
         customers = db_client.get_customers(app)
-        end_time = time.time()
-        print(
-            f"[{datetime.now().strftime('%H:%M:%S')}] Got {len(customers)} customers in {end_time - start_time:.2f}s"
-        )
 
         customer = st.selectbox(
             "👤 Select Customer",
@@ -221,9 +183,7 @@ if app:
         end_date = datetime.fromtimestamp(end_ms / 1000).strftime("%d-%m-%Y")
         time_range_for_db = (start_date, end_date)
 
-    # Data loading with simple timing
-    print(f"[{datetime.now().strftime('%H:%M:%S')}] Starting data loading...")
-    start_time = time.time()
+    # Data loading
     with st.spinner("Loading data..."):
         if group_by in ["CustomerName", "Date"]:
             grouped = db_client.load_data(
@@ -238,18 +198,9 @@ if app:
         else:
             print("ERROR: Group by must be either CustomerName or Date")
             grouped = pl.DataFrame()
-    end_time = time.time()
-    print(
-        f"[{datetime.now().strftime('%H:%M:%S')}] Data loading completed in {end_time - start_time:.2f}s. Loaded {len(grouped)} rows."
-    )
 
     if not grouped.is_empty():
-        # Data processing with simple timing
-        print(
-            f"[{datetime.now().strftime('%H:%M:%S')}] Starting data sorting and highlighting..."
-        )
-        start_time = time.time()
-
+        # Data processing
         # Sort the data based on the selected sort order
         if group_by == "Date" and st.session_state.sort_order == "Time Order":
             grouped = (
@@ -291,14 +242,7 @@ if app:
             .alias("Highlight")
         )
 
-        end_time = time.time()
-        print(
-            f"[{datetime.now().strftime('%H:%M:%S')}] Data sorting and highlighting completed in {end_time - start_time:.2f}s"
-        )
-
-        # Chart creation with simple timing
-        print(f"[{datetime.now().strftime('%H:%M:%S')}] Creating chart...")
-        start_time = time.time()
+        # Chart creation
 
         # Create an Altair chart to highlight the selected customer
         chart = (
@@ -317,11 +261,6 @@ if app:
             .properties(width="container", height=400)
         )
 
-        end_time = time.time()
-        print(
-            f"[{datetime.now().strftime('%H:%M:%S')}] Chart creation completed in {end_time - start_time:.2f}s"
-        )
-
         # Add top/bottom section
         st.subheader("📈 Top/Bottom Analysis")
         col1, col2 = st.columns(2)
@@ -333,11 +272,6 @@ if app:
             show_highest = st.radio(
                 "Show", ["Highest Values", "Lowest Values"], index=0
             )
-
-        print(
-            f"[{datetime.now().strftime('%H:%M:%S')}] Processing top/bottom analysis..."
-        )
-        start_time = time.time()
 
         # Get top/bottom items
         if group_by in ["CustomerName", "Date"]:
@@ -378,23 +312,8 @@ if app:
                 .properties(width="container", height=400)
             )
 
-        end_time = time.time()
-        print(
-            f"[{datetime.now().strftime('%H:%M:%S')}] Top/bottom analysis completed in {end_time - start_time:.2f}s"
-        )
-
-        print(f"[{datetime.now().strftime('%H:%M:%S')}] Rendering chart...")
-        start_time = time.time()
+        # Chart rendering
         st.altair_chart(chart, use_container_width=True)
-        end_time = time.time()
-        print(
-            f"[{datetime.now().strftime('%H:%M:%S')}] Chart rendering completed in {end_time - start_time:.2f}s"
-        )
-
-        print(
-            f"[{datetime.now().strftime('%H:%M:%S')}] Formatting and displaying table..."
-        )
-        start_time = time.time()
 
         # Format the metric values for better readability
         if metric in ["ExecutionTime", "ObjectSize"]:
@@ -417,11 +336,6 @@ if app:
             top_items.select([group_by, metric]),
             hide_index=True,
             use_container_width=True,
-        )
-
-        end_time = time.time()
-        print(
-            f"[{datetime.now().strftime('%H:%M:%S')}] Table formatting and display completed in {end_time - start_time:.2f}s"
         )
 
         if st.checkbox("🔍 Show raw grouped data"):

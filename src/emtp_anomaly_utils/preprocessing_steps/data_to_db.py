@@ -1,10 +1,12 @@
-import pandas as pd
-import polars as pl
 import os
 import sqlite3
-from typing import Literal, Dict, Any
+from typing import Any, Dict, Literal
 
-from emtp_anomaly_utils.preprocessing_steps.preprocessing_step import PreprocessingStep
+import pandas as pd
+import polars as pl
+
+from emtp_anomaly_utils.preprocessing_steps.preprocessing_step import \
+    PreprocessingStep
 
 
 class DataToDb(PreprocessingStep):

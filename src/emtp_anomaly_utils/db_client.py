@@ -49,9 +49,18 @@ class SqliteDbClient:
 
     @with_db_connection
     def get_groups(self, app: str, conn=None) -> list:
-        """Get all groups for a given app."""
-        df = pl.read_database(f'SELECT DISTINCT "Group" AS "Group" FROM "{app}"', conn)
-        return sorted(df["Group"].drop_nulls().to_list())
+        """Get all groups for a given app, using database indexing efficiently."""
+        # Query only non-null groups, use GROUP BY to leverage index
+        query = f"""
+            SELECT "Group"
+            FROM "{app}"
+            WHERE "Group" IS NOT NULL
+            GROUP BY "Group"
+        """
+        df = pl.read_database(query, conn)
+
+        # Convert to list and sort
+        return sorted(df["Group"].to_list())
 
     @with_db_connection
     def get_all_groups(self, conn=None) -> list:

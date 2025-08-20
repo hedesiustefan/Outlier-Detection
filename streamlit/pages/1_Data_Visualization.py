@@ -60,35 +60,42 @@ if "sort_order" not in st.session_state:
 with st.sidebar:
     apps = db_client.get_applications()
 
+    # Create the selectbox without trying to maintain previous selection
     app = st.selectbox(
         "📦 Select Application",
         [""] + apps,
-        index=(
-            ([""] + apps).index(st.session_state.application)
-            if st.session_state.application in ([""] + apps)
-            else 0
-        ),
+        key="app_selector"
     )
 
+    # Simple direct assignment - let Streamlit handle the state
     if app:
-        st.session_state.application = app
+        # Only reset dependent values if the app actually changed
+        if app != st.session_state.get("application", ""):
+            st.session_state.application = app
+            # Reset dependent session state values when app changes
+            st.session_state.group = "All"
+            st.session_state.customer = "All"
+            st.session_state.action = "All"
+            st.session_state.time_range = None
+            st.session_state.customer_to_highlight = ""
+        else:
+            st.session_state.application = app
+    else:
+        st.session_state.application = ""
 
+    if st.session_state.application:
         # Use get_groups for the selected application
-        groups = db_client.get_groups(app)
+        groups = db_client.get_groups(st.session_state.application)
 
         group = st.selectbox(
             "🏷️ Select Group",
             ["All"] + [str(g) for g in groups],
-            index=(
-                (["All"] + [str(g) for g in groups]).index(st.session_state.group)
-                if st.session_state.group in (["All"] + [str(g) for g in groups])
-                else 0
-            ),
+            key="group_selector"
         )
         st.session_state.group = group
 
         st.session_state.min_date_str, st.session_state.max_date_str = (
-            db_client.get_min_max_date(app)
+            db_client.get_min_max_date(st.session_state.application)
         )
         # Parse 'yyyy-mm-dd' to datetime
         st.session_state.min_date = datetime.strptime(
@@ -119,16 +126,12 @@ with st.sidebar:
             st.session_state.time_range = None
 
         # Removed completion time logging
-        customers = db_client.get_customers(app)
+        customers = db_client.get_customers(st.session_state.application)
 
         customer = st.selectbox(
             "👤 Select Customer",
             ["All"] + customers,
-            index=(
-                (["All"] + customers).index(st.session_state.customer)
-                if st.session_state.customer in (["All"] + customers)
-                else 0
-            ),
+            key="customer_selector"
         )
         st.session_state.customer = customer
 
@@ -136,24 +139,22 @@ with st.sidebar:
         action = st.selectbox(
             "⚙️ Select Action",
             ["All"] + actions,
-            index=(
-                (["All"] + actions).index(st.session_state.action)
-                if st.session_state.action in (["All"] + actions)
-                else 0
-            ),
+            key="action_selector"
         )
         st.session_state.action = action
 
         metrics = ["CallCount", "ExecutionTime", "ObjectCount", "ObjectSize"]
         metric = st.selectbox(
-            "📐 Select Metric", metrics, index=metrics.index(st.session_state.metric)
+            "📐 Select Metric",
+            metrics,
+            key="metric_selector"
         )
         st.session_state.metric = metric
 
         group_by = st.selectbox(
             "🧩 Group By",
             ["CustomerName", "Date"],
-            index=["CustomerName", "Date"].index(st.session_state.group_by),
+            key="group_by_selector"
         )
         st.session_state.group_by = group_by
 
@@ -170,7 +171,7 @@ with st.sidebar:
         sort_order = st.selectbox(
             "📊 Sort Order",
             sort_options,
-            index=sort_options.index(st.session_state.sort_order),
+            key="sort_order_selector"
         )
         st.session_state.sort_order = sort_order
 

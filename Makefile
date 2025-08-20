@@ -12,3 +12,9 @@ docker-run:
 
 docker:
 	docker buildx build --platform linux/amd64,linux/arm64 -t ghcr.io/adrianhagen/emtp-osapiens-outlier:latest --push .
+
+documentation:
+	@echo "Starting MkDocs server..."
+	@mkdocs serve & sleep 2 && open -a "Google Chrome" http://127.0.0.1:8000/
+	@echo "Documentation server started at http://127.0.0.1:8000/"
+	@echo "Press Ctrl+C to stop the server"

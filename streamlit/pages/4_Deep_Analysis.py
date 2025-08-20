@@ -145,7 +145,7 @@ with st.sidebar:
 
         # Load data to get available metrics for sidebar selection
         with st.spinner("Loading data..."):
-            df = db_client.load_filtered_data(
+            df = db_client.load_data(
                 app=app,
                 customer=customer if customer != "All" else None,
                 action=action if action != "All" else None,

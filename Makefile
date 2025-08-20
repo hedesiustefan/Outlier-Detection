@@ -12,3 +12,6 @@ docker-run:
 
 docker:
 	docker buildx build --platform linux/amd64,linux/arm64 -t ghcr.io/adrianhagen/emtp-osapiens-outlier:latest --push .
+
+coverage:
+	coverage run -m pytest && coverage html && open -a "Google Chrome" htmlcov/index.html

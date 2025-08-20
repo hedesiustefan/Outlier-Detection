@@ -1,3 +1,5 @@
+import polars as pl
+from polars.testing import assert_frame_equal
 import pandas as pd
 import pytest
 
@@ -48,51 +50,82 @@ def test_get_groups(client: SqliteDbClient):
     assert isinstance(groups_soh, list)
 
 
-def test_load_grouped_data_cust_1_action_1_cust(client: SqliteDbClient):
-    df = client.load_grouped_data(
+def test_get_all_groups(client: SqliteDbClient):
+    groups = client.get_all_groups()
+    assert isinstance(groups, list)
+
+
+def test_get_keys(client: SqliteDbClient):
+    key_cols = ["CustomerName", "Date", "Action"]
+
+    # field-service-os
+    keys_fso = client.get_keys("field-service-os", key_cols)
+    assert list(keys_fso.columns) == key_cols
+    customer_names_fso = ["atlascopco-pm-demo", "behringer-pmcs", "bkw-pm-demo"]
+    assert all(name in keys_fso["CustomerName"] for name in customer_names_fso)
+    dates_fso = ["01-01-2024", "02-01-2024", "03-01-2024"]
+    assert all(date in keys_fso["Date"] for date in dates_fso)
+    assert all(action in keys_fso["Action"] for action in ACTIONS_LIST)
+
+    # supplier-os-hub
+    keys_soh = client.get_keys("supplier-os-hub", key_cols)
+    assert list(keys_soh.columns) == key_cols
+    customer_names_soh = [
+        "alpha-supplier-os-hub",
+        "beta-supplier-os-hub",
+        "hotfix-supplier-os-data-provider",
+    ]
+    assert all(name in keys_soh["CustomerName"] for name in customer_names_soh)
+    dates_soh = ["01-01-2024", "02-01-2024", "03-01-2024"]
+    assert all(date in keys_soh["Date"] for date in dates_soh)
+    assert all(action in keys_soh["Action"] for action in ACTIONS_LIST)
+
+
+def test_load_data_cust_1_action_1_cust(client: SqliteDbClient):
+    df = client.load_data(
         app="field-service-os",
         metric="ExecutionTime",
         group_by="CustomerName",
         customer="behringer-pmcs",
         action="BO Create",
     )
-    expected_df = pd.DataFrame(
+    expected_df = pl.DataFrame(
         {"CustomerName": ["behringer-pmcs"], "ExecutionTime": [443.0]}
     )
-    pd.testing.assert_frame_equal(df, expected_df)
+    assert_frame_equal(df, expected_df)
 
 
-def test_load_grouped_data_cust_all_actions_1_cust(client: SqliteDbClient):
-    df = client.load_grouped_data(
+def test_load_data_cust_all_actions_1_cust(client: SqliteDbClient):
+    df = client.load_data(
         app="field-service-os",
         metric="ExecutionTime",
         group_by="CustomerName",
         customer="behringer-pmcs",
     )
-    expected_df = pd.DataFrame(
+    expected_df = pl.DataFrame(
         {"CustomerName": ["behringer-pmcs"], "ExecutionTime": [16458569.0]}
     )
-    pd.testing.assert_frame_equal(df, expected_df)
+    assert_frame_equal(df, expected_df)
 
 
-def test_load_grouped_data_cust_1_action_all_cust(client: SqliteDbClient):
-    df = client.load_grouped_data(
+def test_load_data_cust_1_action_all_cust(client: SqliteDbClient):
+    df = client.load_data(
         app="field-service-os",
         metric="ExecutionTime",
         group_by="CustomerName",
         action="BO Create",
     )
-    expected_df = pd.DataFrame(
+    expected_df = pl.DataFrame(
         {
             "CustomerName": ["atlascopco-pm-demo", "behringer-pmcs", "bkw-pm-demo"],
             "ExecutionTime": [0.0, 443.0, 0.0],
         }
     )
-    pd.testing.assert_frame_equal(df, expected_df)
+    assert_frame_equal(df, expected_df)
 
 
-def test_load_grouped_data_cust_timerange(client: SqliteDbClient):
-    df = client.load_grouped_data(
+def test_load_data_cust_timerange(client: SqliteDbClient):
+    df = client.load_data(
         app="field-service-os",
         metric="ExecutionTime",
         group_by="CustomerName",
@@ -100,15 +133,15 @@ def test_load_grouped_data_cust_timerange(client: SqliteDbClient):
         action="BO Create",
         time_range=("01-01-2024", "02-01-2024"),
     )
-    expected_df = pd.DataFrame(
+    expected_df = pl.DataFrame(
         {
             "CustomerName": ["behringer-pmcs"],
             "ExecutionTime": [0.0],
         }
     )
-    pd.testing.assert_frame_equal(df, expected_df)
+    assert_frame_equal(df, expected_df)
 
-    df = client.load_grouped_data(
+    df = client.load_data(
         app="field-service-os",
         metric="ExecutionTime",
         group_by="CustomerName",
@@ -116,26 +149,26 @@ def test_load_grouped_data_cust_timerange(client: SqliteDbClient):
         action="BO Create",
         time_range=("01-01-2024", "03-01-2024"),
     )
-    expected_df = pd.DataFrame(
+    expected_df = pl.DataFrame(
         {
             "CustomerName": ["behringer-pmcs"],
             "ExecutionTime": [443.0],
         }
     )
-    pd.testing.assert_frame_equal(df, expected_df)
+    assert_frame_equal(df, expected_df)
 
 
-def test_load_grouped_data_date(client: SqliteDbClient):
-    df = client.load_grouped_data(
+def test_load_data_date(client: SqliteDbClient):
+    df = client.load_data(
         app="field-service-os",
         metric="ExecutionTime",
         group_by="Date",
         action="BO Create",
     )
-    expected_df = pd.DataFrame(
+    expected_df = pl.DataFrame(
         {
             "Date": ["01-01-2024", "02-01-2024", "03-01-2024"],
             "ExecutionTime": [0.0, 0.0, 443.0],
         }
     )
-    pd.testing.assert_frame_equal(df, expected_df)
+    assert_frame_equal(df, expected_df)

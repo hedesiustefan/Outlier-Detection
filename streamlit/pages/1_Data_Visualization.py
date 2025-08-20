@@ -60,21 +60,32 @@ if "sort_order" not in st.session_state:
 with st.sidebar:
     apps = db_client.get_applications()
 
+    # Create the selectbox without trying to maintain previous selection
     app = st.selectbox(
         "📦 Select Application",
         [""] + apps,
-        index=(
-            ([""] + apps).index(st.session_state.application)
-            if st.session_state.application in ([""] + apps)
-            else 0
-        ),
+        key="app_selector"
     )
 
+    # Simple direct assignment - let Streamlit handle the state
     if app:
-        st.session_state.application = app
+        # Only reset dependent values if the app actually changed
+        if app != st.session_state.get("application", ""):
+            st.session_state.application = app
+            # Reset dependent session state values when app changes
+            st.session_state.group = "All"
+            st.session_state.customer = "All"
+            st.session_state.action = "All"
+            st.session_state.time_range = None
+            st.session_state.customer_to_highlight = ""
+        else:
+            st.session_state.application = app
+    else:
+        st.session_state.application = ""
 
+    if st.session_state.application:
         # Use get_groups for the selected application
-        groups = db_client.get_groups(app)
+        groups = db_client.get_groups(st.session_state.application)
 
         group = st.selectbox(
             "🏷️ Select Group",
@@ -88,7 +99,7 @@ with st.sidebar:
         st.session_state.group = group
 
         st.session_state.min_date_str, st.session_state.max_date_str = (
-            db_client.get_min_max_date(app)
+            db_client.get_min_max_date(st.session_state.application)
         )
         # Parse 'yyyy-mm-dd' to datetime
         st.session_state.min_date = datetime.strptime(
@@ -119,7 +130,7 @@ with st.sidebar:
             st.session_state.time_range = None
 
         # Removed completion time logging
-        customers = db_client.get_customers(app)
+        customers = db_client.get_customers(st.session_state.application)
 
         customer = st.selectbox(
             "👤 Select Customer",

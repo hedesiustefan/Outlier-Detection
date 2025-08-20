@@ -32,7 +32,7 @@ class SqliteDbClient:
 
     @with_db_connection
     def get_min_max_date(self, app: str, conn=None) -> Tuple[str, str]:
-        """Get the min date and the max date of a given application as strings in format 'dd-mm-yyyy'."""
+        """Get the min date and the max date of a given application as strings in format 'yyyy-mm-dd'."""
         mm_date_df = pl.read_database(
             f"SELECT MIN(Date) as min_date, MAX(Date) as max_date FROM `{app}`",
             conn,
@@ -98,18 +98,26 @@ class SqliteDbClient:
             where_clauses.append(f"\"Group\" = '{group}'")
         if time_range is not None:
             start_date, end_date = time_range
-            # Convert date strings to YYYY-MM-DD format for proper comparison
+            # Dates are now stored in YYYY-MM-DD format, so we can compare directly
+            # But we still need to handle input that might be in different formats
             import datetime
 
-            start_date_converted = datetime.datetime.strptime(
-                start_date, "%d-%m-%Y"
-            ).strftime("%Y-%m-%d")
-            end_date_converted = datetime.datetime.strptime(
-                end_date, "%d-%m-%Y"
-            ).strftime("%Y-%m-%d")
+            # Try to parse the input dates - they could be in either format during transition
+            try:
+                # Try YYYY-MM-DD first
+                start_date_obj = datetime.datetime.strptime(start_date, "%Y-%m-%d")
+                end_date_obj = datetime.datetime.strptime(end_date, "%Y-%m-%d")
+                start_date_converted = start_date
+                end_date_converted = end_date
+            except ValueError:
+                # Fall back to DD-MM-YYYY for backward compatibility
+                start_date_obj = datetime.datetime.strptime(start_date, "%d-%m-%Y")
+                end_date_obj = datetime.datetime.strptime(end_date, "%d-%m-%Y")
+                start_date_converted = start_date_obj.strftime("%Y-%m-%d")
+                end_date_converted = end_date_obj.strftime("%Y-%m-%d")
+
             where_clauses.append(
-                f"date(substr(Date, 7, 4) || '-' || substr(Date, 4, 2) || '-' || substr(Date, 1, 2)) "
-                f"BETWEEN '{start_date_converted}' AND '{end_date_converted}'"
+                f"Date BETWEEN '{start_date_converted}' AND '{end_date_converted}'"
             )
 
         return f"WHERE {' AND '.join(where_clauses)}" if where_clauses else ""
@@ -134,7 +142,7 @@ class SqliteDbClient:
             customer: Customer filter (None or "All" for no filter)
             action: Action filter (None or "All" for no filter)
             group: Group filter (None or "All" for no filter)
-            time_range: Tuple of (start_date, end_date) in 'dd-mm-yyyy' format
+            time_range: Tuple of (start_date, end_date) in 'yyyy-mm-dd' format
             metric: Metric to sum when grouping (required if group_by is provided)
             group_by: Column to group by (if None, returns all rows without grouping)
 
@@ -154,8 +162,9 @@ class SqliteDbClient:
             db_group_by = "Date" if group_by == "TimeRange" else group_by
 
             # Add ORDER BY clause to sort dates chronologically
+            # Since dates are now in YYYY-MM-DD format, we can sort them directly
             if db_group_by == "Date":
-                order_by_sql = "ORDER BY date(substr(Date, 7, 4) || '-' || substr(Date, 4, 2) || '-' || substr(Date, 1, 2))"
+                order_by_sql = "ORDER BY Date"
             else:
                 order_by_sql = f"ORDER BY {db_group_by}"
 

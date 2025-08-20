@@ -90,12 +90,12 @@ with st.sidebar:
         st.session_state.min_date_str, st.session_state.max_date_str = (
             db_client.get_min_max_date(app)
         )
-        # Parse 'dd-mm-yyyy' to datetime
+        # Parse 'yyyy-mm-dd' to datetime
         st.session_state.min_date = datetime.strptime(
-            st.session_state.min_date_str, "%d-%m-%Y"
+            st.session_state.min_date_str, "%Y-%m-%d"
         )
         st.session_state.max_date = datetime.strptime(
-            st.session_state.max_date_str, "%d-%m-%Y"
+            st.session_state.max_date_str, "%Y-%m-%d"
         )
 
         time_range = st.date_input(
@@ -179,8 +179,8 @@ if app:
     time_range_for_db = None
     if st.session_state.time_range:
         start_ms, end_ms = st.session_state.time_range
-        start_date = datetime.fromtimestamp(start_ms / 1000).strftime("%d-%m-%Y")
-        end_date = datetime.fromtimestamp(end_ms / 1000).strftime("%d-%m-%Y")
+        start_date = datetime.fromtimestamp(start_ms / 1000).strftime("%Y-%m-%d")
+        end_date = datetime.fromtimestamp(end_ms / 1000).strftime("%Y-%m-%d")
         time_range_for_db = (start_date, end_date)
 
     # Data loading
@@ -206,10 +206,15 @@ if app:
             grouped = (
                 grouped.with_columns(
                     pl.col("Date")
-                    .str.strptime(pl.Date, "%d-%m-%Y")
+                    .str.strptime(pl.Date, "%Y-%m-%d")
                     .alias("Date_parsed")
                 )
                 .sort("Date_parsed")
+                .with_columns(
+                    pl.col("Date_parsed")
+                    .dt.strftime("%Y-%m-%d")
+                    .alias("Date")
+                )
                 .drop("Date_parsed")
             )
         elif st.session_state.sort_order == "Alphabetical":
@@ -245,11 +250,17 @@ if app:
         # Chart creation
 
         # Create an Altair chart to highlight the selected customer
+        # For Date grouping with Time Order, preserve the chronological order
+        if group_by == "Date" and st.session_state.sort_order == "Time Order":
+            x_encoding = alt.X(group_by, title=group_by, sort=list(grouped[group_by]))
+        else:
+            x_encoding = alt.X(group_by, title=group_by, sort=None)
+
         chart = (
             alt.Chart(grouped.to_pandas())
             .mark_bar()
             .encode(
-                x=alt.X(group_by, title=group_by, sort=None),
+                x=x_encoding,
                 y=alt.Y(metric, title=metric),
                 color=alt.condition(
                     alt.datum.Highlight == "Highlighted",
@@ -295,11 +306,17 @@ if app:
             else:
                 grouped = grouped.with_columns(pl.lit("Normal").alias("Highlight"))
 
+            # Apply the same x-axis encoding logic for consistency
+            if group_by == "Date" and st.session_state.sort_order == "Time Order":
+                x_encoding = alt.X(group_by, title=group_by, sort=list(grouped[group_by]))
+            else:
+                x_encoding = alt.X(group_by, title=group_by, sort=None)
+
             chart = (
                 alt.Chart(grouped.to_pandas())
                 .mark_bar()
                 .encode(
-                    x=alt.X(group_by, title=group_by, sort=None),
+                    x=x_encoding,
                     y=alt.Y(metric, title=metric),
                     color=alt.Color(
                         "Highlight:N",

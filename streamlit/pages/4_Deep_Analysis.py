@@ -1,10 +1,10 @@
-import streamlit as st
-import pandas as pd
-import numpy as np
 import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
 import seaborn as sns
-from scipy.stats import norm, poisson, lognorm, binom
+from scipy.stats import binom, lognorm, norm, poisson
 
+import streamlit as st
 from emtp_anomaly_utils import db_client
 from emtp_anomaly_utils.constants import ACTIONS_LIST
 
@@ -95,12 +95,12 @@ with st.sidebar:
         st.session_state.min_date_str, st.session_state.max_date_str = (
             db_client.get_min_max_date(app)
         )
-        # Parse 'dd-mm-yyyy' to pandas Timestamp
+        # Parse 'yyyy-mm-dd' to pandas Timestamp
         st.session_state.min_date = pd.to_datetime(
-            st.session_state.min_date_str, format="%d-%m-%Y"
+            st.session_state.min_date_str, format="%Y-%m-%d"
         )
         st.session_state.max_date = pd.to_datetime(
-            st.session_state.max_date_str, format="%d-%m-%Y"
+            st.session_state.max_date_str, format="%Y-%m-%d"
         )
 
         time_range = st.date_input(
@@ -156,9 +156,9 @@ with st.sidebar:
             if st.session_state.time_range is not None:
                 start_ms, end_ms = st.session_state.time_range
                 start_date_str = pd.to_datetime(start_ms, unit="ms").strftime(
-                    "%d-%m-%Y"
+                    "%Y-%m-%d"
                 )
-                end_date_str = pd.to_datetime(end_ms, unit="ms").strftime("%d-%m-%Y")
+                end_date_str = pd.to_datetime(end_ms, unit="ms").strftime("%Y-%m-%d")
 
                 # Filter by date range
                 df = df[(df["Date"] >= start_date_str) & (df["Date"] <= end_date_str)]

@@ -3,6 +3,8 @@
 # =====================================================================================
 import os
 import sys
+import time
+from datetime import datetime
 
 import altair as alt
 import pandas as pd
@@ -42,16 +44,33 @@ st.session_state.data_type = st.sidebar.selectbox(
     index=0,
     help="Choose between production (real) or demo (sample) data for analysis.",
 )
+
+# ------------------ DATABASE CLIENT ------------------
+print(
+    f"[{datetime.now().strftime('%H:%M:%S')}] Starting database client initialization..."
+)
+start_time = time.time()
+
 DB_PATH = f"db/{st.session_state.data_type}_data.db"
 db_client = db_client.SqliteDbClient(DB_PATH)
 data_dir = f"data/{st.session_state.data_type}_data_stats"
 
+end_time = time.time()
+print(
+    f"[{datetime.now().strftime('%H:%M:%S')}] Database client initialization completed in {end_time - start_time:.2f}s"
+)
 
 if "group" not in st.session_state:
     st.session_state.group = "All"
 
 # Use db_client method instead of direct database connection
+print(f"[{datetime.now().strftime('%H:%M:%S')}] Getting all groups...")
+start_time = time.time()
 groups = db_client.get_all_groups()
+end_time = time.time()
+print(
+    f"[{datetime.now().strftime('%H:%M:%S')}] Got {len(groups)} groups in {end_time - start_time:.2f}s"
+)
 
 group = st.sidebar.selectbox(
     "🏷️ Select Group",
@@ -76,7 +95,13 @@ st.session_state.outlier_group_type = st.sidebar.selectbox(
     help="Choose how to group the outliers: by Customer or by Time.",
 )
 
+print(f"[{datetime.now().strftime('%H:%M:%S')}] Getting applications...")
+start_time = time.time()
 apps = db_client.get_applications()
+end_time = time.time()
+print(
+    f"[{datetime.now().strftime('%H:%M:%S')}] Got {len(apps)} applications in {end_time - start_time:.2f}s"
+)
 
 if "application" not in st.session_state:
     st.session_state.application = "carbon-border-adjustment-mechanism"
@@ -225,6 +250,9 @@ st.session_state.stats = None
 
 
 def st_detect_outliers(params):
+    print(f"[{datetime.now().strftime('%H:%M:%S')}] Starting data loading and preparation...")
+    start_time = time.time()
+
     method = params["method"]
     hyperparameters = params["hyperparameters"]
     # Select the correct stats file based on grouping type
@@ -233,6 +261,14 @@ def st_detect_outliers(params):
     else:
         stats_file = os.path.join(data_dir, "by_time", f"{app}.csv")
     stats = pd.read_csv(stats_file)
+
+    end_time = time.time()
+    print(
+        f"[{datetime.now().strftime('%H:%M:%S')}] Data loading completed in {end_time - start_time:.2f}s. Loaded {len(stats)} rows."
+    )
+
+    print(f"[{datetime.now().strftime('%H:%M:%S')}] Starting data transformation...")
+    start_time = time.time()
 
     # Transform data from wide format to long format
     # Determine the grouping column: 'CustomerName' or 'Date'
@@ -265,17 +301,43 @@ def st_detect_outliers(params):
     )
 
     st.session_state.stats = stats_long
+
+    end_time = time.time()
+    print(
+        f"[{datetime.now().strftime('%H:%M:%S')}] Data transformation completed in {end_time - start_time:.2f}s. Transformed to {len(stats_long)} rows."
+    )
+
+    print(f"[{datetime.now().strftime('%H:%M:%S')}] Starting outlier detection using method: {method}...")
+    start_time = time.time()
+
     # If using autoencoder, add app_name to hyperparameters
     if method == "autoencoder":
         hyperparameters = dict(hyperparameters)
         hyperparameters["app_name"] = app
         hyperparameters["data_type"] = st.session_state.data_type
     outliers = detect_outliers(stats_long, method, hyperparameters)
+
+    end_time = time.time()
+    print(
+        f"[{datetime.now().strftime('%H:%M:%S')}] Outlier detection completed in {end_time - start_time:.2f}s. Detected {len(outliers)} outliers."
+    )
+
     return outliers
 
 
-outliers = st_detect_outliers(params)
+print(f"[{datetime.now().strftime('%H:%M:%S')}] Starting outlier detection process...")
+overall_start_time = time.time()
 
+if app:
+    with st.spinner("Detecting outliers..."):
+        outliers = st_detect_outliers(params)
+else:
+    outliers = []
+
+overall_end_time = time.time()
+print(
+    f"[{datetime.now().strftime('%H:%M:%S')}] Overall outlier detection process completed in {overall_end_time - overall_start_time:.2f}s"
+)
 
 # =====================================================================================
 #                                OUTLIER DISPLAY HELPERS

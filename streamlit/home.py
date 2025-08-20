@@ -80,7 +80,16 @@ def flatten_usage_data(usage_data, customer_name, group=0):
 
     # Ensure the DataFrame columns are in the correct order for database insertion
     # The database expects: id (auto-increment), CustomerName, Date, Action, CallCount, ExecutionTime, ObjectCount, ObjectSize, Group
-    column_order = ["CustomerName", "Date", "Action", "CallCount", "ExecutionTime", "ObjectCount", "ObjectSize", "Group"]
+    column_order = [
+        "CustomerName",
+        "Date",
+        "Action",
+        "CallCount",
+        "ExecutionTime",
+        "ObjectCount",
+        "ObjectSize",
+        "Group",
+    ]
     df = df.reindex(columns=[col for col in column_order if col in df.columns])
 
     return df
@@ -95,10 +104,10 @@ def append_to_database(df, application, data_type, db_path=None):
     key_cols = ["CustomerName", "Date", "Action"]
 
     try:
-        existing_df = db_client.get_existing_keys(application, key_cols)
+        existing_df = db_client.get_keys(application, key_cols)
 
         # Check if we actually got data back
-        if existing_df.empty or len(existing_df.columns) == 0:
+        if existing_df.is_empty or len(existing_df.columns) == 0:
             # No existing data - insert all data
             st.info(f"No existing data found for {application}, inserting all data")
             db_client.insert_data(df, application)
@@ -107,7 +116,7 @@ def append_to_database(df, application, data_type, db_path=None):
 
         # Debug: Check what columns we actually have
         st.write("Debug - DataFrame columns:", df.columns.tolist())
-        st.write("Debug - Existing DB columns:", existing_df.columns.tolist())
+        st.write("Debug - Existing DB columns:", existing_df.columns)
 
     except Exception as e:
         # Table doesn't exist yet or other error → insert all data

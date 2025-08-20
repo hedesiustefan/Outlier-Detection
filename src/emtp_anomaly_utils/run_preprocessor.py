@@ -21,15 +21,17 @@ The preprocessing pipeline includes:
 import argparse
 from typing import Literal
 
-from emtp_anomaly_utils.preprocessing_steps.add_group_column_to_db import \
-    AddGroupColumnToDb
-from emtp_anomaly_utils.preprocessing_steps.create_data_stats import \
-    CreateDataStats
+from emtp_anomaly_utils.preprocessing_steps.add_group_column_to_db import (
+    AddGroupColumnToDb,
+)
+from emtp_anomaly_utils.preprocessing_steps.create_data_stats import CreateDataStats
 from emtp_anomaly_utils.preprocessing_steps.data_to_db import DataToDb
 from emtp_anomaly_utils.preprocessing_steps.format_data import FormatData
-from emtp_anomaly_utils.preprocessing_steps.group_data_by_application import \
-    GroupDataByApplication
+from emtp_anomaly_utils.preprocessing_steps.group_data_by_application import (
+    GroupDataByApplication,
+)
 from emtp_anomaly_utils.preprocessor import PreprocessorPipeline
+from emtp_anomaly_utils.preprocessing_steps.create_db_indexes import CreateDbIndexes
 
 
 def run_preprocessing_steps(input_dir: str, data_type: Literal["prod", "demo"]) -> str:
@@ -62,6 +64,8 @@ def run_preprocessing_steps(input_dir: str, data_type: Literal["prod", "demo"]) 
 
     # AddGroupColumnToDb depends on DataToDb
     pipeline.add_step(AddGroupColumnToDb(), depends_on="DataToDb")
+    # CreateDbIndexes depends on AddGroupColumnToDb
+    pipeline.add_step(CreateDbIndexes(), depends_on="AddGroupColumnToDb")
 
     # Execute the pipeline
     return pipeline.run(input_dir)

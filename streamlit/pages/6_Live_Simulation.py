@@ -1,6 +1,5 @@
 import os
-import sys
-from datetime import datetime
+from datetime import datetime, timedelta
 
 # Disable PyTorch features that conflict with Streamlit
 os.environ["TORCH_DISABLE_CUDA_MEMORY_CACHING"] = "1"
@@ -13,18 +12,16 @@ warnings.filterwarnings("ignore", category=UserWarning, module="torch")
 warnings.filterwarnings("ignore", category=RuntimeWarning, module="torch")
 
 import altair as alt
-import pandas as pd
+import polars as pl
 from streamlit_autorefresh import st_autorefresh
 
 import streamlit as st
-
-sys.path.insert(
-    0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../../src"))
+from emtp_anomaly_utils import db_client
+from emtp_anomaly_utils.constants import (
+    ACTIONS_LIST,
+    OUTLIER_DETECTION_METHODS,
+    OUTLIER_METHODS,
 )
-from emtp_anomaly_utils.constants import (ACTIONS_LIST,
-                                          OUTLIER_DETECTION_METHODS,
-                                          OUTLIER_METHODS)
-from emtp_anomaly_utils.db_client import SqliteDbClient
 from emtp_anomaly_utils.outlier_detection_methods import detect_outliers
 
 st.set_page_config(page_title="🟢 Live Simulation", layout="wide")
@@ -43,9 +40,13 @@ default_data_type = (
 if "data_type" not in st.session_state:
     st.session_state.data_type = "prod"  # or "demo" as your default
 
-DB_PATH = f"db/{st.session_state.data_type}_data.db"
+# ------------------ DATABASE CLIENT ------------------
+if st.session_state.data_type == "prod":
+    DB_PATH = "db/prod_data.db"
+else:
+    DB_PATH = "db/demo_data.db"
 
-db_client = SqliteDbClient(DB_PATH)
+db_client = db_client.SqliteDbClient(DB_PATH)
 
 
 # ------------------ HELPERS ------------------
@@ -208,13 +209,14 @@ with st.sidebar:
 
         # Simulation controls (instead of date range)
         min_date, max_date = db_client.get_min_max_date(app)
-        min_date_ms = int(datetime.strptime(min_date, "%d-%m-%Y").timestamp() * 1000)
-        max_date_ms = int(datetime.strptime(max_date, "%d-%m-%Y").timestamp() * 1000)
-        # Convert string dates to pandas datetime objects
-        min_date = pd.to_datetime(min_date, format="%d-%m-%Y")
-        max_date = pd.to_datetime(max_date, format="%d-%m-%Y")
+        min_date_ms = int(datetime.strptime(min_date, "%Y-%m-%d").timestamp() * 1000)
+        max_date_ms = int(datetime.strptime(max_date, "%Y-%m-%d").timestamp() * 1000)
 
-        total_days = len(pd.date_range(min_date, max_date, freq="D"))
+        # Convert string dates to datetime objects
+        min_date_dt = datetime.strptime(min_date, "%Y-%m-%d")
+        max_date_dt = datetime.strptime(max_date, "%Y-%m-%d")
+
+        total_days = (max_date_dt - min_date_dt).days + 1
         days_to_remove = st.slider(
             "Days to remove from end",
             min_value=0,
@@ -259,14 +261,14 @@ with st.sidebar:
         st.sidebar.write(f"Simulation running: {st.session_state.simulation_running}")
         st.sidebar.write(f"Days added: {st.session_state.simulation_days_added}")
 
-        simulation_end_date = max_date - pd.Timedelta(days=days_to_remove)
-        simulation_start_date = min_date
+        simulation_end_date_dt = max_date_dt - timedelta(days=days_to_remove)
+        simulation_start_date_dt = min_date_dt
         if st.session_state.simulation_running:
-            simulation_end_date = simulation_end_date + pd.Timedelta(
+            simulation_end_date_dt = simulation_end_date_dt + timedelta(
                 days=st.session_state.simulation_days_added
             )
-        start_ms = int(pd.Timestamp(simulation_start_date).timestamp() * 1000)
-        end_ms = int(pd.Timestamp(simulation_end_date).timestamp() * 1000)
+        start_ms = int(simulation_start_date_dt.timestamp() * 1000)
+        end_ms = int(simulation_end_date_dt.timestamp() * 1000)
         st.session_state.time_range = (start_ms, end_ms)
         if st.session_state.simulation_running:
             count = st_autorefresh(
@@ -472,8 +474,8 @@ if st.session_state.application:
         time_range_for_db = None
         if st.session_state.time_range:
             start_ms, end_ms = st.session_state.time_range
-            start_date = pd.to_datetime(start_ms, unit="ms").strftime("%d-%m-%Y")
-            end_date = pd.to_datetime(end_ms, unit="ms").strftime("%d-%m-%Y")
+            start_date = datetime.fromtimestamp(start_ms / 1000).strftime("%Y-%m-%d")
+            end_date = datetime.fromtimestamp(end_ms / 1000).strftime("%Y-%m-%d")
             time_range_for_db = (start_date, end_date)
 
         grouped = db_client.load_data(
@@ -486,13 +488,16 @@ if st.session_state.application:
             time_range=time_range_for_db,
         )
 
-    if not grouped.empty:
+    if not grouped.is_empty():
         # Convert Date column to datetime for proper chronological sorting
-        if 'Date' in grouped.columns:
-            grouped['Date'] = pd.to_datetime(grouped['Date'], format='%d-%m-%Y')
-            grouped = grouped.sort_values(by="Date")
-            # Convert back to string format for consistency with the rest of the application
-            grouped['Date'] = grouped['Date'].dt.strftime('%d-%m-%Y')
+        grouped = (
+            grouped.with_columns(
+                pl.col("Date").str.strptime(pl.Date, "%Y-%m-%d").alias("Date_parsed")
+            )
+            .sort("Date_parsed")
+            .with_columns(pl.col("Date_parsed").dt.strftime("%Y-%m-%d").alias("Date"))
+            .drop("Date_parsed")
+        )
 
         # Detect outliers if enabled
         outlier_days = set()
@@ -504,26 +509,19 @@ if st.session_state.application:
             stats_file = os.path.join(data_dir, "by_time", f"{app}.csv")
 
             if os.path.exists(stats_file):
-                stats_data = pd.read_csv(stats_file)
+                stats_data = pl.read_csv(stats_file)
 
                 # Filter by action if specified
                 if action != "All":
-                    stats_data = stats_data[stats_data["Action"] == action]
+                    stats_data = stats_data.filter(pl.col("Action") == action)
 
                 # Transform data from wide format to long format
-                id_vars = (
-                    ["Date", "Action"]
-                    if "Date" in stats_data.columns
-                    else ["Date", "Action"]
-                )
+                id_vars = ["Date", "Action"]
 
                 # Check if the required grouping column exists
-                if (
-                    "Date" not in stats_data.columns
-                    and "Date" not in stats_data.columns
-                ):
-                    st.error("Neither 'Date' nor 'Date' column found in stats data")
-                    stats_data = pd.DataFrame()
+                if "Date" not in stats_data.columns:
+                    st.error("'Date' column not found in stats data")
+                    stats_data = pl.DataFrame()
                 else:
                     # Melt the dataframe to convert metrics from columns to rows
                     value_vars = [
@@ -538,42 +536,36 @@ if st.session_state.application:
                     ]
 
                     if available_value_vars:
-                        stats_long = pd.melt(
-                            stats_data,
+                        stats_long = stats_data.melt(
                             id_vars=id_vars,
                             value_vars=available_value_vars,
-                            var_name="Metric",
+                            variable_name="Metric",
                             value_name="mean",
                         )
 
                         # Filter by selected metric
-                        stats_data = stats_long[stats_long["Metric"] == metric]
+                        stats_data = stats_long.filter(pl.col("Metric") == metric)
                     else:
                         st.error(
                             f"No metric columns found in stats data. Available columns: {list(stats_data.columns)}"
                         )
-                        stats_data = pd.DataFrame()
+                        stats_data = pl.DataFrame()
             else:
-                stats_data = pd.DataFrame()
+                stats_data = pl.DataFrame()
 
             # Only proceed if we have data with Date
-            if not stats_data.empty and (
-                "Date" in stats_data.columns or "Date" in stats_data.columns
-            ):
-                stats_data = stats_data.copy()
+            if not stats_data.is_empty() and "Date" in stats_data.columns:
+                # Add ParsedTime_dt column for windowing
+                stats_data = stats_data.with_columns(
+                    [
+                        pl.col("Date").alias("ParsedTime"),
+                        pl.col("Date")
+                        .str.strptime(pl.Date, "%Y-%m-%d")
+                        .alias("ParsedTime_dt"),
+                    ]
+                )
 
-                # Handle both Date and Date columns
-                if "Date" in stats_data.columns:
-                    stats_data["ParsedTime"] = stats_data["Date"]
-                elif "Date" in stats_data.columns:
-                    # If Date column exists, use it directly or parse if needed
-                    stats_data["ParsedTime"] = stats_data["Date"]
-                    # Rename Date to Date for consistency
-                    stats_data["Date"] = stats_data["Date"]
-
-                # Convert ParsedTime to datetime for windowing
-                stats_data["ParsedTime_dt"] = pd.to_datetime(stats_data["ParsedTime"], format='%d-%m-%Y')
-                simulation_days = grouped["Date"].tolist()
+                simulation_days = grouped["Date"].to_list()
                 outlier_days = set()
 
                 # Validate data for the selected outlier detection method
@@ -582,8 +574,8 @@ if st.session_state.application:
 
                 # For multivariate methods, check if we have sufficient feature diversity
                 if is_multivariate:
-                    unique_actions = stats_data["Action"].nunique()
-                    unique_metrics = stats_data["Metric"].nunique()
+                    unique_actions = stats_data["Action"].n_unique()
+                    unique_metrics = stats_data["Metric"].n_unique()
                     feature_count = unique_actions * unique_metrics
 
                     if feature_count < 2:
@@ -602,12 +594,12 @@ if st.session_state.application:
                 elif outlier_detection_method == "Entire Dataset (Historical)":
                     # Use data up to each simulation day for outlier detection
                     for day in simulation_days:
-                        day_dt = pd.to_datetime(day)
+                        day_dt = datetime.strptime(day, "%Y-%m-%d").date()
                         # Filter data to only include historical data up to this day
-                        historical_data = stats_data[
-                            stats_data["ParsedTime_dt"] <= day_dt
-                        ]
-                        if not historical_data.empty:
+                        historical_data = stats_data.filter(
+                            pl.col("ParsedTime_dt") <= day_dt
+                        )
+                        if not historical_data.is_empty():
                             # Check data sufficiency
                             data_count = len(historical_data)
                             warnings, has_sufficient_data = check_data_sufficiency(
@@ -631,7 +623,7 @@ if st.session_state.application:
                                         )
 
                                     outliers = detect_outliers(
-                                        historical_data,
+                                        historical_data.to_pandas(),
                                         outlier_params["method"],
                                         hyperparameters,
                                     )
@@ -670,7 +662,7 @@ if st.session_state.application:
                                 )
 
                             outliers = detect_outliers(
-                                stats_data,
+                                stats_data.to_pandas(),
                                 outlier_params["method"],
                                 hyperparameters,
                             )
@@ -686,13 +678,13 @@ if st.session_state.application:
                 else:
                     # Use sliding window approach
                     for day in simulation_days:
-                        day_dt = pd.to_datetime(day)
-                        window_start = day_dt - pd.Timedelta(days=window_size - 1)
-                        subset = stats_data[
-                            (stats_data["ParsedTime_dt"] >= window_start)
-                            & (stats_data["ParsedTime_dt"] <= day_dt)
-                        ]
-                        if not subset.empty:
+                        day_dt = datetime.strptime(day, "%Y-%m-%d").date()
+                        window_start = day_dt - timedelta(days=window_size - 1)
+                        subset = stats_data.filter(
+                            (pl.col("ParsedTime_dt") >= window_start)
+                            & (pl.col("ParsedTime_dt") <= day_dt)
+                        )
+                        if not subset.is_empty():
                             # Check data sufficiency for sliding window
                             data_count = len(subset)
                             warnings, has_sufficient_data = check_data_sufficiency(
@@ -716,7 +708,7 @@ if st.session_state.application:
                                         )
 
                                     outliers = detect_outliers(
-                                        subset,
+                                        subset.to_pandas(),
                                         outlier_params["method"],
                                         hyperparameters,
                                     )
@@ -741,7 +733,7 @@ if st.session_state.application:
             st.session_state["alerted_outlier_days"] = set()
         # Find the most recent day in the simulation
         if len(grouped) > 0:
-            latest_day = grouped["Date"].iloc[-1]
+            latest_day = grouped["Date"].to_list()[-1]
             # If the latest day is an outlier and hasn't been alerted, show a popup
             if (
                 latest_day in outlier_days
@@ -768,12 +760,16 @@ if st.session_state.application:
                     pass
             return "Normal"
 
-        grouped["Highlight"] = grouped["Date"].apply(highlight_func)
+        grouped = grouped.with_columns(
+            pl.col("Date")
+            .map_elements(highlight_func, return_dtype=pl.String)
+            .alias("Highlight")
+        )
 
         # --- MAIN PAGE: Show the plot and analysis ---
         st.subheader(f"{metric} over Time")
         chart = (
-            alt.Chart(grouped)
+            alt.Chart(grouped.to_pandas())
             .mark_bar()
             .encode(
                 x=alt.X("Date", title="Date", sort=None),
@@ -795,9 +791,9 @@ if st.session_state.application:
         # Show outlier information if outliers are detected
         if show_outliers and outlier_days:
             st.subheader("🔍 Detected Outliers")
-            outlier_df = grouped[grouped["Date"].isin(outlier_days)]
+            outlier_df = grouped.filter(pl.col("Date").is_in(list(outlier_days)))
             st.dataframe(
-                outlier_df[["Date", metric]],
+                outlier_df.select(["Date", metric]),
                 hide_index=True,
                 use_container_width=True,
             )

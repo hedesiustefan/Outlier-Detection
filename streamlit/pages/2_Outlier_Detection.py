@@ -42,10 +42,11 @@ st.session_state.data_type = st.sidebar.selectbox(
     index=0,
     help="Choose between production (real) or demo (sample) data for analysis.",
 )
+
+# ------------------ DATABASE CLIENT ------------------
 DB_PATH = f"db/{st.session_state.data_type}_data.db"
 db_client = db_client.SqliteDbClient(DB_PATH)
 data_dir = f"data/{st.session_state.data_type}_data_stats"
-
 
 if "group" not in st.session_state:
     st.session_state.group = "All"
@@ -265,17 +266,22 @@ def st_detect_outliers(params):
     )
 
     st.session_state.stats = stats_long
+
     # If using autoencoder, add app_name to hyperparameters
     if method == "autoencoder":
         hyperparameters = dict(hyperparameters)
         hyperparameters["app_name"] = app
         hyperparameters["data_type"] = st.session_state.data_type
     outliers = detect_outliers(stats_long, method, hyperparameters)
+
     return outliers
 
 
-outliers = st_detect_outliers(params)
-
+if app:
+    with st.spinner("Detecting outliers..."):
+        outliers = st_detect_outliers(params)
+else:
+    outliers = []
 
 # =====================================================================================
 #                                OUTLIER DISPLAY HELPERS

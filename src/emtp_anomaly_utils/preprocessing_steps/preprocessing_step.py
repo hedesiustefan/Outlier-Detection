@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
-from typing import Dict, Any, Literal
 from datetime import datetime, timezone
+from typing import Any, Dict, Literal
 
 
 class PreprocessingStep(ABC):
@@ -43,18 +43,18 @@ class PreprocessingStep(ABC):
 
     def _ms_range_to_date(self, ms_range: str) -> str:
         """
-        Convert millisecond timestamp range to DD-MM-YYYY format.
+        Convert millisecond timestamp range to YYYY-MM-DD format.
 
         Args:
             ms_range (str): Timestamp range in format "start_ms-end_ms"
 
         Returns:
-            str: Date in DD-MM-YYYY format (using the end timestamp)
+            str: Date in YYYY-MM-DD format (using the end timestamp)
         """
         try:
             end_ms = ms_range.split("-")[1]
             dt = datetime.fromtimestamp(int(end_ms) / 1000, tz=timezone.utc)
-            return dt.strftime("%d-%m-%Y")
+            return dt.strftime("%Y-%m-%d")
         except (ValueError, IndexError, AttributeError) as e:
             print(f"Warning: Could not parse timestamp range '{ms_range}': {e}")
             return ""

@@ -1,14 +1,16 @@
-import os
-import pandas as pd
-import polars as pl
-import numpy as np
 import json
-from typing import Literal, Dict, List, Any, Tuple
+import logging
+import os
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from functools import lru_cache
-import logging
+from typing import Any, Dict, List, Literal, Tuple
 
-from emtp_anomaly_utils.preprocessing_steps.preprocessing_step import PreprocessingStep
+import numpy as np
+import pandas as pd
+import polars as pl
+
+from emtp_anomaly_utils.preprocessing_steps.preprocessing_step import \
+    PreprocessingStep
 
 
 class GroupDataByApplication(PreprocessingStep):
@@ -17,7 +19,7 @@ class GroupDataByApplication(PreprocessingStep):
 
     The output CSV files contain the following columns:
     - CustomerName: Name of the customer
-    - Date: Date in DD-MM-YYYY format
+    - Date: Date in YYYY-MM-DD format
     - Action: The action performed
     - CallCount: Number of calls made
     - ExecutionTime: Time taken for execution

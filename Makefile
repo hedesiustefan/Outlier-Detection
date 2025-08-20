@@ -1,5 +1,11 @@
 run-preprocessor:
-	poetry run python src/emtp_anomaly_utils/run_preprocessor.py --data_type $(DATA_TYPE)
+	@if [ -z "$(DATA_TYPE)" ]; then \
+		echo "DATA_TYPE not specified. Running for prod and demo..."; \
+		poetry run python src/emtp_anomaly_utils/run_preprocessor.py --data_type prod; \
+		poetry run python src/emtp_anomaly_utils/run_preprocessor.py --data_type demo; \
+	else \
+		poetry run python src/emtp_anomaly_utils/run_preprocessor.py --data_type $(DATA_TYPE); \
+	fi
 
 streamlit-app:
 	poetry run streamlit run streamlit/home.py

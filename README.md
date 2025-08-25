@@ -89,6 +89,28 @@ poetry run streamlit run streamlit/home.py
 
 The app will be available at the URL printed in your terminal (streamlit typically uses http://localhost:8501).
 
+### 4. Documentation
+
+This project includes comprehensive documentation built with MkDocs. To view the documentation:
+
+```sh
+make documentation
+```
+
+This will automatically start the documentation server and open it in Chrome at http://localhost:8000/.
+
+Alternatively, you can run the documentation server manually:
+
+```sh
+mkdocs serve
+```
+
+The documentation includes:
+- Project overview and setup instructions
+- Detailed outlier detection methodology
+- User personas and use cases
+- API documentation (auto-generated from code)
+
 ___
 
 ## 📊 Data

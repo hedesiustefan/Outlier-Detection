@@ -60,17 +60,28 @@ if "sort_order" not in st.session_state:
 with st.sidebar:
     apps = db_client.get_applications()
 
-    # Create the selectbox without trying to maintain previous selection
+    # Use session state application as default if available
+    default_app_index = 0
+    if st.session_state.application and st.session_state.application in apps:
+        default_app_index = apps.index(st.session_state.application) + 1  # +1 because of empty string at index 0
+
     app = st.selectbox(
         "📦 Select Application",
         [""] + apps,
+        index=default_app_index,
         key="app_selector"
     )
 
-    # Simple direct assignment - let Streamlit handle the state
+    # Only reset dependent values if the app actually changed AND we're not coming from another page with preset values
     if app:
-        # Only reset dependent values if the app actually changed
-        if app != st.session_state.get("application", ""):
+        # Check if this is a "natural" app change (user selected different app) vs coming from outlier detection
+        is_coming_from_outlier_detection = (
+            st.session_state.get("metric") is not None and
+            st.session_state.get("action") is not None and
+            st.session_state.get("customer_to_highlight", "") != ""
+        )
+
+        if app != st.session_state.get("application", "") and not is_coming_from_outlier_detection:
             st.session_state.application = app
             # Reset dependent session state values when app changes
             st.session_state.group = "All"
@@ -87,9 +98,15 @@ with st.sidebar:
         # Use get_groups for the selected application
         groups = db_client.get_groups(st.session_state.application)
 
+        # Use session state group as default
+        default_group_index = 0
+        if st.session_state.group in (["All"] + [str(g) for g in groups]):
+            default_group_index = (["All"] + [str(g) for g in groups]).index(st.session_state.group)
+
         group = st.selectbox(
             "🏷️ Select Group",
             ["All"] + [str(g) for g in groups],
+            index=default_group_index,
             key="group_selector"
         )
         st.session_state.group = group
@@ -128,32 +145,60 @@ with st.sidebar:
         # Removed completion time logging
         customers = db_client.get_customers(st.session_state.application)
 
+        # Use session state customer as default
+        default_customer_index = 0
+        if st.session_state.customer in (["All"] + customers):
+            default_customer_index = (["All"] + customers).index(st.session_state.customer)
+
         customer = st.selectbox(
             "👤 Select Customer",
             ["All"] + customers,
+            index=default_customer_index,
             key="customer_selector"
         )
         st.session_state.customer = customer
 
         actions = ACTIONS_LIST
+
+        # Use session state action as default
+        default_action_index = 0
+        if st.session_state.action in (["All"] + actions):
+            default_action_index = (["All"] + actions).index(st.session_state.action)
+
         action = st.selectbox(
             "⚙️ Select Action",
             ["All"] + actions,
+            index=default_action_index,
             key="action_selector"
         )
         st.session_state.action = action
 
         metrics = ["CallCount", "ExecutionTime", "ObjectCount", "ObjectSize"]
+
+        # Use session state metric as default
+        default_metric_index = 0
+        if st.session_state.metric in metrics:
+            default_metric_index = metrics.index(st.session_state.metric)
+
         metric = st.selectbox(
             "📐 Select Metric",
             metrics,
+            index=default_metric_index,
             key="metric_selector"
         )
         st.session_state.metric = metric
 
+        group_by_options = ["CustomerName", "Date"]
+
+        # Use session state group_by as default
+        default_group_by_index = 0
+        if st.session_state.group_by in group_by_options:
+            default_group_by_index = group_by_options.index(st.session_state.group_by)
+
         group_by = st.selectbox(
             "🧩 Group By",
-            ["CustomerName", "Date"],
+            group_by_options,
+            index=default_group_by_index,
             key="group_by_selector"
         )
         st.session_state.group_by = group_by
@@ -168,9 +213,15 @@ with st.sidebar:
             if st.session_state.sort_order not in sort_options:
                 st.session_state.sort_order = "Alphabetical"
 
+        # Use session state sort_order as default
+        default_sort_order_index = 0
+        if st.session_state.sort_order in sort_options:
+            default_sort_order_index = sort_options.index(st.session_state.sort_order)
+
         sort_order = st.selectbox(
             "📊 Sort Order",
             sort_options,
+            index=default_sort_order_index,
             key="sort_order_selector"
         )
         st.session_state.sort_order = sort_order

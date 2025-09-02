@@ -1,154 +1,154 @@
 CustomerName,Date,Action,CallCount,ExecutionTime,ObjectCount,ObjectSize
-alpha-supplier-os-hub,01-01-2024,Application Edit,0.0,0.0,0.0,0.0
-alpha-supplier-os-hub,01-01-2024,BO Create,338.0,1.0,9.0,524233127.0
-alpha-supplier-os-hub,01-01-2024,BO Delete,1.0,0.0,9.0,0.0
-alpha-supplier-os-hub,01-01-2024,Blob Create,0.0,0.0,0.0,0.0
-alpha-supplier-os-hub,01-01-2024,Blob Delete,0.0,0.0,0.0,0.0
-alpha-supplier-os-hub,01-01-2024,Customer Edit,0.0,0.0,0.0,0.0
-alpha-supplier-os-hub,01-01-2024,Email Create,0.0,0.0,0.0,0.0
-alpha-supplier-os-hub,01-01-2024,IntegrationIn,406.0,99688.0,0.0,7480.0
-alpha-supplier-os-hub,01-01-2024,IntegrationOut,14625.0,2216095.0,6340.0,11659298.0
-alpha-supplier-os-hub,01-01-2024,Mobile Sync,0.0,0.0,0.0,0.0
-alpha-supplier-os-hub,01-01-2024,Monitoring,0.0,305.0,6071.0,16815898.0
-alpha-supplier-os-hub,01-01-2024,Portal Execution,0.0,0.0,0.0,0.0
-alpha-supplier-os-hub,01-01-2024,Queue Create,16.0,0.0,26.0,1530.0
-alpha-supplier-os-hub,01-01-2024,Queue Load,149.0,0.0,149.0,0.0
-alpha-supplier-os-hub,01-01-2024,Script,1422711.0,5853936.0,1422710.0,1257735021352.0
-alpha-supplier-os-hub,01-01-2024,User session,0.0,0.0,0.0,0.0
-alpha-supplier-os-hub,01-01-2024,Worker,94886.0,11515676.0,233456.0,0.0
-alpha-supplier-os-hub,02-01-2024,Application Edit,0.0,0.0,0.0,0.0
-alpha-supplier-os-hub,02-01-2024,BO Create,272.0,0.0,4.0,513989007.0
-alpha-supplier-os-hub,02-01-2024,BO Delete,1.0,0.0,4.0,0.0
-alpha-supplier-os-hub,02-01-2024,Blob Create,0.0,0.0,0.0,0.0
-alpha-supplier-os-hub,02-01-2024,Blob Delete,0.0,0.0,0.0,0.0
-alpha-supplier-os-hub,02-01-2024,Customer Edit,0.0,0.0,0.0,0.0
-alpha-supplier-os-hub,02-01-2024,Email Create,0.0,0.0,0.0,0.0
-alpha-supplier-os-hub,02-01-2024,IntegrationIn,2115.0,75964.0,0.0,174900.0
-alpha-supplier-os-hub,02-01-2024,IntegrationOut,14584.0,2288993.0,6312.0,12068773.0
-alpha-supplier-os-hub,02-01-2024,Mobile Sync,0.0,0.0,0.0,0.0
-alpha-supplier-os-hub,02-01-2024,Monitoring,0.0,314.0,7684.0,15134211.0
-alpha-supplier-os-hub,02-01-2024,Portal Execution,0.0,0.0,0.0,0.0
-alpha-supplier-os-hub,02-01-2024,Queue Create,15.0,0.0,37.0,2198.0
-alpha-supplier-os-hub,02-01-2024,Queue Load,150.0,0.0,150.0,0.0
-alpha-supplier-os-hub,02-01-2024,Script,1438640.0,5997745.0,1438636.0,1244059269680.0
-alpha-supplier-os-hub,02-01-2024,User session,0.0,0.0,0.0,0.0
-alpha-supplier-os-hub,02-01-2024,Worker,94723.0,11894538.0,233454.0,0.0
-alpha-supplier-os-hub,03-01-2024,Application Edit,0.0,0.0,0.0,0.0
-alpha-supplier-os-hub,03-01-2024,BO Create,303.0,1.0,2.0,521014116.0
-alpha-supplier-os-hub,03-01-2024,BO Delete,1.0,0.0,2.0,0.0
-alpha-supplier-os-hub,03-01-2024,Blob Create,1.0,0.0,1.0,1708579.0
-alpha-supplier-os-hub,03-01-2024,Blob Delete,0.0,0.0,0.0,0.0
-alpha-supplier-os-hub,03-01-2024,Customer Edit,0.0,0.0,0.0,0.0
-alpha-supplier-os-hub,03-01-2024,Email Create,0.0,0.0,0.0,0.0
-alpha-supplier-os-hub,03-01-2024,IntegrationIn,4101.0,274880.0,0.0,408153.0
-alpha-supplier-os-hub,03-01-2024,IntegrationOut,14556.0,2375984.0,6309.0,11704720.0
-alpha-supplier-os-hub,03-01-2024,Mobile Sync,0.0,0.0,0.0,0.0
-alpha-supplier-os-hub,03-01-2024,Monitoring,0.0,434.0,9737.0,15886438.0
-alpha-supplier-os-hub,03-01-2024,Portal Execution,0.0,0.0,0.0,0.0
-alpha-supplier-os-hub,03-01-2024,Queue Create,31.0,0.0,57.0,3954.0
-alpha-supplier-os-hub,03-01-2024,Queue Load,149.0,0.0,149.0,0.0
-alpha-supplier-os-hub,03-01-2024,Script,1449608.0,6289343.0,1449609.0,1498163709496.0
-alpha-supplier-os-hub,03-01-2024,User session,0.0,0.0,0.0,0.0
-alpha-supplier-os-hub,03-01-2024,Worker,94515.0,12087330.0,233535.0,0.0
-beta-supplier-os-hub,01-01-2024,Application Edit,0.0,0.0,0.0,0.0
-beta-supplier-os-hub,01-01-2024,BO Create,179.0,0.0,0.0,5103321.0
-beta-supplier-os-hub,01-01-2024,BO Delete,0.0,0.0,0.0,0.0
-beta-supplier-os-hub,01-01-2024,Blob Create,0.0,0.0,0.0,0.0
-beta-supplier-os-hub,01-01-2024,Blob Delete,0.0,0.0,0.0,0.0
-beta-supplier-os-hub,01-01-2024,Customer Edit,0.0,0.0,0.0,0.0
-beta-supplier-os-hub,01-01-2024,Email Create,0.0,0.0,0.0,0.0
-beta-supplier-os-hub,01-01-2024,IntegrationIn,53.0,4571.0,0.0,7480.0
-beta-supplier-os-hub,01-01-2024,IntegrationOut,4581.0,545694.0,1341.0,9549512.0
-beta-supplier-os-hub,01-01-2024,Mobile Sync,0.0,0.0,0.0,0.0
-beta-supplier-os-hub,01-01-2024,Monitoring,0.0,11.0,450.0,5748206.0
-beta-supplier-os-hub,01-01-2024,Portal Execution,0.0,0.0,0.0,0.0
-beta-supplier-os-hub,01-01-2024,Queue Create,16.0,0.0,26.0,1530.0
-beta-supplier-os-hub,01-01-2024,Queue Load,149.0,0.0,149.0,0.0
-beta-supplier-os-hub,01-01-2024,Script,1167192.0,1640015.0,1167192.0,521363769456.0
-beta-supplier-os-hub,01-01-2024,User session,0.0,0.0,0.0,0.0
-beta-supplier-os-hub,01-01-2024,Worker,93638.0,3606166.0,306.0,0.0
-beta-supplier-os-hub,02-01-2024,Application Edit,0.0,0.0,0.0,0.0
-beta-supplier-os-hub,02-01-2024,BO Create,167.0,1.0,0.0,5390992.0
-beta-supplier-os-hub,02-01-2024,BO Delete,0.0,0.0,0.0,0.0
-beta-supplier-os-hub,02-01-2024,Blob Create,0.0,0.0,0.0,0.0
-beta-supplier-os-hub,02-01-2024,Blob Delete,0.0,0.0,0.0,0.0
-beta-supplier-os-hub,02-01-2024,Customer Edit,0.0,0.0,0.0,0.0
-beta-supplier-os-hub,02-01-2024,Email Create,0.0,0.0,0.0,0.0
-beta-supplier-os-hub,02-01-2024,IntegrationIn,799.0,10111.0,0.0,174680.0
-beta-supplier-os-hub,02-01-2024,IntegrationOut,4580.0,572875.0,1341.0,10099682.0
-beta-supplier-os-hub,02-01-2024,Mobile Sync,0.0,0.0,0.0,0.0
-beta-supplier-os-hub,02-01-2024,Monitoring,0.0,39.0,1177.0,6083790.0
-beta-supplier-os-hub,02-01-2024,Portal Execution,0.0,0.0,0.0,0.0
-beta-supplier-os-hub,02-01-2024,Queue Create,13.0,0.0,31.0,1833.0
-beta-supplier-os-hub,02-01-2024,Queue Load,149.0,0.0,149.0,0.0
-beta-supplier-os-hub,02-01-2024,Script,1165735.0,1634271.0,1165733.0,519726223856.0
-beta-supplier-os-hub,02-01-2024,User session,0.0,0.0,0.0,0.0
-beta-supplier-os-hub,02-01-2024,Worker,93397.0,3597375.0,314.0,0.0
-beta-supplier-os-hub,03-01-2024,Application Edit,0.0,0.0,0.0,0.0
-beta-supplier-os-hub,03-01-2024,BO Create,184.0,0.0,0.0,5348324.0
-beta-supplier-os-hub,03-01-2024,BO Delete,0.0,0.0,0.0,0.0
-beta-supplier-os-hub,03-01-2024,Blob Create,0.0,0.0,0.0,0.0
-beta-supplier-os-hub,03-01-2024,Blob Delete,0.0,0.0,0.0,0.0
-beta-supplier-os-hub,03-01-2024,Customer Edit,0.0,0.0,0.0,0.0
-beta-supplier-os-hub,03-01-2024,Email Create,0.0,0.0,0.0,0.0
-beta-supplier-os-hub,03-01-2024,IntegrationIn,681.0,8700.0,0.0,148720.0
-beta-supplier-os-hub,03-01-2024,IntegrationOut,4580.0,609984.0,1341.0,9942938.0
-beta-supplier-os-hub,03-01-2024,Mobile Sync,0.0,0.0,0.0,0.0
-beta-supplier-os-hub,03-01-2024,Monitoring,0.0,53.0,1109.0,6005384.0
-beta-supplier-os-hub,03-01-2024,Portal Execution,0.0,0.0,0.0,0.0
-beta-supplier-os-hub,03-01-2024,Queue Create,30.0,0.0,57.0,3364.0
-beta-supplier-os-hub,03-01-2024,Queue Load,150.0,0.0,150.0,0.0
-beta-supplier-os-hub,03-01-2024,Script,1162134.0,1636522.0,1162134.0,517590586392.0
-beta-supplier-os-hub,03-01-2024,User session,0.0,0.0,0.0,0.0
-beta-supplier-os-hub,03-01-2024,Worker,93160.0,3573843.0,372.0,0.0
-hotfix-supplier-os-data-provider,01-01-2024,Application Edit,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,01-01-2024,BO Create,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,01-01-2024,BO Delete,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,01-01-2024,Blob Create,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,01-01-2024,Blob Delete,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,01-01-2024,Customer Edit,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,01-01-2024,Email Create,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,01-01-2024,IntegrationIn,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,01-01-2024,IntegrationOut,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,01-01-2024,Mobile Sync,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,01-01-2024,Monitoring,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,01-01-2024,Portal Execution,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,01-01-2024,Queue Create,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,01-01-2024,Queue Load,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,01-01-2024,Script,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,01-01-2024,User session,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,01-01-2024,Worker,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,02-01-2024,Application Edit,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,02-01-2024,BO Create,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,02-01-2024,BO Delete,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,02-01-2024,Blob Create,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,02-01-2024,Blob Delete,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,02-01-2024,Customer Edit,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,02-01-2024,Email Create,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,02-01-2024,IntegrationIn,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,02-01-2024,IntegrationOut,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,02-01-2024,Mobile Sync,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,02-01-2024,Monitoring,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,02-01-2024,Portal Execution,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,02-01-2024,Queue Create,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,02-01-2024,Queue Load,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,02-01-2024,Script,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,02-01-2024,User session,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,02-01-2024,Worker,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,03-01-2024,Application Edit,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,03-01-2024,BO Create,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,03-01-2024,BO Delete,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,03-01-2024,Blob Create,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,03-01-2024,Blob Delete,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,03-01-2024,Customer Edit,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,03-01-2024,Email Create,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,03-01-2024,IntegrationIn,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,03-01-2024,IntegrationOut,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,03-01-2024,Mobile Sync,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,03-01-2024,Monitoring,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,03-01-2024,Portal Execution,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,03-01-2024,Queue Create,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,03-01-2024,Queue Load,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,03-01-2024,Script,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,03-01-2024,User session,0.0,0.0,0.0,0.0
-hotfix-supplier-os-data-provider,03-01-2024,Worker,0.0,0.0,0.0,0.0
+alpha-supplier-os-hub,2024-01-01,Application Edit,0.0,0.0,0.0,0.0
+alpha-supplier-os-hub,2024-01-01,BO Create,338.0,1.0,9.0,524233127.0
+alpha-supplier-os-hub,2024-01-01,BO Delete,1.0,0.0,9.0,0.0
+alpha-supplier-os-hub,2024-01-01,Blob Create,0.0,0.0,0.0,0.0
+alpha-supplier-os-hub,2024-01-01,Blob Delete,0.0,0.0,0.0,0.0
+alpha-supplier-os-hub,2024-01-01,Customer Edit,0.0,0.0,0.0,0.0
+alpha-supplier-os-hub,2024-01-01,Email Create,0.0,0.0,0.0,0.0
+alpha-supplier-os-hub,2024-01-01,IntegrationIn,406.0,99688.0,0.0,7480.0
+alpha-supplier-os-hub,2024-01-01,IntegrationOut,14625.0,2216095.0,6340.0,11659298.0
+alpha-supplier-os-hub,2024-01-01,Mobile Sync,0.0,0.0,0.0,0.0
+alpha-supplier-os-hub,2024-01-01,Monitoring,0.0,305.0,6071.0,16815898.0
+alpha-supplier-os-hub,2024-01-01,Portal Execution,0.0,0.0,0.0,0.0
+alpha-supplier-os-hub,2024-01-01,Queue Create,16.0,0.0,26.0,1530.0
+alpha-supplier-os-hub,2024-01-01,Queue Load,149.0,0.0,149.0,0.0
+alpha-supplier-os-hub,2024-01-01,Script,1422711.0,5853936.0,1422710.0,1257735021352.0
+alpha-supplier-os-hub,2024-01-01,User session,0.0,0.0,0.0,0.0
+alpha-supplier-os-hub,2024-01-01,Worker,94886.0,11515676.0,233456.0,0.0
+alpha-supplier-os-hub,2024-01-02,Application Edit,0.0,0.0,0.0,0.0
+alpha-supplier-os-hub,2024-01-02,BO Create,272.0,0.0,4.0,513989007.0
+alpha-supplier-os-hub,2024-01-02,BO Delete,1.0,0.0,4.0,0.0
+alpha-supplier-os-hub,2024-01-02,Blob Create,0.0,0.0,0.0,0.0
+alpha-supplier-os-hub,2024-01-02,Blob Delete,0.0,0.0,0.0,0.0
+alpha-supplier-os-hub,2024-01-02,Customer Edit,0.0,0.0,0.0,0.0
+alpha-supplier-os-hub,2024-01-02,Email Create,0.0,0.0,0.0,0.0
+alpha-supplier-os-hub,2024-01-02,IntegrationIn,2115.0,75964.0,0.0,174900.0
+alpha-supplier-os-hub,2024-01-02,IntegrationOut,14584.0,2288993.0,6312.0,12068773.0
+alpha-supplier-os-hub,2024-01-02,Mobile Sync,0.0,0.0,0.0,0.0
+alpha-supplier-os-hub,2024-01-02,Monitoring,0.0,314.0,7684.0,15134211.0
+alpha-supplier-os-hub,2024-01-02,Portal Execution,0.0,0.0,0.0,0.0
+alpha-supplier-os-hub,2024-01-02,Queue Create,15.0,0.0,37.0,2198.0
+alpha-supplier-os-hub,2024-01-02,Queue Load,150.0,0.0,150.0,0.0
+alpha-supplier-os-hub,2024-01-02,Script,1438640.0,5997745.0,1438636.0,1244059269680.0
+alpha-supplier-os-hub,2024-01-02,User session,0.0,0.0,0.0,0.0
+alpha-supplier-os-hub,2024-01-02,Worker,94723.0,11894538.0,233454.0,0.0
+alpha-supplier-os-hub,2024-01-03,Application Edit,0.0,0.0,0.0,0.0
+alpha-supplier-os-hub,2024-01-03,BO Create,303.0,1.0,2.0,521014116.0
+alpha-supplier-os-hub,2024-01-03,BO Delete,1.0,0.0,2.0,0.0
+alpha-supplier-os-hub,2024-01-03,Blob Create,1.0,0.0,1.0,1708579.0
+alpha-supplier-os-hub,2024-01-03,Blob Delete,0.0,0.0,0.0,0.0
+alpha-supplier-os-hub,2024-01-03,Customer Edit,0.0,0.0,0.0,0.0
+alpha-supplier-os-hub,2024-01-03,Email Create,0.0,0.0,0.0,0.0
+alpha-supplier-os-hub,2024-01-03,IntegrationIn,4101.0,274880.0,0.0,408153.0
+alpha-supplier-os-hub,2024-01-03,IntegrationOut,14556.0,2375984.0,6309.0,11704720.0
+alpha-supplier-os-hub,2024-01-03,Mobile Sync,0.0,0.0,0.0,0.0
+alpha-supplier-os-hub,2024-01-03,Monitoring,0.0,434.0,9737.0,15886438.0
+alpha-supplier-os-hub,2024-01-03,Portal Execution,0.0,0.0,0.0,0.0
+alpha-supplier-os-hub,2024-01-03,Queue Create,31.0,0.0,57.0,3954.0
+alpha-supplier-os-hub,2024-01-03,Queue Load,149.0,0.0,149.0,0.0
+alpha-supplier-os-hub,2024-01-03,Script,1449608.0,6289343.0,1449609.0,1498163709496.0
+alpha-supplier-os-hub,2024-01-03,User session,0.0,0.0,0.0,0.0
+alpha-supplier-os-hub,2024-01-03,Worker,94515.0,12087330.0,233535.0,0.0
+beta-supplier-os-hub,2024-01-01,Application Edit,0.0,0.0,0.0,0.0
+beta-supplier-os-hub,2024-01-01,BO Create,179.0,0.0,0.0,5103321.0
+beta-supplier-os-hub,2024-01-01,BO Delete,0.0,0.0,0.0,0.0
+beta-supplier-os-hub,2024-01-01,Blob Create,0.0,0.0,0.0,0.0
+beta-supplier-os-hub,2024-01-01,Blob Delete,0.0,0.0,0.0,0.0
+beta-supplier-os-hub,2024-01-01,Customer Edit,0.0,0.0,0.0,0.0
+beta-supplier-os-hub,2024-01-01,Email Create,0.0,0.0,0.0,0.0
+beta-supplier-os-hub,2024-01-01,IntegrationIn,53.0,4571.0,0.0,7480.0
+beta-supplier-os-hub,2024-01-01,IntegrationOut,4581.0,545694.0,1341.0,9549512.0
+beta-supplier-os-hub,2024-01-01,Mobile Sync,0.0,0.0,0.0,0.0
+beta-supplier-os-hub,2024-01-01,Monitoring,0.0,11.0,450.0,5748206.0
+beta-supplier-os-hub,2024-01-01,Portal Execution,0.0,0.0,0.0,0.0
+beta-supplier-os-hub,2024-01-01,Queue Create,16.0,0.0,26.0,1530.0
+beta-supplier-os-hub,2024-01-01,Queue Load,149.0,0.0,149.0,0.0
+beta-supplier-os-hub,2024-01-01,Script,1167192.0,1640015.0,1167192.0,521363769456.0
+beta-supplier-os-hub,2024-01-01,User session,0.0,0.0,0.0,0.0
+beta-supplier-os-hub,2024-01-01,Worker,93638.0,3606166.0,306.0,0.0
+beta-supplier-os-hub,2024-01-02,Application Edit,0.0,0.0,0.0,0.0
+beta-supplier-os-hub,2024-01-02,BO Create,167.0,1.0,0.0,5390992.0
+beta-supplier-os-hub,2024-01-02,BO Delete,0.0,0.0,0.0,0.0
+beta-supplier-os-hub,2024-01-02,Blob Create,0.0,0.0,0.0,0.0
+beta-supplier-os-hub,2024-01-02,Blob Delete,0.0,0.0,0.0,0.0
+beta-supplier-os-hub,2024-01-02,Customer Edit,0.0,0.0,0.0,0.0
+beta-supplier-os-hub,2024-01-02,Email Create,0.0,0.0,0.0,0.0
+beta-supplier-os-hub,2024-01-02,IntegrationIn,799.0,10111.0,0.0,174680.0
+beta-supplier-os-hub,2024-01-02,IntegrationOut,4580.0,572875.0,1341.0,10099682.0
+beta-supplier-os-hub,2024-01-02,Mobile Sync,0.0,0.0,0.0,0.0
+beta-supplier-os-hub,2024-01-02,Monitoring,0.0,39.0,1177.0,6083790.0
+beta-supplier-os-hub,2024-01-02,Portal Execution,0.0,0.0,0.0,0.0
+beta-supplier-os-hub,2024-01-02,Queue Create,13.0,0.0,31.0,1833.0
+beta-supplier-os-hub,2024-01-02,Queue Load,149.0,0.0,149.0,0.0
+beta-supplier-os-hub,2024-01-02,Script,1165735.0,1634271.0,1165733.0,519726223856.0
+beta-supplier-os-hub,2024-01-02,User session,0.0,0.0,0.0,0.0
+beta-supplier-os-hub,2024-01-02,Worker,93397.0,3597375.0,314.0,0.0
+beta-supplier-os-hub,2024-01-03,Application Edit,0.0,0.0,0.0,0.0
+beta-supplier-os-hub,2024-01-03,BO Create,184.0,0.0,0.0,5348324.0
+beta-supplier-os-hub,2024-01-03,BO Delete,0.0,0.0,0.0,0.0
+beta-supplier-os-hub,2024-01-03,Blob Create,0.0,0.0,0.0,0.0
+beta-supplier-os-hub,2024-01-03,Blob Delete,0.0,0.0,0.0,0.0
+beta-supplier-os-hub,2024-01-03,Customer Edit,0.0,0.0,0.0,0.0
+beta-supplier-os-hub,2024-01-03,Email Create,0.0,0.0,0.0,0.0
+beta-supplier-os-hub,2024-01-03,IntegrationIn,681.0,8700.0,0.0,148720.0
+beta-supplier-os-hub,2024-01-03,IntegrationOut,4580.0,609984.0,1341.0,9942938.0
+beta-supplier-os-hub,2024-01-03,Mobile Sync,0.0,0.0,0.0,0.0
+beta-supplier-os-hub,2024-01-03,Monitoring,0.0,53.0,1109.0,6005384.0
+beta-supplier-os-hub,2024-01-03,Portal Execution,0.0,0.0,0.0,0.0
+beta-supplier-os-hub,2024-01-03,Queue Create,30.0,0.0,57.0,3364.0
+beta-supplier-os-hub,2024-01-03,Queue Load,150.0,0.0,150.0,0.0
+beta-supplier-os-hub,2024-01-03,Script,1162134.0,1636522.0,1162134.0,517590586392.0
+beta-supplier-os-hub,2024-01-03,User session,0.0,0.0,0.0,0.0
+beta-supplier-os-hub,2024-01-03,Worker,93160.0,3573843.0,372.0,0.0
+hotfix-supplier-os-data-provider,2024-01-01,Application Edit,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-01,BO Create,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-01,BO Delete,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-01,Blob Create,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-01,Blob Delete,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-01,Customer Edit,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-01,Email Create,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-01,IntegrationIn,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-01,IntegrationOut,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-01,Mobile Sync,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-01,Monitoring,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-01,Portal Execution,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-01,Queue Create,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-01,Queue Load,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-01,Script,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-01,User session,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-01,Worker,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-02,Application Edit,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-02,BO Create,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-02,BO Delete,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-02,Blob Create,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-02,Blob Delete,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-02,Customer Edit,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-02,Email Create,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-02,IntegrationIn,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-02,IntegrationOut,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-02,Mobile Sync,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-02,Monitoring,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-02,Portal Execution,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-02,Queue Create,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-02,Queue Load,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-02,Script,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-02,User session,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-02,Worker,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-03,Application Edit,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-03,BO Create,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-03,BO Delete,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-03,Blob Create,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-03,Blob Delete,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-03,Customer Edit,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-03,Email Create,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-03,IntegrationIn,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-03,IntegrationOut,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-03,Mobile Sync,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-03,Monitoring,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-03,Portal Execution,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-03,Queue Create,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-03,Queue Load,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-03,Script,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-03,User session,0.0,0.0,0.0,0.0
+hotfix-supplier-os-data-provider,2024-01-03,Worker,0.0,0.0,0.0,0.0

@@ -14,8 +14,7 @@ from emtp_anomaly_utils import db_client
 sys.path.insert(
     0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../../src"))
 )
-from emtp_anomaly_utils.constants import (OUTLIER_DETECTION_METHODS,
-                                          OUTLIER_METHODS)
+from emtp_anomaly_utils.constants import OUTLIER_DETECTION_METHODS, OUTLIER_METHODS
 from emtp_anomaly_utils.dimensionality_reduction import reduce_data_pca
 from emtp_anomaly_utils.outlier_detection_methods import detect_outliers
 
@@ -46,7 +45,6 @@ st.session_state.data_type = st.sidebar.selectbox(
 # ------------------ DATABASE CLIENT ------------------
 DB_PATH = f"db/{st.session_state.data_type}_data.db"
 db_client = db_client.SqliteDbClient(DB_PATH)
-data_dir = f"data/{st.session_state.data_type}_data_stats"
 
 if "group" not in st.session_state:
     st.session_state.group = "All"
@@ -228,12 +226,14 @@ st.session_state.stats = None
 def st_detect_outliers(params):
     method = params["method"]
     hyperparameters = params["hyperparameters"]
-    # Select the correct stats file based on grouping type
-    if st.session_state.outlier_group_type == "Customer":
-        stats_file = os.path.join(data_dir, "by_customer", f"{app}.csv")
-    else:
-        stats_file = os.path.join(data_dir, "by_time", f"{app}.csv")
-    stats = pd.read_csv(stats_file)
+
+    # Use db_client to get statistical data instead of reading CSV files
+    grouping_type = (
+        "customer" if st.session_state.outlier_group_type == "Customer" else "time"
+    )
+    stats = db_client.get_statistical_data(
+        app=app, grouping_type=grouping_type, group=st.session_state.group
+    )
 
     # Transform data from wide format to long format
     # Determine the grouping column: 'CustomerName' or 'Date'
@@ -272,6 +272,8 @@ def st_detect_outliers(params):
         hyperparameters = dict(hyperparameters)
         hyperparameters["app_name"] = app
         hyperparameters["data_type"] = st.session_state.data_type
+
+    # Run outlier detection
     outliers = detect_outliers(stats_long, method, hyperparameters)
 
     return outliers
@@ -282,6 +284,7 @@ if app:
         outliers = st_detect_outliers(params)
 else:
     outliers = []
+
 
 # =====================================================================================
 #                                OUTLIER DISPLAY HELPERS

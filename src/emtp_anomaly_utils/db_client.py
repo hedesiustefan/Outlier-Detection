@@ -220,3 +220,68 @@ class SqliteDbClient:
         """Insert data into a table."""
         # DataFrame is already pandas, can use to_sql directly
         df.to_sql(app, conn, if_exists="append", index=False)
+
+    @with_db_connection
+    def get_statistical_data(
+        self,
+        app: str,
+        grouping_type: str = "customer",
+        group: str = None,
+        conn=None,
+    ) -> pd.DataFrame:
+        """
+        Calculate statistical summaries of usage data, grouped by customer or by time.
+
+        This method replicates the functionality of the pre-calculated CSV stats files
+        by calculating averages dynamically from the database.
+
+        Args:
+            app (str): Application name
+            grouping_type (str): Either "customer" or "time"
+                - "customer": Averages by customer across all days (excludes Date column)
+                - "time": Averages by day across all customers (excludes CustomerName column)
+            group (str): Optional group filter (None or "All" for no filter)
+            conn: Database connection (provided by decorator)
+
+        Returns:
+            pd.DataFrame: DataFrame with statistical averages in the same format as CSV files
+        """
+        # Build WHERE clause for group filtering
+        where_clauses = []
+        if group is not None and group != "All":
+            where_clauses.append(f'"Group" = \'{group}\'')
+        where_sql = f"WHERE {' AND '.join(where_clauses)}" if where_clauses else ""
+
+        # Define the metrics to calculate averages for
+        numeric_columns = ["CallCount", "ExecutionTime", "ObjectCount", "ObjectSize"]
+
+        if grouping_type == "customer":
+            # Group by CustomerName and Action, calculate mean of numeric columns
+            # This excludes the Date column from the result
+            select_cols = ["CustomerName", "Action"]
+            group_by_cols = ["CustomerName", "Action"]
+        elif grouping_type == "time":
+            # Group by Date and Action, calculate mean of numeric columns
+            # This excludes the CustomerName column from the result
+            select_cols = ["Date", "Action"]
+            group_by_cols = ["Date", "Action"]
+        else:
+            raise ValueError("grouping_type must be either 'customer' or 'time'")
+
+        # Build the aggregation part of the query
+        agg_cols = [f"AVG({col}) AS {col}" for col in numeric_columns]
+        select_statement = ", ".join(select_cols + agg_cols)
+        group_by_statement = ", ".join(group_by_cols)
+
+        # Build the complete query
+        query = f"""
+            SELECT {select_statement}
+            FROM "{app}"
+            {where_sql}
+            GROUP BY {group_by_statement}
+            ORDER BY {", ".join(group_by_cols)}
+        """
+
+        # Execute query and return as pandas DataFrame
+        df = pl.read_database(query, conn)
+        return df.to_pandas()

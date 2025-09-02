@@ -12,20 +12,26 @@
 ---
 
 ## Home Page
-The starting point of the application.  
+The Home Page is your starting point for working with the application. Here, you’ll find:
 
-- **Page Overview:** Quick descriptions of all available pages.  
-- **Import Function:** Upload data to analyze.  
-- **Persistent Sidebar:** Navigation across pages without losing your place.  
+
+- **1. Persistent Sidebar:** On the left-hand side (visible across all pages), the sidebar provides easy navigation so you can switch between sides without losing your place.
+- **2. Page Overview:** A quick look at all available pages, each with a short description to help you decide where to go next.
+- **3. Import Function:** The place to upload the data you want to analyze. Simply click Import, choose your file, and you’re on your way. 
+
+The Home Page is designed to give you both orientation and quick access — whether you’re just starting fresh or jumping back into an ongoing analysis.
 
 ---
 
 ## Visualization Page
-Provides charts and insights after selecting:  
+Before the page can display charts and insights, you’ll first select the context for your analysis:
 
-- **Data Type:** Production or Demo.  
-- **Group:** The dataset group.  
-- **Application:** Relevant application to display data.  
+- **Data Type:** Choose between Production or Demo data, depending on which dataset you want to work with.  
+- **Group:** Pick the group where your data is stored — perfect for focusing on a specific set of files. 
+- **Application:** Select the application relevant to the data you want to display.
+
+Once these selections are made, the page will load with tailored information and visualizations based on your choices, giving you a clear and relevant starting point for deeper analysis.
+ 
 
 Features:  
 - Default chart: *Time Range (X-axis) vs. Call Count (Y-axis)*.  

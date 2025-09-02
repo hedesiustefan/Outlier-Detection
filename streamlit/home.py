@@ -107,16 +107,19 @@ def append_to_database(df, application, data_type, db_path=None):
         existing_df = db_client.get_keys(application, key_cols)
 
         # Check if we actually got data back
-        if existing_df.is_empty or len(existing_df.columns) == 0:
+        if existing_df.is_empty() or len(existing_df.columns) == 0:
             # No existing data - insert all data
             st.info(f"No existing data found for {application}, inserting all data")
             db_client.insert_data(df, application)
             st.success(f"✅ Inserted all {len(df)} rows (new table created).")
             return True
 
+        # Convert Polars DataFrame to Pandas for merging
+        existing_df_pandas = existing_df.to_pandas()
+
         # Debug: Check what columns we actually have
         st.write("Debug - DataFrame columns:", df.columns.tolist())
-        st.write("Debug - Existing DB columns:", existing_df.columns)
+        st.write("Debug - Existing DB columns:", existing_df_pandas.columns.tolist())
 
     except Exception as e:
         # Table doesn't exist yet or other error → insert all data
@@ -127,19 +130,19 @@ def append_to_database(df, application, data_type, db_path=None):
 
     # Merge to detect new rows - only use columns that exist in both DataFrames
     common_cols = [
-        col for col in key_cols if col in df.columns and col in existing_df.columns
+        col for col in key_cols if col in df.columns and col in existing_df_pandas.columns
     ]
 
     if not common_cols:
         st.error(
-            f"No common columns found between new data and existing data. New columns: {df.columns.tolist()}, Existing columns: {existing_df.columns.tolist()}"
+            f"No common columns found between new data and existing data. New columns: {df.columns.tolist()}, Existing columns: {existing_df_pandas.columns.tolist()}"
         )
         st.info("Inserting all data as new since no common merge keys found")
         db_client.insert_data(df, application)
         st.success(f"✅ Inserted all {len(df)} rows.")
         return True
 
-    merged = df.merge(existing_df, on=common_cols, how="left", indicator=True)
+    merged = df.merge(existing_df_pandas, on=common_cols, how="left", indicator=True)
     new_rows = merged[merged["_merge"] == "left_only"].drop(columns=["_merge"])
 
     if not new_rows.empty:

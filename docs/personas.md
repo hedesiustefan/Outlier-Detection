@@ -1,21 +1,47 @@
 # EMTP Personas
 
-## Meet Bob
-**Goal:** Have an overview of all uploaded data (multiple files grouped).  
+## Meet Bob - Product Owner / Head of Department
+**Role:** Product Owner / Head of Department  
+**Technical Level:** Non-technical, business-focused  
+**Time Constraint:** ~30 seconds to understand key insights  
 
-**Journey:**  
-1. **Getting Started:** Upload JSON (<200 MB per file) via Import function.  
-2. **Assigning a Group:** Choose group assignment, review imported data.  
-3. **Confirmation & Visualization:** App confirms success, shows rows added, and grouping results.  
-   - Click **Process and Import** to finalize.  
-   - Select **Show Visualization** to explore insights.  
+**Goal:** Get immediate business value overview - which applications/customers show critical outliers that require attention?  
 
----
-
-## Meet Alice
-**Goal:** Find **time-based outliers** — unusual dates in customer activity compared to historical trends.  
+**Key Actions:** 
+- Quick visual scan of Data Visualization and Live Simulation charts
+- Identify outlier indicators across applications  
+- Make rapid business decisions on escalation needs
+- Focus on visual patterns rather than technical details
 
 ---
 
-## Meet Tim
-**Goal:** Identify **customer outliers** — unusual behavior by customers and when it occurred.  
+## Meet Alice - Server Infrastructure Expert
+**Role:** Server Infrastructure Expert  
+**Technical Level:** High technical expertise in system performance  
+
+**Goal:** Identify **infrastructure-related outliers** — unusual system performance patterns, server load anomalies, and infrastructure bottlenecks that could impact service quality.  
+
+**Key Actions:**
+- Deep dive into ExecutionTime metrics for latency analysis
+- Monitor CallCount patterns for load distribution issues
+- Analyze ObjectSize trends for memory/bandwidth problems  
+- Compare statistical distributions across time periods
+- Use multiple outlier detection methods for comprehensive analysis
+
+---
+
+## Meet Tim - Customer Support Representative  
+**Role:** Customer Support Team Member  
+**Technical Level:** Moderate technical knowledge, customer-focused  
+
+**Goal:** Identify **customer behavior outliers** — unusual customer activity patterns to provide better support and resolve issues quickly.  
+
+**Key Actions:**
+- Filter and investigate specific customer behavior patterns
+- Update customer group assignments based on support findings
+- Monitor real-time customer activity for proactive support opportunities
+
+---
+
+## Demonstrations by Persona
+

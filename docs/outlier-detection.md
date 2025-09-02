@@ -1,4 +1,4 @@
-# EMTP Osapiens Outlier Detection Documentation
+# EMTP Osapiens Outlier Dete## Visualization Page
 
 ## Table of Contents
 1. [Home Page](#home-page)  
@@ -13,7 +13,7 @@
 
 
 ## Home Page:
-![Home Page](../res/HomePage.png)
+![Home Page](res/HomePage.png)
 
 The Home Page is your starting point for working with the application. Here, you’ll find:
 
@@ -63,8 +63,8 @@ This lets you examine the original, unprocessed data directly — useful if you 
 
 
 ## Outlier Detection Page
-![Outlier Detection Page 1](../res/OutlierDetection.png)
-![Outlier Detection Page 2](../res/OutlierDetection2.png)
+![Outlier Detection Page 1](res/OutlierDetection.png)
+![Outlier Detection Page 2](res/OutlierDetection2.png)
 The Outlier Detection Page helps you quickly identify unusual patterns in your data — specifically, which customers have outliers in a given application and which feature–metric combinations are affected.
 To make the page easier to use, we’ve also added a Help button that gives you more information about the options and features directly on the page itself.
 You can customize your analysis by:
@@ -109,7 +109,7 @@ There, the selected outlier is highlighted in the chart, allowing you to see exa
 
 ## Data Description Page
 
-![Data Description](../res/DataDescription.png)
+![Data Description](res/DataDescription.png)
 
 The Data Description Page provides a detailed reference for understanding the data used throughout the application.
 
@@ -163,7 +163,7 @@ Advanced Mode gives you the flexibility to fine-tune the diagram for your specif
 ---
 
 ## Group Management Page
-![Group Management Page](../res/GroupManagement.png)
+![Group Management Page](res/GroupManagement.png)
 
 Manage and organize data groups.  
 
@@ -176,7 +176,7 @@ Manage and organize data groups.
 
 
 ## Live Demo Page
-![Live Demo Page](../res/LiveDemo.png)
+![Live Demo Page](res/LiveDemo.png)
 The Live Demo Page lets you simulate how the system works with streaming data in real time.
 • Selecting an Application: Start by choosing the application you want to scan.
 • Configuring the Demo: Adjust the settings to define how the simulation should run:

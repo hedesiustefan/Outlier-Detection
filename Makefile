@@ -21,8 +21,8 @@ docker:
 
 documentation:
 	@echo "Starting MkDocs server..."
-	@mkdocs serve & sleep 2 && open -a "Google Chrome" http://127.0.0.1:8000/
-	@echo "Documentation server started at http://127.0.0.1:8000/"
+	@mkdocs serve & sleep 2 && open -a "Google Chrome" http://127.0.0.1:8000/emtp-osapiens-outlier/
+	@echo "Documentation server started at http://127.0.0.1:8000/emtp-osapiens-outlier//"
 	@echo "Press Ctrl+C to stop the server"
 
 coverage:

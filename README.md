@@ -106,10 +106,17 @@ mkdocs serve
 ```
 
 The documentation includes:
-- Project overview and setup instructions
-- Detailed outlier detection methodology
-- User personas and use cases
-- API documentation (auto-generated from code)
+- **Project Overview**: Introduction and setup instructions
+- **Streamlit App Guide**: Detailed walkthrough of all 7 application pages:
+  - Home Page (data import and navigation)
+  - Visualization Page (interactive charts and data exploration) 
+  - Outlier Detection Page (anomaly detection with multiple methods)
+  - Data Description Page (metrics and actions reference)
+  - Deep Analysis Page (statistical distribution analysis)
+  - Group Management Page (data organization)
+  - Live Demo Page (real-time simulation)
+- **User Personas**: Real-world usage scenarios with step-by-step user journeys
+- **Visual Documentation**: Screenshots and diagrams for each feature
 
 ___
 

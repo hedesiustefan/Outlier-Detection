@@ -206,16 +206,19 @@ st.markdown(
   Visualize the usage data, grouped either by **Customers** or by **Time Range**.
 
 - **🔎 Outlier Detection**  
-  Detect outliers using **Z-Score** or **IQR** methods.
+  Detect outliers using **Z-Score**, **IQR**, or other statistical methods with visual analysis.
+
+- **📖 Data Description**  
+  Find explanations for the technical terms used in the usage data.
 
 - **🔬 Deep Analysis**  
-  Dive deeper into the data with extended statistics and a more detailed view of outlier detection results.
+  Dive deeper into the data with extended statistics and detailed outlier detection analysis.
 
 - **👥 Group Management**  
   Manage and organize data entries into groups, with options for both individual and bulk group assignments.
 
-- **📖 Data Description**  
-  Find explanations for the technical terms used in the usage data.
+- **🟢 Live Simulation**  
+  Real-time outlier detection with auto-refreshing charts and immediate visual anomaly indicators.
 """
 )
 

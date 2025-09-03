@@ -102,11 +102,11 @@ The project provides several statistical and machine learning methods to detect 
 <li>When you click on one of the listed outliers, you'll be taken directly to the Data Visualization page.
 There, the selected outlier is highlighted in the chart, allowing you to see exactly where it appears in the dataset and how it compares to the rest of the data.</li>
 
-<li>When using the Autoencoder method, the outlier visualization works a little differently from the other approaches.</li>
+<li>When using a multivariate method (like the Autoencoder), the outlier visualization works a little differently from the other approaches.</li>
 
-<li>[Missing content for Autoencoder visualization explanation]</li>
+<li>It shows each customer via a 2D-PCA representation of all of its Metric-Action pairs. The customers that were detected to be outliers by the selected method are marked red, the remaining ones are marked blue.</li>
 
-<li>[Missing content]</li>
+<li>For each customer, the page displays how much the actual value exceeds the specified threshold. When using the autoencoder method, the actual value refers to the reconstruction error.</li>
 </ol>
 
 ---

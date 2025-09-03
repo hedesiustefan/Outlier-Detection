@@ -2,6 +2,7 @@ import os
 import sys
 
 import pandas as pd
+import polars as pl
 
 import streamlit as st
 
@@ -83,9 +84,12 @@ with st.sidebar:
 
 # Main content area
 if app:
-    df = db_client.load_data(app, customer, action)
+    df_polars = db_client.load_data(app, customer, action)
 
-    if not df.empty:
+    if not df_polars.is_empty():
+        # Convert to pandas for easier manipulation with Streamlit
+        df = df_polars.to_pandas()
+        
         # Display current group distribution
         st.subheader("📊 Current Group Distribution")
         group_counts = df["Group"].value_counts().sort_index()

@@ -397,8 +397,9 @@ def display_multivariate_outliers(outliers_sorted):
     group_type = st.session_state.get("outlier_group_type", "Customer")
 
     group_type_display = "CustomerName" if group_type == "Customer" else "Date"
+    group_type_label = "customers" if group_type == "Customer" else "dates"
     st.text(
-        f"Out of {len(st.session_state.stats.groupby(group_type_display).count())} customers, {len(outliers_sorted)} are considered outliers by your current settings."
+        f"Out of {len(st.session_state.stats.groupby(group_type_display).count())} {group_type_label}, {len(outliers_sorted)} are considered outliers by your current settings."
     )
     visualize_multivariate_outliers(outliers_sorted)
     for record in outliers_sorted:
@@ -490,7 +491,7 @@ if not outliers:
         "No outliers detected with the current parameters. Try adjusting the detection method or its parameters."
     )
 else:
-    st.subheader("Customer Outliers")
+    st.subheader(f"{st.session_state.outlier_group_type} Outliers")
     if mode == "univariate":
         from collections import defaultdict
 

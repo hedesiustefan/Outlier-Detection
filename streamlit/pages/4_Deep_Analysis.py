@@ -1,6 +1,7 @@
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import polars as pl
 import seaborn as sns
 from scipy.stats import binom, lognorm, norm, poisson
 
@@ -160,10 +161,12 @@ with st.sidebar:
                 )
                 end_date_str = pd.to_datetime(end_ms, unit="ms").strftime("%Y-%m-%d")
 
-                # Filter by date range
-                df = df[(df["Date"] >= start_date_str) & (df["Date"] <= end_date_str)]
+                # Filter by date range using Polars syntax
+                df = df.filter(
+                    (pl.col("Date") >= start_date_str) & (pl.col("Date") <= end_date_str)
+                )
 
-        if not df.empty:
+        if not df.is_empty():
             metrics = get_available_metrics(df)
             selected_metric = st.selectbox(
                 "📐 Select Metric",
@@ -256,11 +259,14 @@ with st.sidebar:
 # ------------------ MAIN CONTENT AREA ------------------
 
 if app:
-    if not df.empty:
+    if not df.is_empty():
+        # Convert to pandas for statistical analysis
+        df_pandas = df.to_pandas()
+        
         # Convert metric to numeric
-        df[selected_metric] = pd.to_numeric(df[selected_metric], errors="coerce")
-        df = df.dropna(subset=[selected_metric])
-        data = df[selected_metric]
+        df_pandas[selected_metric] = pd.to_numeric(df_pandas[selected_metric], errors="coerce")
+        df_pandas = df_pandas.dropna(subset=[selected_metric])
+        data = df_pandas[selected_metric]
 
         if len(data) > 0:
             # Process data

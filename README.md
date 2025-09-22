@@ -32,7 +32,7 @@ ___
 ## 🛠️ Development Setup
 
 !As the data on which the program works is confidential to Osapiens this setup will not work
-as acces to the data is prohibitedbut for the quick test run the Docker imiage guide will work for anybody.!
+as acces to the data is prohibited but for a quick test run the Docker image guide will work for anybody.!
 
 ### 1. Environment Setup
 - This repository uses [Poetry](https://python-poetry.org/) for dependency management.

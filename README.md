@@ -31,7 +31,8 @@ ___
 
 ## 🛠️ Development Setup
 
-If you want to develop and experiment follow these steps:
+!As the data on which the program works is confidential to Osapiens this setup will not work
+as acces to the data is prohibitedbut for the quick test run the Docker imiage guide will work for anybody.!
 
 ### 1. Environment Setup
 - This repository uses [Poetry](https://python-poetry.org/) for dependency management.
